@@ -24,6 +24,7 @@ The engine is composed of sovereign, constitutionalized subsystems and validated
 - **[Validation Case: The Rose of Venus (2026–2032)](VALIDATION-CASE-VENUS-STAR.md)**
 - **[The Akaschic Record Standards](AKASCHIC_RECORD_STANDARDS.md)**
 - **[Fixed Star Logic](STARS_BACKEND_STANDARD.md)**
+- **[Service Layer Guide](SERVICE_LAYER_GUIDE.md)**
 
 ---
 
