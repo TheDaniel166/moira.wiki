@@ -5,26 +5,29 @@ Moira is a pure-Python astronomical engine designed for the inversion of the "Bl
 
 ---
 
-### Foundations & Doctrine
-- **[The Light Box Doctrine](01_LIGHT_BOX_DOCTRINE.md)**: The philosophical and technical commitment to transparency.
-- **[The SCP Process](00_SCP.md)**: The Subsystem Constitutionalization Process (SCP) methodology.
+### 🏛️ Foundations & Doctrine
+- **[The Light Box Doctrine](LIGHT_BOX_DOCTRINE.md)**: The philosophical and technical commitment to transparency.
+- **[The SCP Process](SCP.md)**: The Subsystem Constitutionalization Process (SCP) methodology.
 - **[Beyond Swiss Ephemeris](BEYOND_SWISS_EPHEMERIS.md)**: The capabilities of the 21st-century astronomical substrate.
 
 ---
 
-### Backend Standards
-The engine is composed of sovereign, constitutionalized subsystems:
+### 📜 Backend Standards & Cases
+The engine is composed of sovereign, constitutionalized subsystems and validated benchmarks:
 - **[Planetary Reduction](DELTA_T_HYBRID_MODEL.md)**
 - **[Aspects & Orbs](ASPECT_BACKEND_STANDARD.md)**
 - **[Houses & Cusps](HOUSES_BACKEND_STANDARD.md)**
 - **[Dignities & Sect](DIGNITIES_BACKEND_STANDARD.md)**
 - **[Timing & Taelords](TIMELORDS_BACKEND_STANDARD.md)**
 - **[Vimshottari Dasha](DASHA_BACKEND_STANDARD.md)**
+- **[Moira Phenomena Engine](PHENOMENA_ENGINE.md)**
+- **[Validation Case: The Rose of Venus (2026–2032)](VALIDATION-CASE-VENUS-STAR.md)**
+- **[The Akaschic Record Standards](AKASCHIC_RECORD_STANDARDS.md)**
 - **[Fixed Star Logic](STARS_BACKEND_STANDARD.md)**
 
 ---
 
-### Validation & Evidence
+### ✅ Validation & Evidence
 Every calculation is benchmarked against physical oracles:
 - **[Astronomical Validation](VALIDATION_ASTRONOMY.md)**
 - **[Astrological Invariants](VALIDATION_ASTROLOGY.md)**
@@ -33,9 +36,9 @@ Every calculation is benchmarked against physical oracles:
 
 ---
 
-### Future & Roadmap
+### 🗺️ Future & Prophecies
 - **[Moira Roadmap](MOIRA_ROADMAP.md)**: The strategic path toward substrate transcendency.
 
 ---
 
-**"Transparency is the Primary Metric of Accuracy."**
+**"The Light Box is the only path to Sovereignty."**
