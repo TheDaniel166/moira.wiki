@@ -8,7 +8,7 @@ When a service method (e.g., `m.conjunctions()`) is invoked, the facade executes
 1.  **Temporal Reconciliation**: Datetime objects are instantly converted to Julian Days (JD UT) via the `julian.py` substrate.
 2.  **Subsystem Delegation**: The call is routed to its sovereign module (e.g., `phenomena.py`, `dasha.py`) while passing the `Moira` instance's own `_reader` to ensure I/O consistency.
 3.  **Truth Extraction**: The subsystem derives truth from the raw SPK state vectors.
-4.  **Vessel Manifestation**: The result is decanted into an immutable, `slots`-optimized `dataclass` and returned to the caller.
+4.  **Vessel Manifestation**: The result is decanted into a typed, `slots`-optimized vessel and returned to the caller. Most result records are immutable, but the root `moira.Chart` vessel remains mutable by design in the current package surface.
 
 ---
 
@@ -48,7 +48,7 @@ The Relational services orchestrate truth between two or more discrete state sna
 
 ## 3. The Vessels of Truth (Schema Rigidness)
 
-Every service output is governed by the **Law of the Record**. Results must be decanted into strictly-typed, immutable vessels defined in the `moira/` sub-modules.
+Every service output is governed by the **Law of the Record**. Results must be decanted into strictly-typed vessels defined in the `moira/` sub-modules. Most doctrinal and policy records are immutable; the root `moira.Chart` vessel is a mutable snapshot that callers are expected to treat as read-only after construction.
 
 *   **`Chart`**: The fundamental positional snapshot containing the `planets` and `nodes` dicts. It is the primary currency of the service layer.
 *   **`PhenomenonEvent`**: Standardizes diverse events (Conjunction, Eclipse, Station) into a common unit containing `body`, `phenomenon`, `jd_ut`, and `value`.
@@ -61,8 +61,8 @@ Every service output is governed by the **Law of the Record**. Results must be d
 ### 4.1 Memory & I/O
 The Moira service layer utilizes **Memory-Mapped DAF/BSP file handling** via the `SpkReader`. This ensures that even high-cadence searches (scanning decades of conjunctions) consume minimal RAM, as the engine only reads the specific state-vector offsets required for the current calculation.
 
-### 4.2 Thread Safety and Statelessness
-The `Moira` facade and its services are designed for **Stateless Operation**. Every method call is a deterministic transformation of inputs into results. This allows the service layer to be invoked across multiple threads or processes without fear of internal state corruption, provided each thread maintains its own `Moira` instance or correctly manages the shared `_reader`.
+### 4.2 Thread Safety and Shared Reader State
+The computational methods are designed to be deterministic transformations of inputs into results, but the facade is not literally stateless. `Moira` binds a `SpkReader` on construction, and `spk_reader.py` also exposes a module-level singleton guarded by an `RLock`. In practice the package operates with shared reader state and pure read-only kernel access.
 
 ---
 
