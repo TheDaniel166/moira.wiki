@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/MOIRA_ROADMAP.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira Engine — Feature Roadmap & Mathematical Accuracy Register
 
 **Engine version**: post-Phase α (sub-arcsecond accuracy certified)

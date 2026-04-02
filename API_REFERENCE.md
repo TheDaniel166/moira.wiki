@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/API_REFERENCE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira API Reference
 
 **Version:** 0.1.0

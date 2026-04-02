@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/VALIDATION_EXPERIMENTAL.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 ## Moira Experimental Validation
 
 Version: 2.0

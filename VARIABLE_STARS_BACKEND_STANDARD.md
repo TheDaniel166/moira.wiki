@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/VARIABLE_STARS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Variable Stars Backend Standard
 
 **Subsystem:** `moira/variable_stars.py`

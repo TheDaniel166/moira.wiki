@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_standards/VALIDATION_CASE_VENUS_STAR.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Validation Case: The Rose of Venus (2026–2032)
 
 **Standard**: Operational Truth Workflow  

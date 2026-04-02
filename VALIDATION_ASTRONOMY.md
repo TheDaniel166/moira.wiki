@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/VALIDATION_ASTRONOMY.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira Validation Report - Astronomy
 
 **Version:** 1.0
@@ -341,4 +343,5 @@ When those assumptions are aligned, the native shadow-axis minimum and the
 canon gamma-minimum objective collapse to essentially the same instant. The
 remaining catalog offset therefore reflects differing model assumptions, not
 an unlocated defect in the search machinery.
+
 

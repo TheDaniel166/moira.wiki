@@ -1,13 +1,15 @@
+<!-- Generated from wiki/03_validation/SWISS_EPHEMERIS_EXTENSIBILITY_ROADMAP.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Swiss Ephemeris Extensibility Roadmap
 
 This document turns the Swiss-to-Moira parity analysis into an extendible
 execution roadmap.
 
 Inputs:
-- [`SWISS_EPHEMERIS_SYMBOL_TABLE.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/SWISS_EPHEMERIS_SYMBOL_TABLE.md)
-- [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)
-- [`REPOSITORY_ASSESSMENT.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/REPOSITORY_ASSESSMENT.md)
-- [`00_SUBSYSTEM_CONSTITUTIONALIZATION_PROCESS.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/00_SUBSYSTEM_CONSTITUTIONALIZATION_PROCESS.md)
+- [`SWISS_EPHEMERIS_SYMBOL_TABLE.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/SWISS_EPHEMERIS_SYMBOL_TABLE.md)
+- [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)
+- [`REPOSITORY_ASSESSMENT.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/REPOSITORY_ASSESSMENT.md)
+- [`00_SUBSYSTEM_CONSTITUTIONALIZATION_PROCESS.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/00_SUBSYSTEM_CONSTITUTIONALIZATION_PROCESS.md)
 
 This is not a parity promise. It is a doctrine for deciding which Swiss
 surfaces should become first-class Moira surfaces, which should wait for a
@@ -36,7 +38,7 @@ This work is worth doing now for four reasons:
 
 ## Current Totals
 
-From [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md):
+From [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md):
 
 - Total `none` rows: `239`
 - `Implement`: `26`
@@ -128,12 +130,12 @@ have natural entry points in the repo.
 
 | Deferred family | Defer kind | constitutional entry point | Reason |
 | --- | --- | --- | --- |
-| generalized heliacal / visibility model | `Defer.Design` + `Defer.Validation` | [`fixed_stars.py`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/fixed_stars.py), [`STARS_BACKEND_STANDARD.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/STARS_BACKEND_STANDARD.md) | heliacal behavior belongs under the unified star subsystem, not as standalone Swiss compatibility flags |
-| model-basis controls (`DeltaT`, precession, nutation, tidal acceleration) | `Defer.Doctrine` | [`julian.py`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/julian.py), [`corrections.py`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/corrections.py), [`DELTA_T_HYBRID_MODEL.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/DELTA_T_HYBRID_MODEL.md) | these are foundational astronomy policy choices, not Swiss option constants |
-| additional ayanamsa constants / user-defined ayanamsa | `Defer.Doctrine` | [`sidereal.py`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/sidereal.py) | ayanamsa expansion belongs in one coherent sidereal doctrine layer |
-| eclipse / occultation path helpers | `Defer.Design` + `Defer.Validation` | [`eclipse.py`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/eclipse.py), [`ECLIPSE_MODEL_STANDARD.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/ECLIPSE_MODEL_STANDARD.md), [`occultations.py`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/occultations.py) | path/where surfaces require a first-class geometry/circumstances design |
-| orbital-elements public layer | `Defer.Design` | supporting-modules track from [`REPOSITORY_ASSESSMENT.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/REPOSITORY_ASSESSMENT.md) | should be introduced as a dedicated typed subsystem, not scattered helpers |
-| house dynamics / cusp-speed layer | `Defer.Doctrine` + `Defer.Validation` | [`houses.py`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/houses.py), [`HOUSES_BACKEND_STANDARD.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/HOUSES_BACKEND_STANDARD.md) | house speeds belong in the house doctrine itself, not a Swiss-style auxiliary tuple |
+| generalized heliacal / visibility model | `Defer.Design` + `Defer.Validation` | [`fixed_stars.py`](https://github.com/TheDaniel166/moira/blob/main/moira/fixed_stars.py), [`STARS_BACKEND_STANDARD.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/STARS_BACKEND_STANDARD.md) | heliacal behavior belongs under the unified star subsystem, not as standalone Swiss compatibility flags |
+| model-basis controls (`DeltaT`, precession, nutation, tidal acceleration) | `Defer.Doctrine` | [`julian.py`](https://github.com/TheDaniel166/moira/blob/main/moira/julian.py), [`corrections.py`](https://github.com/TheDaniel166/moira/blob/main/moira/corrections.py), [`DELTA_T_HYBRID_MODEL.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/DELTA_T_HYBRID_MODEL.md) | these are foundational astronomy policy choices, not Swiss option constants |
+| additional ayanamsa constants / user-defined ayanamsa | `Defer.Doctrine` | [`sidereal.py`](https://github.com/TheDaniel166/moira/blob/main/moira/sidereal.py) | ayanamsa expansion belongs in one coherent sidereal doctrine layer |
+| eclipse / occultation path helpers | `Defer.Design` + `Defer.Validation` | [`eclipse.py`](https://github.com/TheDaniel166/moira/blob/main/moira/eclipse.py), [`ECLIPSE_MODEL_STANDARD.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/ECLIPSE_MODEL_STANDARD.md), [`occultations.py`](https://github.com/TheDaniel166/moira/blob/main/moira/occultations.py) | path/where surfaces require a first-class geometry/circumstances design |
+| orbital-elements public layer | `Defer.Design` | supporting-modules track from [`REPOSITORY_ASSESSMENT.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/REPOSITORY_ASSESSMENT.md) | should be introduced as a dedicated typed subsystem, not scattered helpers |
+| house dynamics / cusp-speed layer | `Defer.Doctrine` + `Defer.Validation` | [`houses.py`](https://github.com/TheDaniel166/moira/blob/main/moira/houses.py), [`HOUSES_BACKEND_STANDARD.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/HOUSES_BACKEND_STANDARD.md) | house speeds belong in the house doctrine itself, not a Swiss-style auxiliary tuple |
 
 ## Phase 1
 
@@ -404,8 +406,8 @@ Examples:
 ## Update Rule
 
 When a symbol or family changes state:
-1. update [`SWISS_EPHEMERIS_SYMBOL_TABLE.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/SWISS_EPHEMERIS_SYMBOL_TABLE.md)
-2. update [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](c:/Users/nilad/OneDrive/Desktop/Moira/moira/docs/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)
+1. update [`SWISS_EPHEMERIS_SYMBOL_TABLE.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/SWISS_EPHEMERIS_SYMBOL_TABLE.md)
+2. update [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](https://github.com/TheDaniel166/moira/blob/main/moira/docs/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)
 3. update this roadmap
 4. add or update validation coverage
 5. if the work is a deferred family, update the relevant constitutional entry-point docs

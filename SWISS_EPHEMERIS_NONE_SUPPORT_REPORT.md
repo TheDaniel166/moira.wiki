@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Swiss None-Surface Support Report
 
 This report expands the `none` truth-basis rows from

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/DASHA_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Dasha Backend Standard
 
 **Subsystem:** `moira/dasha.py`

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/NINE_PARTS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Nine Parts Backend Standard
 
 **Subsystem:** `moira/nine_parts.py`
@@ -13,21 +15,15 @@
 
 #### §1.1 What the Nine Parts Are
 
-In Moira, the Nine Parts are a computational family built from Abu Ma'shar's
-seven externally evidenced planetary lots, plus two admitted extension lots
-(the Part of the Sword and the Part of the Node). Each lot is computed as a
-directed arc from one chart body to another, projected from the Ascendant.
+The Nine Parts are Abu Ma'shar's expansion of the classical Hermetic Lots into a
+system of nine: seven lots associated with the seven classical planets, plus two
+nodal lots (the Part of the Sword and the Part of the Node). Each lot is computed
+as a directed arc from one chart body to another, projected from the Ascendant.
 
 **Doctrine basis:** Abu Ma'shar, *Kitāb taḥāwil sinī al-mawālīd*. Confirmed
 formulas and reversal rule: Benjamin N. Dykes, *Introductions to Traditional
 Astrology* (Cazimi Press, 2010) and *Persian Nativities Vol. II* (Cazimi Press,
 2010).
-
-**Historical scope note:** Moira treats Fortune, Spirit, Love, Necessity,
-Courage, Victory, and Nemesis as the externally evidenced seven-part core.
-Sword and Node are preserved as admitted extensions within the same
-computational family, but are not claimed at the same evidentiary level as the
-seven-part core.
 
 This subsystem is **not** the Hellenistic nonomoiria (9-fold sign subdivision)
 and is **not** the Vedic Navamsha (D9 chart). The Vedic Navamsha is handled by
@@ -35,7 +31,7 @@ and is **not** the Vedic Navamsha (D9 chart). The Vedic Navamsha is handled by
 
 #### §1.2 Formula Table
 
-All admitted parts use the formula: `Longitude = (Asc + Add − Sub) mod 360°`
+All nine parts use the formula: `Longitude = (Asc + Add − Sub) mod 360°`
 
 | # | Part | Planet | Day Add | Day Sub |
 |---|---|---|---|---|
@@ -53,10 +49,6 @@ Parts 3 (Love), 4 (Necessity), and 6 (Victory) are **derived**: their formula
 ingredients include other computed lots (Fortune and/or Spirit), not only raw
 planet longitudes. The engine computes Fortune and Spirit first; derived parts
 are computed after.
-
-Rows 1–7 are the historically evidenced core. Rows 8–9 are admitted extension
-rows preserved for runtime continuity and explicit provenance rather than equal
-historical certainty.
 
 #### §1.3 Night Reversal Rule
 

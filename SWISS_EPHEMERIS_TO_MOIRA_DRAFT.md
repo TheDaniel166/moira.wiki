@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/SWISS_EPHEMERIS_TO_MOIRA_DRAFT.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Swiss Ephemeris to Moira Mapping
 
 Status: verified draft, first audit pass.

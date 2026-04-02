@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/TIMELORDS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Timelords Backend Standard
 
 **Subsystem:** `moira/timelords.py`
