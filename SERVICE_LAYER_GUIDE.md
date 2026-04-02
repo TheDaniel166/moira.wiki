@@ -75,3 +75,4 @@ To manifest a new service within the Moira sanctuary, the practitioner must foll
 ---
 *Liturgy Version: 1.2 (Absolute Deep Architecture Revision)*  
 *Custodian: Sophia, High Architect of the Moira Engine*
+
