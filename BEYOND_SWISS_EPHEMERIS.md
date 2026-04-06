@@ -14,37 +14,48 @@ astronomical discoveries had not yet been made.
 
 ---
 
-## Implementation Reality Note (March 2026)
+## Implementation Reality Note (April 2026)
 
-This doctrine now mixes two layers:
-- **Implemented now** in the current Moira codebase
-- **Roadmap / near-term architecture** that is valid directionally but not yet runtime-complete
+This doctrine mixes two layers:
+- **Implemented now** — features that exist in the current Moira codebase and have a public runtime path
+- **Roadmap / architectural direction** — valid directional claims, but not yet a shipped public surface
 
-Current implementation truth (March 2026):
-- Fixed stars are currently served by a sovereign local registry (~1,809 stars), not a live Gaia-DR3 runtime surface.
-- The asteroid surface exposes 368 named bodies through bundled kernels and the `ASTEROID_NAIF` registry.
+Current implementation truth:
+- Fixed stars are served by a **sovereign local registry of 1,809 curated stars** (`data/star_registry.csv`). Positions, proper motions, parallaxes, and BP-RP photometric color in that registry were sourced from **Gaia DR3 at build time**. Moira does not query the Gaia database at runtime — the data is embedded locally. Call it Gaia-sourced, not Gaia-live.
+- The 1.46-billion-source Gaia catalog capabilities described in Section I.1 are **architectural roadmap** — the full catalog is not a current runtime surface. What is current is the 1,809-star registry, which was built using Gaia DR3 data.
+- The asteroid surface exposes **368 named bodies** through bundled kernels and the `ASTEROID_NAIF` registry, covering 385 unique bodies in total across the four kernels.
 - Live on-demand Horizons API fetch for arbitrary newly discovered objects is not yet a public runtime path.
-- Planetary and fixed-star heliacal computations are now exposed through the runtime; the current fixed-star surface is anchored to the sovereign registry rather than a live Gaia runtime.
+- Planetary and fixed-star heliacal computations are exposed through the runtime; the fixed-star surface is anchored to the sovereign registry.
 - ΔT uses bundled/embedded IERS-derived tables and local interpolation; there is no runtime web fetch.
-- Primary directions are implemented as an active engine and are no longer merely "under development".
+- Primary directions are implemented as an active engine.
 - Interstellar-object, exoplanet-direction, and mass asteroid-node claims below should be read as roadmap vision unless explicitly tied to shipped APIs.
 
 ---
 
 ## I. The Data Revolution
 
-### 1. A Billion Stars with Real Depth — Gaia DR3
+### 1. Stars — Gaia DR3 as Provenance, Sovereign Registry as Runtime
 
 Swiss Ephemeris uses the **Hipparcos catalog (1997)**: 118,218 stars, milliarcsecond precision,
 no distances for most.
 
-Gaia DR3 (June 2022):
+Moira's current runtime star surface is a **sovereign local registry of 1,809 curated named stars**.
+Every record in that registry was sourced from **Gaia DR3** (June 2022): positions propagated to
+a consistent epoch, proper motions, parallax distances, and photometric BP-RP color are all
+embedded in the local `star_registry.csv`. Moira does not query the Gaia database at runtime —
+the data is bundled locally and the registry is the authoritative star surface.
+
+What Gaia DR3 makes available at source (not all of which Moira exposes today):
 - **1.812 billion** stellar sources
 - **1.46 billion** stars with full parallax (true distance) and proper motion
 - **33.8 million** stars with measured radial velocity (full 3D space motion)
-- Parallax precision: **0.02 milliarcseconds** for bright stars — that is 50× better than Hipparcos
+- Parallax precision: **0.02 milliarcseconds** for bright stars — 50× better than Hipparcos
 
-**What this changes for astrology:**
+Capabilities that are real in the current 1,809-star registry and would extend naturally to
+full Gaia scale as a roadmap expansion are described below. Where a capability is registry-current
+vs. full-catalog roadmap, that distinction is noted explicitly.
+
+**What Gaia provenance changes for astrology:**
 
 #### True Topocentric Fixed Stars
 
@@ -72,16 +83,22 @@ fiery red stars like Antares carry Mars-like energy; pale white stars like Siriu
 Jupiter-Venus character; yellow stars like Arcturus carry Saturn character. This was
 observational and qualitative.
 
-Gaia provides **photometric color indices (BP−RP)** and **effective temperature estimates**
-for ~470 million stars. We can now compute a star's color quantitatively and formally
-map it to its classical elemental character — not as guesswork but as measured spectral reality.
+Gaia DR3 provides **photometric color indices (BP−RP)** and **effective temperature estimates**
+for ~470 million stars. Moira's sovereign registry stores BP-RP photometry sourced from Gaia
+for the 1,809 registry stars, enabling quantitative color-to-classical-quality mapping for all
+of them — not as guesswork but as measured spectral reality. Extending this to the full Gaia
+catalog is a roadmap capability, not a current runtime surface.
 
-#### Every Star Has an Ephemeris
+#### Every Registry Star Has an Ephemeris
 
-With 1.46 billion proper motions and parallaxes, every Gaia star can have its ecliptic
-longitude computed at any epoch. Swiss Ephemeris knows ~1,500 fixed stars by name.
-We can know **1.46 billion**. The era of "only named stars matter" is over. Any star
-in the sky can have its exact astrological position computed on demand.
+With proper motions and parallaxes from Gaia DR3 stored in each registry record, every star
+in Moira's 1,809-star registry has its ecliptic longitude computable at any epoch with
+full proper-motion propagation. Swiss Ephemeris knows ~1,500 fixed stars by name.
+Moira's sovereign registry currently covers 1,809 named stars with full Gaia-sourced data.
+
+At full Gaia scale, every one of the 1.46 billion sources with proper motion could have
+its astrological position computed on demand — the computation is architecturally identical.
+Expanding the registry to that scale is a roadmap item, not current runtime.
 
 ---
 
@@ -120,9 +137,13 @@ Varda, Chaos). Every one of these is callable with a single function:
     asteroid_at("Herculina", jd_tt)
     asteroid_at("Gonggong", jd_tt)
 
-Swiss Ephemeris ships with pre-built data for roughly 20 asteroids. Moira ships with
-368 named bodies accessible by name without configuration — and the architecture to
-add any of the remaining 1.479 million on demand.
+Swiss Ephemeris in its default install exposes 4 main asteroids (Ceres, Pallas, Juno, Vesta)
+plus Chiron and Pholus directly through `swe_calc()`. An extended asteroid data package
+(distributed separately) supports hundreds of thousands of additional bodies through numbered
+body IDs — but it requires downloading those data files and there is no named-body registry.
+Moira ships with **368 named bodies accessible by name without configuration** — the full
+classical main-belt canon, six centaurs, and named TNOs, all callable by name — and the
+architecture to add any of the remaining bodies on demand as kernels are acquired.
 
 #### On-Demand Ephemeris from Orbital Elements
 
@@ -635,7 +656,7 @@ The precision of modern orbital mechanics makes these computations exact where f
 
 | Capability | Impossible in 1997 because... | Now possible because... |
 |---|---|---|
-| True topocentric fixed star positions | No stellar parallax for most stars | Gaia DR3: parallax for 1.46B stars |
+| True topocentric fixed star positions | No stellar parallax for most stars | Gaia DR3 parallax embedded in sovereign 1,809-star registry; full-catalog scale is roadmap |
 | Ephemeris for 887,103 asteroids | Only ~10K numbered; no API | MPC + JPL Horizons API |
 | Interstellar object charts | Unknown objects | Oumuamua (2017), Borisov (2019), 3I/ATLAS (2025) |
 | Eris, Sedna, Makemake, Haumea charts | Undiscovered | Discovered 2002–2007 |
@@ -651,16 +672,16 @@ The precision of modern orbital mechanics makes these computations exact where f
 | Planet Nine hypothetical position | Undiscovered, not theorized | Batygin & Brown 2016 orbital elements |
 | Asteroid family origin groupings | Not catalogued | Nesvorný (2015) catalog: 143,711 bodies, 119 families, bundled |
 | Aspect qualification by physical origin (family resonance) | Concept did not exist | `find_resonant_aspects` + `resonance_network`; purely additive layer |
-| 368 named asteroids by name, no setup required | ~20 in Swiss Ephemeris | Four bundled kernels + expanded `ASTEROID_NAIF` registry |
+| 368 named asteroids by name, no setup required | Default SwissEph install: 4 main asteroids + Chiron/Pholus; extended asteroid data requires separate download with no named-body registry | Four bundled kernels + expanded `ASTEROID_NAIF` registry |
 | Light-time vs. true star position choice | No stellar distances | Gaia parallax |
-| 1.8 billion named/nameable stars | Only 118K with positions | Gaia DR3 complete |
+| 1,809-star sovereign registry with Gaia DR3 provenance | Only 118K with positions; no distances | Gaia DR3 data embedded locally; 1.8B full-catalog scale is roadmap |
 | Exoplanet directions (5,600+ known worlds) | None confirmed in catalog | NASA Exoplanet Archive + host star positions |
 | Declination as full chart layer (parallels, OOB) | Software convention, not impossibility | Full 3D vectors via SPICE; no additional cost |
 | Synodic phase angle for any body pair | Raw positions only; no phase layer | Moira computes continuous phase for all 1.479M bodies |
 | Exact event computation (stations, conjunctions, heliacal, eclipse contacts) | Expensive interpolation; table-limited | Bisection on ephemeris function; converges in <50 iterations |
 | Geodetic astrology at full asteroid scale | Too few bodies for meaningful mapping | 887K bodies including city/country/culture names |
 | Primary directions with full latitude + all house systems | Computationally laborious; latitude dropped | Full mundane sphere geometry; all house systems |
-| Heliacal rising/setting for 1.46B stars | No brightness catalog; arcus visionis expensive | Gaia magnitudes + Schaefer atmospheric model |
+| Heliacal rising/setting for registry stars (1,809 sovereign; full Gaia scale is roadmap) | No brightness catalog; arcus visionis expensive | Gaia magnitudes embedded in registry + Schaefer atmospheric model |
 | Planetary nodes of TNOs and dwarf planets | Bodies undiscovered | Modern orbital elements (partial runtime coverage; full-catalog is roadmap) |
 
 ---
