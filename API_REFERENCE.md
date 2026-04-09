@@ -209,20 +209,25 @@ one Julian Day.
 
 | Field | Type | Description |
 |---|---|---|
-| `cusps` | `list[float]` | 12 house cusp longitudes (°), index 0 = cusp 1 |
+| `cusps` | `tuple[float, ...]` | 12 house cusp longitudes (°), index 0 = cusp 1 |
 | `asc` | `float` | Ascendant (°) |
 | `mc` | `float` | Midheaven (°) |
 | `armc` | `float` | ARMC — Sidereal time × 15 (°) |
 | `vertex` | `float` | Vertex longitude (°) |
-| `eq_asc` | `float` | Equatorial Ascendant (°) |
-| `system` | `str` | HouseSystem constant used |
+| `system` | `str` | Requested house system code |
+| `effective_system` | `str` | Effective system code after policy resolution |
+| `fallback` | `bool` | Whether fallback policy altered the requested system |
+| `fallback_reason` | `str \| None` | Human-readable fallback reason, if any |
+| `classification` | `HouseSystemClassification` | Classification of the effective house system |
+| `policy` | `HousePolicy` | Governing house policy used to compute the result |
 
 ---
 
 ## 3. Moira Facade
 
 `Moira(kernel_path=None)` is the primary entry point. All methods convert
-`datetime` inputs to JD internally. Naïve datetimes are treated as UTC.
+`datetime` inputs to JD internally. `datetime` arguments must be timezone-aware;
+naïve datetimes are rejected.
 
 ### Construction
 
@@ -238,7 +243,7 @@ Raises `FileNotFoundError` if the kernel is not found.
 | Method | Returns | Description |
 |---|---|---|
 | `chart(dt, bodies=None, include_nodes=True, observer_lat=None, observer_lon=None, observer_elev_m=0.0)` | `Chart` | Complete planetary snapshot; supply observer coords for topocentric Moon |
-| `houses(dt, latitude, longitude, system=HouseSystem.PLACIDUS)` | `HouseCusps` | House cusps, angles, ARMC |
+| `houses(dt, latitude, longitude, system=HouseSystem.PLACIDUS, policy=None)` | `HouseCusps` | House cusps, angles, ARMC under explicit house policy when supplied |
 | `sky_position(dt, body, latitude, longitude, elevation_m=0.0)` | `SkyPosition` | Apparent topocentric RA/Dec + altitude/azimuth |
 | `sidereal_chart(dt, ayanamsa_system=Ayanamsa.LAHIRI, bodies=None)` | `dict[str, float]` | Body → sidereal longitude |
 | `heliocentric(dt, bodies=None)` | `dict[str, HeliocentricData]` | Heliocentric ecliptic positions |
@@ -596,7 +601,7 @@ from moira import (
 
 | Function | Returns | Description |
 |---|---|---|
-| `calculate_houses(jd_ut, latitude, longitude, system=HouseSystem.PLACIDUS)` | `HouseCusps` | Compute house cusps and angles |
+| `calculate_houses(jd_ut, latitude, longitude, system=HouseSystem.PLACIDUS, *, policy=None, ayanamsa_offset=None)` | `HouseCusps` | Compute house cusps and angles under explicit house policy when supplied |
 | `assign_house(longitude, cusps)` | `HousePlacement` | Find which house a longitude falls in |
 | `describe_boundary(longitude, cusps, orb=2.0)` | `HouseBoundaryProfile` | Proximity to house cusp boundaries |
 | `describe_angularity(longitude, cusps, orb=5.0)` | `HouseAngularity` | Angular/succedent/cadent classification |
@@ -1784,7 +1789,7 @@ from moira import (
 
 | Function | Signature | Description |
 |---|---|---|
-| `jd_from_datetime` | `(dt: datetime) → float` | datetime → JD UT; naïve treated as UTC |
+| `jd_from_datetime` | `(dt: datetime) → float` | timezone-aware datetime → JD UT; naïve datetimes raise `ValueError` |
 | `datetime_from_jd` | `(jd: float) → datetime` | JD UT → UTC datetime |
 | `julian_day` | `(year, month, day, hour=0.0) → float` | Calendar date → JD |
 | `calendar_from_jd` | `(jd: float) → CalendarDateTime` | JD → BCE-safe calendar breakdown |
