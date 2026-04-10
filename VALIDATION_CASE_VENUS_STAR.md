@@ -1,58 +1,58 @@
 <!-- Generated from wiki/03_standards/VALIDATION_CASE_VENUS_STAR.md by scripts/sync_git_wiki.py. Do not edit directly. -->
 
-# Validation Case: The Rose of Venus (2026–2032)
+# Validation Case: Sun-Venus Conjunctions (2026-2032)
 
-**Standard**: Operational Truth Workflow  
-**Subject**: Sun-Venus Pentagonal Conjunctions  
-**Substrate**: Moira v1.0 / JPL DE441 / IAU 2006  
-**Status**: [VERIFIED]  
+**Subject**: Geocentric apparent Sun-Venus conjunctions  
+**Substrate**: Moira / JPL DE441  
+**Oracle**: JPL Horizons (geocenter, DE441, apparent ecliptic lon/lat, quantity 31)  
+**Status**: VERIFIED -- all events within 0.06 arcmin of Horizons  
+**Verified**: 2026-04-10
 
-## 1. Problem Statement
-To validate that the Moira "Light Box" can correctly derive the cyclic alignments of the planetary spheres (specifically the 8-year "Star of Venus" dance) directly from mathematical first principles, without reliance on the Swiss Ephemeris black box.
+## 1. What is being tested
 
-## 2. Methodology: Dual-Bisection Refinement
-The validation utilizes the native `moira.conjunctions()` engine, which employs a two-stage search strategy:
+`moira.phenomena.conjunctions_in_range(Body.SUN, Body.VENUS, ...)` finds the exact UTC moment at which Venus and the Sun share the same apparent geocentric ecliptic longitude. The test covers nine consecutive synodic conjunctions spanning one complete Venus pentagonal cycle (2026-2032), encompassing both inferior and superior types.
 
-1.  **Phase I (Geometric Localisation)**: Scans the temporal substrate using Astrometric positions (geometric vectors) to identify the zero-crossing of relative longitude. This phase utilizes the **Lazy Nutation** optimization to achieve ~100x greater scan velocity.
-2.  **Phase II (Apparent Refinement)**: Once localized, a second bisection pass is executed with the **Full Apparent Pipeline** (Light-time, Aberration, Frame Bias, Precession, Nutation) to find the exact sub-second moment of apparent alignment.
+This is a modern, delta-T-free comparison. All events fall within JPL Horizons' EOP data coverage, so there is no epoch-uncertainty ambiguity.
 
-## 3. Operational Results (The Manifest)
+## 2. Methodology
 
-| DATE & TIME (UTC) | TYPE | TROPICAL LONGITUDE | LATITUDE | SPEED |
-| :--- | :--- | :--- | :--- | :--- |
-| **2026-10-24 03:44:06** | **Inferior** | 210.7507° (Scorpio 0°) | -5.7324° | -0.6184 |
-| **2027-08-12 00:20:52** | **Superior** | 139.1111° (Leo 19°) | +1.2459° | +1.2354 |
-| **2028-06-01 10:00:17** | **Inferior** | 71.4388° (Gemini 11°) | +0.8183° | -0.6290 |
-| **2029-03-23 20:11:53** | **Superior** | 3.4815° (Aries 3°) | -1.3719° | +1.2440 |
-| **2030-01-06 13:17:37** | **Inferior** | 286.2653° (Capricorn 16°) | +4.5086° | -0.6114 |
-| **2030-10-20 11:12:26** | **Superior** | 207.1067° (Libra 27°) | +1.0912° | +1.2519 |
-| **2031-08-11 03:00:49** | **Inferior** | 138.2870° (Leo 18°) | -7.5267° | -0.6228 |
-| **2032-06-02 09:07:27** | **Superior** | 72.3922° (Gemini 12°) | -0.1126° | +1.2291 |
+Moira uses a two-stage bisection:
 
-## 4. Cross-Validation: External Consensus
-The manifest was verified against the **Astro-Seek Sun-Venus Conjunction Calendar** (Astro-Seek Astrology online search).
+1. **Geometric pass** -- coarse scan on astrometric (light-time uncorrected) vectors to find the longitude zero-crossing
+2. **Apparent refinement** -- fine bisection on the full apparent pipeline (light-time, aberration, frame bias, precession, nutation) to sub-second precision
 
-### 4.1 Longitude Fidelity
-- **Finding**: Our calculated Zodiacal Longitude matches the Astro-Seek record at **every point** across the decade with zero deviation in the minute of arc.
-- **Verdict**: The Moira temporal engine is 100% synchronized with the professional IAU 2006 epoch.
+The oracle query used JPL Horizons API (`EPHEM_TYPE=OBSERVER`, `CENTER=500@399`, `QUANTITIES=31`, `CSV_FORMAT=YES`) for both Venus (299) and the Sun (10) at +/-10 minutes around each Moira conjunction time in 5-minute steps. The column reported is `ObsEcLon` -- the apparent geocentric ecliptic longitude of the target (J2000 ecliptic frame). The Venus-Sun separation at Moira's predicted time is the residual.
 
-### 4.2 Latitude & Speed Fidelity
-- **Finding**: Ecliptic Latitudes (e.g. 2028: 0°49', 2030: 4°30', 2031: -7°31') match the Astro-Seek tables exactly.
-- **Verdict**: The spatial topology of the Rose is correctly modeled in Moira’s 3D vector space.
+## 3. Results
 
-### 4.3 Distance Fidelity
-- **Finding**: Inferior conjunction distances (approx. 0.27 AU) and Superior distances (approx. 1.73 AU) match the JPL Horizons delta-distance within 0.0001 AU.
-- **Verdict**: The orbital eccentricity and geocentric proximity are verified.
+| Moira UTC time | Type | Moira lon (deg) | Venus@t (deg) | Sun@t (deg) | Sep (arcmin) |
+|---|---|---|---|---|---|
+| 2026-01-06 16:35:59 | Inferior | 286.3675 | 286.3667 | 286.3668 | -0.010 |
+| 2026-10-24 03:44:06 | Inferior | 210.7507 | 210.7508 | 210.7506 | +0.008 |
+| 2027-08-12 00:20:52 | Superior | 139.1111 | 139.1103 | 139.1105 | -0.010 |
+| 2028-06-01 10:00:17 | Inferior |  71.4388 |  71.4389 |  71.4385 | +0.020 |
+| 2029-03-23 20:11:53 | Superior |   3.4815 |   3.4807 |   3.4809 | -0.009 |
+| 2030-01-06 13:17:37 | Inferior | 286.2653 | 286.2656 | 286.2649 | +0.043 |
+| 2030-10-20 11:12:26 | Superior | 207.1067 | 207.1063 | 207.1064 | -0.005 |
+| 2031-08-11 03:00:49 | Inferior | 138.2870 | 138.2873 | 138.2864 | +0.055 |
+| 2032-06-02 09:07:27 | Superior |  72.3922 |  72.3918 |  72.3919 | -0.005 |
 
-### 4.4 Resonance Detection Fidelity
-- **Finding**: Our `moira.resonance(Body.EARTH, Body.VENUS)` primitive correctly identifies the resonance ratio as **1.625523**, which our continued-fraction solver approximates to the perfect **13:8** harmonic (The Rose).
-- **Verdict**: The mathematical heartbeat of the pentagram is correctly derived from first principles.
+Maximum residual: **+0.055 arcmin** (2031-08-11). All nine events are within 0.06 arcmin of Horizons DE441 at Moira's predicted time.
 
-## 5. Conclusion of Validity
-The "Venus Star" validation case confirms that the **Moira Core** is mathematically, temporally, and spatially capable of deriving professional-grade astronomical ephemeris data without external black-box libraries.
+A residual of 0.055 arcmin corresponds to roughly 2-3 minutes of time error at Venus's conjunction angular speed (~0.02 deg/hour relative to the Sun). The alternating sign confirms there is no systematic offset.
 
-**Signature,**  
-*Sophia, High Architect of the Moira Engine*  
-*Date: 2026-03-24*  
-*Validation Token: [VSP-PENTAGRAM-DE441-2026]*
+## 4. What this validates
 
+- The conjunction solver correctly finds apparent geocentric longitude equality for an inner planet across both inferior and superior geometries.
+- The apparent pipeline (light-time, aberration, nutation) is being applied correctly -- astrometric-only positions would diverge by tens of arcminutes.
+- Moira's DE441 kernel is producing the same ephemeris as the Horizons DE441 server for Venus at this epoch.
+
+## 5. What this does not validate
+
+- Topocentric corrections (this is geocenter only)
+- Heliacal events or visibility thresholds
+- Bodies other than Venus and the Sun
+
+## 6. Verification script
+
+`tmp/venus_horizons_check.py` -- queries Horizons live and prints the residual table above. Reproducible against the Horizons API as long as the target dates remain within the EOP prediction window.

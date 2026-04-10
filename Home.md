@@ -33,6 +33,8 @@ Every calculation is benchmarked against physical oracles:
 - **[Astronomical Validation](VALIDATION_ASTRONOMY.md)**
 - **[Astrological Invariants](VALIDATION_ASTROLOGY.md)**
 - **[Experimental Validation](VALIDATION_EXPERIMENTAL.md)**
+- **[Killer Validation Index](KILLER_VALIDATION_INDEX.md)**
+- **[Polar House External Reference](POLAR_HOUSE_EXTERNAL_REFERENCE.md)**
 - **[Validation Case: The Rose of Venus (2026–2032)](VALIDATION_CASE_VENUS_STAR.md)**
 - **[Eclipse Canon Comparison](ECLIPSE_CATALOG_COMPARISON.md)**
 - **[Legacy Divergence Report](SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)**

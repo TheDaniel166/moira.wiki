@@ -1,28 +1,34 @@
 <!-- Generated from wiki/02_standards/API_REFERENCE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
 
-# Moira API Reference
+﻿# Moira API Reference
 
-**Version:** 0.1.0
+**Version:** 2.0.0
 **Coverage:** 13 200 BC → 17 191 AD (JPL DE441)
-**Import surface:** `import moira` — all stable symbols are re-exported from the top-level package.
+**Import surface:** `import moira` provides the curated stable root, while `from moira.facade import ...` exposes the complete direct-import surface.
 
 ---
 
 ## Table of Contents
 
 1. [Quick Start](#1-quick-start)
-2. [Core Types](#2-core-types)
-3. [Moira Facade](#3-moira-facade)
-4. [Ephemeris & Positions](#4-ephemeris--positions)
-5. [Chart Structure](#5-chart-structure)
-6. [Classical Techniques](#6-classical-techniques)
-7. [Timing Techniques](#7-timing-techniques)
-8. [Relational Techniques](#8-relational-techniques)
-9. [Geography](#9-geography)
-10. [Fixed Stars](#10-fixed-stars)
-11. [Eclipses & Phenomena](#11-eclipses--phenomena)
-12. [Calendar & Time](#12-calendar--time)
-13. [Policy Objects](#13-policy-objects)
+2. [API Architecture — Four-Tier Entry Points](#2-api-architecture--four-tier-entry-points)
+3. [Core Types](#3-core-types)
+4. [Moira Facade](#4-moira-facade)
+5. [Ephemeris & Positions](#5-ephemeris--positions)
+6. [Alternative Reference Frames](#6-alternative-reference-frames)
+7. [Chart Structure](#7-chart-structure)
+8. [Classical Techniques](#8-classical-techniques)
+9. [Timing Techniques](#9-timing-techniques)
+10. [Planetary Cycles Engine](#10-planetary-cycles-engine)
+11. [Huber Method](#11-huber-method)
+12. [Relational Techniques](#12-relational-techniques)
+13. [Geography](#13-geography)
+14. [Fixed Stars](#14-fixed-stars)
+15. [Eclipses & Phenomena](#15-eclipses--phenomena)
+16. [Harmograms — Spectral Harmonic Analysis](#16-harmograms--spectral-harmonic-analysis)
+17. [Constellation Oracle](#17-constellation-oracle)
+18. [Calendar & Time](#18-calendar--time)
+19. [Policy Objects](#19-policy-objects)
 
 ---
 
@@ -31,6 +37,8 @@
 - Sections labeled `fields` are intended to be exhaustive for the documented vessel unless explicitly marked otherwise.
 - Rows or examples that use `...` are abbreviated for width only; they are shorthand, not alternate signatures.
 - When a section says `summary`, that label is intentional and means the section is highlighting the most important fields rather than restating every implementation detail inline.
+- Unless a section explicitly targets `moira.essentials`, `moira.classical`, `moira.predictive`, or a specialty submodule, direct symbol imports in this reference should be read as `from moira.facade import ...`; the top-level `moira` package does not re-export the full low-level surface.
+- This reference prioritizes callable surfaces, principal vessels, and major policy types. `moira.facade.__all__` also includes many public truth/classification/profile dataclasses and enums that are not all restated inline section-by-section.
 
 ---
 
@@ -38,19 +46,25 @@
 
 ### Installation & Kernel
 
-Moira requires the JPL DE441 binary kernel (`de441.bsp`). Place it in a known
-directory and supply the path once at construction. The package does not read a
-`MOIRA_KERNEL_PATH` environment variable.
+Moira requires an installed JPL planetary kernel before kernel-dependent
+computations can run. `Moira()` auto-detects the first installed planetary
+kernel from the supported set `de430.bsp`, `de440.bsp`, `de441.bsp`,
+`de432.bsp`, `de431.bsp`, searched in this order of locations:
 
-Small optional kernels for `centaurs.bsp` and `minor_bodies.bsp` are bundled
-with the package. Large kernels such as `de441.bsp` still need to be provided
-locally.
+1. `~/.moira/kernels/`
+2. `moira/kernels/` inside the installed package
+3. `kernels/` in a development checkout
+
+The package does not read a `MOIRA_KERNEL_PATH` environment variable. Large
+kernels such as `de441.bsp` still need to be present locally; use
+`moira-download-kernels` or `Moira.download_missing_kernels()` to install the
+missing files into the user kernel directory.
 
 ```python
-from moira import Moira
+from moira.facade import Moira
 from datetime import datetime, timezone
 
-m = Moira()                       # looks for de441.bsp in default location
+m = Moira()                       # auto-detects the first installed planetary kernel
 # or
 m = Moira(kernel_path="/data/de441.bsp")
 ```
@@ -58,7 +72,7 @@ m = Moira(kernel_path="/data/de441.bsp")
 ### First chart
 
 ```python
-from moira import Moira, Body, HouseSystem
+from moira.facade import Moira, Body, HouseSystem
 from datetime import datetime, timezone
 
 m = Moira()
@@ -83,7 +97,7 @@ for a in aspects:
 ### Transits to natal point
 
 ```python
-from moira import jd_from_datetime
+from moira.facade import jd_from_datetime
 from datetime import datetime, timezone
 
 natal_sun = chart.planets["Sun"].longitude          # e.g. 14.7°
@@ -96,12 +110,131 @@ for event in m.transits(Body.JUPITER, natal_sun, jd_start, jd_end):
 
 ---
 
-## 2. Core Types
+## 2. API Architecture — Four-Tier Entry Points
+
+Moira exposes its surface through four distinct import points. The tier modules are cumulative. The root package is intentionally curated, while `moira.facade` is the complete direct-import surface.
+
+```
+moira.essentials   ←  Beginner surface: chart, houses, aspects, sidereal
+       ↓
+moira.classical    ←  Adds: dignities, lots, fixed stars, time lords,
+                           profections, Vedic, midpoints, mansions
+       ↓
+moira.predictive   ←  Adds: transits, progressions, synastry, eclipses,
+                           returns, stations, void-of-course, electional
+       ↓
+moira.facade      ←  Complete direct-import surface: every subsystem
+
+moira            ←  Curated stable root: Moira, core types, JD/sidereal helpers,
+            selected visibility, harmogram, orbital, and policy surfaces
+```
+
+### `moira.essentials` — Beginner surface
+
+```python
+from moira.essentials import Moira, Chart, Body, HouseSystem
+from moira.essentials import PlanetData, SkyPosition, CartesianPosition
+from moira.essentials import NodeData, HouseCusps, AspectData
+from moira.essentials import CalendarDateTime, DeltaTPolicy
+from moira.essentials import julian_day, jd_from_datetime, datetime_from_jd
+from moira.essentials import calendar_from_jd, calendar_datetime_from_jd
+from moira.essentials import format_jd_utc, safe_datetime_from_jd, delta_t
+from moira.essentials import calculate_houses, assign_house
+from moira.essentials import find_aspects, AspectPolicy, DEFAULT_POLICY
+from moira.essentials import Ayanamsa, ayanamsa, tropical_to_sidereal
+from moira.essentials import sidereal_to_tropical, list_ayanamsa_systems
+```
+
+Use this when you only need: natal chart positions, house cusps, basic aspects, and sidereal conversions. It is suitable for first-time users and lightweight integrations.
+
+### `moira.classical` — Traditional astrology surface
+
+```python
+from moira.classical import *   # includes everything from essentials, plus:
+```
+
+Adds the full classical and traditional toolkit:
+
+| Added domain | Key symbols |
+|---|---|
+| Houses (full) | `HouseSystemFamily`, `HouseSystemCuspBasis`, `classify_house_system`, `HousePlacement`, `HouseBoundaryProfile`, `HouseAngularity`, `compare_systems`, `compare_placements`, `distribute_points`, `Quadrant`, `quadrant_emphasis`, `DiurnalQuadrant`, `diurnal_emphasis` |
+| Aspects (full) | `AspectDefinition`, `ASPECT_TIERS`, `CANONICAL_ASPECTS`, `AspectDomain`, `AspectFamily`, `AspectTier`, `MotionState`, `AspectClassification`, `aspect_strength`, `aspect_motion_state`, `find_declination_aspects`, `find_patterns`, `DeclinationAspect` |
+| Dignities | `calculate_dignities`, `calculate_receptions`, `EssentialDignityKind`, `AccidentalConditionKind`, `PlanetaryDignity`, `sect_light`, `is_day_chart`, `almuten_figuris`, `mutual_receptions` |
+| Arabic Parts | `calculate_lots`, `ArabicPart`, `ArabicPartsService`, `list_parts` |
+| Midpoints | `calculate_midpoints`, `Midpoint`, `MidpointsService`, `midpoint_tree`, `planetary_pictures` |
+| Antiscia | `find_antiscia`, `AntisciaAspect`, `antiscion`, `contra_antiscion` |
+| Fixed stars | `star_at`, `all_stars_at`, `FixedStar`, `list_stars`, `find_stars`, `star_magnitude` |
+| Lunar mansions | `mansion_of`, `all_mansions_at`, `MANSIONS` |
+| Profections | `annual_profection`, `monthly_profection`, `profection_schedule` |
+| Time lords | `firdaria`, `zodiacal_releasing`, `vimshottari` |
+| Vedic divisional | `navamsa`, `saptamsa`, `dashamansa`, `dwadashamsa`, `trimshamsa` |
+| Vedic dignities | `vedic_dignity`, `planetary_relationships`, `VedicDignityResult`, `VedicDignityPolicy` |
+| Panchanga | `panchanga_at`, `PanchangaResult`, `PanchangaPolicy`, `tithi_condition_profile` |
+| Jaimini | `jaimini_karakas`, `atmakaraka`, `JaiminiKarakaResult`, `JaiminiPolicy` |
+| Ashtakavarga | `bhinnashtakavarga`, `ashtakavarga`, `AshtakavargaResult`, `AshtakavargaPolicy` |
+| Shadbala | `shadbala`, `hora_lord_at`, `ShadbalaResult`, `ShadbalaPolicy` |
+| Alternate dashas | `ashtottari`, `yogini_dasha`, `AlternateDashaPeriod`, `AshtottariPolicy`, `YoginiPolicy` |
+| Planetary hours | `planetary_hours_for_day` |
+| Huber | `house_zones`, `age_point`, `chart_intensity_profile` |
+
+### `moira.predictive` — Forecasting surface
+
+```python
+from moira.predictive import *   # includes everything from classical, plus:
+```
+
+Adds the complete forecasting and relationship toolkit:
+
+| Added domain | Key symbols |
+|---|---|
+| Transits | `find_transits`, `next_transit`, `find_ingresses`, `next_ingress`, `TransitEvent`, `IngressEvent`, `TransitSearchPolicy` |
+| Progressions | `secondary_progression`, `solar_arc`, `solar_arc_right_ascension`, `naibod_longitude`, `tertiary_progression`, `tertiary_ii_progression`, `converse_*` variants, `minor_progression`, `daily_house_frame` |
+| Primary directions | `speculum`, `find_primary_arcs`, `SpeculumEntry`, `PrimaryArc` |
+| Synastry | `synastry_aspects`, `house_overlay`, `mutual_house_overlays`, `composite_chart`, `davison_chart`, `CompositeChart`, `DavisonChart` |
+| Eclipses | `EclipseData`, `EclipseEvent`, `EclipseCalculator`, `LunarEclipseAnalysis`, `next_solar_eclipse_at_location` |
+| Returns | `solar_return`, `lunar_return`, `planet_return`, `half_return_series`, `lifetime_returns` |
+| Stations | `find_stations`, `is_retrograde`, `retrograde_periods`, `StationEvent` |
+| Void of course | `void_of_course_window`, `is_void_of_course`, `next_void_of_course` |
+| Phenomena | `greatest_elongation`, `perihelion`, `aphelion`, `next_moon_phase`, `moon_phases_in_range`, `next_conjunction` |
+
+### `moira.facade` and `moira` — Complete surface vs curated root
+
+```python
+import moira                 # curated stable root, includes Moira and core types
+from moira.facade import *   # complete direct-import surface
+```
+
+`moira.facade` adds every remaining subsystem not exposed by the predictive tier.
+The top-level `moira` package does not mirror the entire facade export list; use
+it when you want the primary facade class plus the curated stable root, and use
+`moira.facade` when you want direct imports for the full low-level API.
+
+The complete facade surface adds every remaining subsystem not exposed by the predictive tier:
+
+- Heliacal visibility (5-criterion model)
+- Parans and paran field analysis
+- Astro*Carto*Graphy, local space, geodetic charts
+- Galactic coordinates
+- Uranian / Hamburg School bodies
+- Occultations and close approaches
+- Harmograms (spectral harmonic analysis)
+- Solar System Barycenter chart
+- Planetocentric positions
+- Received-light (light-cone) positions
+- Variable and multiple star systems
+- Constellations oracle (48 IAU constellations)
+- Sothic cycle, Egyptian calendar
+- Longevity (hyleg/alcocoden)
+
+---
+
+## 3. Core Types
+
 
 ### `Body` — celestial body constants
 
 ```python
-from moira import Body
+from moira.facade import Body
 
 Body.SUN       Body.MOON      Body.MERCURY   Body.VENUS
 Body.MARS      Body.JUPITER   Body.SATURN    Body.URANUS
@@ -115,7 +248,7 @@ Body.EARTH       # for heliocentric computations
 ### `HouseSystem` — house system constants
 
 ```python
-from moira import HouseSystem
+from moira.facade import HouseSystem
 
 HouseSystem.PLACIDUS       HouseSystem.KOCH         HouseSystem.CAMPANUS
 HouseSystem.REGIOMONTANUS  HouseSystem.EQUAL        HouseSystem.WHOLE_SIGN
@@ -129,7 +262,7 @@ HouseSystem.PULLEN_SR
 ### `Ayanamsa` — sidereal reference frame
 
 ```python
-from moira import Ayanamsa
+from moira.facade import Ayanamsa
 
 Ayanamsa.LAHIRI         # IAU standard; default for Vedic work
 Ayanamsa.FAGAN_BRADLEY
@@ -145,7 +278,7 @@ Ayanamsa.SASSANIAN
 `AspectDefinition` specifies a single aspect angle with its name, symbol, orb, and tier. Used to add custom aspects or override defaults.
 
 ```python
-from moira import AspectDefinition, ASPECT_TIERS
+from moira.facade import AspectDefinition, ASPECT_TIERS
 
 custom = AspectDefinition(name="Quintile", symbol="Q", angle=72.0, orb=2.0, tier=3)
 ```
@@ -223,7 +356,7 @@ one Julian Day.
 
 ---
 
-## 3. Moira Facade
+## 4. Moira Facade
 
 `Moira(kernel_path=None)` is the primary entry point. All methods convert
 `datetime` inputs to JD internally. `datetime` arguments must be timezone-aware;
@@ -236,7 +369,21 @@ m = Moira()
 m = Moira(kernel_path="/path/to/de441.bsp")
 ```
 
-Raises `FileNotFoundError` if the kernel is not found.
+Construction is tolerant: if no planetary kernel is currently available, the
+instance still initializes and defers failure until a kernel-dependent method
+is called. Those calls raise `MissingEphemerisKernelError` with a diagnostic
+message.
+
+### Kernel readiness & management
+
+| Member | Returns | Description |
+|---|---|---|
+| `is_kernel_available()` | `bool` | Whether a planetary kernel is ready right now |
+| `get_kernel_status()` | `str` | Human-readable kernel readiness message |
+| `kernel_status` | `str` | Property alias of `get_kernel_status()` |
+| `available_kernels` | `list[str]` | Installed planetary and supplemental kernel filenames |
+| `configure_kernel_path(path)` | `None` | Configure and validate an explicit planetary kernel path |
+| `download_missing_kernels(interactive=False)` | `None` | Download missing kernels into the standard user directory |
 
 ### Core chart methods
 
@@ -256,8 +403,8 @@ Raises `FileNotFoundError` if the kernel is not found.
 |---|---|---|
 | `aspects(chart, orbs=None, include_minor=True)` | `list[AspectData]` | All natal aspects |
 | `patterns(chart, orb_factor=1.0)` | `list[AspectPattern]` | Named aspect patterns built from the chart's positions and aspects |
-| `midpoints(chart, orb=1.5)` | `list[Midpoint]` | All planetary midpoints |
-| `midpoints_to_point(chart, longitude, orb=1.5)` | `list[Midpoint]` | Midpoints falling at a given longitude |
+| `midpoints(chart, planet_set="classic")` | `list[Midpoint]` | Planetary midpoints for the requested body set |
+| `midpoints_to_point(chart, longitude, orb=1.5)` | `list[tuple[Midpoint, float]]` | Midpoints falling at a given longitude, paired with absolute orb |
 | `harmonic(chart, number)` | `list[HarmonicPosition]` | Harmonic chart positions |
 | `antiscia(chart, orb=1.0)` | `list[AntisciaAspect]` | Antiscia and contra-antiscia aspects |
 
@@ -314,6 +461,14 @@ Raises `FileNotFoundError` if the kernel is not found.
 | `converse_tertiary_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Converse Tertiary |
 | `converse_tertiary_ii_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Converse Tertiary II |
 | `converse_minor_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Converse Minor |
+| `duodenary_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Duodenary progression |
+| `converse_duodenary_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Converse duodenary progression |
+| `quotidian_solar_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Solar quotidian progression |
+| `converse_quotidian_solar_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Converse solar quotidian progression |
+| `quotidian_lunar_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Lunar quotidian progression |
+| `converse_quotidian_lunar_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Converse lunar quotidian progression |
+| `planetary_arc_directions(natal_dt, target_dt, arc_body, bodies=None)` | `ProgressedChart` | Planetary-arc directed chart |
+| `converse_planetary_arc_directions(natal_dt, target_dt, arc_body, bodies=None)` | `ProgressedChart` | Converse planetary-arc directed chart |
 | `speculum(chart, houses, geo_lat)` | `list[SpeculumEntry]` | Placidus mundane speculum |
 | `primary_directions(chart, houses, geo_lat, max_arc=90.0, include_converse=True, significators=None, promissors=None)` | `list[PrimaryArc]` | Placidus mundane primary direction arcs |
 
@@ -333,8 +488,8 @@ Raises `FileNotFoundError` if the kernel is not found.
 | `house_overlay(chart_source, target_houses, include_nodes=True, source_label="A", target_label="B")` | `SynastryHouseOverlay` | Place chart_source planets in target_houses |
 | `mutual_house_overlays(chart_a, houses_a, chart_b, houses_b, include_nodes=True)` | `MutualHouseOverlay` | Both overlay directions in one call |
 | `composite_chart(chart_a, chart_b, houses_a=None, houses_b=None)` | `CompositeChart` | Midpoint composite |
-| `composite_chart_reference_place(chart_a, chart_b, houses_a, houses_b, reference_latitude, house_system=...)` | `CompositeChart` | Reference-place composite house method |
-| `davison_chart(dt_a, lat_a, lon_a, dt_b, lat_b, lon_b, house_system=...)` | `DavisonChart` | Davison Relationship Chart (spherical midpoint time + location) |
+| `composite_chart_reference_place(chart_a, chart_b, houses_a, houses_b, reference_latitude, house_system=..., policy=None)` | `CompositeChart` | Reference-place composite house method with explicit synastry policy when supplied |
+| `davison_chart(dt_a, lat_a, lon_a, dt_b, lat_b, lon_b, house_system=..., policy=None)` | `DavisonChart` | Davison Relationship Chart (spherical midpoint time + location) |
 | `davison_chart_uncorrected(...)` | `DavisonChart` | Davison with arithmetic midpoints |
 | `davison_chart_reference_place(dt_a, dt_b, ref_lat, ref_lon, house_system=...)` | `DavisonChart` | Davison with midpoint time and explicit place |
 | `davison_chart_spherical_midpoint(...)` | `DavisonChart` | Davison with midpoint time and spherical geographic midpoint |
@@ -355,6 +510,8 @@ Raises `FileNotFoundError` if the kernel is not found.
 | `fixed_star(name, dt)` | `FixedStar` | Unified star position enriched with Gaia DR3 data |
 | `heliacal_rising(star_name, dt, latitude, longitude)` | `float \| None` | JD UT of the next heliacal rising |
 | `heliacal_setting(star_name, dt, latitude, longitude)` | `float \| None` | JD UT of the next heliacal setting |
+| `heliacal_rising_event(star_name, dt, latitude, longitude)` | `HeliacalEvent` | Full heliacal-rising event vessel with classification metadata |
+| `heliacal_setting_event(star_name, dt, latitude, longitude)` | `HeliacalEvent` | Full heliacal-setting event vessel with classification metadata |
 | `lunar_mansions(chart)` | `dict[str, MansionPosition]` | Arabic lunar mansion placement for chart bodies |
 | `parans(natal_dt, latitude, longitude, bodies=None, orb_minutes=4.0)` | `list[Paran]` | Paran crossings for the chart date and location |
 
@@ -363,9 +520,15 @@ Raises `FileNotFoundError` if the kernel is not found.
 | Method | Returns | Description |
 |---|---|---|
 | `planetary_nodes(dt)` | `dict[str, OrbitalNode]` | Heliocentric orbital nodes and apsides for the planets |
+| `planetocentric(observer, dt, bodies=None)` | `dict[str, PlanetocentricData]` | Positions as seen from the center of the observer body |
+| `ssb_chart(dt, bodies=None)` | `dict[str, SSBPosition]` | Solar System barycenter positions in the standard of-date ecliptic frame |
+| `received_light(dt, bodies=None)` | `dict[str, ReceivedLightPosition]` | Apparent received-light positions with explicit light-cone geometry |
 | `galactic_chart(chart, bodies=None)` | `list[GalacticPosition]` | Galactic longitude/latitude for chart bodies |
 | `galactic_angles(chart)` | `dict[str, tuple[float, float]]` | Ecliptic long/lat of major galactic reference points |
 | `uranian(dt)` | `dict[str, UranianPosition]` | Positions of the eight Uranian/Hamburg School bodies |
+| `geodetic(chart, zodiac="tropical", ayanamsa_system=None)` | `GeodeticChart` | Geodetic chart frame derived from planetary longitudes |
+| `geodetic_planet_equivalents(chart, bodies=None, zodiac="tropical", ayanamsa_system=None)` | `dict[str, float]` | Geodetic longitude equivalents for selected bodies |
+| `synodic_phase(body1, body2, dt)` | `dict[str, float \| str]` | Synodic separation, cycle fraction, and phase label for two bodies |
 
 ### Phenomena & occultations
 
@@ -373,6 +536,9 @@ Raises `FileNotFoundError` if the kernel is not found.
 |---|---|---|
 | `phenomena(body, jd_start, jd_end)` | `list[PhenomenonEvent]` | Greatest elongations, perihelion, and aphelion events in a range |
 | `moon_phases(jd_start, jd_end)` | `list[PhenomenonEvent]` | All eight standard Moon phases in a date range |
+| `next_conjunction(body1, body2, jd_start, max_days=1200.0)` | `PhenomenonEvent \| None` | Next conjunction of two bodies |
+| `conjunctions(body1, body2, jd_start, jd_end)` | `list[PhenomenonEvent]` | All conjunctions of two bodies in a date range |
+| `resonance(body1, body2)` | `OrbitalResonance` | Best-fit orbital resonance relation between two bodies |
 | `occultations(jd_start, jd_end, targets=None)` | `list[LunarOccultation]` | Lunar occultations of the default planet set or supplied targets |
 | `close_approaches(body1, body2, jd_start, jd_end, max_sep_deg=1.0)` | `list[CloseApproach]` | Close approaches between two bodies in a date range |
 
@@ -406,6 +572,24 @@ Raises `FileNotFoundError` if the kernel is not found.
 | `moon_void_of_course(dt, modern=False)` | `VoidOfCourseWindow` | Void-of-course window for the Moon's current sign |
 | `is_moon_void_of_course(dt, modern=False)` | `bool` | Whether the Moon is void of course at the given datetime |
 
+### Electional search
+
+| Method | Returns | Description |
+|---|---|---|
+| `electional_windows(dt_start, dt_end, latitude, longitude, predicate, policy=None)` | `list[ElectionalWindow]` | Search a date range for windows whose chart context satisfies the predicate |
+
+Low-level JD-based electional search is also public:
+
+```python
+from moira.facade import ElectionalPolicy, ElectionalWindow
+from moira.facade import find_electional_windows, find_electional_moments
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `find_electional_windows(jd_start, jd_end, latitude, longitude, predicate, policy=None, reader=None)` | `list[ElectionalWindow]` | Window search directly on Julian dates |
+| `find_electional_moments(jd_start, jd_end, latitude, longitude, predicate, policy=None, reader=None)` | `list[float]` | Exact candidate JDs for matching electional moments |
+
 ### Julian Day utilities
 
 | Method | Returns | Description |
@@ -422,12 +606,12 @@ Raises `FileNotFoundError` if the kernel is not found.
 
 ---
 
-## 4. Ephemeris & Positions
+## 5. Ephemeris & Positions
 
 ### Planetary positions — low-level functions
 
 ```python
-from moira import planet_at, all_planets_at, sky_position_at
+from moira.facade import planet_at, all_planets_at, sky_position_at
 from moira.spk_reader import get_reader
 
 reader = get_reader()
@@ -458,10 +642,21 @@ chart_dict = all_planets_at(jd, reader=reader)
 | `mean_node(jd_ut)` | `NodeData` | Mean lunar node |
 | `mean_lilith(jd_ut)` | `NodeData` | Mean Black Moon Lilith |
 
+### Nodes & apsides bundle
+
+```python
+from moira.facade import NodesAndApsides, nodes_and_apsides_at, next_moon_node_crossing
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `nodes_and_apsides_at(body, jd_ut)` | `NodesAndApsides` | Combined node/apsides vessel for the Moon or supported orbital bodies |
+| `next_moon_node_crossing(jd_start, reader=None, ascending=True)` | `float` | JD UT of the next ascending or descending lunar node crossing |
+
 ### Heliocentric positions
 
 ```python
-from moira import heliocentric_planet_at, all_heliocentric_at, HeliocentricData
+from moira.facade import heliocentric_planet_at, all_heliocentric_at, HeliocentricData
 ```
 
 | Function | Returns | Description |
@@ -472,8 +667,8 @@ from moira import heliocentric_planet_at, all_heliocentric_at, HeliocentricData
 ### Asteroids
 
 ```python
-from moira import asteroid_at, all_asteroids_at, list_asteroids
-from moira import load_asteroid_kernel   # for non-DE441 bodies
+from moira.facade import asteroid_at, all_asteroids_at, list_asteroids
+from moira.facade import load_asteroid_kernel   # for non-DE441 bodies
 ```
 
 | Function | Returns | Description |
@@ -496,7 +691,7 @@ from moira import load_asteroid_kernel   # for non-DE441 bodies
 ### Uranian planets (Hamburg School)
 
 ```python
-from moira import uranian_at, all_uranian_at, list_uranian, UranianBody, UranianPosition
+from moira.facade import uranian_at, all_uranian_at, list_uranian, UranianBody, UranianPosition
 ```
 
 | Function | Returns | Description |
@@ -510,7 +705,7 @@ from moira import uranian_at, all_uranian_at, list_uranian, UranianBody, Uranian
 ### Galactic coordinates
 
 ```python
-from moira import (
+from moira.facade import (
     galactic_position_of, all_galactic_positions, galactic_reference_points,
     equatorial_to_galactic, galactic_to_equatorial,
     ecliptic_to_galactic, galactic_to_ecliptic,
@@ -531,7 +726,7 @@ from moira import (
 ### Gauquelin sectors
 
 ```python
-from moira import gauquelin_sector, all_gauquelin_sectors, GauquelinPosition
+from moira.facade import gauquelin_sector, all_gauquelin_sectors, GauquelinPosition
 ```
 
 | Function | Returns | Description |
@@ -544,9 +739,13 @@ from moira import gauquelin_sector, all_gauquelin_sectors, GauquelinPosition
 ### Coordinate utilities
 
 ```python
-from moira import (
+from moira.facade import (
     icrf_to_ecliptic, icrf_to_equatorial, ecliptic_to_equatorial,
-    equatorial_to_horizontal, angular_distance, normalize_degrees,
+    equatorial_to_horizontal, horizontal_to_equatorial,
+    cotrans_sp,
+    atmospheric_refraction, atmospheric_refraction_extended,
+    equation_of_time,
+    angular_distance, normalize_degrees,
 )
 ```
 
@@ -554,13 +753,18 @@ from moira import (
 |---|---|---|
 | `ecliptic_to_equatorial` | `(lon, lat, obliquity) -> (ra, dec)` | Ecliptic -> equatorial (degrees) |
 | `equatorial_to_horizontal` | `(ha, dec, lat) -> (az, alt)` | Hour angle/Dec -> azimuth/altitude |
+| `horizontal_to_equatorial` | `(azimuth_deg, altitude_deg, lst_deg, lat_deg) -> (ra, dec)` | Horizontal coordinates -> equatorial coordinates |
+| `cotrans_sp` | `(lon, lat, dist, lon_speed, lat_speed, dist_speed, obliquity) -> tuple[...]` | Simultaneous spherical coordinate and speed transformation |
+| `atmospheric_refraction` | `(altitude_deg, *, pressure_mbar=..., temperature_c=...) -> float` | Standard apparent-altitude refraction correction (degrees) |
+| `atmospheric_refraction_extended` | `(altitude_deg, *, pressure_mbar=..., temperature_c=..., relative_humidity=..., observer_height_m=..., wavelength_micron=...) -> tuple[float, float]` | Extended refraction model with environmental parameters |
+| `equation_of_time` | `(jd_tt) -> float` | Equation of time in minutes at the TT epoch |
 | `angular_distance` | `(lon1, lat1, lon2, lat2) -> float` | Great-circle distance (degrees) |
 | `normalize_degrees` | `(d) -> float` | Map any angle to [0, 360) |
 
 ### Phase & apparent magnitude
 
 ```python
-from moira import angular_diameter
+from moira.facade import angular_diameter
 
 ang_diam_arcsec = angular_diameter("Moon", jd)
 
@@ -572,22 +776,202 @@ result = m.phase("Venus", dt)
 ### Twilight
 
 ```python
-from moira import twilight_times, TwilightTimes
+from moira.facade import twilight_times, TwilightTimes
 
 t = twilight_times(jd, latitude=51.5, longitude=-0.1)
 # TwilightTimes: civil_dawn, civil_dusk, nautical_dawn, nautical_dusk,
 #                astro_dawn, astro_dusk, sunrise, sunset  (all JD UT)
 ```
 
+### Relative-motion, orbital, and event helpers
+
+```python
+from moira.facade import (
+    planet_relative_to, next_heliocentric_transit,
+    PlanetPhenomena, planet_phenomena_at,
+    KeplerianElements, DistanceExtremes,
+    orbital_elements_at, distance_extremes_at,
+)
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `planet_relative_to(body, center_body, jd_ut, reader=None)` | `PlanetData` | Body position relative to another physical center body |
+| `next_heliocentric_transit(body, target_lon, jd_start, reader=None, max_days=400.0)` | `float` | Next heliocentric longitude crossing of a target longitude |
+| `planet_phenomena_at(body, jd_ut)` | `PlanetPhenomena` | Instantaneous elongation/phase-style observational summary for one body |
+| `orbital_elements_at(body, jd_ut, reader)` | `KeplerianElements` | Osculating orbital elements at one epoch |
+| `distance_extremes_at(body, jd_ut, reader)` | `DistanceExtremes` | Perihelion/aphelion-style distance-extrema summary at one epoch |
+
 ---
 
-## 5. Chart Structure
+## 6. Alternative Reference Frames
+
+Moira's default position products are geocentric ecliptic. Three additional engines surface different physical origins or light-cone geometry, each exposing the same true-of-date ecliptic frame for direct comparison.
+
+### Solar System Barycenter (SSB) Chart
+
+```python
+from moira.ssb import SSBPosition, SSB_BODIES, ssb_position_at, all_ssb_positions_at
+```
+
+The SSB is the true inertial center-of-mass of the solar system. The Sun wanders up to ~2.2 solar radii (~0.010 AU) from the SSB, driven mainly by Jupiter's mass. All positions are expressed in the true-of-date geocentric ecliptic frame (precession + nutation applied) for comparability with standard Moira products.
+
+| Symbol | Type | Description |
+|---|---|---|
+| `SSB_BODIES` | `frozenset[str]` | Bodies with well-defined barycentric state in DE441 |
+| `ssb_position_at(body, jd_ut)` | `SSBPosition` | SSB-relative position of one body |
+| `all_ssb_positions_at(jd_ut)` | `dict[str, SSBPosition]` | SSB-relative positions of all supported bodies |
+
+#### `SSBPosition` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | `str` | Body name |
+| `longitude` | `float` | Ecliptic longitude (°), [0°, 360°) |
+| `latitude` | `float` | Ecliptic latitude (°) |
+| `distance` | `float` | Distance from SSB (km) |
+| `speed` | `float` | Longitudinal speed (°/day) |
+| `retrograde` | `bool` | True when speed < 0 |
+| `sign` | `str` | Zodiac sign (derived) |
+| `sign_symbol` | `str` | Sign glyph (derived) |
+| `sign_degree` | `float` | Degree within sign (derived) |
+
+**Property:** `distance_au` → distance from SSB in Astronomical Units.
+
+```python
+from moira.ssb import ssb_position_at, all_ssb_positions_at
+from moira.facade import jd_from_datetime
+from datetime import datetime, timezone
+
+jd = jd_from_datetime(datetime(2000, 1, 1, 12, tzinfo=timezone.utc))
+
+sun_ssb = ssb_position_at("Sun", jd)
+print(f"Sun from SSB: {sun_ssb.longitude:.4f}°  dist {sun_ssb.distance_au:.6f} AU")
+
+all_pos = all_ssb_positions_at(jd)
+for name, pos in all_pos.items():
+    print(f"{name:10s}  {pos.longitude:.4f}°")
+```
+
+---
+
+### Planetocentric Positions
+
+```python
+from moira.planetocentric import (
+    PlanetocentricData, VALID_OBSERVER_BODIES,
+    planetocentric_at, all_planetocentric_at,
+)
+```
+
+Positions of celestial bodies as seen from the center of a specified observer planet other than Earth. Any body with a barycentric state in the DE441 kernel can serve as the observer — including the Sun (heliocentric) and the Moon. Output is expressed in the same true-of-date geocentric ecliptic frame used by all other Moira position products.
+
+Valid observers: `Body.SUN`, `Body.MOON`, `Body.MERCURY`, `Body.VENUS`, `Body.EARTH`, `Body.MARS`, `Body.JUPITER`, `Body.SATURN`, `Body.URANUS`, `Body.NEPTUNE`, `Body.PLUTO`
+
+| Symbol | Type | Description |
+|---|---|---|
+| `VALID_OBSERVER_BODIES` | `frozenset[str]` | Bodies that may serve as observer or target |
+| `planetocentric_at(observer, target, jd_ut)` | `PlanetocentricData` | Position of `target` as seen from `observer` |
+| `all_planetocentric_at(observer, jd_ut)` | `dict[str, PlanetocentricData]` | All visible bodies from the observer |
+
+#### `PlanetocentricData` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `observer` | `str` | Observer body name |
+| `name` | `str` | Target body name |
+| `longitude` | `float` | Ecliptic longitude (°), [0°, 360°) |
+| `latitude` | `float` | Ecliptic latitude (°) |
+| `distance` | `float` | Observer–target distance (km) |
+| `speed` | `float` | Longitudinal speed (°/day) |
+| `retrograde` | `bool` | True when speed < 0 |
+| `sign` | `str` | Zodiac sign (derived) |
+| `sign_symbol` | `str` | Sign glyph (derived) |
+| `sign_degree` | `float` | Degree within sign (derived) |
+
+**Property:** `distance_au` → observer–target distance in Astronomical Units.
+
+```python
+from moira.planetocentric import planetocentric_at, all_planetocentric_at
+
+# Saturn as seen from Jupiter:
+sat_from_jup = planetocentric_at("Jupiter", "Saturn", jd)
+
+# All planets as seen from Mars:
+mars_sky = all_planetocentric_at("Mars", jd)
+```
+
+---
+
+### Received-Light (Light-Cone) Positions
+
+```python
+from moira.light_cone import (
+    ReceivedLightPosition, RECEIVED_LIGHT_BODIES,
+    received_light_at, all_received_light_at,
+)
+```
+
+Standard astrological positions already incorporate light-time correction (the body's position is computed for t − τ, where τ is the one-way light travel time). This engine makes the light-cone geometry **explicit** by surfacing both the apparent position (where the body was when it emitted the arriving light) and the geometric position (where the body physically is at the birth moment).
+
+Typical light travel times and longitude displacements:
+
+| Body | Light time | Max displacement |
+|---|---|---|
+| Moon | ~1.3 s | < 0.0001° |
+| Sun | ~8.3 min | ~0.02° |
+| Jupiter | ~35–52 min | ~0.06° |
+| Saturn | ~68–84 min | ~0.10° |
+| Pluto | ~5.3 h | ~0.35° |
+
+| Symbol | Type | Description |
+|---|---|---|
+| `RECEIVED_LIGHT_BODIES` | `frozenset[str]` | Physical bodies for which light-cone is meaningful (excludes computed points) |
+| `received_light_at(body, jd_ut)` | `ReceivedLightPosition` | Received-light position for one body |
+| `all_received_light_at(jd_ut)` | `dict[str, ReceivedLightPosition]` | Received-light positions for all supported bodies |
+
+#### `ReceivedLightPosition` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | `str` | Body name |
+| `apparent_longitude` | `float` | Where body was when light emitted (°) — the standard astrological position |
+| `apparent_latitude` | `float` | Ecliptic latitude at emission instant (°) |
+| `geometric_longitude` | `float` | Where body physically is at birth moment (°) |
+| `geometric_latitude` | `float` | Ecliptic latitude at birth moment (°) |
+| `distance_km` | `float` | Earth–body distance at emission instant (km) |
+| `light_travel_days` | `float` | One-way light travel time (τ) in days |
+| `emission_jd` | `float` | Julian Date when photons were emitted (jd_ut − τ) |
+| `speed` | `float` | Apparent longitudinal speed (°/day) |
+| `retrograde` | `bool` | True when apparent speed < 0 |
+| `sign` | `str` | Sign of apparent longitude (derived) |
+| `sign_symbol` | `str` | Sign glyph (derived) |
+| `sign_degree` | `float` | Degree within sign (derived) |
+
+**Properties:**
+- `light_travel_minutes` → one-way light travel time in minutes
+- `longitude_displacement` → angular shift between apparent and geometric longitude (°), in (−180°, +180°]
+- `distance_au` → Earth–body distance in Astronomical Units
+
+```python
+from moira.light_cone import received_light_at, all_received_light_at
+
+pluto = received_light_at("Pluto", jd)
+print(f"Pluto apparent:  {pluto.apparent_longitude:.4f}°")
+print(f"Pluto geometric: {pluto.geometric_longitude:.4f}°")
+print(f"Light travel:    {pluto.light_travel_minutes:.1f} min")
+print(f"Displacement:    {pluto.longitude_displacement:+.4f}°")
+```
+
+---
+
+## 7. Chart Structure
 
 ### Houses
 
 ```python
-from moira import calculate_houses, HouseCusps, HouseSystem
-from moira import (
+from moira.facade import calculate_houses, HouseCusps, HouseSystem
+from moira.facade import (
     assign_house, describe_boundary, describe_angularity,
     compare_systems, compare_placements, distribute_points,
     HouseSystemFamily, HouseSystemCuspBasis, HouseSystemClassification,
@@ -608,19 +992,19 @@ from moira import (
 | `compare_systems(jd_ut, latitude, longitude, systems)` | `HouseSystemComparison` | Side-by-side comparison of multiple systems |
 | `compare_placements(body_lon, systems_cusps)` | `HousePlacementComparison` | How a body's house changes across systems |
 | `distribute_points(longitudes, cusps)` | `HouseDistributionProfile` | Count of points per house |
-| `classify_house_system(system)` | `HouseSystemClassification` | Family, cusp basis, polar behavior |
+| `classify_house_system(system)` | `HouseSystemClassification` | Family, cusp basis, polar behavior for a recognized code; raises `ValueError` on unknown codes |
 
 **House system families** (`HouseSystemFamily`):
 `ECLIPTIC_BASED  EQUATORIAL  SPACE_BASED  TIME_BASED  EQUAL_HOUSE`
 
-**`UnknownSystemPolicy`**: controls behavior when an unrecognized house system is passed — `RAISE` (raises `ValueError`) or `FALLBACK` (silently returns Placidus). Set via `HousePolicy`.
+**`UnknownSystemPolicy`**: controls behavior when an unrecognized house system is passed — `RAISE` (raises `ValueError`) or `FALLBACK_TO_PLACIDUS` (silently returns Placidus). Set via `HousePolicy`.
 
-**`PolarFallbackPolicy`**: controls behavior at polar latitudes where certain systems are undefined — `RAISE`, `PLACIDUS`, or `EQUAL`. Set via `HousePolicy`.
+**`PolarFallbackPolicy`**: controls behavior at polar latitudes where certain systems are not supported by default — `FALLBACK_TO_PORPHYRY`, `RAISE`, or `EXPERIMENTAL_SEARCH`. The experimental mode is explicit and currently attempts branch-aware high-latitude Placidus only. Set via `HousePolicy`.
 
 ### Aspects
 
 ```python
-from moira import (
+from moira.facade import (
     find_aspects, aspects_between, aspects_to_point,
     find_declination_aspects, find_patterns, build_aspect_graph,
     aspect_strength, aspect_motion_state, aspect_harmonic_profile,
@@ -663,7 +1047,7 @@ from moira import (
 ### Aspect Patterns
 
 ```python
-from moira import (
+from moira.facade import (
     find_all_patterns, find_t_squares, find_grand_trines, find_grand_crosses,
     find_yods, find_mystic_rectangles, find_kites, find_stelliums,
     find_minor_grand_trines, find_grand_sextiles, find_thors_hammers,
@@ -697,7 +1081,7 @@ All `find_*` functions accept `longitudes: dict[str, float]` and optional
 ### Chart shape (Jones types)
 
 ```python
-from moira import classify_chart_shape, ChartShape, ChartShapeType
+from moira.facade import classify_chart_shape, ChartShape, ChartShapeType
 
 shape = classify_chart_shape(chart.longitudes(include_nodes=False))
 # ChartShape(type, description, focal_point)
@@ -708,7 +1092,7 @@ shape = classify_chart_shape(chart.longitudes(include_nodes=False))
 ### Midpoints
 
 ```python
-from moira import calculate_midpoints, midpoints_to_point, Midpoint, MidpointsService
+from moira.facade import calculate_midpoints, midpoints_to_point, Midpoint, MidpointsService
 
 mps = calculate_midpoints(chart.longitudes(), orb=1.5)
 # list[Midpoint(body1, body2, midpoint_lon, activated_by)]
@@ -726,7 +1110,7 @@ tree      = svc.tree(15.0)          # midpoints equidistant from 15°
 ### Harmonics
 
 ```python
-from moira import calculate_harmonic, HarmonicPosition, HARMONIC_PRESETS, HarmonicsService
+from moira.facade import calculate_harmonic, HarmonicPosition, HARMONIC_PRESETS, HarmonicsService
 
 h4 = calculate_harmonic(chart.longitudes(include_nodes=False), 4)
 # list[HarmonicPosition(body, natal_lon, harmonic_lon)]
@@ -741,7 +1125,7 @@ h5  = svc.harmonic(5)       # list[HarmonicPosition]
 ### Antiscia
 
 ```python
-from moira import find_antiscia, antiscia_to_point, AntisciaAspect
+from moira.facade import find_antiscia, antiscia_to_point, AntisciaAspect
 
 antiscia = find_antiscia(chart.longitudes(), orb=1.0)
 # AntisciaAspect(body1, body2, kind, orb)
@@ -751,7 +1135,7 @@ antiscia = find_antiscia(chart.longitudes(), orb=1.0)
 ### Void of Course Moon
 
 ```python
-from moira import (
+from moira.facade import (
     void_of_course_window, is_void_of_course,
     next_void_of_course, void_periods_in_range,
     LastAspect, VoidOfCourseWindow,
@@ -765,12 +1149,12 @@ voc_periods = void_periods_in_range(jd_start, jd_end)
 
 ---
 
-## 6. Classical Techniques
+## 8. Classical Techniques
 
 ### Dignities
 
 ```python
-from moira import (
+from moira.facade import (
     calculate_dignities, calculate_receptions,
     calculate_condition_profiles, calculate_chart_condition_profile,
     calculate_condition_network_profile,
@@ -845,7 +1229,7 @@ network = calculate_condition_network_profile(chart_lons, house_cusps, is_day)
 ### Arabic Parts / Lots
 
 ```python
-from moira import (
+from moira.facade import (
     calculate_lots, calculate_lot_dependencies, calculate_all_lot_dependencies,
     calculate_lot_condition_profiles, calculate_lot_chart_condition_profile,
     calculate_lot_condition_network_profile,
@@ -889,7 +1273,7 @@ exalt   = svc.exaltation()
 ### Profections
 
 ```python
-from moira import (
+from moira.facade import (
     annual_profection, monthly_profection, profection_schedule,
     ProfectionResult,
 )
@@ -907,7 +1291,7 @@ result = annual_profection(natal_asc_lon, jd_natal, jd_now)
 ### Nakshatras (Vedic lunar mansions)
 
 ```python
-from moira import nakshatra_of, all_nakshatras_at, NakshatraPosition
+from moira.facade import nakshatra_of, all_nakshatras_at, NakshatraPosition
 
 pos = nakshatra_of(moon_longitude, jd_ut, ayanamsa_system=Ayanamsa.LAHIRI)
 # NakshatraPosition(name, number, pada, lord, remaining_fraction)
@@ -919,7 +1303,7 @@ all_naks = all_nakshatras_at(chart.longitudes(include_nodes=False), jd_ut)
 ### Arabic Lunar Mansions (Manazil)
 
 ```python
-from moira import mansion_of, all_mansions_at, moon_mansion, MansionPosition, MANSIONS
+from moira.facade import mansion_of, all_mansions_at, moon_mansion, MansionPosition, MANSIONS
 
 pos = mansion_of(moon_longitude)
 # MansionPosition(number, name, start_lon, end_lon, ruling_planet)
@@ -933,7 +1317,7 @@ all_m    = all_mansions_at(chart.longitudes())
 ### Longevity (Hyleg / Alcocoden)
 
 ```python
-from moira import find_hyleg, calculate_longevity, HylegResult
+from moira.facade import find_hyleg, calculate_longevity, HylegResult
 
 hyleg = find_hyleg(chart_lons, cusps, is_day)
 # HylegResult(hyleg, alcocoden, projected_years)
@@ -949,7 +1333,7 @@ See Section 4 (Ephemeris & Positions).
 ### Planetary Hours
 
 ```python
-from moira import planetary_hours, PlanetaryHoursDay, PlanetaryHour
+from moira.facade import planetary_hours, PlanetaryHoursDay, PlanetaryHour
 
 day = planetary_hours(jd_ut, latitude, longitude, reader=None)
 # PlanetaryHoursDay(date, day_hours: list[PlanetaryHour], night_hours: list[PlanetaryHour])
@@ -959,7 +1343,7 @@ day = planetary_hours(jd_ut, latitude, longitude, reader=None)
 ### Varga (Vedic divisional charts)
 
 ```python
-from moira import calculate_varga, navamsa, saptamsa, dashamansa, dwadashamsa, trimshamsa
+from moira.facade import calculate_varga, navamsa, saptamsa, dashamansa, dwadashamsa, trimshamsa
 
 d9  = navamsa(longitude)          # D9  — ninth division
 d7  = saptamsa(longitude)         # D7  — seventh division
@@ -972,14 +1356,93 @@ pos = calculate_varga(longitude, divisor=9)
 # VargaPoint(divisor, position_in_sign, sign_number, sign_name)
 ```
 
+### Decanates
+
+```python
+from moira.facade import chaldean_face, triplicity_decan, vedic_drekkana, DecanatePosition
+
+face = chaldean_face(longitude)
+trip = triplicity_decan(longitude)
+d3   = vedic_drekkana(longitude, jd, ayanamsa_system=Ayanamsa.LAHIRI)
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `chaldean_face(longitude)` | `DecanatePosition` | Classical Chaldean face for a tropical longitude |
+| `triplicity_decan(longitude)` | `DecanatePosition` | Western triplicity decan for a tropical longitude |
+| `vedic_drekkana(longitude, jd, ayanamsa_system=Ayanamsa.LAHIRI)` | `DecanatePosition` | Vedic D3 drekkana for a sidereally normalized longitude |
+
+#### `DecanatePosition` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `system` | `str` | Decan system name: `chaldean_face`, `triplicity`, or `vedic_drekkana` |
+| `decan_number` | `int` | Decan number within the sign, 1-3 |
+| `ruling_planet` | `str` | Planetary ruler of the decan |
+| `ruling_sign` | `str \| None` | Governing sign for triplicity or Vedic drekkana; `None` for Chaldean face |
+| `sign` | `str` | Zodiac sign containing the longitude used |
+| `sign_symbol` | `str` | Zodiac sign glyph/symbol |
+| `degree_in_decan` | `float` | Degrees elapsed within the 10° decan span |
+| `longitude_used` | `float` | Longitude actually classified after any required normalization |
+
+### Hermetic Decans
+
+```python
+from moira import (
+    DecanHour, DecanHoursNight,
+    DECAN_NAMES, DECAN_RULING_STARS,
+    list_decans, available_decans,
+    decan_for_longitude, decan_at, decan_hours,
+)
+
+name = decan_for_longitude(longitude)
+night = decan_hours(jd, latitude, longitude)
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `list_decans()` | `list[str]` | All 36 Hermetic decan names in tropical ecliptic order |
+| `available_decans()` | `list[str]` | Hermetic decans whose ruling star is present in the catalog |
+| `decan_for_longitude(lon)` | `str` | Hermetic decan name for a tropical longitude |
+| `decan_at(jd, lat, lon)` | `str` | Hermetic decan containing the Ascendant at a given moment and location |
+| `decan_hours(jd, lat, lon, reader=None)` | `DecanHoursNight` | Twelve Hermetic decan night hours for the night containing `jd` |
+
+#### `DecanHour` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `hour_number` | `int` | Hour number within the night, 1-12 |
+| `decan` | `str` | Hermetic decan name ruling the hour |
+| `ruling_star` | `str` | Ruling fixed star name for the decan |
+| `jd_start` | `float` | Hour start JD |
+| `jd_end` | `float` | Hour end JD |
+
+#### `DecanHoursNight` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `date_jd` | `float` | Reference JD for the computed night |
+| `latitude` | `float` | Observer latitude in degrees |
+| `longitude` | `float` | Observer longitude in degrees |
+| `sunset_jd` | `float` | Sunset JD beginning the night |
+| `next_sunrise_jd` | `float` | Sunrise JD ending the night |
+| `hours` | `tuple[DecanHour, ...]` | Ordered immutable tuple of the 12 decan night hours |
+
+#### Hermetic Decan constants
+
+| Public symbol | Kind | Description |
+|---|---|---|
+| `DECAN_NAMES` | `dict[str, str]` | Decan constant name → display name mapping (36 entries) |
+| `DECAN_RULING_STARS` | `dict[str, str]` | Decan name → ruling fixed star mapping (36 entries) |
+
 ---
 
-## 7. Timing Techniques
+## 9. Timing Techniques
 
 ### Transits
 
 ```python
-from moira import (
+from moira.facade import (
     find_transits, next_transit, find_ingresses, next_ingress, next_ingress_into,
     solar_return, lunar_return, planet_return,
     last_new_moon, last_full_moon, prenatal_syzygy,
@@ -1037,7 +1500,7 @@ jd_syn, kind = prenatal_syzygy(jd_natal, reader=reader)
 ### Stations & Retrograde
 
 ```python
-from moira import find_stations, next_station, is_retrograde, retrograde_periods, StationEvent
+from moira.facade import find_stations, next_station, is_retrograde, retrograde_periods, StationEvent
 
 stations = find_stations(Body.MARS, jd_start, jd_end, reader=reader)
 # StationEvent(jd, body, kind)  kind: "retrograde" | "direct"
@@ -1052,7 +1515,7 @@ All progression functions share the signature:
 `(jd_natal, target_dt, bodies=None, reader=None) → ProgressedChart`
 
 ```python
-from moira import (
+from moira.facade import (
     secondary_progression, solar_arc, solar_arc_right_ascension,
     naibod_longitude, naibod_right_ascension,
     tertiary_progression, tertiary_ii_progression,
@@ -1102,7 +1565,7 @@ All converse variants (moving backward) are prefixed with `converse_`.
 ### Primary Directions
 
 ```python
-from moira import speculum, find_primary_arcs, SpeculumEntry, PrimaryArc, DIRECT, CONVERSE
+from moira.facade import speculum, find_primary_arcs, SpeculumEntry, PrimaryArc, DIRECT, CONVERSE
 
 spec  = speculum(chart, houses, geo_lat=51.5)
 arcs  = find_primary_arcs(chart, houses, geo_lat=51.5, max_arc=90.0, include_converse=True)
@@ -1114,7 +1577,7 @@ arcs  = find_primary_arcs(chart, houses, geo_lat=51.5, max_arc=90.0, include_con
 ### Firdaria (Persian Time Lords)
 
 ```python
-from moira import (
+from moira.facade import (
     firdaria, current_firdaria, group_firdaria,
     firdar_condition_profile, firdar_sequence_profile, firdar_active_pair,
     validate_firdaria_output,
@@ -1154,7 +1617,7 @@ from moira import (
 ### Zodiacal Releasing
 
 ```python
-from moira import (
+from moira.facade import (
     zodiacal_releasing, current_releasing, group_releasing,
     zr_condition_profile, zr_sequence_profile, zr_level_pair,
     validate_releasing_output,
@@ -1191,7 +1654,7 @@ from moira import (
 ### Vimshottari Dasha
 
 ```python
-from moira import (
+from moira.facade import (
     vimshottari, current_dasha, dasha_balance,
     dasha_active_line, dasha_condition_profile, dasha_sequence_profile,
     dasha_lord_pair, validate_vimshottari_output,
@@ -1230,12 +1693,881 @@ from moira import (
 
 ---
 
-## 8. Relational Techniques
+### Ashtottari & Yogini Dasha
+
+```python
+from moira import (
+    ashtottari, yogini_dasha,
+    AlternateDashaPeriod, AlternatePeriodProfile, AlternateDashaSequenceProfile,
+    AshtottariPolicy, YoginiPolicy,
+    validate_alternate_dasha_output,
+)
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `ashtottari(moon_tropical_lon, natal_jd, levels=2, policy=None)` | `list[AlternateDashaPeriod]` | Full Ashtottari dasha sequence |
+| `yogini_dasha(moon_tropical_lon, natal_jd, levels=2, policy=None)` | `list[AlternateDashaPeriod]` | Full Yogini dasha sequence |
+| `alternate_period_profile(period)` | `AlternatePeriodProfile` | Inspect one alternate-dasha period |
+| `alternate_sequence_profile(periods)` | `AlternateDashaSequenceProfile` | Aggregate profile for an alternate-dasha sequence |
+| `validate_alternate_dasha_output(periods)` | `None` | Validate alternate-dasha output structure |
+
+#### `AlternateDashaPeriod` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `system` | `str` | Dasha system name |
+| `level` | `int` | Period level within the nested sequence |
+| `lord` | `str` | Period lord |
+| `start_jd` | `float` | Start JD |
+| `end_jd` | `float` | End JD |
+| `sub` | `list[AlternateDashaPeriod]` | Nested sub-periods |
+
+#### `AlternatePeriodProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `system` | `str` | Dasha system name |
+| `level` | `int` | Period level |
+| `lord` | `str` | Period lord name |
+| `planet` | `str` | Normalized planetary identity of the lord |
+| `years` | `float` | Nominal period length in years |
+| `is_node_lord` | `bool` | True when the lord is a node |
+| `is_luminary_lord` | `bool` | True when the lord is Sun or Moon |
+
+#### `AlternateDashaSequenceProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `system` | `str` | Dasha system name |
+| `total_years` | `int` | Total sequence span in years |
+| `mahadasha_count` | `int` | Number of top-level periods |
+| `profiles` | `list[AlternatePeriodProfile]` | Profile for each Mahadasha lord |
+
+#### Alternate Dasha policy & constants
+
+| Public symbol | Kind | Description |
+|---|---|---|
+| `AshtottariPolicy` | dataclass | `year_basis`, `ayanamsa_system`, `bypass_eligibility`, `lagna_sign_index` |
+| `YoginiPolicy` | dataclass | `year_basis`, `ayanamsa_system` |
+| `ASHTOTTARI_YEARS` | `dict[str, int]` | Ashtottari lord → years table |
+| `ASHTOTTARI_SEQUENCE` | `tuple[str, ...]` | Ashtottari lord order |
+| `ASHTOTTARI_NAKSHATRA_LORD` | `dict[int, str]` | Nakshatra-index → Ashtottari lord mapping |
+| `ASHTOTTARI_TOTAL` | `int` | Total Ashtottari cycle years |
+| `YOGINI_YEARS` | `dict[str, int]` | Yogini lord → years table |
+| `YOGINI_SEQUENCE` | `tuple[str, ...]` | Yogini lord order |
+| `YOGINI_PLANETS` | `dict[str, str]` | Yogini name → planetary identity mapping |
+| `YOGINI_TOTAL` | `int` | Total Yogini cycle years |
+
+### Panchanga
+
+```python
+from moira import (
+    panchanga_at, tithi_condition_profile, panchanga_profile,
+    PanchangaResult, TithiConditionProfile, PanchangaProfile, PanchangaPolicy,
+    TithiPaksha, YogaClass, KaranaType, VaraLordType,
+    validate_panchanga_output,
+)
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `panchanga_at(sun_tropical_lon, moon_tropical_lon, jd, ayanamsa_system=Ayanamsa.LAHIRI, policy=None)` | `PanchangaResult` | Compute tithi, nakshatra, yoga, karana, and vara for a moment |
+| `tithi_condition_profile(result)` | `TithiConditionProfile` | Tithi waxing/waning and condition profile |
+| `panchanga_profile(result)` | `PanchangaProfile` | Aggregate Panchanga condition summary |
+| `validate_panchanga_output(result)` | `None` | Validate Panchanga result invariants |
+
+#### `PanchangaResult` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `jd` | `float` | Julian day of the computation moment |
+| `tithi` | `PanchangaElement` | Tithi element |
+| `vara` | `PanchangaElement` | Weekday element |
+| `vara_lord` | `str` | Planetary lord of the weekday |
+| `nakshatra` | `object` | Nakshatra result for the Moon |
+| `yoga` | `PanchangaElement` | Yoga element |
+| `karana` | `PanchangaElement` | Karana element |
+| `ayanamsa_system` | `str` | Governing ayanamsa system |
+
+#### `TithiConditionProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `tithi_name` | `str` | Tithi name |
+| `tithi_index` | `int` | Zero-based tithi index |
+| `tithi_number` | `int` | Traditional tithi number |
+| `paksha` | `str` | Waxing or waning half |
+| `is_purnima` | `bool` | True at Full Moon tithi |
+| `is_amavasya` | `bool` | True at New Moon tithi |
+| `degrees_elapsed` | `float` | Degrees elapsed within the tithi |
+| `degrees_remaining` | `float` | Degrees remaining in the tithi |
+
+#### `PanchangaProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `jd` | `float` | Julian day of the computation moment |
+| `paksha` | `str` | Waxing or waning half |
+| `is_purnima` | `bool` | Full Moon flag |
+| `is_amavasya` | `bool` | New Moon flag |
+| `yoga_class` | `str` | Classified yoga family |
+| `karana_type` | `str` | Classified karana family |
+| `vara_lord` | `str` | Weekday lord |
+| `vara_lord_type` | `str` | Benefic/malefic or related lord classification |
+| `ayanamsa_system` | `str` | Governing ayanamsa system |
+
+#### `PanchangaElement` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | `str` | Element name |
+| `index` | `int` | Zero-based element index |
+| `number` | `int` | Traditional 1-based element number |
+| `degrees_elapsed` | `float` | Degrees elapsed within the element |
+| `degrees_remaining` | `float` | Degrees remaining in the element |
+
+#### Panchanga policy & constants
+
+| Public symbol | Kind | Description |
+|---|---|---|
+| `PanchangaPolicy` | dataclass | `ayanamsa_system` |
+| `TithiPaksha` | enum-like class | `SHUKLA`, `KRISHNA` |
+| `YogaClass` | enum-like class | `AUSPICIOUS`, `INAUSPICIOUS` |
+| `KaranaType` | enum-like class | `MOVABLE`, `FIXED` |
+| `VaraLordType` | enum-like class | `LUMINARY`, `INNER`, `OUTER` |
+| `TITHI_NAMES` | `tuple[str, ...]` | Traditional tithi names |
+| `YOGA_NAMES` | `tuple[str, ...]` | Traditional yoga names |
+| `KARANA_NAMES` | `tuple[str, ...]` | Traditional karana names |
+| `VARA_LORDS` | `tuple[str, ...]` | Weekday lord sequence |
+| `VARA_NAMES` | `tuple[str, ...]` | Weekday names |
+
+### Jaimini Karakas
+
+```python
+from moira import (
+    jaimini_karakas, atmakaraka, karaka_condition_profile,
+    jaimini_chart_profile, karaka_pair,
+    JaiminiKarakaResult, KarakaConditionProfile, JaiminiChartProfile, KarakaPair,
+    JaiminiPolicy, validate_jaimini_output,
+)
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `jaimini_karakas(sidereal_longitudes, scheme=7, policy=None)` | `JaiminiKarakaResult` | Assign Jaimini karaka roles from sidereal longitudes |
+| `atmakaraka(sidereal_longitudes, scheme=7)` | `str` | Planet holding the Atmakaraka role |
+| `karaka_condition_profile(assignment, scheme)` | `KarakaConditionProfile` | Inspect one karaka assignment in context |
+| `jaimini_chart_profile(result)` | `JaiminiChartProfile` | Aggregate Jaimini karaka chart profile |
+| `karaka_pair(result, role_a, role_b)` | `KarakaPair` | Compare two named karaka roles |
+| `validate_jaimini_output(result)` | `None` | Validate Jaimini assignment output |
+
+#### `JaiminiKarakaResult` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `assignments` | `list[KarakaAssignment]` | Ordered karaka assignments |
+| `scheme` | `int` | 7- or 8-karaka assignment scheme |
+| `atmakaraka` | `str` | Planet holding the Atmakaraka role |
+| `tie_warnings` | `list[tuple[str, str]]` | Tie diagnostics emitted during assignment |
+
+#### `KarakaConditionProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `karaka_name` | `str` | Karaka role name |
+| `karaka_rank` | `int` | Positional rank in the assignment order |
+| `planet` | `str` | Assigned planet |
+| `planet_type` | `str` | Planet or node type classification |
+| `degree_in_sign` | `float` | Degrees traversed within the sign |
+| `sidereal_longitude` | `float` | Full sidereal longitude |
+| `is_rahu_inverted` | `bool` | True when Rahu inversion governs the assignment |
+| `is_atmakaraka` | `bool` | True for the Atmakaraka |
+| `is_darakaraka` | `bool` | True for the Darakaraka |
+
+#### `JaiminiChartProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `scheme` | `int` | 7- or 8-karaka assignment scheme |
+| `atmakaraka_planet` | `str` | Atmakaraka planet |
+| `darakaraka_planet` | `str` | Darakaraka planet |
+| `has_node_atmakaraka` | `bool` | True when a node becomes Atmakaraka |
+| `has_node_darakaraka` | `bool` | True when a node becomes Darakaraka |
+| `has_ties` | `bool` | True when assignment ties were detected |
+| `tie_count` | `int` | Number of tie warnings |
+| `profiles` | `list[KarakaConditionProfile]` | Per-role diagnostic profiles |
+
+#### `KarakaPair` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `role_a` | `str` | First requested role |
+| `role_b` | `str` | Second requested role |
+| `planet_a` | `str` | Planet assigned to the first role |
+| `planet_b` | `str` | Planet assigned to the second role |
+| `type_a` | `str` | Type classification for the first role holder |
+| `type_b` | `str` | Type classification for the second role holder |
+| `involves_node` | `bool` | True when either role holder is a node |
+| `both_are_nodes` | `bool` | True when both role holders are nodes |
+
+#### `KarakaAssignment` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `karaka_name` | `str` | Assigned karaka role |
+| `karaka_rank` | `int` | Role rank in the ordered assignment |
+| `planet` | `str` | Assigned planet |
+| `degree_in_sign` | `float` | Degrees traversed within the sign |
+| `sidereal_longitude` | `float` | Full sidereal longitude |
+| `is_rahu_inverted` | `bool` | True when Rahu inversion governs the assignment |
+
+#### Jaimini policy & enums
+
+| Public symbol | Kind | Description |
+|---|---|---|
+| `JaiminiPolicy` | dataclass | `scheme`, `ayanamsa_system` |
+| `KarakaRole` | enum-like class | Atmakaraka through Darakaraka role constants |
+| `KarakaPlanetType` | enum-like class | `LUMINARY`, `INNER`, `OUTER`, `NODE` |
+| `KARAKA_NAMES_7` | `tuple[str, ...]` | Canonical 7-karaka role sequence |
+| `KARAKA_NAMES_8` | `tuple[str, ...]` | Canonical 8-karaka role sequence |
+
+### Vedic Dignities
+
+```python
+from moira import (
+    vedic_dignity, planetary_relationships,
+    dignity_condition_profile, chart_dignity_profile,
+    VedicDignityResult, PlanetaryRelationship,
+    DignityConditionProfile, ChartDignityProfile, VedicDignityPolicy,
+    validate_dignity_output,
+)
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `vedic_dignity(planet, sidereal_longitude)` | `VedicDignityResult` | Compute exaltation, debilitation, own-sign, and Mulatrikona condition |
+| `planetary_relationships(sidereal_longitudes)` | `list[PlanetaryRelationship]` | Natural/compound relationship diagnostics across a chart |
+| `dignity_condition_profile(result)` | `DignityConditionProfile` | Inspect one Vedic dignity result |
+| `chart_dignity_profile(dignity_results)` | `ChartDignityProfile` | Aggregate chart-level dignity profile |
+| `validate_dignity_output(result)` | `None` | Validate Vedic dignity output invariants |
+
+#### `VedicDignityResult` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `planet` | `str` | Planet name |
+| `sidereal_longitude` | `float` | Sidereal longitude used for evaluation |
+| `sign_index` | `int` | Zero-based sidereal sign index |
+| `sign` | `str` | Sidereal sign name |
+| `dignity_rank` | `str` | Resulting dignity rank |
+| `is_exalted` | `bool` | Exaltation flag |
+| `is_debilitated` | `bool` | Debilitation flag |
+| `is_mulatrikona` | `bool` | Mulatrikona flag |
+| `is_own_sign` | `bool` | Own-sign flag |
+| `exaltation_score` | `float` | Continuous exaltation-strength score |
+
+#### `PlanetaryRelationship` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `from_planet` | `str` | Source planet |
+| `to_planet` | `str` | Target planet |
+| `natural` | `str` | Natural relationship |
+| `temporary` | `str` | Temporary relationship |
+| `compound` | `str` | Combined relationship result |
+
+#### `DignityConditionProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `planet` | `str` | Planet name |
+| `dignity_rank` | `str` | Dignity rank |
+| `tier` | `str` | Interpreted dignity tier |
+| `exaltation_score` | `float` | Exaltation-strength score |
+| `sign_index` | `int` | Sign index |
+| `sign` | `str` | Sign name |
+
+#### `ChartDignityProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `strong_count` | `int` | Count of strong dignities |
+| `neutral_count` | `int` | Count of neutral dignities |
+| `weak_count` | `int` | Count of weak dignities |
+| `strongest_planet` | `str` | Strongest planet by dignity tier |
+| `weakest_planet` | `str` | Weakest planet by dignity tier |
+| `planet_tiers` | `dict[str, str]` | Planet-to-tier mapping |
+| `exaltation_scores` | `dict[str, float]` | Planet-to-exaltation-score mapping |
+
+#### Vedic dignity policy, enums, and constants
+
+| Public symbol | Kind | Description |
+|---|---|---|
+| `VedicDignityPolicy` | dataclass | `ayanamsa_system` |
+| `VedicDignityRank` | enum-like class | `EXALTATION`, `MULATRIKONA`, `OWN_SIGN`, `FRIEND_SIGN`, `NEUTRAL_SIGN`, `ENEMY_SIGN`, `DEBILITATION` |
+| `CompoundRelationship` | enum-like class | `GREAT_FRIEND`, `FRIEND`, `NEUTRAL`, `ENEMY`, `GREAT_ENEMY` |
+| `DignityTier` | enum-like class | `STRONG`, `NEUTRAL`, `WEAK` |
+| `EXALTATION_SIGN` | `dict[str, int]` | Planet → exaltation sign index |
+| `EXALTATION_DEGREE` | `dict[str, float]` | Planet → deepest exaltation degree |
+| `DEBILITATION_SIGN` | `dict[str, int]` | Planet → debilitation sign index |
+| `MULATRIKONA_SIGN` | `dict[str, int]` | Planet → Mulatrikona sign index |
+| `MULATRIKONA_START` | `dict[str, float]` | Planet → Mulatrikona start degree |
+| `MULATRIKONA_END` | `dict[str, float]` | Planet → Mulatrikona end degree |
+| `OWN_SIGNS` | `dict[str, tuple[int, ...]]` | Planet → own-sign indices |
+| `NATURAL_FRIENDS` | `dict[str, tuple[str, ...]]` | Planet → natural friends |
+| `NATURAL_NEUTRALS` | `dict[str, tuple[str, ...]]` | Planet → natural neutrals |
+| `NATURAL_ENEMIES` | `dict[str, tuple[str, ...]]` | Planet → natural enemies |
+
+### Ashtakavarga
+
+```python
+from moira import (
+    bhinnashtakavarga, ashtakavarga,
+    sign_strength_profile, transit_strength, ashtakavarga_chart_profile,
+    BhinnashtakavargaResult, AshtakavargaResult,
+    SignStrengthProfile, AshtakavargaChartProfile, AshtakavargaPolicy,
+    validate_ashtakavarga_output,
+)
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `bhinnashtakavarga(planet, sign_indices)` | `BhinnashtakavargaResult` | Per-planet rekha distribution across the 12 signs |
+| `ashtakavarga(sidereal_longitudes, ayanamsa_system=None, policy=None)` | `AshtakavargaResult` | Full Sarvashtakavarga and Bhinnashtakavarga result |
+| `sign_strength_profile(bhinna, sign_idx, policy=None)` | `SignStrengthProfile` | Interpret one sign within a Bhinnashtakavarga result |
+| `transit_strength(planet, transit_sign_index, bhinna)` | `int` | Rekha strength of a transit through a sign |
+| `ashtakavarga_chart_profile(result, policy=None)` | `AshtakavargaChartProfile` | Aggregate Ashtakavarga chart profile |
+| `validate_ashtakavarga_output(result)` | `None` | Validate Ashtakavarga output invariants |
+
+#### `BhinnashtakavargaResult` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `planet` | `str` | Planet name |
+| `rekhas` | `tuple[int, ...]` | 12-sign rekha vector |
+| `total_rekhas` | `int` | Sum of rekhas across all signs |
+
+#### `AshtakavargaResult` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `ayanamsa_system` | `str` | Governing ayanamsa system |
+| `bhinnashtakavarga` | `dict[str, BhinnashtakavargaResult]` | Per-planet bhinna results |
+| `sarvashtakavarga` | `tuple[int, ...]` | Aggregate 12-sign Sarvashtakavarga vector |
+| `shodhana_bhinnashtakavarga` | `dict[str, BhinnashtakavargaResult] \| None` | Shodhana-adjusted bhinna results when enabled |
+| `shodhana_sarvashtakavarga` | `tuple[int, ...] \| None` | Shodhana-adjusted Sarvashtakavarga when enabled |
+
+#### `SignStrengthProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `planet` | `str` | Planet name |
+| `sign_idx` | `int` | Zero-based sign index |
+| `rekha_count` | `int` | Rekha count in the sign |
+| `tier` | `str` | Strength tier under the active policy |
+
+#### `AshtakavargaChartProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `sarva_total` | `int` | Total Sarvashtakavarga points |
+| `sarva_max` | `int` | Maximum sign score |
+| `sarva_max_sign_idx` | `int` | Sign index of the maximum score |
+| `sarva_min` | `int` | Minimum sign score |
+| `sarva_min_sign_idx` | `int` | Sign index of the minimum score |
+| `strong_planet_sign_counts` | `dict[str, int]` | Count of strong signs by planet |
+| `ayanamsa_system` | `str` | Governing ayanamsa system |
+
+#### Ashtakavarga policy & constants
+
+| Public symbol | Kind | Description |
+|---|---|---|
+| `AshtakavargaPolicy` | dataclass | `ayanamsa_system`, `strong_threshold`, `apply_trikona_shodhana`, `apply_ekadhipatya_shodhana` |
+| `RekhaTier` | enum-like class | Strength-tier constants for rekha interpretation |
+| `REKHA_TABLES` | `dict[str, dict[str, tuple[int, ...]]]` | Classical rekha tables used to build Bhinnashtakavarga |
+
+### Shadbala
+
+```python
+from moira import (
+    sthana_bala, dig_bala, kala_bala, chesta_bala, drig_bala,
+    shadbala, hora_lord_at,
+    shadbala_condition_profile, shadbala_chart_profile,
+    PlanetShadbala, ShadbalaResult, ShadbalaConditionProfile, ShadbalaChartProfile,
+    ShadbalaPolicy, validate_shadbala_output,
+)
+```
+
+| Function | Returns | Description |
+|---|---|---|
+| `sthana_bala(planet, sidereal_lon, houses, jd, ayanamsa_system=Ayanamsa.LAHIRI)` | `SthanaBala` | Positional strength components for one planet |
+| `dig_bala(planet, sidereal_lon, houses, jd, ayanamsa_system=Ayanamsa.LAHIRI)` | `float` | Directional strength for one planet |
+| `kala_bala(planet, sidereal_lon, sun_sidereal_lon, jd, tithi_number, is_day, vara_lord, planet_speeds, hora_lord=None, ayanamsa_system=Ayanamsa.LAHIRI, local_day_frac=None)` | `KalaBala` | Temporal strength components for one planet |
+| `chesta_bala(planet, speed, planet_sidereal_lon=None, mandoccha_sidereal_lon=None)` | `float` | Motional strength for one planet |
+| `drig_bala(planet, sidereal_longitudes)` | `float` | Aspect-based strength contribution for one planet |
+| `shadbala(sidereal_longitudes, planet_speeds, houses, jd, tithi_number, vara_lord, is_day, ayanamsa_system=Ayanamsa.LAHIRI, hora_lord=None, planet_latitudes=None)` | `ShadbalaResult` | Full Shadbala computation for the seven classical planets |
+| `hora_lord_at(birth_jd, sunrise_jd)` | `str` | Planetary hora lord at birth |
+| `shadbala_condition_profile(planet_result)` | `ShadbalaConditionProfile` | Inspect one planet’s Shadbala result |
+| `shadbala_chart_profile(result)` | `ShadbalaChartProfile` | Aggregate chart-level Shadbala profile |
+| `validate_shadbala_output(result)` | `None` | Validate Shadbala output invariants |
+
+#### `PlanetShadbala` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `planet` | `str` | Planet name |
+| `sthana_bala` | `SthanaBala` | Positional strength components |
+| `dig_bala` | `float` | Directional strength |
+| `kala_bala` | `KalaBala` | Temporal strength components |
+| `chesta_bala` | `float` | Motional strength |
+| `naisargika_bala` | `float` | Natural strength constant |
+| `drig_bala` | `float` | Aspect-based strength |
+| `total_shashtiamsas` | `float` | Total strength in shashtiamsas |
+| `total_rupas` | `float` | Total strength in rupas |
+| `required_rupas` | `float` | Required threshold for sufficiency |
+| `is_sufficient` | `bool` | Sufficiency flag |
+
+#### `ShadbalaResult` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `jd` | `float` | Julian day of the computation moment |
+| `ayanamsa_system` | `str` | Governing ayanamsa system |
+| `planets` | `dict[str, PlanetShadbala]` | Per-planet Shadbala results |
+
+#### `ShadbalaConditionProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `planet` | `str` | Planet name |
+| `tier` | `str` | Interpreted strength tier |
+| `total_rupas` | `float` | Total strength in rupas |
+| `required_rupas` | `float` | Required threshold |
+| `strength_ratio` | `float` | Ratio of actual to required strength |
+| `is_sufficient` | `bool` | Sufficiency flag |
+
+#### `ShadbalaChartProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `sufficient_count` | `int` | Count of planets meeting the threshold |
+| `insufficient_count` | `int` | Count of planets below threshold |
+| `strongest_planet` | `str` | Strongest planet by ratio |
+| `weakest_planet` | `str` | Weakest planet by ratio |
+| `planet_tiers` | `dict[str, str]` | Planet-to-tier mapping |
+| `strength_ratios` | `dict[str, float]` | Planet-to-ratio mapping |
+| `ayanamsa_system` | `str` | Governing ayanamsa system |
+
+#### `SthanaBala` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `uchcha` | `float` | Exaltation-proximity component |
+| `saptavargaja` | `float` | Seven-varga dignity component |
+| `ojayugma` | `float` | Odd/even sign-parity component |
+| `kendradi` | `float` | Angularity component |
+| `drekkana` | `float` | Decan-gender component |
+| `total` | `float` | Total positional strength |
+
+#### `KalaBala` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `nathonnatha` | `float` | Day/night strength component |
+| `paksha` | `float` | Lunar-phase strength component |
+| `tribhaga` | `float` | Third-of-day/night component |
+| `abda_masa_vara_hora` | `float` | Year/month/weekday/hour-lord component |
+| `ayana` | `float` | Solstitial component |
+| `yuddha` | `float` | Planetary-war bonus component |
+| `total` | `float` | Total temporal strength |
+
+#### Shadbala policy, tiers, and constants
+
+| Public symbol | Kind | Description |
+|---|---|---|
+| `ShadbalaPolicy` | dataclass | `ayanamsa_system` |
+| `ShadbalaTier` | enum-like class | `SUFFICIENT`, `INSUFFICIENT` |
+| `NAISARGIKA_BALA` | `dict[str, float]` | Natural fixed-strength constants in shashtiamsas |
+| `REQUIRED_RUPAS` | `dict[str, float]` | Required sufficiency thresholds in rupas |
+| `MEAN_DAILY_MOTION` | `dict[str, float]` | Mean daily motion constants used in Chesta Bala |
+
+---
+
+## 10. Planetary Cycles Engine
+
+```python
+from moira.cycles import (
+    # Enums
+    SynodicPhase, GreatMutationElement, PlanetaryAgeName,
+    # Return series
+    ReturnEvent, ReturnSeries,
+    return_series, half_return_series, lifetime_returns,
+    # Synodic cycles
+    SynodicCyclePosition, synodic_cycle_position,
+    # Great conjunctions
+    GreatConjunction, GreatConjunctionSeries, MutationPeriod,
+    great_conjunctions, mutation_period_at,
+    # Planetary ages
+    PlanetaryAgePeriod, PlanetaryAgeProfile,
+    planetary_age_at, planetary_age_profile,
+    # Firdar
+    FirdarPeriod, FirdarSubPeriod, FirdarSeries,
+    firdar_series, firdar_at,
+    # Planetary days and hours
+    PlanetaryDayInfo, PlanetaryHour, PlanetaryHoursProfile,
+    planetary_day_ruler, planetary_hours_for_day,
+)
+```
+
+`moira.cycles` governs cyclical timing frameworks grounded in astronomical periodicity. It is distinct from `moira.timelords` (Firdaria, Zodiacal Releasing, Vimshottari) and `moira.transits` (sign ingresses, transit events). The cycles engine focuses on the long-arc structure of planetary time: returns, synodic phases, the Jupiter–Saturn great conjunction doctrine, and Ptolemaic planetary ages.
+
+### Return Series
+
+A complete series of returns (or half-returns) for one body across a date range.
+
+| Function | Returns | Description |
+|---|---|---|
+| `return_series(body, natal_lon, jd_start, jd_end)` | `ReturnSeries` | All direct returns of a body to its natal longitude |
+| `half_return_series(body, natal_lon, jd_start, jd_end)` | `ReturnSeries` | Returns and half-returns (oppositions) interleaved |
+| `lifetime_returns(body, natal_lon, jd_natal, age_years=90.0)` | `ReturnSeries` | Full-lifetime return sequence from birth |
+
+#### `ReturnEvent` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `body` | `str` | The returning body |
+| `return_number` | `int` | Ordinal (1 = first return) |
+| `jd_ut` | `float` | JD UT of exact return |
+| `longitude` | `float` | Natal longitude returned to (°) |
+| `is_half` | `bool` | True for a half-return (opposition to natal) |
+
+#### `ReturnSeries` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `body` | `str` | Body name |
+| `natal_longitude` | `float` | Natal longitude (°) |
+| `jd_start` | `float` | Start of search window |
+| `jd_end` | `float` | End of search window |
+| `returns` | `tuple[ReturnEvent, ...]` | All returns, chronological |
+| `count` | `int` | Number of returns found |
+
+### Synodic Cycles
+
+```python
+pos = synodic_cycle_position(body1, body2, jd_ut)
+# SynodicCyclePosition
+```
+
+#### `SynodicCyclePosition` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `body1` | `str` | First body |
+| `body2` | `str` | Second body |
+| `jd_ut` | `float` | Moment of evaluation |
+| `phase_angle` | `float` | Phase angle from body1 to body2 (°), [0°, 360°) — 0° = conjunction |
+| `phase` | `SynodicPhase` | Eight-fold phase classification |
+| `is_waxing` | `bool` | True if the phase angle is increasing (0°–180°) |
+| `lon1` | `float` | Ecliptic longitude of body1 at evaluation (°) |
+| `lon2` | `float` | Ecliptic longitude of body2 at evaluation (°) |
+
+`SynodicPhase` values: `NEW  WAXING_CRESCENT  FIRST_QUARTER  WAXING_GIBBOUS  FULL  WANING_GIBBOUS  LAST_QUARTER  WANING_CRESCENT`
+
+`SynodicPhase.from_angle(angle_deg)` classifies an arbitrary phase angle into one of the eight phases.
+
+### Great Conjunctions
+
+The Jupiter–Saturn 20/200/800-year conjunction doctrine (Abu Ma'shar, Kepler).
+
+| Function | Returns | Description |
+|---|---|---|
+| `great_conjunctions(jd_start, jd_end)` | `GreatConjunctionSeries` | All Jupiter–Saturn conjunctions in a range |
+| `mutation_period_at(jd_ut)` | `MutationPeriod` | Elemental mutation period enclosing a given moment |
+
+#### `GreatConjunction` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `jd_ut` | `float` | JD UT of exact conjunction |
+| `longitude` | `float` | Conjunction longitude (°) |
+| `sign` | `str` | Zodiac sign name |
+| `sign_symbol` | `str` | Zodiac sign glyph |
+| `degree_in_sign` | `float` | Degree within the sign |
+| `element` | `GreatMutationElement` | Elemental trigon: FIRE / EARTH / AIR / WATER |
+
+`GreatMutationElement` values: `FIRE  EARTH  AIR  WATER`
+
+#### `GreatConjunctionSeries` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `jd_start` | `float` | Start of search window |
+| `jd_end` | `float` | End of search window |
+| `conjunctions` | `tuple[GreatConjunction, ...]` | All conjunctions found, chronological |
+| `count` | `int` | Number of conjunctions |
+| `elements_represented` | `tuple[GreatMutationElement, ...]` | Distinct elements present, in order of first occurrence |
+
+#### `MutationPeriod` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `element` | `GreatMutationElement` | Dominant element for this ~200-year period |
+| `start_conjunction` | `GreatConjunction` | First conjunction that inaugurated this element period |
+| `end_conjunction` | `GreatConjunction \| None` | Final conjunction in this element before mutation (None if period extends beyond the search window) |
+| `conjunction_count` | `int` | Number of conjunctions in this element during this period |
+
+### Planetary Ages (Ptolemy)
+
+The seven-age model from *Tetrabiblos* I.10. Each planet governs a developmental stage.
+
+| Function | Returns | Description |
+|---|---|---|
+| `planetary_age_at(age_years)` | `PlanetaryAgePeriod` | Which planet governs a given age |
+| `planetary_age_profile(jd_natal, jd_now)` | `PlanetaryAgeProfile` | Full seven-period model with current period identified |
+
+#### `PlanetaryAgePeriod` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `ruler` | `PlanetaryAgeName` | Governing planet |
+| `start_age` | `float` | Age when this period begins (years) |
+| `end_age` | `float \| None` | Age when this period ends (None for Saturn, which is open-ended) |
+| `label` | `str` | Human-readable stage label (e.g. "Childhood", "Prime") |
+
+`PlanetaryAgeName` values: `MOON  MERCURY  VENUS  SUN  MARS  JUPITER  SATURN`
+
+Standard Ptolemaic durations: Moon 0–4, Mercury 4–14, Venus 14–22, Sun 22–41, Mars 41–56, Jupiter 56–68, Saturn 68+.
+
+#### `PlanetaryAgeProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `periods` | `tuple[PlanetaryAgePeriod, ...]` | All seven age periods in order |
+| `current` | `PlanetaryAgePeriod \| None` | Active period for the queried age, or None if not queried |
+| `queried_age` | `float \| None` | The age that was queried (years), or None |
+
+### Firdar (cycles.py variant)
+
+`moira.cycles` provides a streamlined Firdar engine. It is distinct from `moira.timelords.firdaria`, which adds condition profiles and reception network analysis on top of the same foundation.
+
+Diurnal sequence (day births): Sun(10) → Venus(8) → Mercury(13) → Moon(9) → Saturn(11) → Jupiter(12) → Mars(7) → North Node(3) → South Node(2) = 75 years
+
+Nocturnal sequence (night births): Moon(9) → Saturn(11) → Jupiter(12) → Mars(7) → Sun(10) → Venus(8) → Mercury(13) → North Node(3) → South Node(2) = 75 years
+
+| Function | Returns | Description |
+|---|---|---|
+| `firdar_series(jd_natal, is_day)` | `FirdarSeries` | Complete 75-year Firdar sequence from birth |
+| `firdar_at(jd_natal, jd_now, is_day)` | `FirdarPeriod` | Active Firdar period (major + sub) at jd_now |
+
+#### `FirdarSeries` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `birth_jd` | `float` | Birth Julian Day |
+| `is_day_birth` | `bool` | True for diurnal nativity |
+| `periods` | `tuple[FirdarPeriod, ...]` | All 9 firdar major periods in sequence |
+| `total_years` | `float` | Sum of all periods (~75 Julian years) |
+
+#### `FirdarPeriod` fields (cycles.py vessel)
+
+| Field | Type | Description |
+|---|---|---|
+| `ruler` | `str` | The planet (or node) governing this firdar |
+| `start_jd` | `float` | Start JD UT of the major period |
+| `end_jd` | `float` | End JD UT |
+| `duration_years` | `float` | Duration in Julian years |
+| `ordinal` | `int` | Position in the sequence (1–9) |
+| `sub_periods` | `tuple[FirdarSubPeriod, ...] \| None` | 7 planetary sub-periods (None for nodal firdars) |
+
+#### `FirdarSubPeriod` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `sub_ruler` | `str` | Governing planet for the sub-period |
+| `start_jd` | `float` | Start JD UT |
+| `end_jd` | `float` | End JD UT |
+| `duration_years` | `float` | Duration in Julian years |
+
+### Planetary Days and Hours
+
+| Function | Returns | Description |
+|---|---|---|
+| `planetary_day_ruler(jd_ut)` | `PlanetaryDayInfo` | Chaldean day ruler for the given JD |
+| `planetary_hours_for_day(jd_ut, latitude, longitude)` | `PlanetaryHoursProfile` | Full day and night planetary hour schedule |
+
+#### `PlanetaryDayInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `ruler` | `str` | Planet ruling this day (Chaldean order) |
+| `weekday_name` | `str` | Name of the weekday |
+| `weekday_number` | `int` | ISO weekday (1 = Monday, 7 = Sunday) |
+
+#### `PlanetaryHour` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `hour_number` | `int` | 1–24 (1–12 = day hours, 13–24 = night hours) |
+| `ruler` | `str` | Planet governing this hour |
+| `start_jd` | `float` | Start of this hour (JD UT) |
+| `end_jd` | `float` | End of this hour (JD UT) |
+| `is_day_hour` | `bool` | True for a daytime (diurnal) hour |
+
+#### `PlanetaryHoursProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `day_info` | `PlanetaryDayInfo` | The day's ruler and weekday metadata |
+| `sunrise_jd` | `float` | Sunrise JD used for the day's hours |
+| `sunset_jd` | `float` | Sunset JD used |
+| `next_sunrise_jd` | `float` | Next sunrise JD (used for nighttime hour duration) |
+| `hours` | `tuple[PlanetaryHour, ...]` | All 24 hours in order (1–24) |
+| `day_hour_length` | `float` | Duration of one daytime hour (days) |
+| `night_hour_length` | `float` | Duration of one nighttime hour (days) |
+
+---
+
+## 11. Huber Method
+
+```python
+from moira.huber import (
+    HouseZone,
+    PHI, PHI_COMPLEMENT, CYCLE_YEARS, YEARS_PER_HOUSE,
+    HouseZoneProfile, AgePointPosition, DynamicIntensity,
+    PlanetIntensityScore, ChartIntensityProfile,
+    house_zones, age_point, age_point_contacts,
+    dynamic_intensity, intensity_at, chart_intensity_profile,
+)
+```
+
+Implements the computational apparatus of the Huber method (Bruno and Louise Huber, Astrological Psychology Institute). Koch houses are prescribed by Huber doctrine; all functions accept any `HouseCusps` but note the doctrinal preference.
+
+### Constants
+
+| Constant | Value | Description |
+|---|---|---|
+| `PHI` | 0.6180... | Golden ratio fractional part |
+| `PHI_COMPLEMENT` | 0.3819... | Complement of phi (1 − phi) |
+| `CYCLE_YEARS` | 72.0 | Full Age Point cycle in years |
+| `YEARS_PER_HOUSE` | 6.0 | Years the Age Point spends per house |
+
+### `HouseZone` — golden-section zones
+
+Each house is divided by the golden ratio into three developmental zones:
+
+| Zone | Fraction | Quality |
+|---|---|---|
+| `CARDINAL` | 0.000 – 0.382 | Outward initiative, environmental engagement |
+| `FIXED` | 0.382 – 0.618 | Consolidation, stable expression |
+| `MUTABLE` | 0.618 – 1.000 | Transition, preparation for the next house |
+
+### House Zone Analysis
+
+```python
+zones = house_zones(houses)
+# list[HouseZoneProfile]  — one per house
+```
+
+#### `HouseZoneProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `house` | `int` | House number (1–12) |
+| `cusp_longitude` | `float` | Opening cusp longitude (°) |
+| `next_cusp_longitude` | `float` | Next cusp longitude (°) |
+| `house_size` | `float` | Angular size of the house (°) |
+| `balance_point_longitude` | `float` | Balance Point longitude (cusp + 0.382 × size) |
+| `low_point_longitude` | `float` | Low Point longitude (cusp + 0.618 × size) |
+| `balance_point_fraction` | `float` | Always PHI_COMPLEMENT (~0.382) |
+| `low_point_fraction` | `float` | Always PHI (~0.618) |
+
+### Age Point
+
+```python
+ap = age_point(houses, jd_natal, jd_now)
+# AgePointPosition
+```
+
+The Age Point progresses counterclockwise through the 12 houses over 72 years (6 years per house), starting from the Ascendant.
+
+#### `AgePointPosition` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `age_years` | `float` | Age in years from birth |
+| `cycle` | `int` | Which 72-year cycle (1 = first life, 2 = second…) |
+| `house` | `int` | House number currently occupied (1–12) |
+| `fraction_through_house` | `float` | 0.0 at cusp, 1.0 at next cusp |
+| `longitude` | `float` | Ecliptic longitude of the Age Point (°) |
+| `zone` | `HouseZone` | CARDINAL / FIXED / MUTABLE zone |
+| `years_into_house` | `float` | Years elapsed since entering this house |
+| `intensity` | `float` | Dynamic Intensity Curve value (0.0–1.0) |
+
+```python
+contacts = age_point_contacts(houses, jd_natal, jd_now, chart_longitudes, orb=2.0)
+# list of bodies the Age Point is conjunct within orb
+```
+
+### Dynamic Intensity Curve
+
+```python
+di = dynamic_intensity(houses, longitude)
+# DynamicIntensity(house, zone, fraction, intensity)
+
+score = intensity_at(houses, longitude)
+# float in [0.0, 1.0] — 1.0 at any cusp, minimum at the Low Point
+```
+
+### Chart Intensity Profile
+
+```python
+profile = chart_intensity_profile(houses, planet_longitudes)
+# ChartIntensityProfile
+```
+
+Scores all natal planets against the Dynamic Intensity Curve and produces a chart-level summary.
+
+#### `ChartIntensityProfile` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `scores` | `list[PlanetIntensityScore]` | Per-planet scores, highest first |
+| `mean_intensity` | `float` | Mean intensity across all scored planets |
+| `dominant_planet` | `str` | Planet with the highest intensity score |
+| `dominant_zone` | `HouseZone` | Zone of the dominant planet |
+
+`PlanetIntensityScore`: `planet`, `longitude`, `house`, `zone`, `fraction_through_house`, `intensity`.
+
+```python
+from moira.huber import house_zones, age_point, chart_intensity_profile
+from moira.facade import Moira, HouseSystem
+from datetime import datetime, timezone
+
+m = Moira()
+dt_birth = datetime(1988, 4, 4, 14, 30, tzinfo=timezone.utc)
+dt_now   = datetime(2026, 4, 7, tzinfo=timezone.utc)
+
+# Koch houses (Huber doctrine)
+houses = m.houses(dt_birth, latitude=51.5, longitude=-0.1, system=HouseSystem.KOCH)
+chart  = m.chart(dt_birth)
+
+zones   = house_zones(houses)
+ap      = age_point(houses, chart.jd_ut, m.jd(2026, 4, 7))
+profile = chart_intensity_profile(houses, chart.longitudes())
+print(f"Age Point: House {ap.house} ({ap.zone.value}), intensity {ap.intensity:.2f}")
+print(f"Dominant planet: {profile.dominant_planet}")
+```
+
+---
+
+## 12. Relational Techniques
 
 ### Synastry
 
 ```python
-from moira import (
+from moira.facade import (
     synastry_aspects, synastry_contacts,
     house_overlay, mutual_house_overlays,
     synastry_contact_relations, mutual_overlay_relations,
@@ -1262,7 +2594,7 @@ from moira import (
 ### Composite Charts
 
 ```python
-from moira import (
+from moira.facade import (
     composite_chart, composite_chart_reference_place,
     CompositeChart,
 )
@@ -1274,7 +2606,7 @@ comp = composite_chart(chart_a, chart_b, houses_a, houses_b)
 ### Davison Relationship Charts
 
 ```python
-from moira import (
+from moira.facade import (
     davison_chart, davison_chart_uncorrected,
     davison_chart_reference_place, davison_chart_spherical_midpoint,
     davison_chart_corrected,
@@ -1296,12 +2628,12 @@ Four variants differing in how the geographic and temporal midpoints are compute
 
 ---
 
-## 9. Geography
+## 13. Geography
 
 ### Astro*Carto*Graphy
 
 ```python
-from moira import acg_lines, acg_from_chart, ACGLine
+from moira.facade import acg_lines, acg_from_chart, ACGLine
 ```
 
 | Function | Returns | Description |
@@ -1325,7 +2657,7 @@ MC/IC lines are meridians: `longitude` is set, `points` is empty.
 ASC/DSC lines are curves: `points` is set, `longitude` is `None`.
 
 ```python
-from moira import Moira, Body
+from moira.facade import Moira, Body
 from datetime import datetime, timezone
 
 m = Moira()
@@ -1343,7 +2675,7 @@ for line in lines:
 ### Local Space
 
 ```python
-from moira import local_space_positions, local_space_from_chart, LocalSpacePosition
+from moira.facade import local_space_positions, local_space_from_chart, LocalSpacePosition
 ```
 
 | Function | Returns | Description |
@@ -1376,7 +2708,7 @@ Parans identify simultaneous horizon and meridian crossings shared by two stars
 or planets — a complementary layer to ACG.
 
 ```python
-from moira import (
+from moira.facade import (
     find_parans, natal_parans,
     evaluate_paran_site, sample_paran_field, analyze_paran_field,
     evaluate_paran_stability, extract_paran_field_contours,
@@ -1417,38 +2749,47 @@ from moira import (
 
 ---
 
-## 10. Fixed Stars
+## 14. Fixed Stars
 
-### Sovereign fixed-star registry (`star_registry.csv` + JSON sidecars)
+### Unified fixed-star surface (`star_registry.csv` + metadata sidecars)
 
 ```python
-from moira import (
-    fixed_star_at, all_stars_at, list_stars, find_stars, star_magnitude,
+from moira.facade import (
+    star_at, all_stars_at,
+    list_named_stars, find_named_stars, list_stars, find_stars, star_magnitude,
     load_catalog,
     heliacal_rising_event, heliacal_setting_event, heliacal_rising, heliacal_setting,
+    heliacal_catalog_batch,
     star_chart_condition_profile, star_condition_network_profile,
-    StarPosition, HeliacalEvent,
+    FixedStar, HeliacalEvent, HeliacalBatchResult,
     FixedStarLookupPolicy, HeliacalSearchPolicy, FixedStarComputationPolicy,
-    StarPositionTruth, StarPositionClassification,
-    StarRelation, StarConditionState, StarConditionProfile,
+    FixedStarTruth, FixedStarClassification,
+    UnifiedStarRelation, UnifiedStarMergePolicy, UnifiedStarComputationPolicy,
+    StarConditionState, StarConditionProfile,
     StarChartConditionProfile, StarConditionNetworkProfile,
 )
 ```
 
 | Function | Returns | Description |
 |---|---|---|
-| `fixed_star_at(name, jd_tt)` | `StarPosition` | Ecliptic position with proper motion applied |
-| `all_stars_at(jd_tt, names=None)` | `dict[str, StarPosition]` | Multiple named stars at one epoch |
-| `list_stars()` | `list[str]` | All star names in the classical catalog |
-| `find_stars(query)` | `list[str]` | Fuzzy name search |
+| `star_at(name, jd_tt, policy=None)` | `FixedStar` | Public fixed-star lookup, with sovereign registry data and Gaia-derived enrichment fields when available |
+| `all_stars_at(jd_tt)` | `dict[str, FixedStar]` | All named stars at one epoch |
+| `list_named_stars()` / `list_stars()` | `list[str]` | All named stars in the sovereign registry |
+| `find_named_stars(query)` / `find_stars(query)` | `list[str]` | Fuzzy search across named stars and nomenclature aliases |
 | `star_magnitude(name)` | `float` | Visual magnitude |
-| `load_catalog(path=None)` | — | Reload the fixed star catalog from a file |
+| `load_catalog()` | `None` | Reload the sovereign fixed-star registry and indexes |
 | `heliacal_rising(name, jd_ut, latitude, longitude)` | `float \| None` | JD of heliacal rising |
 | `heliacal_setting(name, jd_ut, latitude, longitude)` | `float \| None` | JD of heliacal setting |
 | `heliacal_rising_event(name, jd_ut, lat, lon)` | `HeliacalEvent` | Heliacal rising with classification |
 | `heliacal_setting_event(name, jd_ut, lat, lon)` | `HeliacalEvent` | Heliacal setting with classification |
+| `heliacal_catalog_batch(event_kind, jd_start, latitude, longitude, *, max_magnitude=6.5, names=None, search_days=400, policy=None)` | `HeliacalBatchResult` | Batch heliacal search across the fixed-star registry |
 
-`StarPosition`: `name`, `nomenclature`, `longitude`, `latitude`, `magnitude`, `computation_truth`, `classification`, `relation`, `condition_profile`.
+There is no separate public `fixed_star_at` function in 1.0.3. The public
+lookup surface is `star_at(...)`, which returns a `FixedStar` vessel.
+
+Specialty module helper: `from moira.stars import star_light_time_split`
+returns `(observed, true)` fixed-star positions separated by stellar light-time,
+but it is not re-exported by `moira.facade` in 1.0.3.
 
 #### Catalog convenience sets
 
@@ -1465,16 +2806,7 @@ from moira.behenian_stars import (
 )
 ```
 
-### Unified Star API (merges catalog + Gaia)
-
-```python
-from moira import (
-    star_at, stars_near, stars_by_magnitude,
-    list_named_stars, find_named_stars,
-    FixedStar, FixedStarTruth, FixedStarClassification,
-    UnifiedStarRelation, UnifiedStarMergePolicy, UnifiedStarComputationPolicy,
-)
-```
+### Search helpers and merged fields
 
 | Function | Returns | Description |
 |---|---|---|
@@ -1505,32 +2837,47 @@ from moira import (
 | `relation` | `UnifiedStarRelation` | Relation metadata |
 | `condition_profile` | `StarConditionProfile` | Consolidated star condition profile |
 
-### Gaia DR3 catalog
+### Gaia enrichment status
+
+`FixedStar` records may expose Gaia-derived fields such as `bp_rp`,
+`parallax_mas`, `distance_ly`, and `quality`, but Moira 1.0.3 does not export a
+standalone public Gaia loader/query surface. Gaia enrichment is internal to the
+merged fixed-star API rather than a separate public subsystem.
+
+### General visibility engine
+
+Moira also exposes a generalized observational visibility layer that is broader
+than the fixed-star heliacal helpers. This is the public surface used for
+criterion-based visibility judgments and event searches.
 
 ```python
-from moira import (
-    load_gaia_catalog, catalog_size, gaia_catalog_info,
-    gaia_star_at, gaia_stars_near, gaia_stars_by_magnitude,
-    GaiaStarPosition, StellarQuality, bp_rp_to_quality,
+from moira.facade import (
+    HeliacalEventKind, VisibilityTargetKind,
+    LightPollutionClass, LightPollutionDerivationMode,
+    ObserverAid, ObserverVisibilityEnvironment,
+    VisibilityCriterionFamily, VisibilityExtinctionModel, VisibilityTwilightModel,
+    ExtinctionCoefficient, MoonlightPolicy,
+    VisibilityPolicy, VisibilitySearchPolicy,
+    LunarCrescentVisibilityClass, LunarCrescentDetails,
+    VisibilityAssessment, GeneralVisibilityEvent,
+    visibility_assessment, visual_limiting_magnitude, visibility_event,
 )
 ```
 
 | Function | Returns | Description |
 |---|---|---|
-| `load_gaia_catalog(path)` | — | Load a Gaia DR3 CSV subset into memory |
-| `catalog_size()` | `int` | Number of loaded Gaia entries |
-| `gaia_catalog_info()` | `dict` | Summary stats of the loaded catalog |
-| `gaia_star_at(source_id, jd_tt)` | `GaiaStarPosition` | Single Gaia source by DR3 ID |
-| `gaia_stars_near(longitude, orb, jd_tt)` | `list[GaiaStarPosition]` | Gaia sources near a longitude |
-| `gaia_stars_by_magnitude(max_mag, jd_tt)` | `list[GaiaStarPosition]` | Gaia sources brighter than max_mag |
-| `bp_rp_to_quality(bp_rp)` | `StellarQuality` | Classify stellar type from BP−RP |
+| `visibility_assessment(body, jd_ut, lat, lon, *, policy=None)` | `VisibilityAssessment` | Criterion-based visibility judgment at one observing moment |
+| `visual_limiting_magnitude(jd_ut, lat, lon, *, policy=None)` | `float` | Estimated naked-eye limiting magnitude at the site and time |
+| `visibility_event(body, event_kind, jd_start, lat, lon, *, heliacal_policy=None, visibility_policy=None, search_policy=None)` | `GeneralVisibilityEvent \| None` | Search for the next generalized visibility event matching the requested kind |
 
-`StellarQuality` values: `O  B  A  F  G  K  M  GIANT  SUPERGIANT  UNKNOWN`
+Key policy and vessel types: `VisibilityPolicy`, `VisibilitySearchPolicy`,
+`VisibilityAssessment`, `GeneralVisibilityEvent`, `ObserverVisibilityEnvironment`,
+`LunarCrescentDetails`.
 
 ### Variable Stars
 
 ```python
-from moira import (
+from moira.facade import (
     variable_star, list_variable_stars, variable_stars_by_type,
     phase_at, magnitude_at, next_minimum, next_maximum,
     minima_in_range, maxima_in_range,
@@ -1621,7 +2968,7 @@ pair    = star_state_pair(star_a, star_b, jd)
 ### Multiple Star Systems
 
 ```python
-from moira import (
+from moira.facade import (
     multiple_star, list_multiple_stars, multiple_stars_by_type,
     angular_separation_at, position_angle_at,
     is_resolvable, dominant_component, combined_magnitude, components_at,
@@ -1651,12 +2998,12 @@ from moira import (
 
 ---
 
-## 11. Eclipses & Phenomena
+## 15. Eclipses & Phenomena
 
 ### Solar & Lunar Eclipses
 
 ```python
-from moira import (
+from moira.facade import (
     EclipseData, EclipseEvent, EclipseType, EclipseCalculator,
     SolarBodyCircumstances, SolarEclipseLocalCircumstances,
     LocalContactCircumstances, LunarEclipseAnalysis, LunarEclipseLocalCircumstances,
@@ -1702,7 +3049,7 @@ data = calc.calculate(dt)           # EclipseData
 #### NASA-compatible lunar eclipse API
 
 ```python
-from moira import (
+from moira.facade import (
     NasaLunarEclipseContacts, NasaLunarEclipseEvent,
     next_nasa_lunar_eclipse, previous_nasa_lunar_eclipse,
     translate_lunar_eclipse_event,
@@ -1715,7 +3062,7 @@ prev  = previous_nasa_lunar_eclipse(jd_start, reader=reader)
 ### Planetary Phenomena
 
 ```python
-from moira import (
+from moira.facade import (
     greatest_elongation, perihelion, aphelion,
     next_moon_phase, moon_phases_in_range,
     PhenomenonEvent,
@@ -1735,7 +3082,7 @@ from moira import (
 ### Occultations
 
 ```python
-from moira import (
+from moira.facade import (
     close_approaches, lunar_occultation, lunar_star_occultation, all_lunar_occultations,
     CloseApproach, LunarOccultation,
 )
@@ -1751,7 +3098,7 @@ from moira import (
 ### Sothic Cycle (Egyptian calendar)
 
 ```python
-from moira import (
+from moira.facade import (
     sothic_rising, sothic_epochs, sothic_drift_rate,
     egyptian_civil_date, days_from_1_thoth, predicted_sothic_epoch_year,
     sothic_chart_condition_profile, sothic_condition_network_profile,
@@ -1776,10 +3123,468 @@ from moira import (
 
 ---
 
-## 12. Calendar & Time
+## 16. Harmograms — Spectral Harmonic Analysis
 
 ```python
-from moira import (
+from moira.harmograms import (
+    # Core computation
+    harmonic_vector, point_set_harmonic_vector,
+    zero_aries_parts_harmonic_vector, parts_from_zero_aries,
+    intensity_function_spectrum, project_harmogram_strength,
+    harmogram_trace,
+    # Vessels
+    HarmonicDomain,
+    HarmonicVectorComponent, PointSetHarmonicVector,
+    ZeroAriesPart, ZeroAriesPartsSet, ZeroAriesPartsHarmonicVector,
+    IntensitySpectrumComponent, IntensityFunctionSpectrum,
+    HarmogramProjectionTerm, HarmogramProjection, HarmogramDominantTerm,
+    HarmogramTraceSample, HarmogramTraceSeries, HarmogramTrace,
+    IntensitySpectrumComparisonTerm, IntensitySpectrumComparison,
+    HarmogramTraceSeriesComparisonSample, HarmogramTraceSeriesComparison,
+    # Policies
+    HarmogramPolicy, HarmogramIntensityPolicy, HarmogramSamplingPolicy,
+    PointSetHarmonicVectorPolicy, ZeroAriesPartsPolicy,
+    # Enums
+    HarmonicVectorNormalizationMode, ZeroAriesPairConstructionMode, SelfPairMode,
+    HarmogramIntensityFamily, HarmogramOrbMode, GaussianWidthParameterMode,
+    HarmogramOrbScalingMode, HarmogramSymmetryMode,
+    IntensityNormalizationMode, IntensitySpectrumRealizationMode,
+    HarmogramProjectionRealizationMode, HarmogramSamplingMode,
+    HarmogramOutputMode, HarmogramChartDomain, HarmogramTraceFamily,
+    # Research tools
+    dominant_harmonic_contributors, compare_intensity_spectra, compare_trace_series,
+)
+```
+
+The Harmograms engine is a **research-facing** spectral harmonic analysis subsystem. It is deliberately distinct from `moira.harmonics` (which computes classical harmonic chart positions for individual bodies). This package deals with harmonic *spectra* — the Fourier-style decomposition of an entire point set's angular distribution, not single-body positions.
+
+**This module does not generate astrological positions.** It analyzes collections of longitudes (already computed by the position engines) for their harmonic structure.
+
+The central concepts:
+
+- **Harmonic vector** — the resultant vector of a point set projected onto the unit circle at harmonic H. Amplitude near 1.0 means the points cluster at H-fold symmetry; near 0.0 means they are uniformly distributed.
+- **Zero-Aries parts** — pairwise angular differences between all bodies, projected to [0°, 360°). These are the raw material for the harmogram spectrum.
+- **Intensity function spectrum** — the spectral distribution of harmonic energy across a defined harmonic domain.
+- **Harmogram trace** — a time-domain trace of harmonic strength as the sky moves.
+- **Harmogram projection** — decomposes a total strength value back onto per-harmonic contributions.
+
+---
+
+### `HarmonicDomain` — harmonic range specifier
+
+```python
+domain = HarmonicDomain(harmonic_start=1, harmonic_stop=12)
+# .harmonics → tuple of all integers in [start, stop]
+```
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `harmonic_start` | `int` | 1 | First harmonic (must be ≥ 1) |
+| `harmonic_stop` | `int` | 12 | Last harmonic (must be ≥ start) |
+
+**Property:** `harmonics` → `tuple[int, ...]` of all harmonics in the range.
+
+---
+
+### Core Data Vessels
+
+#### `HarmonicVectorComponent` — single harmonic result
+
+| Field | Type | Description |
+|---|---|---|
+| `harmonic` | `int` | Harmonic number (≥ 1) |
+| `amplitude` | `float` | Resultant amplitude (≥ 0); 1.0 = perfect clustering at this harmonic |
+| `phase_deg` | `float` | Phase of the resultant vector (°), [0°, 360°) |
+
+**Property:** `amplitude_squared`.
+
+#### `PointSetHarmonicVector` — harmonic vector for a named point set
+
+| Field | Type | Description |
+|---|---|---|
+| `policy` | `PointSetHarmonicVectorPolicy` | Normalization and domain policy used |
+| `body_names` | `tuple[str, ...]` | Names of the contributing points |
+| `point_count` | `int` | Number of points |
+| `harmonic_zero_amplitude` | `float` | H=0 amplitude (reflects normalization) |
+| `components` | `tuple[HarmonicVectorComponent, ...]` | One component per harmonic in the domain |
+
+**Method:** `get_component(harmonic)` → `HarmonicVectorComponent`.
+
+#### `ZeroAriesPart` — one pairwise angular difference
+
+| Field | Type | Description |
+|---|---|---|
+| `source_name` | `str` | Source body |
+| `target_name` | `str` | Target body |
+| `longitude_deg` | `float` | Angular difference projected to [0°, 360°) |
+
+#### `ZeroAriesPartsSet` — collection of pairwise parts
+
+| Field | Type | Description |
+|---|---|---|
+| `policy` | `ZeroAriesPartsPolicy` | Construction policy |
+| `source_body_names` | `tuple[str, ...]` | Source body names |
+| `target_body_names` | `tuple[str, ...]` | Target body names |
+| `parts` | `tuple[ZeroAriesPart, ...]` | All constructed parts |
+
+**Properties:** `source_point_count`, `target_point_count`, `parts_count`.
+
+#### `ZeroAriesPartsHarmonicVector` — harmonic vector for a parts set
+
+| Field | Type | Description |
+|---|---|---|
+| `vector_policy` | `PointSetHarmonicVectorPolicy` | Normalization policy |
+| `parts_policy` | `ZeroAriesPartsPolicy` | Parts construction policy |
+| `source_body_names` | `tuple[str, ...]` | Source bodies |
+| `target_body_names` | `tuple[str, ...]` | Target bodies |
+| `parts_count` | `int` | Number of parts contributing |
+| `harmonic_zero_amplitude` | `float` | H=0 amplitude |
+| `components` | `tuple[HarmonicVectorComponent, ...]` | Per-harmonic components |
+
+**Method:** `get_component(harmonic)` → `HarmonicVectorComponent`.
+
+---
+
+### Intensity Function Spectrum
+
+The intensity function spectrum evaluates how strongly the point set concentrates at each harmonic. Unlike the harmonic vector (which uses raw resultants), the intensity function applies a bell-shaped orb around each aspect, making it sensitive to near-aspect clustering.
+
+```python
+spectrum = intensity_function_spectrum(longitudes, harmonic, policy=...)
+# IntensityFunctionSpectrum
+```
+
+#### `IntensitySpectrumComponent` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `harmonic` | `int` | Harmonic number |
+| `amplitude` | `float` | Intensity amplitude at this harmonic (≥ 0) |
+| `phase_deg` | `float` | Phase (°), [0°, 360°) |
+
+#### `IntensityFunctionSpectrum` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `policy` | `HarmogramIntensityPolicy` | Intensity policy used |
+| `harmonic_number` | `int` | The primary harmonic being analyzed |
+| `realization_mode` | `IntensitySpectrumRealizationMode` | Computation method |
+| `harmonic_zero_amplitude` | `float` | H=0 reference amplitude |
+| `components` | `tuple[IntensitySpectrumComponent, ...]` | Per-harmonic components |
+
+**Method:** `get_component(harmonic)` → `IntensitySpectrumComponent`.
+
+---
+
+### Harmogram Projection
+
+Projects a harmogram strength back onto per-harmonic contributions, showing which harmonics drive the total score.
+
+```python
+proj = project_harmogram_strength(source_vector, intensity_spectrum, policy=...)
+# HarmogramProjection
+```
+
+#### `HarmogramProjectionTerm` fields (one per harmonic)
+
+| Field | Type | Description |
+|---|---|---|
+| `harmonic` | `int` | Harmonic number |
+| `source_amplitude` | `float` | Source vector amplitude at this harmonic |
+| `source_phase_deg` | `float` | Source vector phase at this harmonic |
+| `intensity_amplitude` | `float` | Intensity spectrum amplitude at this harmonic |
+| `intensity_phase_deg` | `float` | Intensity spectrum phase at this harmonic |
+| `signed_contribution` | `float` | Signed contribution to total strength (positive = reinforcing) |
+
+#### `HarmogramProjection` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `source_vector` | `PointSetHarmonicVector \| ZeroAriesPartsHarmonicVector` | Source point set |
+| `intensity_spectrum` | `IntensityFunctionSpectrum` | Intensity spectrum used |
+| `normalization_mode` | `HarmonicVectorNormalizationMode` | Normalization applied |
+| `realization_mode` | `HarmogramProjectionRealizationMode` | Computation method |
+| `harmonic_zero_contribution` | `float` | H=0 contribution |
+| `total_strength` | `float` | Total projected strength (sum of all term contributions) |
+| `terms` | `tuple[HarmogramProjectionTerm, ...]` | One term per harmonic |
+
+**Method:** `get_term(harmonic)` → `HarmogramProjectionTerm`.
+
+---
+
+### Harmogram Trace
+
+A time-domain trace of projected harmonic strength across a sequence of sky epochs.
+
+```python
+trace = harmogram_trace(jd_sequence, natal_longitudes, harmonic, policy=...)
+# HarmogramTrace
+```
+
+#### `HarmogramTraceSample` fields (one per epoch)
+
+| Field | Type | Description |
+|---|---|---|
+| `sample_index` | `int` | Index into the epoch sequence (≥ 0) |
+| `sample_time` | `float` | JD of this sample |
+| `source_vector` | `ZeroAriesPartsHarmonicVector` | Parts vector for this epoch |
+| `projection` | `HarmogramProjection` | Full projection at this epoch |
+| `total_strength` | `float` | Total projected strength at this epoch |
+
+#### `HarmogramTraceSeries` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `harmonic_number` | `int` | The harmonic being traced |
+| `intensity_spectrum` | `IntensityFunctionSpectrum` | Shared intensity spectrum |
+| `samples` | `tuple[HarmogramTraceSample, ...]` | All samples in epoch order |
+
+**Property:** `strengths` → `tuple[float, ...]` of `total_strength` per sample.
+
+#### `HarmogramTrace` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `policy` | `HarmogramPolicy` | Governing policy |
+| `interval_start` | `float` | JD start of the trace interval |
+| `interval_stop` | `float` | JD end of the trace interval |
+| `sample_times` | `tuple[float, ...]` | All epoch JDs in order |
+| `series` | `tuple[HarmogramTraceSeries, ...]` | One series per harmonic in the output |
+
+---
+
+### Research Tools
+
+```python
+dominant = dominant_harmonic_contributors(projection, top_n=5)
+# list[HarmogramDominantTerm]  — harmonics ranked by |signed_contribution|
+```
+
+#### `HarmogramDominantTerm` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `harmonic` | `int` | Harmonic number |
+| `absolute_contribution` | `float` | Absolute value of the contribution (≥ 0) |
+| `signed_contribution` | `float` | Signed contribution (positive = reinforcing) |
+
+```python
+cmp = compare_intensity_spectra(spectrum_a, spectrum_b)
+# IntensitySpectrumComparison
+```
+
+#### `IntensitySpectrumComparison` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `left` | `IntensityFunctionSpectrum` | First spectrum |
+| `right` | `IntensityFunctionSpectrum` | Second spectrum |
+| `max_absolute_delta` | `float` | Maximum per-harmonic amplitude difference |
+| `terms` | `tuple[IntensitySpectrumComparisonTerm, ...]` | Per-harmonic delta terms |
+
+`IntensitySpectrumComparisonTerm`: `harmonic`, `left_amplitude`, `right_amplitude`, `amplitude_delta`.
+
+```python
+trace_cmp = compare_trace_series(series_a, series_b)
+# HarmogramTraceSeriesComparison
+```
+
+`HarmogramTraceSeriesComparison`: `left`, `right`, `max_absolute_delta`, `samples` (each: `sample_index`, `sample_time`, `left_strength`, `right_strength`, `delta`).
+
+---
+
+### Policy Objects
+
+#### `HarmogramPolicy` — master policy
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `point_set_policy` | `PointSetHarmonicVectorPolicy` | default | Normalization and domain for point sets |
+| `parts_policy` | `ZeroAriesPartsPolicy` | default | Zero-Aries parts construction |
+| `intensity_policy` | `HarmogramIntensityPolicy` | default | Intensity function shape |
+| `sampling_policy` | `HarmogramSamplingPolicy` | default | Trace sampling |
+| `output_mode` | `HarmogramOutputMode` | `MULTI_HARMONIC_FAMILY` | Single vs multi-harmonic output |
+| `chart_domain` | `HarmogramChartDomain` | `DYNAMIC_SKY_ONLY_TRACE` | What the trace represents |
+| `trace_family` | `HarmogramTraceFamily` | `DYNAMIC_ZERO_ARIES_PARTS` | Parts construction family |
+
+`chart_domain` and `trace_family` must be consistent (enforced by `__post_init__`).
+
+#### `HarmogramIntensityPolicy` — intensity function shape
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `family` | `HarmogramIntensityFamily` | `COSINE_BELL_HARMONIC_ASPECTS` | Aspect weighting shape |
+| `include_conjunction` | `bool` | `True` | Whether to include H-fold conjunctions |
+| `orb_mode` | `HarmogramOrbMode` | `COSINE_BELL` | Orb weighting function (must match family) |
+| `orb_scaling_mode` | `HarmogramOrbScalingMode` | `EQUATED_TO_HARMONIC_ONE` | How orb scales with harmonic |
+| `symmetry_mode` | `HarmogramSymmetryMode` | `STAR_SYMMETRIC` | Star-symmetric or conjunction-excluded |
+| `normalization_mode` | `IntensityNormalizationMode` | `PEAK_ONE` | Spectrum normalization |
+| `harmonic_domain` | `HarmonicDomain` | H1–H12 | Harmonics evaluated |
+| `orb_width_deg` | `float` | 24.0 | Orb width at H=1 (°) |
+| `gaussian_width_parameter_mode` | `GaussianWidthParameterMode` | `FWHM` | Gaussian width interpretation |
+| `gaussian_width_deg` | `float \| None` | `None` | Gaussian width (required for Gaussian family) |
+| `sample_count` | `int` | 4096 | Quadrature sample count (≥ 256) |
+
+`HarmogramIntensityFamily` values: `COSINE_BELL_HARMONIC_ASPECTS  TOP_HAT_HARMONIC_ASPECTS  TRIANGULAR_HARMONIC_ASPECTS  GAUSSIAN_HARMONIC_ASPECTS`
+
+`HarmogramOrbMode` must match the family: `COSINE_BELL  TOP_HAT  TRIANGULAR  GAUSSIAN`
+
+`HarmogramSymmetryMode` values: `STAR_SYMMETRIC` (includes conjunction)  `CONJUNCTION_EXCLUDED`
+
+#### `PointSetHarmonicVectorPolicy`
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `normalization_mode` | `HarmonicVectorNormalizationMode` | `MEAN_RESULTANT` | `RAW_SUM` or `MEAN_RESULTANT` |
+| `harmonic_domain` | `HarmonicDomain` | H1–H12 | Harmonics computed |
+
+#### `ZeroAriesPartsPolicy`
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `pair_construction_mode` | `ZeroAriesPairConstructionMode` | `ORDERED` | `ORDERED` (A→B ≠ B→A) or `UNORDERED` |
+| `self_pair_mode` | `SelfPairMode` | `INCLUDE` | Whether to include self-pairs (A→A = 0°) |
+
+---
+
+### `HarmogramChartDomain` and `HarmogramTraceFamily` constraints
+
+| `chart_domain` | Compatible `trace_family` |
+|---|---|
+| `DYNAMIC_SKY_ONLY_TRACE` | `DYNAMIC_ZERO_ARIES_PARTS` |
+| `TRANSIT_TO_NATAL_TRACE` | `TRANSIT_TO_NATAL_ZERO_ARIES_PARTS` |
+| `DIRECTED_OR_PROGRESSED_TRACE` | `DIRECTED_TO_NATAL_ZERO_ARIES_PARTS` or `PROGRESSED_TO_NATAL_ZERO_ARIES_PARTS` |
+
+---
+
+### Example: natal chart H4 spectral analysis
+
+```python
+from moira.harmograms import (
+    parts_from_zero_aries, zero_aries_parts_harmonic_vector,
+    intensity_function_spectrum, project_harmogram_strength,
+    dominant_harmonic_contributors,
+    HarmonicDomain, HarmogramIntensityPolicy, PointSetHarmonicVectorPolicy,
+)
+from moira.facade import Moira
+from datetime import datetime, timezone
+
+m = Moira()
+chart = m.chart(datetime(1988, 4, 4, 14, 30, tzinfo=timezone.utc))
+lons = chart.longitudes(include_nodes=False)  # dict[str, float]
+
+domain = HarmonicDomain(harmonic_start=1, harmonic_stop=16)
+
+# Build Zero-Aries parts from the natal chart
+parts = parts_from_zero_aries(lons)
+
+# Harmonic vector for H4
+vec_policy = PointSetHarmonicVectorPolicy(harmonic_domain=domain)
+hvec = zero_aries_parts_harmonic_vector(parts, 4, policy=vec_policy)
+print(f"H4 amplitude: {hvec.get_component(4).amplitude:.4f}")
+
+# Intensity spectrum at H4
+int_policy = HarmogramIntensityPolicy(harmonic_domain=domain, orb_width_deg=18.0)
+spectrum = intensity_function_spectrum(lons, 4, policy=int_policy)
+
+# Project — which harmonics contribute most?
+proj = project_harmogram_strength(hvec, spectrum)
+print(f"Total strength: {proj.total_strength:.4f}")
+
+dominant = dominant_harmonic_contributors(proj, top_n=4)
+for term in dominant:
+    print(f"  H{term.harmonic}: {term.signed_contribution:+.4f}")
+```
+
+---
+
+## 17. Constellation Oracle
+
+```python
+# Import directly from the sub-module for the constellation you need:
+from moira.constellations.stars_orion import (
+    RIGEL, BETELGEUSE, BELLATRIX, ALNILAM, ALNITAK, MINTAKA, SAIPH,
+    stars_in_orion, orion_star_at,
+    rigel_at, betelgeuse_at, bellatrix_at,  # etc.
+)
+```
+
+The Constellation Oracle groups the fixed-star catalog by IAU constellation. Each of the 48 sub-modules provides:
+
+- **Named string constants** for each catalogued star (e.g. `RIGEL = "Rigel"`)
+- **A constellation-scoped dispatcher** (`orion_star_at(name, jd_tt)`) that validates names against the constellation and calls `moira.stars.star_at`
+- **Per-star convenience functions** (`rigel_at(jd_tt)`, `betelgeuse_at(jd_tt)`)
+- **List helpers** (`stars_in_orion()`, `available_in_orion()`)
+
+No symbols are re-exported from `moira.constellations.__init__`; always import from the specific sub-module.
+
+### Module naming convention
+
+Sub-modules follow the pattern `moira.constellations.stars_<constellation>`, where `<constellation>` is the IAU abbreviation in lowercase:
+
+```
+stars_andromeda    stars_aquarius    stars_aquila      stars_aries
+stars_bootes       stars_cancer      stars_canis_major stars_canis_minor
+stars_capricorn    stars_carina      stars_cassiopeia  stars_centaurus
+stars_corvus       stars_crater      stars_crux        stars_cygnus
+stars_draco        stars_gemini      stars_hercules    stars_hydra
+stars_leo          stars_libra       stars_lyra        stars_ophiuchus
+stars_orion        stars_pegasus     stars_perseus     stars_pisces
+stars_sagittarius  stars_scorpius    stars_taurus      stars_ursa_major
+stars_ursa_minor   stars_virgo       ... (48 total)
+```
+
+### Per-module interface pattern
+
+Every constellation module exposes the same interface pattern:
+
+```python
+from moira.constellations.stars_scorpius import (
+    ANTARES, SHAULA, LESATH, DSCHUBBA, GRAFFIAS,
+    # ... other star name constants
+
+    stars_in_scorpius,       # list[str] — all catalogued star names
+    available_in_scorpius,   # list[str] — names resolvable right now
+    scorpius_star_at,        # (name, jd_tt) → FixedStar
+
+    antares_at,              # (jd_tt) → FixedStar
+    shaula_at,
+    # ... one function per catalogued star
+)
+```
+
+### Usage
+
+```python
+from moira.facade import jd_from_datetime
+from moira.constellations.stars_taurus import (
+    ALDEBARAN, ALCYONE, PLEIADES_CLUSTER,
+    taurus_star_at, aldebaran_at, alcyone_at,
+    stars_in_taurus,
+)
+from datetime import datetime, timezone
+
+jd = jd_from_datetime(datetime(2026, 4, 7, tzinfo=timezone.utc))
+
+# By name via dispatcher:
+ald = taurus_star_at(ALDEBARAN, jd)
+print(f"Aldebaran: {ald.longitude:.4f}°  mag {ald.magnitude}")
+
+# Via convenience function:
+alc = alcyone_at(jd)
+
+# List all Taurus stars:
+print(stars_in_taurus())
+```
+
+All position computation delegates to `moira.stars.star_at` — the constellation oracle adds no positional logic of its own.
+
+---
+
+## 18. Calendar & Time
+
+```python
+from moira.facade import (
     jd_from_datetime, datetime_from_jd, julian_day, calendar_from_jd,
     calendar_datetime_from_jd, format_jd_utc, safe_datetime_from_jd,
     greenwich_mean_sidereal_time, local_sidereal_time, delta_t,
@@ -1811,7 +3616,7 @@ from moira import (
 | `is_bce` | `bool` | True when year < 1 (BCE convention) |
 
 ```python
-from moira import jd_from_datetime, calendar_from_jd
+from moira.facade import jd_from_datetime, calendar_from_jd
 import datetime
 
 jd = jd_from_datetime(datetime.datetime(1988, 4, 4, 14, 30,
@@ -1830,10 +3635,10 @@ print(cal2.is_bce, cal2.year)   # True, -68 (astronomical year numbering)
 ### Obliquity & nutation
 
 ```python
-from moira import mean_obliquity, true_obliquity, nutation
+from moira.facade import mean_obliquity, true_obliquity, nutation
 
 # All take jd_tt (Terrestrial Time)
-from moira import jd_from_datetime
+from moira.facade import jd_from_datetime
 from moira.julian import ut_to_tt
 jd_ut = jd_from_datetime(dt)
 jd_tt = ut_to_tt(jd_ut)
@@ -1846,7 +3651,7 @@ dpsi, deps = nutation(jd_tt)             # nutation in longitude and obliquity (
 ### Ayanamsa
 
 ```python
-from moira import ayanamsa, tropical_to_sidereal, sidereal_to_tropical, list_ayanamsa_systems, Ayanamsa
+from moira.facade import ayanamsa, tropical_to_sidereal, sidereal_to_tropical, list_ayanamsa_systems, Ayanamsa
 
 offset       = ayanamsa(jd_ut, Ayanamsa.LAHIRI)                       # degrees to subtract
 sidereal_lon = tropical_to_sidereal(tropical_lon, jd_ut, Ayanamsa.LAHIRI)
@@ -1856,7 +3661,7 @@ all_systems  = list_ayanamsa_systems()                                 # list of
 
 ---
 
-## 13. Policy Objects
+## 19. Policy Objects
 
 Every computational pillar that has configurable behavior exposes a frozen
 dataclass policy. Policies use sensible defaults and can be constructed with
@@ -1869,8 +3674,8 @@ keyword arguments for the parameters you want to override.
 result = some_function(inputs)
 
 # Customizing:
-from moira import SomethingComputationPolicy
-policy = SomethingComputationPolicy(parameter=value)
+from moira.facade import AspectPolicy
+policy = AspectPolicy(include_minor=False)
 result = some_function(inputs, policy=policy)
 ```
 
@@ -1881,11 +3686,18 @@ result = some_function(inputs, policy=policy)
 | `AspectPolicy` | aspects | `orb_table`, `min_tier`, `include_minor`, `motion_threshold` |
 | `HousePolicy` | houses | `polar_fallback`, `unknown_system` |
 | `DignityComputationPolicy` | dignities | `doctrine`, `mercury_sect_model`, `solar_condition`, `accidental_dignity` |
+| `VedicDignityPolicy` | vedic dignities | planetary friendship and compound-relationship policy |
 | `LotsComputationPolicy` | lots | `reversal_kind`, `derived_reference`, `external_reference` |
 | `ProgressionComputationPolicy` | progressions | `time_key`, `direction`, `house_frame` |
 | `TransitComputationPolicy` | transits | `search`, `return_search`, `syzygy_search` |
 | `TransitSearchPolicy` | transits | `step_days`, `max_iterations`, `exact_threshold` |
 | `SynastryComputationPolicy` | synastry | `aspect_policy`, `overlay_policy`, `composite_policy`, `davison_policy` |
+| `JaiminiPolicy` | jaimini | karaka assignment and tie-break policy |
+| `PanchangaPolicy` | panchanga | panchanga computation and classification policy |
+| `AshtottariPolicy` | alternate dasha | Ashtottari year-basis and sequence policy |
+| `YoginiPolicy` | alternate dasha | Yogini year-basis and sequence policy |
+| `AshtakavargaPolicy` | ashtakavarga | shodhana and sign-strength interpretation policy |
+| `ShadbalaPolicy` | shadbala | sufficiency thresholds and component interpretation policy |
 | `PatternComputationPolicy` | patterns | `selection`, `stellium`, `orb_factor` |
 | `TimelordComputationPolicy` | timelords | `firdaria_year_policy`, `zr_year_policy` |
 | `VimshottariComputationPolicy` | dasha | `year_policy`, `ayanamsa_policy` |
@@ -1897,15 +3709,15 @@ result = some_function(inputs, policy=policy)
 ### Doctrine constants
 
 ```python
-from moira import CANONICAL_ASPECTS, DEFAULT_POLICY, ASPECT_TIERS
-from moira import FIRDARIA_DIURNAL, FIRDARIA_NOCTURNAL, FIRDARIA_NOCTURNAL_BONATTI
-from moira import CHALDEAN_ORDER, MINOR_YEARS
-from moira import VIMSHOTTARI_YEARS, VIMSHOTTARI_SEQUENCE, VIMSHOTTARI_TOTAL
-from moira import VIMSHOTTARI_YEAR_BASIS, VIMSHOTTARI_LEVEL_NAMES
-from moira import EGYPTIAN_MONTHS, EGYPTIAN_SEASONS, EPAGOMENAL_BIRTHS
-from moira import HISTORICAL_SOTHIC_EPOCHS
-from moira import CIRCLE_TYPES, DEFAULT_PARAN_POLICY
-from moira import HARMONIC_PRESETS, MANSIONS
+from moira.facade import CANONICAL_ASPECTS, DEFAULT_POLICY, ASPECT_TIERS
+from moira.facade import FIRDARIA_DIURNAL, FIRDARIA_NOCTURNAL, FIRDARIA_NOCTURNAL_BONATTI
+from moira.facade import CHALDEAN_ORDER, MINOR_YEARS
+from moira.facade import VIMSHOTTARI_YEARS, VIMSHOTTARI_SEQUENCE, VIMSHOTTARI_TOTAL
+from moira.facade import VIMSHOTTARI_YEAR_BASIS, VIMSHOTTARI_LEVEL_NAMES
+from moira.facade import EGYPTIAN_MONTHS, EGYPTIAN_SEASONS, EPAGOMENAL_BIRTHS
+from moira.facade import HISTORICAL_SOTHIC_EPOCHS
+from moira.facade import CIRCLE_TYPES, DEFAULT_PARAN_POLICY
+from moira.facade import HARMONIC_PRESETS, MANSIONS
 ```
 
 ---
@@ -1954,4 +3766,5 @@ isolation from the global state (e.g., in tests or multi-tenant contexts).
 | Topocentric Moon | Parallax-corrected RA/Dec and altitude |
 | Fixed stars | Sovereign registry (`star_registry.csv` + JSON sidecars) |
 | Variable stars | 20-star classical catalog with period/epoch/magnitude data |
+
 

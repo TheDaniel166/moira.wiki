@@ -75,7 +75,7 @@ Constraint:
 Unblocker:
 - Transcribe the remaining referenced tables from the manual/companion Church
   of Light material and validate an implementation against manual examples.
-- See `moira.wiki/05_research/astrodynes/astrodynes_source_assessment_2026-04-09.md`
+- See `wiki/05_research/astrodynes/astrodynes_source_assessment_2026-04-09.md`
   for the current source audit and the exact remaining gaps.
 
 ---
