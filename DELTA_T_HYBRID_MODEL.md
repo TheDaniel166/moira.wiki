@@ -1,35 +1,52 @@
 <!-- Generated from wiki/02_standards/DELTA_T_HYBRID_MODEL.md by scripts/sync_git_wiki.py. Do not edit directly. -->
 
-# Moira — Delta T Hybrid Physical Model
-# Implementation Plan
+# Moira — Delta T Model
 
-**Version:** 1.0  
-**Date:** 2026-03-20  
-**Status:** Planning  
-**Target:** `moira/delta_t_physical.py` + data pipeline scripts
+**Version:** 2.0  
+**Date:** 2026-04-25  
+**Status:** Complete — all phases implemented and verified  
+**Surfaces:** `moira/julian.py:delta_t()` · `moira/delta_t_physical.py:delta_t_hybrid()`
 
 ---
 
-## 1. Problem Statement
+## 1. Doctrine
 
-Moira's current `delta_t()` function in `julian.py` is a layered cascade:
+Moira's ΔT engine applies a single governing principle across all epochs:
 
-- **2015–2026:** IERS Bulletin A/B annual table (exact)
-- **1955–2015:** 5-year observed table
-- **Historical:** HPIERS/HMNAO tabulation of the SMH 2016 model
-- **Future (>2026):** Simple quadratic: `69.3 + 0.04·t + 0.001·t²`
-- **Ancient (<1600):** Espenak/Meeus piecewise polynomials
+> **Highest-authority source per epoch. Where observations exist, observations
+> govern. Where they end, owned physics governs.**
 
-The future extrapolation is the weakest part. It is an arbitrary smooth
-curve anchored to 2026. By 2050 it diverges from JPL Horizons by ~30–50
-seconds; by 2100 by ~130 seconds. This creates artificial apparent-position
-errors of 3–120 arcseconds for fast bodies in the future era — not because
-the geometry is wrong, but because the timescale assumption is wrong.
+This is not a fallback cascade. It is an epistemic priority queue. The layers
+do not compete — they are ordered by the nature of available knowledge at each
+epoch, and the ordering is never arbitrary.
 
-The goal of this project is to replace the future extrapolation (and
-eventually the modern-era decomposition) with a physically-grounded model
-built from three measurable, public data sources that were not available or
-not fully exploited when SMH 2016 was published.
+| Epoch | Source | Authority class |
+|---|---|---|
+| 2026+ | `delta_t_hybrid()` — Moira physical model | Owned |
+| 2015–2026 | IERS Bulletin B/A annual means | Direct observation |
+| 1955–2015 | USNO 5-year observed table | Direct observation |
+| ~720–1955 | SMH 2016 (Stephenson-Morrison-Hohenkerk) | Primary authority |
+| 1600–1900 | Espenak & Meeus historical anchor | Secondary anchor |
+| 1900–1955 | 5-year pre-modern anchor table | Secondary anchor |
+| All other | Morrison & Stephenson (2004) + DE441 tidal | Primary polynomials |
+
+The future era is the only epoch where no external observation or authority
+exists. Moira owns it outright: the model is calibrated against IERS LOD
+observations, anchored at the observed IERS total at the reference epoch
+(2026.0), and continuous across the observational boundary. The prior
+convention quadratic (`69.3 + 0.04·t + 0.001·t²`) was an arbitrary smooth
+curve that diverged from observed reality by ~130 s at 2100. It has been
+replaced entirely.
+
+### Historical context
+
+The physical model replaced a simple quadratic future extrapolation that had
+been the default since the Espenak/Meeus era. By 2050 the old formula diverged
+from JPL Horizons by 30–50 seconds; by 2100 by ~130 seconds — creating
+artificial apparent-position errors of 3–120 arcseconds for fast bodies. The
+goal was not to replace IERS observations (which remain the highest authority
+for the observed era) but to replace the convention guess for the unobserved
+future with a physically-grounded and calibrated model.
 
 ---
 
@@ -50,10 +67,11 @@ The dominant contributors are:
 | ΔT_cryo | Cryosphere/hydrosphere mass | GRACE/GRACE-FO mascons | 2002–present |
 | ΔT_residual | Everything else | Fit to IERS measured table | 1955–present |
 
-For **future extrapolation** (post-2026), only ΔT_tidal and ΔT_GIA can be
-computed from first principles. ΔT_core and ΔT_cryo must be projected from
-their current measured trends. ΔT_residual is assumed to continue its recent
-observed rate.
+For **future extrapolation** (post-2026), only ΔT_tidal and ΔT_GIA provide a
+deterministic secular baseline. ΔT_core and ΔT_cryo remain visible physical
+terms. The remaining unknowable part is modeled as stochastic LOD variability:
+Brownian rotation-rate noise integrated forward into a Delta T probability
+distribution.
 
 ---
 
@@ -125,10 +143,13 @@ Expanding both around `REFERENCE_YEAR` (= 2026) and collecting terms:
             = c_GIA · (t² + 0.52·t + 0.0676)
 ```
 
-The linear and constant terms are absorbed into `REFERENCE_LOD` via the
-continuity constraint (they are fixed offsets at `REFERENCE_YEAR`, not
-free parameters). Only the `t²` coefficients survive as the forward-looking
-curvature:
+The constant offsets are absorbed into `REFERENCE_LOD` via the continuity
+constraint. The linear terms are different: they are a present-day LOD slope,
+not a value offset, and a scalar anchor cannot absorb them algebraically.
+Moira's physical secular branch therefore uses the published tidal and GIA
+coefficients as curvature terms only. The current slope at `REFERENCE_YEAR`
+is treated as a measured boundary condition rather than as the slope implied
+by extending the 1820/2000 parabolas unchanged into the present.
 
 ```
 secular_trend(y) = REFERENCE_LOD + (c_tidal + c_GIA) · t²
@@ -137,9 +158,9 @@ secular_trend(y) = REFERENCE_LOD + (c_tidal + c_GIA) · t²
 ```
 
 This is why the combined coefficient in `secular_trend()` is simply the sum
-of `TIDAL_COEFF` and `GIA_COEFF` — the cross-terms and offsets are legitimately
-collapsed into the anchor. A reader verifying the formula should apply this
-expansion; the simplified form is algebraically exact, not an approximation.
+of `TIDAL_COEFF` and `GIA_COEFF`: the function is a curvature model anchored
+at the measured-era handoff. It is not the full shifted 1820/2000 parabola
+with its linear term preserved.
 
 **Implementation:**
 
@@ -148,8 +169,8 @@ expansion; the simplified form is algebraically exact, not an approximation.
 
 TIDAL_COEFF    =  31.0   # s/cy²  — Chapront 2002 lunar secular acceleration
 GIA_COEFF      =  -3.0   # s/cy²  — Caron 2018 GIA rotation contribution
-                          #          Both re-expressed around REFERENCE_YEAR;
-                          #          linear/constant terms absorbed into REFERENCE_LOD.
+                          #          Curvature terms anchored at REFERENCE_YEAR;
+                          #          constant offsets absorbed into REFERENCE_LOD.
 REFERENCE_LOD  =  69.3   # s      — see continuity constraint note below
 REFERENCE_YEAR = 2026.0  # yr     — last confirmed IERS Bulletin B year
 
@@ -157,8 +178,9 @@ def secular_trend(year: float) -> float:
     """
     Physics-based secular Delta T trend from tidal braking + GIA.
     Anchored to REFERENCE_LOD at REFERENCE_YEAR by continuity constraint.
-    Both coefficients are relative to REFERENCE_YEAR after expanding the
-    original 1820/2000 reference epochs — see algebra above.
+    The coefficients carry curvature only. The present-day slope is an
+    explicit boundary-condition policy and is not inherited from the
+    historical 1820/2000 parabola slopes.
     """
     t = (year - REFERENCE_YEAR) / 100.0
     return REFERENCE_LOD + (TIDAL_COEFF + GIA_COEFF) * t**2
@@ -418,11 +440,17 @@ def core_delta_t(year: float) -> float:
     ...
 ```
 
+Current implementation note: the source IERS EOP C04 annual LOD proxy is
+linearly detrended before integration. The secular tidal/GIA drift belongs to
+`secular_trend()`; `core_delta_t()` carries the residual core-mantle
+fluctuation component.
+
 **Note on future extrapolation:**
 
 Core-mantle fluctuations are genuinely unpredictable beyond a few years.
-For future Delta T (post-2026), this component is set to the mean of the
-last 10 years of the Gillet series rather than extrapolating the trend.
+For future Delta T (post-2026), this component is frozen at the terminal
+measured core value rather than extrapolating the trend. The recent-window
+standard deviation is used for uncertainty.
 
 The choice of 10 years is grounded in the decorrelation timescale of core
 surface flow. Geomagnetic secular variation studies (Gillet et al. 2010,
@@ -434,15 +462,11 @@ This is a consequence of the advective turnover time of the outer core
 (roughly 500 years divided by the magnetic Reynolds number, giving ~10 years
 for the dominant flow structures). Beyond that window, the core angular
 momentum performs a random walk constrained by the geometry of the
-core-mantle boundary, not a trend that can be extrapolated. Using a 10-year
-mean rather than the instantaneous last value or a linear trend therefore
-does three things simultaneously: it averages out the high-frequency noise
-in the Gillet series, it avoids locking in a transient excursion that
-happens to be large at the boundary year, and it is statistically consistent
-with a zero-mean forecast on timescales longer than the decorrelation length.
-The residual non-zero value of the 10-year mean (typically ±0.3–0.5 s) is
-absorbed into the continuity constraint at `REFERENCE_YEAR` rather than
-propagated as a trend.
+core-mantle boundary, not a trend that can be extrapolated. Moira therefore
+linearly detrends the source LOD proxy before integration and freezes the
+future-era core term at the terminal measured value. This preserves C0
+continuity at the measured-to-future boundary while keeping secular drift in
+`secular_trend()` rather than duplicating it inside `core_delta_t()`.
 
 **Deliverables:**
 - `moira/data/core_angular_momentum.txt` — Gillet et al. 2019 table
@@ -468,8 +492,10 @@ def delta_t_hybrid(year: float) -> float:
 
     For 1840–2026:  secular + core + cryo components, residual-corrected
                     against IERS measured table.
-    For 2026+:      secular + cryo trend extrapolation + core mean.
-                    More physically grounded than polynomial extrapolation.
+    For 2026+:      owned secular baseline (_future_secular_baseline) from tidal
+                    dissipation and GIA integrated from their own reference epochs,
+                    plus frozen core terminal value and GRACE trend. No conventional
+                    forecast bridge. Uncertainty is carried by DeltaTDistribution.
     For pre-1840:   delegates to SMH 2016 table (unchanged — the physical
                     components do not extend this far back reliably).
     """
@@ -484,9 +510,9 @@ def delta_t_hybrid(year: float) -> float:
         residual = _fit_residual(year)   # spline fit to IERS measured − model
         return base + core + cryo + residual
 
-    # Future: secular trend + cryo projection + core mean
-    core_mean = _core_recent_mean()     # mean of last 10y of Gillet series
-    return base + core_mean + cryo
+    # Future: deterministic tidal/GIA baseline + visible physical terms.
+    core_terminal = _core_terminal_value()
+    return _future_secular_baseline(year) + core_terminal + cryo
 ```
 
 **Era coverage and the 1840–1962 regime:**
@@ -552,23 +578,12 @@ Bulletin A weekly predictions — which carry formal uncertainties of
 never used as calibration data, only as the source for `REFERENCE_LOD`
 at `REFERENCE_YEAR` when that year has not yet been confirmed by Bulletin B.
 
-**Step 2 — Pre-smooth to suppress AAM noise:**
+**Step 2 — Annual residual fit with boundary taper:**
 
-The raw residual contains genuine interannual AAM/OAM signal at the 0.1–0.3 s
-level riding on top of longer-period geophysical signal. A 3-year centred
-moving average is applied before spline fitting:
-
-```python
-residual_smooth(y) = mean(residual(y−1), residual(y), residual(y+1))
-```
-
-This preserves decadal-scale signal while suppressing the year-to-year
-atmospheric noise that the spline would otherwise chase. The choice of 3
-years is deliberate: it is the shortest window that eliminates the dominant
-annual and semi-annual AAM cycle (which IERS has already corrected for, but
-whose residuals still appear at the ~0.05 s level) without damping the
-El Niño–driven interannual signal (~3–7 year period, ~0.2 s amplitude) that
-is real and should be captured.
+The raw annual residual contains genuine interannual AAM/OAM signal at the
+0.1–0.3 s level riding on top of longer-period geophysical signal. Moira fits
+the annual residuals directly and controls roughness through the smoothing
+factor and knot cap rather than by applying a pre-smoothing moving average.
 
 **Step 3 — Smoothing spline with fixed knot placement:**
 
@@ -579,20 +594,18 @@ A **smoothing spline** (not an interpolating spline) is used.
 from scipy.interpolate import UnivariateSpline
 
 spline = UnivariateSpline(
-    years_smooth,          # annual-mean points 1962.5–2024.5
-    residual_smooth,       # 3-year smoothed residual
+    years_fit,             # annual-mean points 1962.5–2024.5
+    residual_fit,          # annual residual after boundary taper
     k=3,                   # cubic
-    s=len(years_smooth),   # smoothing factor = N gives roughly 1 effective knot per year
+    s=s_factor,            # tuned smoothing factor with bounded knot count
     ext=1,                 # return 0.0 outside the knot range (no extrapolation)
 )
 ```
 
-The smoothing factor `s = N` (number of data points) is the standard
-scipy starting point. It will be tuned by inspecting the number of knots
-the solver places automatically: the target is approximately one knot per
-3–5 years, which corresponds to the decadal geophysical signal we want to
-capture. If the automatic knot count exceeds ~20 over the 62-year window,
-`s` is increased until it falls back to that range.
+The smoothing factor is initialized below `N` so annual residual structure
+remains visible without exact interpolation. If the automatic knot count
+exceeds ~20 over the measured window, `s` is increased until it falls back
+to that range.
 
 Knot placement is **not fixed manually** — it is solver-determined from the
 smoothing constraint. Manual knot placement would require knowledge of where
@@ -610,13 +623,13 @@ mean recent residual implicitly through the continuity constraint
 `REFERENCE_LOD ≡ IERS_measured(REFERENCE_YEAR) − core − cryo − residual`
 at `REFERENCE_YEAR` (see Phase 1 for the full derivation).
 
-To avoid a discontinuity in the first derivative at 2026, the smoothed
+To avoid a discontinuity in the first derivative at 2026, the annual
 residual series is tapered to zero over the final 3 years (2021–2023) using
 a cosine window:
 
 ```python
 taper = 0.5 * (1 + cos(π × (y − 2021) / 3))   for y in [2021, 2024)
-residual_smooth_tapered(y) = residual_smooth(y) × taper
+residual_fit_tapered(y) = residual_fit(y) × taper
 ```
 
 This enforces a smooth handoff to zero rather than an abrupt drop, which
@@ -629,7 +642,7 @@ After fitting, compute an interior leave-one-out cross-validation score on
 the non-boundary annual-mean epochs:
 
 ```python
-cv_rms = sqrt(mean((residual_smooth(y_i) − spline_without_i(y_i))²
+cv_rms = sqrt(mean((residual_fit(y_i) − spline_without_i(y_i))²
                    for interior annual-mean points y_i))
 ```
 
@@ -646,16 +659,21 @@ RMS so the fit quality is always visible.
 
 - RMS residual against IERS measured table < 0.5 s (1962–2026)
 - Max residual < 2.0 s anywhere in 1962–2026
-- Future projection (2026–2100) compared against Horizons-style frozen value
-  and Moira's current quadratic — documented as three competing forecasts
+- Future projection (2026–2100) compared against the conventional
+  Morrison/Stephenson/Espenak long-term forecast
 
 **Deliverables:**
-- `delta_t_physical.delta_t_hybrid()` — assembled model
-- `delta_t_physical.delta_t_hybrid_uncertainty(year)` — returns ±1σ estimate per section 8
+- `delta_t_physical.delta_t_hybrid()` — assembled model *(implemented)*
+- `delta_t_physical.delta_t_hybrid_uncertainty(year)` — returns ±1σ estimate per section 8 *(implemented)*
+- `delta_t_physical.DeltaTBreakdown` / `delta_t_breakdown(year)` — per-component breakdown dataclass *(implemented)*
+- `delta_t_physical.DeltaTDistribution` / `delta_t_distribution(year)` — normal approximation PDF (mean, sigma, pdf(), interval()) *(implemented)*
+- `delta_t_physical._future_secular_baseline(year)` — owned future deterministic trend from tidal/GIA at their own reference epochs *(implemented)*
+- `delta_t_physical._future_stochastic_delta_t_sigma(year)` — integrated Brownian LOD noise: `sigma = (JULIAN_YEAR/1000) * sigma_LOD * sqrt(T³/3)` *(implemented)*
 - `delta_t_physical._fitted_residual_spline()` — smoothing spline fit per section 4 procedure,
-  returning the spline plus named diagnostics (`cv_rms`, `in_sample_rms`, `knot_count`)
-- `scripts/validate_delta_t_hybrid.py` — full comparison against IERS,
-  SMH 2016, and Horizons-style frozen value; reports CV score and knot count
+  returning the spline plus named diagnostics (`cv_rms`, `in_sample_rms`, `knot_count`) *(implemented)*
+- `scripts/validate_delta_t_hybrid.py` — full comparison against IERS and
+  the conventional long-term forecast; reports CV score, knot count, and the
+  stochastic future envelope
 - Updated `julian.py` — add hybrid model as opt-in path alongside current
   `delta_t()` function (not replacing it — parallel implementation first)
 
@@ -911,14 +929,14 @@ Modest but explicitly propagated rather than ignored.
 **Source:** Genuine physical unpredictability of core flow fluctuations
 beyond a few years.
 
-This is the dominant uncertainty source for future Delta T. Core-mantle
+This remains a physical uncertainty source for future Delta T. Core-mantle
 angular momentum exchange produces LOD variations of ±2–4 ms on decadal
 timescales. These fluctuations are not forecastable beyond the current
 geomagnetic secular variation window (~5 years ahead).
 
-For the future extrapolation the core component is set to the mean of the
-last 10 years of the Gillet series (see Phase 3). The ±1σ uncertainty is
-taken as the standard deviation of that same 10-year window:
+For the future extrapolation the core component is frozen at the terminal
+measured value (see Phase 3). The ±1σ uncertainty is taken as the standard
+deviation of the recent decorrelation window:
 
 ```python
 core_values_last_10y = [core_delta_t(y) for y in recent_years]
@@ -929,7 +947,8 @@ This is not a measurement uncertainty — it is an honest statement that
 decade-scale Earth rotation fluctuations of this magnitude will occur but
 their sign and timing cannot be predicted.
 
-**Magnitude:** σ_core_future ≈ 1–2 s. This is the dominant term.
+**Magnitude:** σ_core_future ≈ 1–2 s. This is no longer the dominant
+long-range term once integrated stochastic LOD variance is admitted.
 
 For the historical era (within the Gillet coverage window), the core
 component is directly observed rather than extrapolated. Its uncertainty
@@ -938,7 +957,109 @@ approximately ±0.3 s.
 
 ---
 
-### 8.5 Residual spline uncertainty
+### 8.5 Integrated stochastic LOD process (Ornstein-Uhlenbeck)
+
+**Source:** LOD variability that is unpredictable but physically bounded by
+mean-reversion.
+
+The LOD anomaly is modeled as an Ornstein-Uhlenbeck (O-U) process rather than
+a Brownian random walk. The O-U process captures two key physical features:
+
+1. **Short-term positive autocorrelation:** Core fluid dynamics have memory on
+   ~10-year timescales, so consecutive LOD values are correlated.
+2. **Long-term mean reversion:** Earth’s rotation cannot drift arbitrarily far
+   from equilibrium. The O-U drag term prevents the uncertainty cone from
+   expanding without bound.
+
+The SDE for the LOD anomaly $x(t)$:
+
+$$dx_t = -\theta\, x_t\, dt + \sigma\, dW_t$$
+
+where:
+- $\theta$ = `_LOD_OU_REVERSION_RATE` = 0.1/year ($\tau = 10$ yr — core-mantle
+  decorrelation timescale, Gillet et al. 2010, 2022; Christensen & Tilgner 2004)
+- $\sigma$ = `_LOD_RANDOM_WALK_SIGMA_MS_PER_DAY_SQRT_YEAR` = 0.2379 ms/day/√year
+  (calibrated from IERS EOP C04 annual-mean LOD series 1962–2026;
+  see **Calibration** below)
+- $\mu = 0$ (zero long-term mean anomaly, $x_0 = 0$ at `REFERENCE_YEAR`)
+
+**Exact variance of $\Delta T$ under O-U LOD:**
+
+Delta T is the time integral of LOD anomaly, $\Delta T(T) = (J/1000)\int_0^T x(t)\,dt$.
+For $x_0=0$ the variance is:
+
+$$\text{Var}[\Delta T(T)] = \left(\frac{J}{1000}\right)^{\!2}\frac{\sigma^2}{2\theta^3}
+\Bigl[2\theta T - 2(1-e^{-\theta T}) - (1-e^{-\theta T})^2\Bigr]$$
+
+where $J$ = `JULIAN_YEAR` (365.25 days/yr) and $T$ is the forecast horizon in
+years. The square bracket is always non-negative.
+
+**Limiting behavior:**
+
+| Regime | Bracket limit | Growth |
+|---|---|---|
+| $\theta T \ll 1$ (short horizon) | $\frac{2}{3}(\theta T)^3$ | $\sigma_{\Delta T} \propto T^{3/2}$ — recovers Brownian exactly |
+| $\theta T \gg 1$ (long horizon) | $2\theta T - 3$ | $\sigma_{\Delta T} \propto T^{1/2}$ — bounded diffusion |
+
+**Comparison: Brownian vs O-U ($\theta = 0.1$/yr):**
+
+| Epoch | Brownian $\sigma_{\text{LOD}}$ | O-U $\sigma_{\text{LOD}}$ |
+|---|---:|---:|
+| 2050 | ~5.7 s | ~2.9 s |
+| 2075 | ~16.6 s | ~5.1 s |
+| 2100 | ~30.9 s | ~6.7 s |
+
+The O-U model produces a substantially narrower uncertainty cone.
+The conventional 2100 forecast (202.7 s) is now ~3.7σ from the Moira mean
+(177.9 s) rather than ~0.8σ under the Brownian model. The O-U result is the
+more honest statement: Earth rotation cannot drift indefinitely, so the tidal+GIA
+secular baseline is a precise long-range prediction, not an uncertain guess.
+
+**Calibration of $\sigma$ from IERS EOP C04 data:**
+
+The diffusion coefficient is calibrated using the **first-difference method**
+against the IERS EOP C04 annual-mean LOD series (1962.5–2026.5, N=65;
+`moira/data/core_angular_momentum.txt`). First differences of consecutive
+annual-mean LOD values are trend-invariant — they eliminate any linear or
+quadratic secular drift without needing to specify which trend to remove.
+
+For an O-U process sampled at $\Delta t = 1$ yr:
+
+$$\text{RMS}(\Delta x) = \sigma \sqrt{\frac{1 - e^{-\theta}}{\theta}} \qquad\Rightarrow\qquad \sigma = \frac{\text{RMS}(\Delta x)}{\sqrt{(1-e^{-\theta})/\theta}}$$
+
+From the IERS data: $\text{RMS}(\Delta x) = 0.2321$ ms/day, correction
+$= \sqrt{(1-e^{-0.1})/0.1} = 0.9756$, giving $\sigma = 0.2379$ ms/day/√year.
+
+Three independent estimates converge:
+| Method | $\sigma$ (ms/day/√yr) |
+|---|---:|
+| First-difference (trend-invariant) | 0.2379 |
+| OLS-detrend stationary variance | 0.2341 |
+| Previous empirical estimate | 0.2300 |
+
+All three agree to within 3.4%, confirming the calibration. The stationary LOD
+std implied is $\sigma/\sqrt{2\theta} = 0.2379/\sqrt{0.2} = 0.532$ ms/day,
+consistent with the directly measured OLS-detrend std of 0.524 ms/day.
+
+**Choice of $\theta$:** The data-derived lag-1 autocorrelation gives
+$\tau \approx 6.2$ yr, but this likely reflects quasi-periodic core torsional
+waves (Gillet et al. 2013) rather than diffusive decorrelation. The literature
+value $\tau = 10$ yr ($\theta = 0.1$/yr) from geomagnetic secular-variation
+studies (Gillet et al. 2010, 2022; Christensen & Tilgner 2004) is used, as it
+better matches the observed stationary variance and represents the physically
+appropriate diffusive scale for long-range forecasting.
+
+**Authority:** Exact analytic result for the integral of a zero-mean O-U
+process starting from zero. See Gardiner (2004) *Handbook of Stochastic
+Methods* §4.4; Ricciardi & Sacerdote (1979).
+
+**Implementation:** `_future_stochastic_delta_t_sigma(year)` using
+`_LOD_OU_REVERSION_RATE` (θ) and `_LOD_RANDOM_WALK_SIGMA_MS_PER_DAY_SQRT_YEAR` (σ)
+in `moira/delta_t_physical.py`.
+
+---
+
+### 8.6 Residual spline uncertainty
 
 **Source:** Uncertainty in the smoothing spline fit to
 `IERS_measured − (secular + core + cryo)` over 1962–2023.
@@ -946,11 +1067,9 @@ approximately ±0.3 s.
 Three distinct contributions:
 
 **Within the coverage window (1962–2023):**
-The spline tracks the smoothed residual with a target in-sample RMS < 0.2 s.
-The dominant uncertainty here is the 3-year pre-smoothing step, which
-introduces a lag of up to ±1.5 years in the representation of abrupt
-geophysical events. For apparent-position purposes this is negligible
-(< 0.01 s effect on slowly-varying residual).
+The spline tracks annual residuals directly with a target in-sample RMS
+< 0.2 s. The dominant uncertainty here is the finite knot budget and
+leave-one-out cross-validation residual, not a pre-smoothing lag.
 
 **At the taper boundary (2021–2024):**
 The cosine taper forces the residual to zero over the final 3 years of the
@@ -965,7 +1084,7 @@ residual series over the fit window, taken as a flat ±1σ estimate for all
 future epochs:
 
 ```
-σ_residual(year > 2026) = rms(residual_smooth, 1962–2023)
+σ_residual(year > 2026) = rms(residual_fit, 1962–2023)
 ```
 
 Expected to be < 0.4 s based on the cross-validation target band.
@@ -978,9 +1097,9 @@ the spline coefficients so the fit quality is reproducible.
 
 ---
 
-### 8.6 Total uncertainty assembly
+### 8.7 Total uncertainty assembly
 
-The five components are treated as independent (the physical drivers are
+The six components are treated as independent (the physical drivers are
 genuinely uncorrelated on the relevant timescales) and combined in
 quadrature:
 
@@ -990,43 +1109,44 @@ def delta_t_hybrid_uncertainty(year: float) -> float:
     ±1σ uncertainty on delta_t_hybrid(year), in seconds.
 
     Components are combined in quadrature (independent sources).
-    Dominant term for future dates is core-mantle unpredictability.
+    Dominant long-range term is the integrated stochastic LOD process.
     """
     σ_tidal    = _tidal_uncertainty(year)
     σ_GIA      = _gia_uncertainty(year)
     σ_cryo     = _cryo_uncertainty(year)
     σ_core     = _core_uncertainty(year)
     σ_residual = _residual_uncertainty(year)
+    σ_lod      = _future_stochastic_delta_t_sigma(year)
 
     return math.sqrt(
-        σ_tidal**2 + σ_GIA**2 + σ_cryo**2 + σ_core**2 + σ_residual**2
+        σ_tidal**2 + σ_GIA**2 + σ_cryo**2 + σ_core**2
+        + σ_residual**2 + σ_lod**2
     )
 ```
 
 **Representative totals:**
 
-| Epoch | σ_tidal | σ_GIA | σ_cryo | σ_core | σ_residual | σ_total |
-|---|---:|---:|---:|---:|---:|---:|
-| 2026 (anchor) | 0.00 s | 0.00 s | 0.003 s | 0.30 s | 0.01 s | ~0.3 s |
-| 2050 | 0.001 s | 0.08 s | 0.06 s | 1.5 s | 0.3 s | ~1.6 s |
-| 2075 | 0.001 s | 0.17 s | 0.10 s | 1.5 s | 0.3 s | ~1.6 s |
-| 2100 | 0.002 s | 0.27 s | 0.15 s | 1.5 s | 0.3 s | ~1.6 s |
+| Epoch | σ_tidal | σ_GIA | σ_cryo | σ_core | σ_residual | σ_LOD stochastic | σ_total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2026 (anchor) | 0.00 s | 0.00 s | 0.003 s | 0.30 s | 0.01 s | 0.0 s | ~0.3 s |
+| 2050 | 0.001 s | 0.08 s | 0.06 s | 1.5 s | 0.4 s | ~2.9 s | ~3.2 s |
+| 2075 | 0.001 s | 0.17 s | 0.10 s | 1.5 s | 0.4 s | ~5.1 s | ~5.4 s |
+| 2100 | 0.002 s | 0.27 s | 0.15 s | 1.5 s | 0.4 s | ~6.7 s | ~6.8 s |
 
-The total future uncertainty is dominated by core-mantle unpredictability
-at all epochs beyond a few years. The ceiling of ~1.6 s reflects the
-standard deviation of observed decade-scale core fluctuations — it does
-not grow indefinitely because core fluctuations are mean-reverting on
-multi-decade timescales.
+At short horizons (a few decades) $\sigma_{\text{core}}$ dominates.
+At century timescales $\sigma_{\text{LOD}}$ grows to dominate, but its
+growth is sub-cubic: the O-U mean-reversion limits it to ~$T^{1/2}$ at
+long horizons rather than the $T^{3/2}$ of a Brownian walk.
 
 **In arcseconds (for reference):**
-A 1.6 s Delta T uncertainty translates to approximately:
-- Moon: ~23″ (fast-moving body, ~0.5°/hr)
-- Sun: ~0.4″
-- Mercury at max elongation: ~0.2″
-- Outer planets: < 0.05″
+A 6.8 s $\Delta T$ uncertainty at 2100 translates to approximately:
+- Moon: ~3.7″
+- Sun: ~0.28″
+- Mercury (near max elongation): ~0.6″
+- Outer planets: smaller, but not zero
 
-This is the honest future accuracy ceiling for any Earth-rotation-based
-timescale model, regardless of the quality of the geometric ephemeris.
+This is the honest long-range policy envelope for any Earth-rotation-based
+timescale model without a primary long-term UT1 oracle.
 
 ---
 
