@@ -25,9 +25,9 @@ The current fixed-star law is:
 
 So the branch stands on explicit substrate:
 
-- [stars.py](https://github.com/TheDaniel166/moira/blob/main/moira/stars.py)
-- [primary_direction_fixed_stars.py](https://github.com/TheDaniel166/moira/blob/main/moira/primary_direction_fixed_stars.py)
-- [primary_directions.py](https://github.com/TheDaniel166/moira/blob/main/moira/primary_directions.py)
+- [stars.py](c:/Users/nilad/OneDrive/Desktop/Moira/moira/stars.py)
+- [primary_direction_fixed_stars.py](c:/Users/nilad/OneDrive/Desktop/Moira/moira/primary_direction_fixed_stars.py)
+- [primary_directions.py](c:/Users/nilad/OneDrive/Desktop/Moira/moira/primary_directions.py)
 
 
 ## Current Policy Boundary
