@@ -595,6 +595,7 @@ hold on any output produced by the detection layer.
 | Motion–is_applying | `aspect_motion_state(a) == APPLYING` ↔ `a.is_applying is True` |
 | Motion–is_separating | `aspect_motion_state(a) == SEPARATING` ↔ `a.is_separating is True` |
 | is_major–is_minor | `a.is_major != a.is_minor` for any classified `AspectData` |
+| partile–platic | `a.is_platic == (not a.is_partile)` for any `AspectData` |
 
 ---
 
