@@ -20,7 +20,7 @@ subsystem as walked through Phase 10 and beyond.
 
 ## Governing Constitutional Standard
 
-From [wiki/00_foundations/CONSTITUTIONAL_PROCESS.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki/00_foundations/CONSTITUTIONAL_PROCESS.md):
+From [wiki/00_foundations/CONSTITUTIONAL_PROCESS.md](CONSTITUTIONAL_PROCESS.md):
 
 - `Phase 10 - Full-Subsystem Hardening`
   - freeze cross-layer invariants
@@ -51,6 +51,7 @@ packet, includes:
 - `2` admitted motion doctrines:
   - `Direct`
   - `Traditional converse`
+  - source-scoped `Signed primary motion`
 - explicit relation doctrine
 - explicit preset doctrine
 - validated narrow target families:
@@ -60,16 +61,15 @@ packet, includes:
   - fixed stars
   - antiscia / contra-antiscia
 
-This is materially broader than the current backend standard in
-[PRIMARY_DIRECTIONS_BACKEND_STANDARD.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki/02_standards/PRIMARY_DIRECTIONS_BACKEND_STANDARD.md),
-which still declares itself authoritative only for:
-
-- `Placidus mundane`
-- `In Mundo`
-- `Traditional converse` or `Direct only`
+The current backend standard in
+[PRIMARY_DIRECTIONS_BACKEND_STANDARD.md](PRIMARY_DIRECTIONS_BACKEND_STANDARD.md)
+now records this widened admitted surface, including the separately bounded
+signed-primary-motion preset. Earlier versions of that standard still declared
+themselves authoritative only for `Placidus mundane`, `In Mundo`, and
+`Traditional converse` or `Direct only`; that historical mismatch is closed.
 
 The doctrine packet in
-[primary_directions_doctrine.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\01_doctrines\primary_directions\primary_directions_doctrine.md)
+[primary_directions_doctrine.md](primary_directions_doctrine.md)
 formerly named itself as a `pre-constitutional doctrine layer`; the current alignment pass
 corrects that older packet language.
 
@@ -174,4 +174,3 @@ Any future widening should proceed only as:
 
 - frontier research
 - or explicit constitutional revision
-

@@ -98,24 +98,27 @@ Moira can compute their positions.
 
 ---
 
-### Earth Rotation — Physics Over Polynomial
+### Earth Rotation — Source Priority and Visible Scenarios
 
-Swiss Ephemeris uses polynomial approximations for ΔT (TT − UT1) and treats Earth's
-rotation as a smooth, predictable function.
+Earth rotation is not smooth. The **IERS** (International Earth Rotation and
+Reference Systems Service) publishes Earth-orientation observations and
+predictions, including `UT1-UTC`. Moira therefore gives source totals priority
+where admitted observations or historical reconstructions exist instead of
+claiming that a fitted causal decomposition is known.
 
-The **IERS** (International Earth Rotation and Reference Systems Service) publishes
-weekly Bulletin A updates — polar motion, UT1-UTC, celestial pole offsets — and monthly
-definitive Bulletin B values. Earth's rotation is not smooth. It responds to atmospheric
-loading, ocean tides, seismic events, and inner-core dynamics.
+Through 2026, the Delta-T surface follows the admitted historical and modern
+total tables. Beyond that handoff it uses a visible scenario anchored to the
+last admitted total and local slope, with a declared tidal-plus-GIA curvature.
+The historical `core`, `cryo`, `fluid`, and `residual` fields remain available
+for compatibility but are zero while their candidate proxy datasets are
+quarantined. The uncertainty surface uses quoted HPIERS errors where available
+and a conservative arithmetic future scale conditional on declared O-U LOD
+parameters; it is not calibrated coverage or evidence that future Earth
+rotation is normally distributed or causally decomposed.
 
-Moira uses a four-component physical model: secular trend from tidal braking and glacial
-isostatic adjustment, core-mantle angular momentum from the Gillet et al. series,
-cryosphere/hydrosphere contribution from GRACE/GRACE-FO LOD integrals, and an IERS
-residual spline fitted to Bulletin B annual values. All source data is bundled locally.
-Beyond the table epoch, the model extrapolates using only physical components, and
-reports a calibrated ±1σ uncertainty via `delta_t_hybrid_uncertainty(year)`.
-
-This is not a polynomial fit. It is a physical model of the Earth.
+The result is intentionally inspectable: source-backed history is separated
+from forecast policy, and values beyond 2150 are labelled scenario
+extrapolations rather than authority-validated predictions.
 
 ---
 
@@ -174,15 +177,17 @@ Moira can offer both.
 
 ---
 
-### Asteroid Families — Physical Origin as Astrological Qualifier
+### Asteroid Families — Source-Admitted Dynamical Membership
 
-The Hirayama asteroid families are clusters of bodies sharing nearly identical orbital
-parameters — fragments of the same parent body shattered by collision billions of years
-ago. Every member of the Koronis family, the Flora family, the Vesta family, the
-Nysa-Polana complex: physically made of the same rock.
+Asteroid-family catalogs group bodies from their proper orbital elements. The
+families are often interpreted as collisional populations, but a catalog
+membership is evidence of admission by the named source rather than proof that
+every listed body shares one genetic origin.
 
-Moira bundles the **Nesvorný et al. (2015) catalog**: 143,711 numbered asteroids
-assigned to 119 dynamical families.
+Moira bundles the **Proper25 plus retained NASA PDS exclusion catalog**:
+342 admitted families, 200,726 unique numbered asteroids, and 221,095
+many-to-many membership rows. Nested and overlapping memberships are
+preserved.
 
 ```
 asteroid_family(158)              → "Koronis(2)"
@@ -289,11 +294,16 @@ ignored or offered as a minor add-on. This is a software convention that became 
 conceptual habit. Ptolemy recognized parallels of declination as equivalent in strength
 to conjunctions.
 
-With full 3D Cartesian position vectors from SPICE, declination costs nothing extra.
+Cartesian state vectors provide the astronomical substrate from which an
+equatorial direction can be derived. Declination aspects themselves remain
+angular relationships on the celestial sphere; they do not include radial
+distance and therefore are not full 3D spatial aspects.
 
 `SkyPosition` in `planets.py` carries right ascension and declination as first-class
-fields, populated by the full 8-step apparent-position pipeline. `find_declination_aspects()`
-detects parallels and contraparallels from any set of declinations. `find_out_of_bounds()`
+fields, populated by the full apparent-position pipeline.
+`moira.declination_aspects` owns `find_declination_aspects()` and the signed
+motion witness for parallels and contra-parallels from declared declinations
+and optional declination rates. `find_out_of_bounds()`
 detects bodies exceeding the Sun's maximum declination of ±23°26', returning signed
 declination, obliquity used, and excess beyond the boundary.
 
@@ -365,11 +375,11 @@ No mainstream astrological software works in this frame.
 | Stellar color as measured spectral fact | No photometric catalog at scale | Gaia BP-RP embedded per star |
 | Light-time vs. true star position | No stellar distances | Gaia parallax; `star_light_time_split()` |
 | 368 named asteroids, no setup | Default SwissEph: 4 + Chiron/Pholus | Four bundled kernels + named registry |
-| Asteroid family physical-origin layer | Nesvorný catalog not compiled for software | 143,711 bodies, 119 families, bundled; `find_resonant_aspects()` |
+| Asteroid-family membership layer | Current proper-element catalogs require explicit admission and overlap policy | Proper25 plus retained NASA PDS exclusions: 342 families, 200,726 unique numbered asteroids, 221,095 membership rows; `find_resonant_aspects()` |
 | Orbital elements for any kernel body | Pre-tabulated data only | `orbital_elements_at()` in `orbits.py` |
 | Eris, Sedna, Makemake, Haumea, Gonggong | Undiscovered | Discovered 2002–2007; SPK kernels available |
 | Interstellar object charts | Unknown objects | 'Oumuamua (2017), Borisov (2019), 3I/ATLAS (2025) |
-| Physics-based hybrid ΔT with uncertainty | Polynomial approximation only | Four-component physical model; ±1σ uncertainty |
+| Source-priority Delta T with visible uncertainty policy | Polynomial approximation only | Source totals through 2026; bounded scenario and conditional uncertainty thereafter |
 | Primary directions with latitude doctrine | Latitude ignored or simplified | Explicit latitude and house-system policy |
 | Heliacal phenomena (full Schaefer model) | Computationally expensive; rarely complete | Full arcus visionis for any body, any location, any date |
 | Sub-second exact event timing | Interpolation from tables, ±1 day | Bisection on ephemeris function; <50 iterations |

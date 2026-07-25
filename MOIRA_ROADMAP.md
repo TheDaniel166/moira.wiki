@@ -2,9 +2,13 @@
 
 # Moira Engine — Feature Roadmap & Mathematical Accuracy Register
 
-**Engine version**: post-Phase α (sub-arcsecond accuracy certified)
-**Last updated**: 2026-04-04 (harmograms H1-H5 completed; bridge layer expanded; selective root exports added)
-**Purpose**: Canonical record of implementation status, missing features, and mathematical improvement opportunities.
+**Engine baseline**: 5.2.3
+**Last reviewed**: 2026-07-25
+**Status**: Living engineering roadmap. Individual validation claims are
+controlled by `wiki/03_validation/` and release notes, not by roadmap status.
+**Purpose**: Record implemented areas, remaining gaps, and mathematical
+improvement opportunities without treating planned or historical entries as
+admitted public API.
 
 ---
 
@@ -19,7 +23,7 @@ are exposed in the `moira` package namespace:
 |---|---------|--------|----------|
 | 1 | Vertex / Anti-Vertex | **Done** | `houses.py` — `calculate_houses()` now populates `HouseCusps.vertex` via `_asc_from_armc(armc+90, obliquity, -lat)` |
 | 2 | Antiscia & Contra-Antiscia | **Done** | `antiscia.py` — `antiscia()`, `find_antiscia()`, `AntisciaAspect` |
-| 3 | Parallel & Contra-Parallel aspects | **Done** | `aspects.py` — `find_declination_aspects()`, `DeclinationAspect` |
+| 3 | Parallel & Contra-Parallel aspects | **Done** | `declination_aspects.py` — detection, first-class policy/vessels, and signed applying/separating motion witness; compatibility exports remain in `aspects.py` |
 | 4 | Parans | **Done** | `parans.py` — `find_parans()`, `natal_parans()`, `Paran`, full paran-field analysis suite |
 | 5 | Generic planet return | **Done** | `transits.py` — `planet_return()` |
 | 7 | Annual Profections | **Done** | `profections.py` — `annual_profection()`, `monthly_profection()`, `profection_schedule()`, `ProfectionResult` |
@@ -53,30 +57,59 @@ are exposed in the `moira` package namespace:
 | Harmograms research engine | `harmograms/` — spectral vectors, zero-Aries parts, intensity spectra, projections, traces, comparison helpers |
 | Harmogram bridge layer | `bridges/harmograms.py` — native chart/progression adapters, body filters, and datetime-range sample builders |
 
-### Deferred doctrine candidate — Astrodynes / Cosmodynes
+### Astrodynes / Cosmodynes constitutionalization
 
-Status: primary-source unblocked; implementation still pending
+Status: bounded natal subsystem and Church of Light progressed subsystem
+constitutional through their admitted public phases
 
 Reason:
 - Moira can support this structurally as a derived doctrine/scoring subsystem.
 - `Astrodyne-Manual.pdf` is now in hand and materially unblocks the doctrine.
 - The manual provides the governing scoring rules, worked examples, house-power
   table, zodiacal and parallel aspect procedures, and harmony/discord rollups.
-- Remaining work is now transcription and validation of the referenced tables,
-  not uncertainty about the family's primary lineage.
+- The Church of Light dignity table has been directly confirmed and the earlier
+  Mercury/Virgo transcription error corrected.
+- `moira.astrodynes` now preserves the raw source tables and derivation truth
+  for house-position power, zodiacal aspects, magnitude parallels, essential
+  dignity, and aspect harmony/discord.
 
 Constraint:
 - Do not implement an approximate or blended "power score" and label it
   astrodynes/cosmodynes.
-- Do not claim full source completeness or parity until the remaining tables
-  referenced by the manual are transcribed and validated against worked
-  examples.
+- Keep parity claims bounded to their named evidence. The admitted natal claim
+  is full displayed-output parity for the three captured Church of Light
+  reports under explicit-geometry semantics and the documented tolerances; it
+  is not progressed parity or autonomous reconstruction from printed labels.
 
-Unblocker:
-- Transcribe the remaining referenced tables from the manual/companion Church
-  of Light material and validate an implementation against manual examples.
-- See `wiki/05_research/astrodynes/astrodynes_source_assessment_2026-04-09.md`
-  for the current source audit and the exact remaining gaps.
+Completed constitutional surface:
+- typed classification and inspectability
+- fixed source doctrine and policy
+- aspect, parallel, and mutual-reception relations
+- integrated planet/angle condition profiles
+- source-supported sign and house aggregates
+- source-supported society, trinity, element, and quality summaries
+- three-chart Church of Light displayed-output parity corpus
+- relation network, full-subsystem hardening, backend standard, validation
+  codex, and curated public engine/facade surface
+- typed `/v1/astrodynes/doctrine`, `/geometry`, and `/chart` REST routes with
+  explicit geometry/frame provenance and house-fallback truth
+- source-derived progressed doctrine, full explicit-geometry practical
+  distribution, publication-discrepancy ledger, package/facade exposure, and
+  ten strict `/v1/astrodynes/progressed/*` routes
+- separate kernel-backed progressed chart adapter deriving Limiting Date,
+  major/minor/transit geometry, progressed angles, terminals, relations,
+  reenforcements, and practical totals from natal and target datetimes
+- bounded progressed-contact search and explicit variable-rate influence
+  quadrature with visible solver and integration policy
+
+Remaining product work is outside the admitted natal and progressed
+constitutions: autonomous place/time reconstruction for incomplete or
+contradictory source labels, unbounded prediction/advice products, and any
+doctrine alternative not established by the sources.
+- Current doctrine and remaining scope are governed by
+  `wiki/02_standards/ASTRODYNES_BACKEND_STANDARD.md`; the admitted parity claim
+  is recorded in
+  `wiki/05_research/astrodynes/astrodynes_three_chart_parity_validation_2026-07-12.md`.
 
 ---
 

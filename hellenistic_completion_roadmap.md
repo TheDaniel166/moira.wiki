@@ -2,6 +2,8 @@
 
 # Hellenistic Astrology Completion Roadmap
 
+**Note (2026-05-29 code verification):** A documentation + code verification pass against this roadmap (cross-referenced with [WESTERN_HELLENISTIC_GAP_TRACKER.md](WESTERN_HELLENISTIC_GAP_TRACKER.md) and [FEATURE_AUDIT_2026.md](FEATURE_AUDIT_2026.md)) found that many items listed as "Partial" or "Absent" below are now implemented in the live codebase (e.g., first-class triplicity/bound/face in EssentialDignityKind, PLANETARY_JOYS + is_in_joy, PTOLEMAIC/CHALDEAN bounds tables + doctrine support, is_in_halb + SCORE_HALB, oriental_occidental(), is_besieged(), AspectDomain.WHOLE_SIGN + find_whole_sign_aspects()). The roadmap text below is retained for historical reference but is partially outdated. See the gap tracker for the then-current verified status and remaining gaps.
+
 ## Purpose
 
 This is an **additive roadmap** governing the closure of partial and absent
@@ -48,24 +50,26 @@ Companion documents:
 | Solar condition (cazimi, combust, under the beams) | `moira/dignities.py` |
 | Mutual reception (domicile + exaltation) | `moira/dignities.py` |
 
-### Partial
+### Partial / Verified Updates (as of 2026-05 code verification)
 
-| Feature | What exists | What is missing |
-|---------|-------------|-----------------|
-| Bounds/terms | Egyptian bounds only | Ptolemaic terms, Chaldean terms |
-| Essential dignity enum | Domicile, exaltation, detriment, fall, peregrine | Triplicity, bound, face as first-class `EssentialDignityKind` members |
-| Hayz | `is_in_hayz()` | Halb (the nocturnal partial-hayz) |
-| Planetary condition | Cazimi, combust, under the beams | Oriental/occidental (morning/evening star), besieging |
-| Aspect direction | Sinister/dexter exists in primary directions | Not in the general aspect engine |
+**Note:** Several items below have been implemented since this roadmap was drafted. See code verification in [WESTERN_HELLENISTIC_GAP_TRACKER.md](WESTERN_HELLENISTIC_GAP_TRACKER.md).
 
-### Absent
+| Feature | What exists | What is missing (per original) | Verification Status |
+|---------|-------------|--------------------------------|---------------------|
+| Bounds/terms | Egyptian bounds only | Ptolemaic terms, Chaldaean terms | **Corrected**: source-transmitted `PTOLEMAIC_BOUNDS` plus explicit `CHALDEAN_DAY_BOUNDS` and `CHALDEAN_NIGHT_BOUNDS` in `egyptian_bounds.py` |
+| Essential dignity enum | Domicile, exaltation, detriment, fall, peregrine | Triplicity, bound, face as first-class `EssentialDignityKind` members | **Implemented**: TRIPLICITY, BOUND, FACE in EssentialDignityKind + scoring in dignities.py/longevity.py |
+| Hayz | `is_in_hayz()` | Halb (the nocturnal partial-hayz) | **Implemented**: is_in_halb() + SCORE_HALB + wiring in calculate_dignities |
+| Planetary condition | Cazimi, combust, under the beams | Oriental/occidental (morning/evening star), besieging | **Implemented**: oriental_occidental(), is_besieged() + conditions |
+| Aspect direction | Sinister/dexter exists in primary directions | Not in the general aspect engine | Partial: direction logic present; full general engine + overcoming needs confirmation |
 
-| Feature | Doctrinal significance |
-|---------|----------------------|
-| Planetary joys | Foundational to Hellenistic house rationale |
-| Overcoming (katarchein) | The zodiacal-superiority doctrine |
-| Whole-sign aspects | Sign-based aspect mode distinct from degree-based |
-| Besieging (enclosure) | Malefic enclosure condition |
+### Absent (Original List; Some Verified Closed)
+
+| Feature | Doctrinal significance | Verification Status |
+|---------|----------------------|---------------------|
+| Planetary joys | Foundational to Hellenistic house rationale | **Implemented**: PLANETARY_JOYS + is_in_joy() + JOY condition |
+| Overcoming (katarchein) | The zodiacal-superiority doctrine | Not yet located in general code (timelords or aspects) |
+| Whole-sign aspects | Sign-based aspect mode distinct from degree-based | **Implemented**: AspectDomain.WHOLE_SIGN + find_whole_sign_aspects() |
+| Besieging (enclosure) | Malefic enclosure condition | **Implemented**: is_besieged() |
 
 ---
 
@@ -120,6 +124,8 @@ accidental dignity scoring.
 ---
 
 ## Implementation Phases
+
+**Verification note (2026-05-29):** Per code review, the bulk of the tasks in Phases 1-4 below have been completed in the live code (see updated "Current Moira State" above and [WESTERN_HELLENISTIC_GAP_TRACKER.md](WESTERN_HELLENISTIC_GAP_TRACKER.md)). The detailed task lists are retained for reference. Remaining work is now concentrated on confirmed gaps from [FEATURE_AUDIT_2026.md](FEATURE_AUDIT_2026.md) (aphesis/distributions, Triacontaeteris, synastry depth, full ACG, etc.).
 
 ### Phase 1 -- Essential Dignity Completion and Planetary Joys
 
@@ -183,8 +189,9 @@ Egyptian bounds, and implement the halb condition.
 
 **Tasks:**
 
-1. Add `PTOLEMAIC = "ptolemaic"` and `CHALDEAN = "chaldean"` to
-   `EgyptianBoundsDoctrine` (consider renaming to `BoundsDoctrine`).
+1. `PTOLEMAIC`, `CHALDEAN_DAY`, and `CHALDEAN_NIGHT` are admitted alongside
+   the Egyptian default. The day/night split preserves the source-required
+   Saturn/Mercury sect ordering.
 
 2. Add `PTOLEMAIC_BOUNDS` table (Tetrabiblos I.21):
    ```
@@ -193,10 +200,11 @@ Egyptian bounds, and implement the halb condition.
    ...
    ```
 
-3. Add `CHALDEAN_BOUNDS` table (Yavanajataka / Rhetorius tradition).
+3. Add the source-derived `CHALDEAN_DAY_BOUNDS` and
+   `CHALDEAN_NIGHT_BOUNDS` tables from Ptolemy's 8-7-6-5-4 construction.
 
-4. Relax `EgyptianBoundsPolicy.__post_init__` to accept all three
-   doctrines.
+4. `EgyptianBoundsPolicy.__post_init__` accepts the four explicit doctrines
+   and rejects the former ambiguous `chaldean` value.
 
 5. Route `egyptian_bound_of()` and `bound_ruler()` through the policy
    doctrine to select the correct table.

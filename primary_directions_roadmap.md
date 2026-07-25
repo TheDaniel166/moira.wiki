@@ -18,14 +18,14 @@ This is therefore a **refactor-first roadmap**, not an additive feature checklis
 
 This roadmap assumes the companion constitutional doctrine packet exists:
 
-- [primary_directions_doctrine.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\01_doctrines\primary_directions\primary_directions_doctrine.md)
-- [primary_directions_direction_space_doctrine.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\01_doctrines\primary_directions\primary_directions_direction_space_doctrine.md)
-- [primary_directions_time_key_doctrine.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\01_doctrines\primary_directions\primary_directions_time_key_doctrine.md)
-- [primary_directions_ambiguity_ledger.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\01_doctrines\primary_directions\primary_directions_ambiguity_ledger.md)
-- [primary_directions_phase10_audit.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\06_roadmap\primary_directions\primary_directions_phase10_audit.md)
-- [primary_directions_constitutional_alignment.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\06_roadmap\primary_directions\primary_directions_constitutional_alignment.md)
-- [primary_directions_invariant_register.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\02_standards\primary_directions\primary_directions_invariant_register.md)
-- [primary_directions_validation_codex.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\02_standards\primary_directions\primary_directions_validation_codex.md)
+- [primary_directions_doctrine.md](primary_directions_doctrine.md)
+- [primary_directions_direction_space_doctrine.md](primary_directions_direction_space_doctrine.md)
+- [primary_directions_time_key_doctrine.md](primary_directions_time_key_doctrine.md)
+- [primary_directions_ambiguity_ledger.md](primary_directions_ambiguity_ledger.md)
+- [primary_directions_phase10_audit.md](primary_directions_phase10_audit.md)
+- [primary_directions_constitutional_alignment.md](primary_directions_constitutional_alignment.md)
+- [primary_directions_invariant_register.md](primary_directions_invariant_register.md)
+- [primary_directions_validation_codex.md](primary_directions_validation_codex.md)
 
 
 ## Current Moira State
@@ -49,9 +49,11 @@ Current admitted capability:
 - `2` direction spaces:
   - `In Mundo`
   - `In Zodiaco`
-- `2` motion modes:
+- `3` explicit motion doctrines:
   - `Direct`
   - `Traditional converse`
+  - source-scoped `Signed primary motion` for the named Topocentric
+    zodiacal-aspect preset
 - `4` time keys: `Ptolemy`, `Naibod`, `Cardan`, `Solar`
 - explicit latitude doctrines:
   - `mundane_preserved`
@@ -82,9 +84,9 @@ Current constitutional status:
   - constitutionally closed through `P12` on the current admitted recoverable
     surface
   - governing freeze packet:
-    - [primary_directions_constitutional_alignment.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\06_roadmap\primary_directions\primary_directions_constitutional_alignment.md)
-    - [primary_directions_invariant_register.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\02_standards\primary_directions\primary_directions_invariant_register.md)
-    - [primary_directions_validation_codex.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\02_standards\primary_directions\primary_directions_validation_codex.md)
+    - [primary_directions_constitutional_alignment.md](primary_directions_constitutional_alignment.md)
+    - [primary_directions_invariant_register.md](primary_directions_invariant_register.md)
+    - [primary_directions_validation_codex.md](primary_directions_validation_codex.md)
 - major internal doctrine owners:
   - methods: through `P10`
   - keys: through `P10`
@@ -114,16 +116,52 @@ Current narrow branch notes:
 - `Meridian` is admitted as an explicit narrow equatorial branch
   - on the currently admitted runtime surface it perfects by equatorial
     right-ascension difference
-- `Morinus` is admitted as an explicit narrow equatorial branch
-  - on the currently admitted runtime surface it perfects by equatorial
-    right-ascension difference
+- `Morinus` is admitted as an explicit narrow under-the-pole branch
+  - on the currently admitted runtime surface it perfects by the Regiomontanus
+    circle-of-position law (Morin's own directional method, Book 22)
   - an explicit Morinian aspect-plane branch is now admitted when the service
     layer supplies the required path context (`delta_max`, motion sense, handed
     aspect)
   - the current doctrinal resolution is explicit:
-    - aspectual Morinus distinctness is real
-    - conjunction-style Morinus remains shared with the equatorial branch
-      unless a source-safe distinct formula is recovered
+    - aspectual Morinus distinctness is real (the circle-of-aspects plane)
+    - conjunction-style Morinus shares the Regiomontanus circle-of-position law
+      per Book 22; it has no independent conjunction geometry to recover
+  - **Book 22 finding (2026-07-05):** the source-safe formula is now recovered.
+    Morin's own *Astrologia Gallica* Book 22 (*De Directionibus*, Holden trans.)
+    Section I Chapter 9 gives the arc of direction as *right* ascension only
+    when the significator is on the meridian, and **oblique ascension under the
+    pole of the significator's circle of position** otherwise; Appendix 5 gives
+    the explicit Regiomontanus-style algorithm. The translator's preface states
+    Morin's mathematical basis *is* the Rational System of Regiomontanus.
+    - consequence: positional Morinus geometry **is** the Regiomontanus
+      circle-of-position law already in `geometry.py`
+      (`_regiomontanus_under_pole_arcs`), directed in mundo. It is not an
+      independent geometry awaiting its own math.
+    - consequence: the current runtime routing of `Morinus` to
+      `_equatorial_arcs` (identical to `Meridian`) is faithful only on the
+      MC/IC and **contradicts Book 22 for every off-angle significator** — a
+      correctness defect, not merely a labeling gap.
+    - status (corrected 2026-07-05): the runtime now routes Morinus conjunction
+      arcs to the Regiomontanus circle-of-position law, and `methods.py` marks
+      Morinus `under_pole_based` with a `MORINIAN_UNDER_POLE` perfection/state.
+      Verified against Morin's own worked arc in Appendix 5 (Mars to Jupiter in
+      the Hemminga chart, 25 deg 46') by
+      `test_morinus_arc_matches_morin_book22_hemminga_oracle`. This was an
+      explicit constitutional revision of P12-frozen substrate: `geometry.py`
+      and `methods.py` were moved together so the invariant "directional
+      quantities agree with the active geometry law" is preserved.
+    - collateral, now **corrected**: Book 22 Section I Chapter 7 shows Morin's
+      *traditional* converse is role reversal computed in the preceding
+      terminus's circle of position, not arc-negation. The former
+      `converse = -direct` was exact only for the symmetric method families.
+      `compute_primary_direction_arcs` now derives converse by exchanging the
+      significator/promissor roles through the same geometry law, so the
+      under-pole and semi-arc families carry Morin's true converse arc while the
+      symmetric families are unchanged. Validated by
+      `test_converse_is_the_direct_arc_with_roles_exchanged` and
+      `test_converse_reduces_to_arc_negation_for_symmetric_meridian_law`.
+    - Book 22 does **not** supply neo-converse; see
+      [primary_directions_truth_card_neo_converse.md](primary_directions_truth_card_neo_converse.md).
 - `Campanus` is admitted as an explicit narrow under-the-pole branch
   - on the currently admitted runtime surface it uses the verified shared
     Campanus-Regiomontanus speculum law
@@ -143,8 +181,9 @@ Mathematical sovereignty status:
   - `Regiomontanus`
   - `Campanus`
   - `Topocentric`
-- shared narrow laws, not yet fully sovereign:
-  - `Morinus`
+- shared narrow laws, not independently sovereign:
+  - `Morinus` — shares the Regiomontanus circle-of-position law (Book 22);
+    distinct only in the aspect plane, not in conjunction geometry
 
 
 Constitutional rule:
@@ -562,6 +601,8 @@ Status:
 Status:
 
 - `Traditional converse` admitted
+- source-scoped `Signed primary motion` admitted later through one named
+  Topocentric zodiacal-aspect preset
 - `Neo-converse` not yet implemented
 
 ### Stage 8. Widen the Method Catalog
@@ -676,19 +717,19 @@ Current next practical candidates:
 - wider non-Placidian parallel families still require additional
   method-specific governing laws
 - the governing branch policy for the wider parallel family now lives in:
-  - [primary_directions_parallel_family_matrix.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\05_research\primary_directions\primary_directions_parallel_family_matrix.md)
+  - [primary_directions_parallel_family_matrix.md](primary_directions_parallel_family_matrix.md)
 - the governing branch policy for fixed stars now lives in:
-  - [primary_directions_fixed_star_family_matrix.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\05_research\primary_directions\primary_directions_fixed_star_family_matrix.md)
+  - [primary_directions_fixed_star_family_matrix.md](primary_directions_fixed_star_family_matrix.md)
 - the governing target-family audit now lives in:
-  - [primary_directions_target_family_matrix.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\05_research\primary_directions\primary_directions_target_family_matrix.md)
+  - [primary_directions_target_family_matrix.md](primary_directions_target_family_matrix.md)
 - the first reflected-family truth card now lives in:
-  - [primary_directions_truth_card_antiscia.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\01_doctrines\primary_directions\primary_directions_truth_card_antiscia.md)
+  - [primary_directions_truth_card_antiscia.md](primary_directions_truth_card_antiscia.md)
 - the remaining-frontier governance packet now lives in:
-  - [remaining_primary_directions_frontiers.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\05_research\primary_directions\remaining_primary_directions_frontiers.md)
+  - [remaining_primary_directions_frontiers.md](remaining_primary_directions_frontiers.md)
 - the dedicated `neo-converse` research packet now lives in:
-  - [primary_directions_neo_converse_research.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\05_research\primary_directions\primary_directions_neo_converse_research.md)
+  - [primary_directions_neo_converse_research.md](primary_directions_neo_converse_research.md)
 - the dedicated midpoint research packet now lives in:
-  - [primary_directions_midpoint_family_matrix.md](c:/Users/nilad/OneDrive/Desktop/Moira/wiki\05_research\primary_directions\primary_directions_midpoint_family_matrix.md)
+  - [primary_directions_midpoint_family_matrix.md](primary_directions_midpoint_family_matrix.md)
 
 Current branch-selection surface:
 

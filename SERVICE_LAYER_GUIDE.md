@@ -6,7 +6,12 @@
 
 The **Moira Service Layer** is not merely a collection of helper functions; it is a **Sovereign Orchestration Layer**. The `Moira` class serves as the **High Priestess and Dependency Injection (DI) Container**, binding a persistent `SpkReader` (JPL DE441) to a vast pantheon of computational sub-engines.
 
-The facade enforces a single, inviolable contract: **no sub-engine may be invoked without flowing through the Moira instance**. This guarantees I/O consistency (every call shares the same memory-mapped kernel), temporal consistency (all JD conversions use the same ΔT tables), and doctrinal consistency (policies propagate from the facade to every leaf computation).
+For admitted service calls, the facade enforces one contract: computation
+flows through the `Moira` instance. This keeps reader ownership, time policy,
+and public doctrine coherent. Deliberately module-direct research and
+validation products may remain outside the service layer; they do not acquire
+facade or REST status merely because the engine can compute them. The
+topography-conditioned lunar-contact surface is one such explicit boundary.
 
 ### 1.1 The Lifecycle of a Service Call
 
@@ -36,6 +41,51 @@ The `Moira` facade exposes **70+ public methods** organized into ten sovereign d
 | **Techniques** | `lots()`, `dignities()`, `midpoints()`, `harmonic()`, `profection()`, `planetary_hours()`, `astrocartography()`, `local_space()` | various |
 | **Sidereal** | `sidereal_chart()`, `nakshatras()` | `sidereal.py` |
 | **Fixed Stars** | `fixed_star()`, `heliacal_rising()` | `stars.py` |
+
+---
+
+### 1.3 REST Reduction Visibility Contract
+
+The REST access surface must not collapse a facade-visible reduction pipeline
+into an opaque final-only payload by default and then leave no lawful path to
+recover the omitted truth.
+
+This is a hard service-layer rule, derived from Moira's light-box doctrine:
+- visible computational truth must remain requestable across transport
+- explicit engine policy must remain inspectable across transport
+- fallback, branch, and effective-vs-requested truth must not disappear at the
+  serializer boundary
+
+Therefore, for any REST endpoint backed by a facade or engine call that carries
+reduction truth, the transport contract must support one of the following:
+
+1. compact final result plus explicit reduction expansion flags
+2. compact final result plus a dedicated sibling reduction endpoint
+3. a dual-surface response shape with separate `result` and `reduction`
+   sections
+
+What the REST layer must preserve when the underlying engine surface exposes it:
+- normalized and derived inputs that materially affect computation
+- policy actually applied
+- requested vs. effective system truth
+- fallback or branch decisions
+- classification truth
+- intermediate reduction stages or summary traces
+- warnings, ambiguities, and provenance-bearing notes
+
+What the REST layer may do for transport economy:
+- omit heavy reduction payloads by default
+- expose reduction detail only when explicitly requested
+- summarize intermediate stages rather than mirror every internal object 1:1
+
+What the REST layer may not do:
+- permanently hide reduction truth that exists on the facade path
+- force network callers to accept black-box results where direct Python callers
+  can inspect the reduction
+- silently discard policy, fallback, or branch truth during serialization
+
+This rule applies repository-wide to `moira_server` models, serializers,
+services, and routers.
 
 ---
 
@@ -319,13 +369,23 @@ The algorithm halts when the denominator exceeds `max_denominator=50`, producing
 ---
 
 ### 5.2 The Eclipse Pylon: Shadow Geometry Engine
-*Governance: `moira/eclipse.py`*
+*Governance: `moira/eclipse.py`, `moira/eclipse_besselian.py`*
 
-The Eclipse service is the most computationally intensive single-event calculator in Moira. It combines lunisolar geometry, Besselian elements, and shadow cone projection to fully characterize solar and lunar eclipses.
+The eclipse engine combines lunisolar geometry, event search, contact solving,
+local circumstances, and shadow projection. Its Besselian surface is a
+separate instantaneous engine product; it is not embedded in the general
+`EclipseData` snapshot and does not perform an event search.
 
 #### The EclipseCalculator Class
 
-- `calculate(dt)` → `EclipseData` — full eclipse analysis for the nearest eclipse to the given datetime.
+- `calculate(dt)` → `EclipseData` — general geometry snapshot at the supplied
+  aware datetime.
+- `calculate_jd(jd_ut1)` → `EclipseData` — the same snapshot at the supplied
+  UT1 Julian Day.
+- `solar_besselian_elements(jd_ut1)` → `SolarBesselianElements` — native
+  fundamental-plane geometry at that instant. It converts UT1 to the
+  reader-bound TT epoch, requires a content-identified DE441/LE441 reader, and
+  does not find a nearest eclipse or fit a Besselian polynomial.
 
 #### Eclipse Classification
 
@@ -339,35 +399,62 @@ The Eclipse service is the most computationally intensive single-event calculato
 #### Data Vessels
 
 ```python
-@dataclass(slots=True)
+@dataclass(frozen=True, slots=True)
 class EclipseData:
-    # Type classification
-    eclipse_type: str          # "solar_total", "lunar_penumbral", etc.
-    # Timing
-    events: list[EclipseEvent] # C1, C2, max, C3, C4 contact times
-    # Saros/Metonic identification
-    saros_series: int          # Saros series number
-    saros_position: int        # Position within series
-    # Geometry (solar eclipses)
-    besselian_elements: dict   # Shadow cone parameters
-    # Geometry (lunar eclipses)
-    penumbral_magnitude: float
-    umbral_magnitude: float
+    eclipse_type: EclipseType
+    eclipse_magnitude: float
+    saros_index: float
+    metonic_year: float
+    # Positions, apparent radii, separation, and cycle state omitted here.
+    ...
 
-@dataclass(slots=True)
+@dataclass(frozen=True, slots=True)
+class EclipseEvent:
+    jd_ut: float
+    data: EclipseData
+
+@dataclass(frozen=True, slots=True)
+class SolarBesselianElements:
+    jd_ut1: float
+    jd_tt: float
+    x: float
+    y: float
+    d: float
+    mu: float
+    l1: float
+    l2: float
+    tan_f1: float
+    tan_f2: float
+    ephemeris: str
+
+@dataclass(frozen=True, slots=True)
 class SolarEclipseLocalCircumstances:
     # Observer-specific eclipse visibility
     ...
 
-@dataclass(slots=True)
+@dataclass(frozen=True, slots=True)
 class LunarEclipseAnalysis:
     # Penumbral/umbral geometry
     ...
 ```
 
+`SolarBesselianElements` uses the DE441 Earth-reception light-time Sun/Moon
+center-of-mass shadow line with no stellar aberration, expressed in the true
+equator and equinox of date. `x` and `y` are east-positive and north-positive;
+`x`, `y`, `l1`, and `l2` are in Earth equatorial radii; `d` and `mu` are in
+degrees; and `tan_f1` and `tan_f2` are dimensionless. `mu` is the TT/TDT
+ephemeris hour angle, not physical UT1 GAST. Moira's mean-limb physical radii
+govern the cones, while `l2` follows the NASA fundamental-plane sign convention:
+negative for an umbral cone and positive for an antumbral cone. Global hybrid
+classification remains a separate Earth-surface result.
+
+This admission is engine-only. The `Moira` facade, FastAPI routes and schemas,
+existing eclipse event/path vessels, and native C++ substrate are unchanged.
+
 #### Saros & Metonic Cycles
 
-Every eclipse is identified within its **Saros series** — a family of eclipses recurring every 6,585.3 days (≈18 years 11 days) with nearly identical geometry. The engine computes the series number and position from the eclipse's lunation number and nodal parameters.
+`EclipseData.saros_index` and `.metonic_year` are continuous cycle-position
+indicators. They are not catalog Saros-series identity and position fields.
 
 ---
 
@@ -872,7 +959,7 @@ The Moira service layer utilizes **Memory-Mapped DAF/BSP file handling** via the
 | `conjunctions_in_range()` (1 year) | ~120 coarse steps + ~12 refinements | ~50 ms |
 | `moon_phases_in_range()` (1 year) | ~365 coarse steps + ~48 refinements | ~100 ms |
 | `vimshottari_dasha()` (5 levels) | Pure arithmetic (no SPK) | ~1 ms |
-| `eclipse()` | Besselian elements + contacts | ~20 ms |
+| `eclipse()` | General lunisolar snapshot and classification | ~20 ms |
 
 ### 9.3 No External Dependencies (Pure Python)
 

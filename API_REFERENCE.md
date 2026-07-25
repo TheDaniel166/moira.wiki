@@ -2,9 +2,14 @@
 
 ﻿# Moira API Reference
 
-**Version:** 2.0.0
+**Document revision:** 2.0.0
+**Engine baseline:** 5.2.3
+**Last verified:** 2026-07-25
 **Coverage:** 13 200 BC → 17 191 AD (JPL DE441)
-**Import surface:** `import moira` provides the curated stable root, while `from moira.facade import ...` exposes the complete direct-import surface.
+**Import surface:** `import moira` provides the curated stable root, while `from moira.facade import ...` exposes the complete admitted facade surface.
+
+This is the Python engine/import reference. The HTTP transport surface is
+documented separately in `wiki/02_services/REST_API_REFERENCE.md`.
 
 ---
 
@@ -99,12 +104,12 @@ for a in aspects:
 ### Transits to natal point
 
 ```python
-from moira.facade import jd_from_datetime
+from moira.facade import jd_from_datetime, utc_to_ut1
 from datetime import datetime, timezone
 
 natal_sun = chart.planets["Sun"].longitude          # e.g. 14.7°
-jd_start  = jd_from_datetime(datetime(2024, 1, 1, tzinfo=timezone.utc))
-jd_end    = jd_from_datetime(datetime(2025, 1, 1, tzinfo=timezone.utc))
+jd_start  = utc_to_ut1(jd_from_datetime(datetime(2024, 1, 1, tzinfo=timezone.utc)))
+jd_end    = utc_to_ut1(jd_from_datetime(datetime(2025, 1, 1, tzinfo=timezone.utc)))
 
 for event in m.transits(Body.JUPITER, natal_sun, jd_start, jd_end):
     print(event.jd_ut, event.relation.relation_kind)
@@ -114,7 +119,10 @@ for event in m.transits(Body.JUPITER, natal_sun, jd_start, jd_end):
 
 ## 2. API Architecture — Four-Tier Entry Points
 
-Moira exposes its surface through four distinct import points. The tier modules are cumulative. The root package is intentionally curated, while `moira.facade` is the complete direct-import surface.
+Moira exposes its admitted public surface through four distinct import points.
+The tier modules are cumulative. The root package is intentionally curated,
+while `moira.facade` is the complete admitted facade surface. Deliberately
+module-direct research or validation products can remain outside these tiers.
 
 ```
 moira.essentials   ←  Beginner surface: chart, houses, aspects, sidereal
@@ -125,7 +133,7 @@ moira.classical    ←  Adds: dignities, lots, fixed stars, time lords,
 moira.predictive   ←  Adds: transits, progressions, synastry, eclipses,
                            returns, stations, void-of-course, electional
        ↓
-moira.facade      ←  Complete direct-import surface: every subsystem
+moira.facade      ←  Complete admitted facade surface
 
 moira            ←  Curated stable root: Moira, core types, JD/sidereal helpers,
             selected visibility, harmogram, orbital, and policy surfaces
@@ -161,7 +169,7 @@ Adds the full classical and traditional toolkit:
 | Added domain | Key symbols |
 |---|---|
 | Houses (full) | `HouseSystemFamily`, `HouseSystemCuspBasis`, `classify_house_system`, `HousePlacement`, `HouseBoundaryProfile`, `HouseAngularity`, `compare_systems`, `compare_placements`, `distribute_points`, `Quadrant`, `quadrant_emphasis`, `DiurnalQuadrant`, `diurnal_emphasis` |
-| Aspects (full) | `AspectDefinition`, `ASPECT_TIERS`, `CANONICAL_ASPECTS`, `AspectDomain`, `AspectFamily`, `AspectTier`, `MotionState`, `AspectClassification`, `aspect_strength`, `aspect_motion_state`, `find_declination_aspects`, `find_patterns`, `DeclinationAspect` |
+| Aspects (full) | `AspectDefinition`, `ASPECT_TIERS`, `CANONICAL_ASPECTS`, `AspectDomain`, `AspectFamily`, `AspectTier`, `MotionState`, `AspectClassification`, `aspect_strength`, `aspect_motion_state`, `find_declination_aspects`, `declination_aspects_from_declinations`, `declination_aspect_motion_witness`, `find_patterns`, `DeclinationAspect`, `DeclinationAspectAnalysis`, `DeclinationAspectMotionWitness`, `DeclinationAspectPolicy` |
 | Dignities | `calculate_dignities`, `calculate_receptions`, `EssentialDignityKind`, `AccidentalConditionKind`, `PlanetaryDignity`, `sect_light`, `is_day_chart`, `almuten_figuris`, `mutual_receptions` |
 | Arabic Parts | `calculate_lots`, `ArabicPart`, `ArabicPartsService`, `list_parts` |
 | Midpoints | `calculate_midpoints`, `Midpoint`, `MidpointsService`, `midpoint_tree`, `planetary_pictures` |
@@ -202,22 +210,28 @@ Adds the complete forecasting and relationship toolkit:
 
 > **Note:** `next_solar_eclipse_at_location` is available from `moira.facade` and `moira.eclipse` directly but is not re-exported through `moira.predictive`.
 
-### `moira.facade` and `moira` — Complete surface vs curated root
+### `moira.facade` and `moira` — Admitted facade vs curated root
 
 ```python
 import moira                 # curated stable root, includes Moira and core types
-from moira.facade import *   # complete direct-import surface
+from moira.facade import *   # complete admitted facade surface
 ```
 
-`moira.facade` adds every remaining subsystem not exposed by the predictive tier.
+`moira.facade` adds every remaining admitted subsystem not exposed by the predictive tier.
 The top-level `moira` package does not mirror the entire facade export list; use
 it when you want the primary facade class plus the curated stable root, and use
-`moira.facade` when you want direct imports for the full low-level API.
+`moira.facade` when you want direct imports for the admitted low-level API.
 
-The complete facade surface adds every remaining subsystem not exposed by the predictive tier:
+Topography-conditioned lunar contact chronology is a deliberate exception:
+it remains available only from `moira.lunar_occultation_contacts` and
+`moira.lunar_limb` while its validation boundary matures. It is not a facade,
+package-root, or REST surface.
+
+The complete admitted facade surface adds every remaining subsystem not exposed by the predictive tier:
 
 - Heliacal visibility (5-criterion model)
 - Parans and paran field analysis
+- Church of Light natal Astrodynes
 - Astro*Carto*Graphy, local space, geodetic charts
 - Galactic coordinates
 - Uranian / Hamburg School bodies
@@ -243,6 +257,7 @@ A parallel surface for Vedic work. Inherits all of `moira.essentials` and adds:
 |---|---|
 | Sidereal & Nakshatras | `UserDefinedAyanamsa`, `NakshatraPosition`, `nakshatra_of`, `all_nakshatras_at` |
 | Panchanga | `panchanga_at`, `sankranti_at`, `PanchangaResult`, `TithiPaksha`, `PanchangaPolicy` |
+| Pancha Pakshi | `available_pancha_pakshi_profiles`, `pancha_pakshi_uromarisi_constitution_status`, `pancha_pakshi_profile_info`, `pancha_pakshi_identity_from_initial_vowel`, `pancha_pakshi_schedule`, `pancha_pakshi_first_eat_bird_mapping`, `pancha_pakshi_astronomical_paksha_at`, `pancha_pakshi_nakshatra_bird_mapping`, `pancha_pakshi_natal_moon_identity_at`, `pancha_pakshi_padu_bird_mapping`, `pancha_pakshi_sookshma_temporal_selection`, `pancha_pakshi_schedule_sookshma_temporal_selection`, `pancha_pakshi_civil_time_sookshma_selection_at`, `pancha_pakshi_local_solar_context_at`, `pancha_pakshi_fixed_clock_materialization_at`, `pancha_pakshi_fixed_clock_current_cell_at`, `pancha_pakshi_solar_proportional_materialization_at`, `pancha_pakshi_solar_proportional_current_cell_at`, `pancha_pakshi_directed_relationship` |
 | Vedic dignities | `vedic_dignity`, `planetary_relationships`, `VedicDignityResult`, `DignityConditionProfile`, `ChartDignityProfile` |
 | Varga (divisional) | `navamsa`, `saptamsa`, `dashamansa`, `dwadashamsa`, `trimshamsa` + 11 more vargas, `VargaPoint` |
 | Vimshottari Dasha | `vimshottari`, `current_dasha`, `dasha_balance`, `dasha_active_line`, `DashaPeriod`, `VimshottariComputationPolicy` |
@@ -337,11 +352,11 @@ one Julian Day.
 
 | Field | Type | Description |
 |---|---|---|
-| `jd_ut` | `float` | Julian Day (UT) of the snapshot |
+| `jd_ut` | `float` | Legacy field name: UTC-coded Julian Day of the civil snapshot; internal reductions resolve UT1 explicitly, preserving the historical proxy before the monotonic final-day handoff into the admitted atomic UTC era |
 | `planets` | `dict[str, PlanetData]` | Geocentric ecliptic positions |
 | `nodes` | `dict[str, NodeData]` | Lunar nodes and Lilith |
 | `obliquity` | `float` | True obliquity of the ecliptic (°) |
-| `delta_t` | `float` | ΔT in seconds |
+| `delta_t` | `float` | ΔT = TT − UT1 in seconds at the resolved astronomical instant |
 
 **Properties:**
 
@@ -448,10 +463,11 @@ message.
 | Method | Returns | Description |
 |---|---|---|
 | `aspects(chart, orbs=None, include_minor=True)` | `list[AspectData]` | All natal aspects |
-| `patterns(chart, orb_factor=1.0)` | `list[AspectPattern]` | Named aspect patterns built from the chart's positions and aspects |
+| `patterns(chart, orb_factor=1.0, dominant_only=False)` | `list[AspectPattern]` | Named aspect patterns built from the chart's positions and aspects, with optional maximal-structure filtering |
 | `midpoints(chart, planet_set="classic")` | `list[Midpoint]` | Planetary midpoints for the requested body set |
 | `midpoints_to_point(chart, longitude, orb=1.5)` | `list[tuple[Midpoint, float]]` | Midpoints falling at a given longitude, paired with absolute orb |
-| `harmonic(chart, number)` | `list[HarmonicPosition]` | Harmonic chart positions |
+| `harmonic(chart, number)` | `list[HarmonicPosition]` | Integer cyclic harmonic or zero-Aries-anchored positive-real continuous multiplier |
+| `harmonic_transit_forecast(natal_longitudes, transit_samples, policy)` | `HarmonicTransitForecast` | Sampled VA-informed complete mixed-origin triples; no interpolation or exact-contact claim |
 | `antiscia(chart, orb=1.0)` | `list[AntisciaAspect]` | Antiscia and contra-antiscia aspects |
 
 ### Dignities & essential condition
@@ -461,6 +477,7 @@ message.
 | `dignities(chart, houses)` | `list[PlanetaryDignity]` | Essential and accidental dignities |
 | `lots(chart, houses)` | `list[ArabicPart]` | Arabic Parts / Hermetic Lots |
 | `mutual_receptions(chart, by_exaltation=False)` | `list[tuple]` | `(planet_a, planet_b, type)` mutual reception triples |
+| `astrodynes(body_inputs, cusp_signs, intercepted_signs_by_house=None, policy=None)` | `AstrodyneChartResult` | Kernel-free Church of Light natal Astrodynes from explicit chart geometry |
 
 ### Classical techniques
 
@@ -486,6 +503,7 @@ message.
 | `retrograde_periods(body, jd_start, jd_end)` | `list[tuple[float, float]]` | List of `(jd_start, jd_end)` retrograde intervals |
 | `moon_void_of_course(dt, ...)` / `is_moon_void_of_course(dt, ...)` | — | See [Void of Course Moon](#void-of-course-moon) subsection below |
 | `electional_windows(dt_start, dt_end, ...)` | — | See [Electional search](#electional-search) subsection below |
+| `ramesey_moon_condition_at(jd_ut, latitude, longitude, *, house_system, ...)` | `RameseyMoonConditionEvaluation` | One bounded Ramesey v1 Moon-condition evaluation; no search, score, or recommendation |
 
 ### Progressions & directions
 
@@ -517,8 +535,13 @@ message.
 | `converse_quotidian_lunar_progression(natal_dt, target_dt, bodies=None)` | `ProgressedChart` | Converse lunar quotidian progression |
 | `planetary_arc_directions(natal_dt, target_dt, arc_body, bodies=None)` | `ProgressedChart` | Planetary-arc directed chart |
 | `converse_planetary_arc_directions(natal_dt, target_dt, arc_body, bodies=None)` | `ProgressedChart` | Converse planetary-arc directed chart |
-| `speculum(chart, houses, geo_lat)` | `list[SpeculumEntry]` | Placidus mundane speculum |
-| `primary_directions(chart, houses, geo_lat, max_arc=90.0, include_converse=True, significators=None, promissors=None)` | `list[PrimaryArc]` | Placidus mundane primary direction arcs |
+| `speculum(chart, houses, geo_lat, *, obliquity=None, bodies=None)` | `list[SpeculumEntry]` | Speculum with established positional compatibility and additive explicit inputs |
+| `primary_directions(chart, houses, geo_lat, max_arc=90.0, include_converse=True, significators=None, promissors=None, *, solar_speed=None, obliquity=None, policy=None)` | `list[PrimaryArc]` | Primary-direction arcs under an explicit optional policy; established positional inputs are unchanged |
+| `primary_directions_policy_preset(preset, **kwargs)` | `PrimaryDirectionsPolicy` | Build one canonical typed policy preset |
+| `primary_direction_relations(arc, *, policy=None)` | `PrimaryDirectionRelationProfile` | Evaluate one arc's admitted/scored relation truth |
+| `primary_direction_condition(arcs, *, policy=None)` | `PrimaryDirectionsSignificatorProfile` | Evaluate one significator's directed condition |
+| `primary_directions_profile(arcs, *, policy=None)` | `PrimaryDirectionsAggregateProfile` | Evaluate a chart-wide primary-directions aggregate |
+| `primary_directions_network(arcs, *, policy=None)` | `PrimaryDirectionsNetworkProfile` | Evaluate the directed promissor-to-significator graph |
 
 ### Hellenistic & Vedic time lords
 
@@ -536,12 +559,19 @@ message.
 | `house_overlay(chart_source, target_houses, include_nodes=True, source_label="A", target_label="B")` | `SynastryHouseOverlay` | Place chart_source planets in target_houses |
 | `mutual_house_overlays(chart_a, houses_a, chart_b, houses_b, include_nodes=True)` | `MutualHouseOverlay` | Both overlay directions in one call |
 | `composite_chart(chart_a, chart_b, houses_a=None, houses_b=None)` | `CompositeChart` | Midpoint composite |
+| `aspects_from_longitudes(longitudes, *, tier=1, orb_factor=1.0, include_nodes=True)` | `LongitudeAspectAnalysis` | Canonical position-only aspect analysis for a derived chart; no speeds or moment inferred |
 | `composite_chart_reference_place(chart_a, chart_b, houses_a, houses_b, reference_latitude, house_system=..., policy=None)` | `CompositeChart` | Reference-place composite house method with explicit synastry policy when supplied |
 | `davison_chart(dt_a, lat_a, lon_a, dt_b, lat_b, lon_b, house_system=..., policy=None)` | `DavisonChart` | Davison Relationship Chart (spherical midpoint time + location) |
 | `davison_chart_uncorrected(...)` | `DavisonChart` | Davison with arithmetic midpoints |
 | `davison_chart_reference_place(dt_a, dt_b, ref_lat, ref_lon, house_system=...)` | `DavisonChart` | Davison with midpoint time and explicit place |
 | `davison_chart_spherical_midpoint(...)` | `DavisonChart` | Davison with midpoint time and spherical geographic midpoint |
 | `davison_chart_corrected(...)` | `DavisonChart` | Davison with midpoint location and corrected time |
+
+The REST forms `POST /v1/composite/chart` and `POST /v1/davison/chart` include
+a required `aspects` analysis of the returned chart's own longitudes. The
+request's `tier`, `orb_factor`, and `include_nodes` fields govern that nested
+analysis, whose computation truth preserves the absence of speed-derived
+motion semantics.
 
 ### Geography
 
@@ -573,7 +603,7 @@ message.
 | `received_light(dt, bodies=None)` | `dict[str, ReceivedLightPosition]` | Apparent received-light positions with explicit light-cone geometry |
 | `galactic_chart(chart, bodies=None)` | `list[GalacticPosition]` | Galactic longitude/latitude for chart bodies |
 | `galactic_angles(chart)` | `dict[str, tuple[float, float]]` | Ecliptic long/lat of major galactic reference points |
-| `uranian(dt)` | `dict[str, UranianPosition]` | Positions of the eight Uranian/Hamburg School bodies |
+| `uranian(dt)` | `dict[str, UranianPosition]` | Positions of the current nine Uranian/Hamburg School and Transpluto hypothetical bodies |
 | `geodetic(chart, zodiac="tropical", ayanamsa_system=None)` | `GeodeticChart` | Geodetic chart frame derived from planetary longitudes |
 | `geodetic_planet_equivalents(chart, bodies=None, zodiac="tropical", ayanamsa_system=None)` | `dict[str, float]` | Geodetic longitude equivalents for selected bodies |
 | `synodic_phase(body1, body2, dt)` | `dict[str, float \| str]` | Synodic separation, cycle fraction, and phase label for two bodies |
@@ -639,6 +669,66 @@ from moira.facade import find_electional_windows, find_electional_moments
 | `find_electional_windows(jd_start, jd_end, latitude, longitude, predicate, policy=None, reader=None)` | `list[ElectionalWindow]` | Window search directly on Julian dates |
 | `find_electional_moments(jd_start, jd_end, latitude, longitude, predicate, policy=None, reader=None)` | `list[float]` | Exact candidate JDs for matching electional moments |
 
+### Western electional moment evaluation
+
+Source-owned Western profiles are separate from generic electional search:
+
+```python
+from moira import (
+    RAMESEY_MOON_CONDITION_V1,
+    RameseyMoonConditionEvaluation,
+    ramesey_moon_condition_at,
+)
+
+evaluation = engine.ramesey_moon_condition_at(
+    jd_ut,
+    latitude,
+    longitude,
+    house_system="R",
+    unavoidable_time_urgency=None,
+)
+```
+
+| Surface | Returns | Description |
+|---|---|---|
+| `Moira.ramesey_moon_condition_at(jd_ut, latitude, longitude, *, house_system, unavoidable_time_urgency=None, house_policy=None, policy=None)` | `RameseyMoonConditionEvaluation` | Reader-backed single-moment facade entry point; defaults to the immutable Ramesey v1 policy |
+| `ramesey_moon_condition_at(jd_ut, latitude, longitude, *, house_system, unavoidable_time_urgency=None, reader=None, house_policy=None, policy=RAMESEY_MOON_CONDITION_V1)` | `RameseyMoonConditionEvaluation` | Low-level JD evaluator with explicit reader support |
+| `evaluate_ramesey_moon_condition(chart, *, ...)` | `RameseyMoonConditionEvaluation` | Evaluate the named profile from an explicitly compatible chart product |
+
+The same public ladder now includes:
+
+| Surface | Returns | Description |
+|---|---|---|
+| `Moira.sahl_moon_condition_at(...)` | `SahlMoonConditionEvaluation` | Single-moment Sahl section 22 Moon-condition evaluation |
+| `Moira.dorotheus_moon_condition_at(...)` | `DorotheusMoonConditionEvaluation` | Single-moment Dorotheus V.6 Moon-condition and remedy witness |
+| `Moira.dorotheus_rooted_context_at(...)` | `DorotheusRootedContextEvaluation` | V.6/V.31 root, outcome, matter-significator, and natal-context evidence |
+| `Moira.dorotheus_construction_at(...)` | `DorotheusConstructionEvaluation` | Complete V.2-V.7 construction matter profile without scoring or recommendation |
+| `Moira.dorotheus_matter_profile_at(..., profile_id=...)` | `DorotheusMatterProfileEvaluation` | Named Dorotheus Book V matter profile, including V.20 partnership, V.21 debt/payment, V.22 travel, V.24–V.26 ship work, and V.43 wills; V.26.39–43 land/sea profiles require an explicit sign-nature variant |
+| `Moira.western_electional_profile_windows(...)` | `WesternElectionalProfileScan` | Bounded discrete status-window scan for one admitted Moon profile |
+
+`dorotheus_construction_v1` exposes the IERS-backed signed lunar equation in
+its first construction clause while retaining the source-unspecified
+ecliptic-crossing clause as `not_evaluable`. Its nested rooted context evaluates
+V.31 bad-place membership as whole-sign places 3, 6, 8, and 12. The corresponding
+REST transports are documented in `wiki/02_services/REST_API_REFERENCE.md`.
+The matter-profile facade accepts an explicit `DorotheusMatterProfileId` and
+uses one stable result vessel for every admitted topic. The profile id, matter,
+source-ordered clauses, whole-sign angular witnesses, policy, and completeness
+flags remain explicit; V.9 lunar flow is not inferred from the forward
+connection alone. V.20 partnership and V.21 debt/payment retain their
+Mercurial V.31 context. V.22 travel, V.24 acquisition, V.25 construction,
+V.26 launch, and V.43 will writing deliberately have none; V.26 alone may
+receive a complete radical chart for the chapter-owned Saturn overlay. Each
+source-open term remains `not_evaluable` rather than receiving an invented
+sign list, degree interval, or historical score.
+
+The package root and `moira.facade` export the admitted profile constants,
+evaluator functions, policy/evaluation vessels, and their named witnesses and
+enums. Results retain their source-ordered rules and explicit unresolved
+semantics. They deliberately report
+`complete_electional_judgement=False`, with no score, advice, recommendation,
+generic search integration, or remedy-fulfillment assessment.
+
 ### Julian Day utilities
 
 | Method | Returns | Description |
@@ -652,6 +742,11 @@ from moira.facade import find_electional_windows, find_electional_moments
 | Method | Returns | Description |
 |---|---|---|
 | `eclipse(dt)` | `EclipseData` | Full eclipse geometry and classification for a datetime |
+| `solar_eclipse_footprint(jd_start, *, kind="any", backward=False, sample_count=181)` | `SolarEclipseVisibilityFootprint` | Complete zero-elevation WGS 84 mean-limb penumbral visibility boundary |
+| `solar_global_circumstances(jd_start, *, kind="any", backward=False)` | `SolarEclipseGlobalCircumstances` | Scale-explicit global contacts, conjunctions, GE/GD, body states, and provenance |
+| `solar_eclipse_cartography(jd_start, *, kind="any", backward=False, magnitude_levels=..., obscuration_levels=..., mesh_depth=1, time_samples=17, angular_tolerance_deg=8.0, field_tolerance=0.01)` | `SolarEclipseCartography` | NumPy-free adaptive spherical maximum-visible magnitude and obscuration contours |
+| `lunar_global_circumstances(jd_start, *, kind="any", backward=False, mode="native")` | `LunarEclipseGlobalCircumstances` | Mode-pure geocentric contacts, parameters, body states, and durations |
+| `lunar_eclipse_visibility_map(jd_start, *, kind="any", backward=False, mode="native", sample_count=181)` | `LunarEclipseVisibilityMap` | Global contact-horizon limits for lunar-eclipse map rendering |
 
 ---
 
@@ -681,6 +776,7 @@ chart_dict = all_planets_at(jd, reader=reader)
 | `planet_at(body, jd_ut, reader=None, observer_lat=None, observer_lon=None, observer_elev_m=0.0)` | `PlanetData` | Single planet geocentric ecliptic position |
 | `all_planets_at(jd_ut, bodies=None, reader=None, ...)` | `dict[str, PlanetData]` | All (or specified) planets at one JD |
 | `sky_position_at(body, jd_ut, observer_lat, observer_lon, observer_elev_m=0.0, reader=None)` | `SkyPosition` | Apparent topocentric equatorial + horizontal coords |
+| `planet_reduction_breakdown_at(body, jd_ut, reader=None, ...)` | `PlanetReductionBreakdown` | Ordered visible longitude-reduction stages as `PlanetReductionStage` records |
 | `sun_longitude(jd_ut, reader=None)` | `float` | Sun ecliptic longitude only (faster than planet_at) |
 
 ### Lunar nodes
@@ -688,8 +784,8 @@ chart_dict = all_planets_at(jd, reader=reader)
 | Function | Returns | Description |
 |---|---|---|
 | `true_node(jd_ut, reader=None)` | `NodeData` | True (osculating) lunar node |
-| `mean_node(jd_ut)` | `NodeData` | Mean lunar node |
-| `mean_lilith(jd_ut)` | `NodeData` | Mean Black Moon Lilith |
+| `mean_node(jd_ut, *, nutation=True)` | `NodeData` | IERS 2003 mean lunar node; true equinox of date by default, raw mean equinox with `nutation=False` |
+| `mean_lilith(jd_ut, *, nutation=True)` | `NodeData` | Mean Black Moon Lilith; true equinox of date by default, raw mean equinox with `nutation=False` |
 
 ### Nodes & apsides bundle
 
@@ -746,10 +842,10 @@ from moira.facade import uranian_at, all_uranian_at, list_uranian, UranianBody, 
 | Function | Returns | Description |
 |---|---|---|
 | `uranian_at(body, jd_ut)` | `UranianPosition` | Single Uranian body position |
-| `all_uranian_at(jd_ut)` | `dict[str, UranianPosition]` | All eight Uranian bodies |
-| `list_uranian()` | `list[str]` | Uranian body names (Cupido through Poseidon) |
+| `all_uranian_at(jd_ut)` | `dict[str, UranianPosition]` | All current nine Uranian/Hamburg School and Transpluto hypothetical bodies |
+| `list_uranian()` | `list[str]` | Uranian body names (Cupido through Poseidon, plus Transpluto) |
 
-`UranianBody` constants: `CUPIDO  HADES  ZEUS  KRONOS  APOLLON  ADMETOS  VULKANUS  POSEIDON`
+`UranianBody` constants: `CUPIDO  HADES  ZEUS  KRONOS  APOLLON  ADMETOS  VULKANUS  POSEIDON  TRANSPLUTO`
 
 ### Galactic coordinates
 
@@ -785,12 +881,15 @@ from moira.facade import (
 
 | Function | Returns | Description |
 |---|---|---|
-| `gauquelin_sector(body_ra, body_dec, lat, lst, body="", horizon_altitude=-0.5667, sectors=36)` | `GauquelinPosition` | Gauquelin sector for a single apparent RA/Dec position at geographic latitude and local sidereal time |
-| `all_gauquelin_sectors(planet_ra_dec, lat, lst, horizon_altitude=-0.5667, sectors=36)` | `list[GauquelinPosition]` | Gauquelin sectors for a dict of body -> `(ra, dec)` |
+| `gauquelin_sector(body_ra, body_dec, lat, lst, body="", horizon_altitude=0.0, sectors=36)` | `GauquelinPosition` | Gauquelin sector for a single apparent RA/Dec position at geographic latitude and local sidereal time; non-rising geometry returns an explicit status with nullable sector-derived fields |
+| `all_gauquelin_sectors(planet_ra_dec, lat, lst, horizon_altitude=0.0, sectors=36)` | `list[GauquelinPosition]` | Gauquelin sectors for a dict of body -> `(ra, dec)` |
 
 `GauquelinPosition`: `body`, `sector`, `zone`, `diurnal_position`, `sectors`, `degree_in_sector`, `is_plus_zone`, `horizon_status`.
+`sector`, `diurnal_position`, and `degree_in_sector` are `None` when the body
+does not have an ordinary rise/set pair at the selected horizon.
 
-`GauquelinHorizonStatus`: `NORMAL`, `CIRCUMPOLAR`, `NEVER_RISES`.
+`GauquelinHorizonStatus`: `NORMAL`, `CIRCUMPOLAR`, `NEVER_RISES`,
+`HORIZON_COINCIDENT`.
 
 ### Coordinate utilities
 
@@ -896,10 +995,10 @@ The SSB is the true inertial center-of-mass of the solar system. The Sun wanders
 
 ```python
 from moira.ssb import ssb_position_at, all_ssb_positions_at
-from moira.facade import jd_from_datetime
+from moira.facade import jd_from_datetime, utc_to_ut1
 from datetime import datetime, timezone
 
-jd = jd_from_datetime(datetime(2000, 1, 1, 12, tzinfo=timezone.utc))
+jd = utc_to_ut1(jd_from_datetime(datetime(2000, 1, 1, 12, tzinfo=timezone.utc)))
 
 sun_ssb = ssb_position_at("Sun", jd)
 print(f"Sun from SSB: {sun_ssb.longitude:.4f}°  dist {sun_ssb.distance_au:.6f} AU")
@@ -1062,9 +1161,15 @@ from moira.facade import (
 ```python
 from moira.facade import (
     find_aspects, aspects_between, aspects_to_point,
-    find_declination_aspects, find_patterns, build_aspect_graph,
+    aspects_from_longitudes,
+    find_declination_aspects, declination_aspects_from_declinations,
+    declination_aspect_motion_witness,
+    find_patterns, build_aspect_graph,
     aspect_strength, aspect_motion_state, aspect_harmonic_profile,
     AspectData, AspectPolicy, AspectStrength, DeclinationAspect,
+    DeclinationAspectAnalysis, LongitudeAspectAnalysis,
+    DeclinationAspectKind, DeclinationAspectMotionWitness,
+    DeclinationAspectPolicy, DeclinationMotionState,
     AspectFamily, AspectDomain, AspectTier, MotionState,
     AspectGraph, AspectGraphNode, AspectFamilyProfile, AspectHarmonicProfile,
     CANONICAL_ASPECTS, DEFAULT_POLICY,
@@ -1081,9 +1186,9 @@ from moira.facade import (
 | `symbol` | `str` | Glyph or short symbol for the aspect |
 | `angle` | `float` | Exact aspect angle in degrees, e.g. 0, 60, 90, 120, 180 |
 | `separation` | `float` | Actual angular separation between the bodies |
-| `orb` | `float` | Actual orb (signed; negative = separating) |
+| `orb` | `float` | Non-negative deviation from the exact aspect angle |
 | `allowed_orb` | `float` | Maximum allowed orb for this aspect |
-| `applying` | `bool` | True if the aspect is applying |
+| `applying` | `bool \| None` | Applying/separating truth; `None` when speeds are unavailable |
 | `stationary` | `bool` | True if a stationary motion state affects the aspect |
 | `classification` | `AspectClassification` | Domain, family, tier, motion state, and strength metadata |
 | `direction` | `AspectDirection \| None` | Sinister/dexter casting direction from `body1`'s perspective when defined |
@@ -1100,21 +1205,49 @@ from moira.facade import (
 | `is_applying` | `bool` | True only when `applying is True` |
 | `is_separating` | `bool` | True only when `applying is False` |
 | `orb_surplus` | `float` | Remaining orb headroom: `allowed_orb - orb` |
-| `is_partile` | `bool` | True when both bodies occupy the same degree number within their signs |
-| `is_platic` | `bool` | True when the admitted aspect is not partile |
+| `is_partile` | `bool` | True when a major Ptolemaic aspect has both bodies in the same degree number of their signs |
+| `is_platic` | `bool` | True when a major Ptolemaic aspect is admitted but not partile |
 
 #### Core aspect functions
 
 | Function | Returns | Description |
 |---|---|---|
-| `find_aspects(longitudes, orbs=None, include_minor=True, speeds=None)` | `list[AspectData]` | All aspects in a longitude dict |
+| `find_aspects(longitudes, orbs=None, include_minor=True, speeds=None, tier=None, orb_factor=1.0, policy=None)` | `list[AspectData]` | Low-level detector over a longitude dict with optional speed and policy inputs |
+| `aspects_from_longitudes(longitudes, *, tier=1, orb_factor=1.0, include_nodes=True)` | `LongitudeAspectAnalysis` | Validated first-class derived-position analysis; normalized deterministic inputs plus canonical `AspectData` results |
 | `aspects_between(lons_a, lons_b, orbs=None, include_minor=True)` | `list[AspectData]` | Cross-set aspects (synastry / transits) |
 | `aspects_to_point(longitudes, point, orbs=None)` | `list[AspectData]` | Aspects to a single longitude |
 | `find_declination_aspects(bodies_dec, orb=1.0)` | `list[DeclinationAspect]` | Parallel and contra-parallel aspects |
+| `declination_aspects_from_declinations(bodies_dec, *, reference_frame, timescale, orb=1.0)` | `DeclinationAspectAnalysis` | Validated deterministic caller-supplied declination analysis with explicit coordinate provenance |
+| `declination_aspect_motion_witness(body1, dec1, body2, dec2, aspect, *, speed1_deg_per_day=None, speed2_deg_per_day=None, orb=1.0, exact_tolerance_deg=1e-9, rate_tolerance_deg_per_day=1e-12, reference_frame, timescale)` | `DeclinationAspectMotionWitness` | Instantaneous signed declination error/rate witness for applying, exact, separating, stationary, or indeterminate truth |
 | `build_aspect_graph(aspects)` | `AspectGraph` | Graph structure of the aspect network |
-| `aspect_strength(aspect)` | `AspectStrength` | Strength score based on orb and tier |
-| `aspect_motion_state(aspect, speeds)` | `MotionState` | APPLYING / SEPARATING / EXACT |
+| `aspect_strength(aspect)` | `AspectStrength` | Geometric orb exactness, or categorical whole-sign exactness |
+| `aspect_motion_state(aspect)` | `MotionState` | APPLYING / EXACT / SEPARATING / STATIONARY / INDETERMINATE / NONE |
 | `aspect_harmonic_profile(longitudes, harmonic)` | `AspectHarmonicProfile` | Aspects visible at a given harmonic |
+
+`aspects_from_longitudes` and `LongitudeAspectAnalysis` are exported from both
+the curated package root and `moira.facade`. `Moira.aspects_from_longitudes`
+is the equivalent facade method. The analysis records normalized longitudes,
+the effective tier/orb multiplier, excluded engine node names, and
+`motion_semantics="not_computed_without_speeds"`. Its 355°/5° wrap separation
+is 10°, and aspect admission remains inclusive at the applied orb boundary.
+
+`declination_aspects_from_declinations` and `DeclinationAspectAnalysis` are
+likewise exported from the package root and `moira.facade`, with
+`Moira.declination_aspects_from_declinations` as the facade method. The
+analysis records normalized declinations, the effective orb, and the
+hemisphere-qualified Parallel/Contra-Parallel results. The caller must declare
+the shared equatorial `reference_frame` and `timescale`; Moira records rather
+than infers that provenance.
+
+`moira.declination_aspects` is the governing module for these relationships.
+`moira.aspects` retains compatibility re-exports and adapts the historical
+`AspectPolicy.declination_orb` field to the new `DeclinationAspectPolicy`.
+`declination_aspect_motion_witness` and
+`Moira.declination_aspect_motion_witness` require declination rates to resolve
+applying or separating state. A single declination snapshot without rates is
+`indeterminate` unless already exact. Parallel motion uses the signed error
+`dec1 - dec2`; Contra-Parallel motion uses `dec1 + dec2`. The witness is
+instantaneous and does not claim future perfection before a reversal.
 
 ### Aspect Patterns
 
@@ -1131,10 +1264,22 @@ from moira.facade import (
 )
 ```
 
-All `find_*` functions accept `longitudes: dict[str, float]` and optional
-`orb` parameters. They return `list[AspectPattern]`.
+The individual detectors accept their documented aspect list (or positions for
+Stellium) and orb policy. They return `list[AspectPattern]`.
 
-`find_all_patterns(longitudes, ...)` runs all detectors in one call.
+`find_all_patterns(longitudes, aspects=None, orb_factor=1.0, include=None,
+policy=None, dominant_only=False)` runs the registered detectors in one call.
+An explicit `PatternComputationPolicy` takes precedence over the legacy direct
+policy arguments. `Moira.patterns(chart, orb_factor=1.0,
+dominant_only=False)` exposes the same opt-in containment choice.
+
+With `dominant_only=True`, a smaller aspect pattern is removed only when its
+body set and preserved aspect set are both contained in another admitted
+aspect pattern, with at least one of those inclusions strict. For example, an
+embedded Grand Trine is omitted when its Kite is admitted, and a same-body
+Trapeze edge-subgraph is omitted when its Cradle is admitted. Equal-body
+patterns with equal or incomparable edge sets remain; position-based Stelliums
+retain their independent maximal-cluster doctrine.
 
 #### `AspectPattern` fields
 
@@ -1149,6 +1294,14 @@ All `find_*` functions accept `longitudes: dict[str, float]` and optional
 | `all_contributions` | `list[PatternAspectContribution]` | Full aspect/body contribution set |
 | `contributions` | `list[PatternAspectContribution]` | Primary contribution set used for display |
 | `condition_profile` | `PatternConditionProfile` | Consolidated pattern condition profile |
+
+Pattern condition is structural role-resolution truth. `reinforced` means all
+preserved aspect contributions have detector-owned roles, `mixed` means at
+least one remains `member_link`, and `weakened` means there are no aspect
+contributions. These states do not report aspect motion, exactness, harmony, or
+interpretive strength. Grand Trine uses `cycle_member`/`cycle_link`; Minor
+Grand Trine uses `base`/`support`; and Cradle/Trapeze use `axis`/`support`
+roles without arbitrary left/right labels.
 
 ### Chart shape (Jones types)
 
@@ -1182,17 +1335,73 @@ tree      = svc.tree(15.0)          # midpoints equidistant from 15°
 ### Harmonics
 
 ```python
-from moira.facade import calculate_harmonic, HarmonicPosition, HARMONIC_PRESETS, HarmonicsService
+from moira.facade import (
+    HARMONIC_PRESETS,
+    HarmonicOrbPolicy,
+    HarmonicPosition,
+    HarmonicTransitSample,
+    MixedOriginHarmonicTransitForecastPolicy,
+    MixedOriginHarmonicTransitMode,
+    calculate_harmonic,
+    harmonic_conjunctions,
+    mixed_origin_harmonic_transit_forecast,
+)
 
-h4 = calculate_harmonic(chart.longitudes(include_nodes=False), 4)
-# list[HarmonicPosition(body, natal_lon, harmonic_lon)]
+natal = chart.longitudes(include_nodes=False)
+h55 = calculate_harmonic(natal, 5.5)
+# list[HarmonicPosition]; 5.5 is preserved and is not truncated to 5
 
-# Using the service class:
-svc = HarmonicsService(chart.longitudes(include_nodes=False))
-h5  = svc.harmonic(5)       # list[HarmonicPosition]
+# The orb is the configurable H1 reference and the projected-chart limit.
+orb_policy = HarmonicOrbPolicy(reference_orb_deg=1.0)
+truth = orb_policy.resolve(5.5)
+# truth.projected_orb_limit_deg == 1.0
+# truth.source_orb_limit_deg == 1.0 / 5.5
+
+hits = harmonic_conjunctions(natal, 5.5, orb_policy=orb_policy)
+
+# Sampled VA-informed forecast: caller owns the transit positions and JDs.
+samples = (
+    HarmonicTransitSample(2461000.0, {"Mars": 144.0, "Venus": 216.0}),
+    HarmonicTransitSample(2461000.5, {"Mars": 144.1, "Venus": 216.1}),
+)
+forecast_policy = MixedOriginHarmonicTransitForecastPolicy(
+    harmonics=(5, 7),  # forecast harmonics remain positive integers
+    modes=(MixedOriginHarmonicTransitMode.ONE_TRANSIT_TWO_NATAL,),
+    orb_policy=orb_policy,
+    maximum_sample_gap_days=1.0,
+)
+forecast = mixed_origin_harmonic_transit_forecast(
+    natal,
+    samples,
+    forecast_policy,
+)
 ```
 
-`HARMONIC_PRESETS`: dict of named harmonics, e.g. `{"4th": 4, "5th": 5, ...}`.
+`HARMONIC_PRESETS` is `dict[int, tuple[str, str]]`, mapping an integer harmonic
+to its descriptive name and summary, for example
+`{4: ("Square", "Tension, challenges, action"), ...}`.
+
+Direct single-harmonic projection, conjunction, score, and composite functions
+accept any positive finite real `H`. Inputs are first reduced to the canonical
+zero-Aries `[0, 360)` branch and then projected as
+`(normalized_longitude * H) mod 360`. Integer H is the ordinary cyclic
+harmonic; fractional H is an explicitly origin-anchored continuous multiplier.
+Sweep, aspect-decoding, fingerprint, and transit-forecast harmonic collections
+remain integer.
+
+`HarmonicOrbPolicy` exposes the Addey inverse-H relation `O_H = O_1/H` without
+double scaling. Its `reference_orb_deg` is applied as the projected harmonic
+chart limit; `HarmonicOrbTruth.source_orb_limit_deg` reports the locally
+equivalent source-circle allowance. The legacy positional `orb` remains
+available as an adapter to this same H1-reference policy, but an engine call
+may not supply both `orb` and `orb_policy`.
+
+`mixed_origin_harmonic_transit_forecast` admits only complete triples containing
+one transit plus two natal members or two transits plus one natal member. A
+triple must fit inside one minimum circular covering arc. Returned window times
+are first/peak/last *supplied samples*: the function neither interpolates nor
+claims exact ingress, perfection, egress, or Sirius parity. See
+`HARMONIC_TRANSIT_FORECAST_STANDARD.md` for the complete doctrine.
 
 ### Antiscia
 
@@ -1297,6 +1506,67 @@ chart_profile = calculate_chart_condition_profile(chart_lons, house_cusps, is_da
 network = calculate_condition_network_profile(chart_lons, house_cusps, is_day)
 # ConditionNetworkProfile — graph of planetary condition relationships
 ```
+
+### Church of Light Natal Astrodynes
+
+Astrodynes use a distinct Hermetic dignity table and must not be mixed with the
+conventional dignities above. The full stable low-level surface lives in
+`moira.astrodynes`; the root and facade expose the high-level constitutional
+vessels and chart builder.
+
+```python
+from moira import (
+    AstrodyneBodyInput,
+    AstrodynePolicy,
+    AstrodyneSummaryFamily,
+    AstrodyneSummaryProfile,
+    AstrodyneChartResult,
+    astrodynes_summary,
+    natal_astrodynes_from_geometry,
+    natal_astrodynes,
+)
+
+result = natal_astrodynes(
+    body_inputs,                 # ten planets plus M.C. and Asc.
+    cusp_signs,                  # twelve cusp signs in house order
+    intercepted_signs_by_house={2: ("Gemini",)},
+)
+```
+
+| Surface | Returns | Description |
+|---|---|---|
+| `natal_astrodynes(body_inputs, cusp_signs, *, intercepted_signs_by_house=None, policy=None)` | `AstrodyneChartResult` | Full natal profiles, relations, aggregates, Class 5 summaries, network, and checksum truth |
+| `natal_astrodynes_from_geometry(planet_longitudes, declinations, cusp_longitudes, mc_longitude, asc_longitude, *, policy=None)` | `AstrodyneChartResult` | Derive body inputs, houses, interpolation geometry, cusp signs, and interceptions from a complete explicit tropical figure |
+| `astrodynes_summary(aggregate)` | `AstrodyneSummaryProfile` | Society, trinity, element, and quality partitions of an existing chart aggregate |
+| `validate_astrodynes_output(result)` | `tuple[str, ...]` | Deterministic cross-layer invariant failures |
+| `Moira.astrodynes(...)` | `AstrodyneChartResult` | Kernel-free facade delegate |
+| `Moira.astrodynes_from_geometry(...)` | `AstrodyneChartResult` | Kernel-free explicit-geometry facade delegate |
+
+`AstrodyneBodyInput` preserves longitude, optional declination, house number,
+house class, and the house-interpolation geometry required by the manual.
+Full-chart assembly requires the ten planets plus `M.C.` and `Asc.`.
+
+Principal result layers:
+
+| Type | Meaning |
+|---|---|
+| `AstrodyneRelationSet` | Detected, admitted, and scored zodiacal, parallel, and mutual-reception relations |
+| `AstrodyneBodyConditionProfile` | Integrated power, harmony, discord, dignity, and named contributions for one body |
+| `AstrodyneSignAggregate` | Average-ruler share plus occupants for one sign |
+| `AstrodyneHouseAggregate` | Cusp/interception ruler shares plus house occupants |
+| `AstrodyneChartAggregate` | Twelve signs, twelve houses, and sign/house checksums |
+| `AstrodyneSummaryEntry` | One named Class 5 group with members, power, percentage, and harmony/discord truth |
+| `AstrodyneSummaryProfile` | Society, trinity, element, and quality families over one chart total |
+| `AstrodyneNetwork` | Nodes aligned with body profiles and edges aligned with admitted relations |
+| `AstrodyneChartResult` | Policy, inputs, relations, profiles, aggregate, summary, and network |
+
+The only admitted `AstrodynePolicy` is the confirmed Church of Light doctrine:
+one-degree exaltation/fall emphasis, 60-arcminute magnitude parallels,
+Mercury's ordinary presence orb plus luminary scoring orb, and a +5 mutual
+reception bonus. Unsupported alternatives raise `ValueError`.
+
+See [ASTRODYNES_BACKEND_STANDARD](ASTRODYNES_BACKEND_STANDARD.md) for the full
+doctrine, constitutional layers, invariants, and validation boundary.
 
 ### Arabic Parts / Lots
 
@@ -1643,10 +1913,38 @@ from moira.facade import speculum, find_primary_arcs, SpeculumEntry, PrimaryArc,
 
 spec  = speculum(chart, houses, geo_lat=51.5)
 arcs  = find_primary_arcs(chart, houses, geo_lat=51.5, max_arc=90.0, include_converse=True)
-# list[PrimaryArc(significator, promissor, arc, direction)]
+# list[PrimaryArc(significator, promissor, arc, direction, method, space,
+#                 motion, solar_rate, relational_kind)]
 # arc.years()             → years by key "naibod" (default)
 # arc.years("ptolemy")    → years by Ptolemy key
+# arc.solar_rate_explicit → whether solar_rate is natal/generated provenance
 ```
+
+`PrimaryArc.relational_kind` is the actual positional relation. Relation
+profiles retain the historical `relation_kind` field for perfection kind and
+provide `perfection_kind` as its explicit alias. The solar key is a static
+conversion by one explicit positive natal solar rate; it is not a dynamic
+integration and fails closed without that rate. For compatibility,
+`PrimaryArc.solar_rate` remains numeric when a caller omits the rate, but
+`solar_rate_explicit` is then `False` and solar-key conversion does not treat
+that value as natal provenance. Engine-generated arcs and explicitly supplied
+rates report `True`.
+
+Method/space capability is enforced: `PLACIDUS_MUNDANE` and
+`PLACIDIAN_CLASSIC_SEMI_ARC` are not accepted with `IN_ZODIACO`.
+Placidian-classic geometry uses the equatorial horizon identity
+`OA(ASC) = (ARMC + 90 degrees) mod 360`. Fixed-star targets require
+conjunction admission, while rapt-parallel motion remains specific to the
+configured rapt relation/target. Aspectual points sourced from a house cusp
+materialize that cusp before projection. Supplied Morinus aspect contexts are
+normalized and unique by exact source identity.
+
+Relation vessels bind perfection kind to the arc's space. Relation profiles
+must contain relations owned by their stated arc, and significator profiles
+preserve arc/profile order one-for-one. The method, perfection, relation, and
+target ordered transition-network vessels additionally require a connected,
+degree-valid Euler path or lawfully linearizable circuit; aggregate counts
+alone cannot attest a possible sequence.
 
 ### Firdaria (Persian Time Lords)
 
@@ -2678,8 +2976,14 @@ from moira.facade import (
 )
 
 comp = composite_chart(chart_a, chart_b, houses_a, houses_b)
-# CompositeChart(planets: dict[str, PlanetData], houses: HouseCusps | None)
+# CompositeChart(planets/nodes: dict[str, float], cusps: list[float], asc, mc)
 ```
+
+The pure midpoint method midpoint-combines both source house frames when both
+are supplied. Its computation truth reports the common requested/effective
+source house system when one exists and echoes the resulting composite MC;
+`reference_latitude` and `composite_armc` remain `None` because that method does
+not construct a reference-place ARMC frame.
 
 ### Davison Relationship Charts
 
@@ -2787,28 +3091,53 @@ or planets — a complementary layer to ACG.
 
 ```python
 from moira.facade import (
-    find_parans, natal_parans,
+    find_parans, find_parans_with_inventory,
+    natal_parans, natal_parans_with_inventory, natal_angular_contacts,
     evaluate_paran_site, sample_paran_field, analyze_paran_field,
     evaluate_paran_stability, extract_paran_field_contours,
     consolidate_paran_contours, analyze_paran_field_structure,
     Paran, ParanCrossing, ParanSignature, ParanStrength,
     ParanSiteResult, ParanFieldSample, ParanFieldAnalysis,
     ParanContourPathSet, ParanFieldStructure,
-    DEFAULT_PARAN_POLICY, CIRCLE_TYPES,
+    DEFAULT_PARAN_POLICY, PARAN_POLICY_PRESETS, ParanPolicyPreset,
+    PARAN_STAR_CANON, ParanStarTier, list_paran_stars,
+    CIRCLE_TYPES,
 )
 ```
 
 | Function | Returns | Description |
 |---|---|---|
 | `find_parans(bodies, jd_day, lat, lon, orb_minutes=4.0, policy=None)` | `list[Paran]` | Paran crossings for a supplied body-name list at a location |
-| `natal_parans(bodies, natal_jd, lat, lon, orb_minutes=4.0)` | `list[Paran]` | Natal paran crossings for a supplied body-name list |
-| `evaluate_paran_site(lat, lon, parans)` | `ParanSiteResult` | Score a relocation site by paran activity |
-| `sample_paran_field(jd_ut, lat_range, lon_range, ...)` | `list[ParanFieldSample]` | Grid of paran scores over a geographic region |
-| `analyze_paran_field(samples)` | `ParanFieldAnalysis` | Identify peaks, regions, crossings in field |
-| `evaluate_paran_stability(lat, lon, jd_start, jd_end, ...)` | `ParanStability` | Paran activity stability over time |
-| `extract_paran_field_contours(samples, threshold)` | `ParanContourExtraction` | Contour lines at a paran score threshold |
-| `consolidate_paran_contours(contours)` | `ParanContourPathSet` | Merge and sort contour paths |
-| `analyze_paran_field_structure(samples, ...)` | `ParanFieldStructure` | Full structural analysis: hierarchy + associations |
+| `find_parans_with_inventory(...)` | `ParanSearchResult` | Paran events plus four-circle availability for every requested body |
+| `natal_parans(bodies, natal_jd, lat, lon, orb_minutes=4.0, policy=None)` | `list[Paran]` | Full birth-day paran search |
+| `natal_parans_with_inventory(...)` | `ParanSearchResult` | Birth-day parans plus crossing availability |
+| `natal_angular_contacts(bodies, natal_jd, lat, lon, orb_minutes=2.0)` | `list[NatalAngularContact]` | Individual crossings near the explicit birth moment; not a two-body paran search |
+| `evaluate_paran_site(target, jd_day, lat, lon, ...)` | `ParanSiteResult` | Recompute one paran identity at a location |
+| `sample_paran_field(target, jd_day, latitudes, longitudes, ...)` | `list[ParanFieldSample]` | Grid of site results for one paran identity |
+| `analyze_paran_field(samples, metric, threshold)` | `ParanFieldAnalysis` | Identify active regions, peaks, and threshold crossings |
+| `evaluate_paran_stability(paran, jd_day, lat, lon, ...)` | `ParanStability` | Recompute one paran under time-anchor perturbations |
+| `extract_paran_field_contours(samples, metric, threshold)` | `ParanContourExtraction` | Extract contour segments from a rectangular sampled field |
+| `consolidate_paran_contours(extraction)` | `ParanContourPathSet` | Stitch contour segments into paths and report orphans |
+| `analyze_paran_field_structure(analysis, path_set)` | `ParanFieldStructure` | Derive path hierarchy and region/peak associations |
+| `list_paran_stars(tiers=None, available_only=True)` | `tuple[ParanStarCanonEntry, ...]` | Engine-owned working canon with Royal, Behenian, and Ptolemaic memberships |
+
+REST consumers use:
+
+- `GET /v1/parans/star-canon`
+- `POST /v1/parans/search`
+- `POST /v1/parans/natal`
+- `POST /v1/parans/natal-angular-contacts`
+- `POST /v1/parans/site`
+- `POST /v1/parans/field/{samples,analysis,contours,paths,structure}`
+- `POST /v1/website/parans/packet`
+
+Search and natal requests may set `include_crossing_inventory=true`. All paran
+request families accept `policy_preset`, currently `permissive` or
+`star_planet_only`. The website packet composes existing engine truth; it does
+not own a second paran or heliacal implementation. Star-star paran computation
+is kernel-free. Optional heliacal inclusion requires planetary-kernel access
+for solar ephemeris truth; an unavailable kernel is returned as an explicit
+packet warning rather than an approximation.
 
 #### `Paran` fields
 
@@ -2820,7 +3149,7 @@ from moira.facade import (
 | `circle2` | `str` | Circle type for the second body |
 | `jd1` | `float` | Event JD for the first body crossing |
 | `jd2` | `float` | Event JD for the second body crossing |
-| `orb_min` | `float` | Difference between the crossings in arcminutes of time |
+| `orb_min` | `float` | Difference between the crossings in minutes of time |
 | `crossing1` | `ParanCrossing` | Crossing details for the first body |
 | `crossing2` | `ParanCrossing` | Crossing details for the second body |
 | `signature` | `ParanSignature` | Combined paran signature metadata |
@@ -3137,6 +3466,21 @@ event = next_nasa_lunar_eclipse(jd_start, reader=reader)
 prev  = previous_nasa_lunar_eclipse(jd_start, reader=reader)
 ```
 
+The default compatibility method is
+`nasa_shadow_axis_apparent_sun_moon`. It evaluates the Sun and Moon from the
+same reception-epoch Earth state, applies reception light-time and then annual
+aberration to both directions, and omits gravitational deflection, topocentric
+parallax, and atmospheric refraction. `NasaLunarEclipseEvent.canon_method` and
+`.source_model` identify this policy. The legacy geometric and retarded method
+identifiers remain explicitly selectable on the lower-level canon functions;
+they are not ambient fallbacks.
+
+This method is validated as a DE441/LE441 compatibility computation against
+NASA/GSFC products that declare VSOP87/ELP2000-85. It does not claim exact
+ephemeris parity. Existing function signatures and result-vessel fields are
+unchanged, while the compatibility method label and numerical results
+intentionally reflect the repaired apparent reduction.
+
 ### Planetary Phenomena
 
 ```python
@@ -3162,7 +3506,9 @@ from moira.facade import (
 ```python
 from moira.facade import (
     close_approaches, lunar_occultation, lunar_star_occultation, all_lunar_occultations,
-    CloseApproach, LunarOccultation,
+    lunar_occultation_path_topology, lunar_occultation_path_topology_at,
+    lunar_star_occultation_path_topology, lunar_star_occultation_path_topology_at,
+    CloseApproach, LunarOccultation, OccultationPathTopology,
 )
 ```
 
@@ -3172,6 +3518,38 @@ from moira.facade import (
 | `lunar_occultation(body, jd_start, jd_end, reader=None)` | `list[LunarOccultation]` | Moon occultation events for a planet |
 | `lunar_star_occultation(star_lon, star_lat, star_name, jd_start, jd_end, step_days=0.25, observer_lat=None, observer_lon=None, observer_elev_m=0.0, reader=None)` | `list[LunarOccultation]` | Moon occultation of a fixed star at a supplied ecliptic position |
 | `all_lunar_occultations(jd_start, jd_end, planets=None, reader=None)` | `list[LunarOccultation]` | Lunar occultations for the default planet set or a supplied planet list |
+| `lunar_occultation_path_topology(target, jd_start, jd_end, step_days=0.25, sample_count=65, observer_elev_m=0.0, reader=None)` | `list[OccultationPathTopology]` | Detailed nominal mean-limb planetary bands with intrinsic left/right limits and exact-pole contacts |
+| `lunar_occultation_path_topology_at(target, jd_mid, *, sample_count=65, observer_elev_m=0.0, reader=None)` | `OccultationPathTopology` | Detailed nominal mean-limb planetary topology at one greatest epoch |
+| `lunar_star_occultation_path_topology(star_lon, star_lat, star_name, jd_start, jd_end, step_days=0.25, sample_count=65, observer_elev_m=0.0, reader=None)` | `list[OccultationPathTopology]` | Detailed nominal mean-limb fixed-star bands with polar-safe topology |
+| `lunar_star_occultation_path_topology_at(star_lon, star_lat, star_name, jd_mid, *, sample_count=65, observer_elev_m=0.0, reader=None)` | `OccultationPathTopology` | Detailed nominal mean-limb fixed-star topology at one greatest epoch |
+
+`OccultationPathTopology.observer_elevation_m` preserves the requested
+observer elevation used by every center and boundary solve. Its intrinsic
+`left` and `right` identities follow increasing UT1 along the center track and
+are not geographic north/south labels. This detailed two-sided product admits
+only `lunar_limb_model="SPHERICAL_MEAN_LIMB"`; profile-conditioned graze
+products remain separate.
+
+The two range searches admit at most 400 days, `0 < step_days <= 0.25`, and
+4096 coarse cells; `step_days` is a maximum cell width. Their fixed internal
+contact search is independent of the output `sample_count`. Planetary topology
+accepts Mercury through Pluto except Earth and excludes the Sun; use the solar
+eclipse surfaces for Sun/Moon occultation geometry. The summary duration is
+the local duration at the fixed greatest site, not global footprint lifetime.
+Range results require an unconstrained greatest instant inside the requested
+interval by more than `max(4e-8 d, 8 binary64 ULP)` at each boundary.
+Optimizer witnesses coalesce only through overlapping open
+positive-clearance support; tangent-only contact remains separate. Each
+connected component's strongest time-local maximum is resolved on a private
+at-most-30-minute lattice with a 128-cell fail-closed budget before the range
+gate is reapplied. Fixed-star
+labels are canonical nonblank labels without surrounding whitespace or Solar
+System body identities. Observer elevation must be at least
+`-6378.137 * (1 - 1/298.257223563) * 1000 m`, the negative WGS 84 semi-minor
+axis. That is a computational-envelope floor, not an observing-site claim.
+At positive heights large enough that the observer sphere reaches a body,
+candidate admission switches from `asin(R/d)` to the conservative `180
+degree` direction-reversal bound; no arbitrary upper-height policy is hidden.
 
 ### Sothic Cycle (Egyptian calendar)
 
@@ -3634,7 +4012,7 @@ from moira.constellations.stars_scorpius import (
 ### Usage
 
 ```python
-from moira.facade import jd_from_datetime
+from moira.facade import jd_from_datetime, utc_to_tt
 from moira.constellations.stars_taurus import (
     ALDEBARAN, ALCYONE, PLEIADES_CLUSTER,
     taurus_star_at, aldebaran_at, alcyone_at,
@@ -3642,7 +4020,7 @@ from moira.constellations.stars_taurus import (
 )
 from datetime import datetime, timezone
 
-jd = jd_from_datetime(datetime(2026, 4, 7, tzinfo=timezone.utc))
+jd = utc_to_tt(jd_from_datetime(datetime(2026, 4, 7, tzinfo=timezone.utc)))
 
 # By name via dispatcher:
 ald = taurus_star_at(ALDEBARAN, jd)
@@ -3672,8 +4050,8 @@ from moira.facade import (
 
 | Function | Signature | Description |
 |---|---|---|
-| `jd_from_datetime` | `(dt: datetime) → float` | timezone-aware datetime → JD UT; naïve datetimes raise `ValueError` |
-| `datetime_from_jd` | `(jd: float) → datetime` | JD UT → UTC datetime |
+| `jd_from_datetime` | `(dt: datetime) → float` | timezone-aware datetime → UTC-coded civil JD; naïve datetimes raise `ValueError` |
+| `datetime_from_jd` | `(jd: float) → datetime` | UTC-coded civil JD → UTC datetime |
 | `julian_day` | `(year, month, day, hour=0.0) → float` | Calendar date → JD |
 | `calendar_from_jd` | `(jd: float) → CalendarDateTime` | JD → BCE-safe calendar breakdown |
 | `calendar_datetime_from_jd` | `(jd: float) → CalendarDateTime` | Alias for `calendar_from_jd` |
@@ -3717,9 +4095,9 @@ from moira.facade import mean_obliquity, true_obliquity, nutation
 
 # All take jd_tt (Terrestrial Time)
 from moira.facade import jd_from_datetime
-from moira.julian import ut_to_tt
-jd_ut = jd_from_datetime(dt)
-jd_tt = ut_to_tt(jd_ut)
+from moira.julian import utc_to_tt
+jd_utc = jd_from_datetime(dt)
+jd_tt = utc_to_tt(jd_utc)
 
 obl_mean = mean_obliquity(jd_tt)         # degrees
 obl_true = true_obliquity(jd_tt)         # degrees (mean + nutation correction)
@@ -3763,8 +4141,9 @@ result = some_function(inputs, policy=policy)
 |---|---|---|
 | `AspectPolicy` | aspects | `orb_table`, `min_tier`, `include_minor`, `motion_threshold` |
 | `HousePolicy` | houses | `polar_fallback`, `unknown_system` |
-| `DignityComputationPolicy` | dignities | essential doctrine (`traditional_classic_7` default, `modern_co_rulers` opt-in), `mercury_sect_model`, `solar_condition`, `accidental_dignity` |
+| `DignityComputationPolicy` | dignities | essential doctrine (`traditional_classic_7` default, `modern_co_rulers` opt-in), `mercury_sect_model`, independent `include_hayz` / `include_halb`, `include_oriental_occidental`, solar condition, accidental dignity |
 | `VedicDignityPolicy` | vedic dignities | planetary friendship and compound-relationship policy |
+| `AstrodynePolicy` | Church of Light Astrodynes | fixed one-degree dignity band, magnitude parallels, Mercury two-stage orb, mutual-reception bonus |
 | `LotsComputationPolicy` | lots | `reversal_kind`, `derived_reference`, `external_reference` |
 | `ProgressionComputationPolicy` | progressions | `time_key`, `direction`, `house_frame` |
 | `TransitComputationPolicy` | transits | `search`, `return_search`, `syzygy_search` |
@@ -3776,7 +4155,7 @@ result = some_function(inputs, policy=policy)
 | `YoginiPolicy` | alternate dasha | Yogini year-basis and sequence policy |
 | `AshtakavargaPolicy` | ashtakavarga | shodhana and sign-strength interpretation policy |
 | `ShadbalaPolicy` | shadbala | sufficiency thresholds and component interpretation policy |
-| `PatternComputationPolicy` | patterns | `selection`, `stellium`, `orb_factor` |
+| `PatternComputationPolicy` | patterns | `selection`, `stellium`, `orb_factor`, `dominant_only` |
 | `TimelordComputationPolicy` | timelords | `firdaria_year_policy`, `zr_year_policy` |
 | `VimshottariComputationPolicy` | dasha | `year_policy`, `ayanamsa_policy` |
 | `FixedStarComputationPolicy` | fixed_stars | `lookup_policy`, `heliacal_search_policy` |
@@ -3822,11 +4201,12 @@ Each submodule is a self-contained import surface. Submodules do not import from
 from moira.sky.time import (
     CalendarDateTime, julian_day, calendar_from_jd, calendar_datetime_from_jd,
     jd_from_datetime, decimal_year, decimal_year_from_jd, centuries_from_j2000,
-    ut_to_tt, tt_to_ut, tt_to_tdb,
+    utc_to_tt, utc_to_ut1, ut_to_tt, tt_to_ut, tt_to_tdb,
     earth_rotation_angle, greenwich_mean_sidereal_time,
     apparent_sidereal_time, apparent_sidereal_time_at, local_sidereal_time,
     DeltaTPolicy, delta_t, delta_t_from_jd,
-    DeltaTBreakdown, delta_t_breakdown,
+    DeltaTBreakdown, DeltaTDistribution,
+    delta_t_breakdown, delta_t_distribution,
     secular_trend, core_delta_t, cryo_delta_t, fluid_lowfreq,
 )
 ```
@@ -3838,18 +4218,28 @@ from moira.sky.time import (
 | `julian_day` | `(year, month, day, hour=0.0) → float` | Calendar date → JD |
 | `calendar_from_jd` | `(jd: float) → CalendarDateTime` | JD → BCE-safe calendar breakdown |
 | `calendar_datetime_from_jd` | `(jd: float) → CalendarDateTime` | Alias for `calendar_from_jd` |
-| `jd_from_datetime` | `(dt: datetime) → float` | Timezone-aware datetime → JD UT; naïve datetimes raise `ValueError` |
-| `decimal_year` | `(year, month, day) → float` | Calendar date → decimal year |
-| `decimal_year_from_jd` | `(jd: float) → float` | JD → decimal year |
+| `jd_from_datetime` | `(dt: datetime) → float` | timezone-aware datetime → UTC-coded civil JD; naïve datetimes raise `ValueError` |
+| `decimal_year` | `(year, month=1) → float` | NASA-compatible month-midpoint decimal year |
+| `decimal_year_from_jd` | `(jd: float) → float` | JD → NASA-compatible month-midpoint decimal year |
 | `centuries_from_j2000` | `(jd_tt: float) → float` | Julian centuries from J2000.0 |
 
 **Time scale conversions**
 
 | Function | Signature | Description |
 |---|---|---|
-| `ut_to_tt` | `(jd_ut: float) → float` | UT → Terrestrial Time (adds ΔT) |
-| `tt_to_ut` | `(jd_tt: float) → float` | TT → UT |
+| `utc_to_tt` | `(jd_utc: float) → float` | UTC → TT through TAI and the leap-second table |
+| `utc_to_ut1` | `(jd_utc: float) → float` | UTC → UT1 through admitted DUT1 data, with explicit historical/fallback policy |
+| `ut_to_tt` | `(jd_ut: float) → float` | UT1 → Terrestrial Time (adds ΔT) |
+| `tt_to_ut` | `(jd_tt: float) → float` | TT → UT1 |
 | `tt_to_tdb` | `(jd_tt: float) → float` | TT → Barycentric Dynamical Time |
+
+Hybrid and physical JD transforms use an exact private fraction between
+successive January 1 boundaries; they do not use the public NASA
+month-midpoint coordinate. Before the final civil day of 1971, civil JDs retain
+Moira's historical UT1-proxy interpretation. That final day uses a monotonic
+smoothstep into the `1972-01-01` atomic rule, with the private inverse solving
+the same handoff. Private UT1-to-UTC formatting inverts the within-day UT1-TAI
+relation so a positive leap second is not smeared across the preceding day.
 
 **Earth rotation and sidereal time**
 
@@ -3865,34 +4255,77 @@ from moira.sky.time import (
 
 | Function | Signature | Description |
 |---|---|---|
-| `delta_t` | `(year: float) → float` | ΔT in seconds for a decimal year |
-| `delta_t_from_jd` | `(jd: float) → float` | ΔT in seconds from JD |
+| `delta_t` | `(year: float) → float` | Source-priority ΔT in seconds for a decimal year, preserving each admitted source's published basis |
+| `delta_t_from_jd` | `(jd_ut: float) → float` | ΔT in seconds from a UT1 JD; admitted EOP rows govern in coverage, outer reconciliation tapers locally over one Julian year, and internal gaps reconcile only their boundaries |
 
-**ΔT — physics-based decomposition**
+**ΔT — source-priority accounting and scenario policy**
 
 ```python
 bd = delta_t_breakdown(year)
-# DeltaTBreakdown(total, secular, core, cryo, fluid, uncertainty)
+dist = delta_t_distribution(year)
 ```
 
 | Function | Signature | Description |
 |---|---|---|
-| `delta_t_breakdown` | `(year: float) → DeltaTBreakdown` | Full decomposition with uncertainty band |
-| `secular_trend` | `(year: float) → float` | Tidal + non-tidal secular term |
-| `core_delta_t` | `(year: float) → float` | Core/mantle coupling contribution |
-| `cryo_delta_t` | `(year: float) → float` | Cryospheric contribution (ice mass loss) |
-| `fluid_lowfreq` | `(year: float) → float` | Fluid outer-core low-frequency term |
+| `delta_t_breakdown` | `(year: float) → DeltaTBreakdown` | Source/scenario total in the stable additive accounting vessel |
+| `delta_t_distribution` | `(year: float) → DeltaTDistribution` | Mean plus source-error or uncalibrated policy scale in a normal-shaped convenience vessel |
+| `secular_trend` | `(year: float) → float` | Compatibility helper for the declared future curvature scenario |
+| `core_delta_t` | `(year: float) → float` | Compatibility surface; zero while the C04 proxy is quarantined |
+| `cryo_delta_t` | `(year: float) → float` | Compatibility surface; zero while the GRACE derivative is quarantined |
+| `fluid_lowfreq` | `(year: float) → float` | Compatibility surface; zero while AAM/OAM proxies are quarantined |
+
+Generic `delta_t()` preserves the raw HPIERS DE430/LE430 source basis; it does
+not ambiently retarget the clock product to DE441. From `-2100` to the first
+HPIERS row at `-2000`, it exposes an explicit 100-year C0 source-floor bridge.
+The physical-policy surface is admitted from decimal year `-2000.0`; earlier
+physical requests raise `ValueError`. Through the final aggregate
+representative epoch (currently `2026.123287671233`) the total follows admitted
+source tables. That final value is a Jan–Apr partial mean, and the slope formed
+from the `2025` and `2026` aggregate representative epochs is provisional
+scenario policy rather than an observed instantaneous derivative. After that
+source-owned boundary the mean is the explicit boundary-anchored scenario
+documented in `DELTA_T_HYBRID_MODEL.md`. Values beyond 2150 remain computable
+scenario extrapolations, not authority-validated forecasts.
+
+Packaged EOP rows are runtime-admitted, but the transform did not retain their
+source observed/predicted flags, so they must not all be called measured or
+definitive observations. Generic Delta-T years are computationally guarded to
+`[-100000, +100000]`; JD-aware time transforms are guarded to
+`[-40000000, +40000000]`. These are representability limits, not scientific
+coverage claims.
 
 #### `DeltaTBreakdown` fields
 
 | Field | Type | Description |
 |---|---|---|
+| `year` | `float` | Decimal year requested |
 | `total` | `float` | Total ΔT in seconds |
-| `secular` | `float` | Secular trend component |
-| `core` | `float` | Core coupling component |
-| `cryo` | `float` | Cryospheric component |
-| `fluid` | `float` | Fluid outer-core component |
-| `uncertainty` | `float` | Estimated 1σ uncertainty in seconds |
+| `secular` | `float` | Declared curvature baseline; not a measured causal decomposition in source-backed eras |
+| `core` | `float` | Reserved compatibility component; currently zero |
+| `cryo` | `float` | Reserved compatibility component; currently zero |
+| `fluid` | `float` | Reserved compatibility component; currently zero |
+| `bridge` | `float` | Explicit arithmetic reconciliation from the curvature baseline to the admitted total or boundary-conditioned scenario |
+| `residual` | `float` | Reserved compatibility component; currently zero |
+| `era` | `str` | Compatibility category: `pre-1840`, `historical`, `measured`, or `future`; not source-row provenance |
+
+The additive invariant is
+`secular + core + cryo + fluid + bridge + residual == total`.
+
+#### `DeltaTDistribution` fields and methods
+
+| Member | Type | Description |
+|---|---|---|
+| `year` | `float` | Decimal year requested |
+| `mean` | `float` | Same mean returned by the physical-policy total |
+| `sigma` | `float` | HPIERS source-error scale where aligned with that source; otherwise a modern floor or uncalibrated future policy scale in seconds |
+| `variance` | `float` | `sigma²` |
+| `pdf(delta_t_seconds)` | `float` | Normal-approximation density |
+| `interval(sigma=1.0)` | `tuple[float, float]` | Symmetric policy interval around the mean |
+
+The normal vessel is a computational approximation. It does not assert that
+ancient or future Earth-rotation errors are empirically Gaussian. Future
+values do not have calibrated coverage and do not propagate unquantified
+uncertainty in the handoff value or final-row slope.
 
 ---
 
@@ -4020,9 +4453,9 @@ from moira.sky.bodies import (
 | `all_ssb_positions_at(jd_ut, reader=None)` | `dict[str, SSBPosition]` | All `SSB_BODIES` from SSB |
 | `planetocentric_at(observer_body, target_body, jd_ut)` | `PlanetocentricData` | Geometric target position measured from the center of observer body |
 | `all_planetocentric_at(observer_body, jd_ut)` | `dict[str, PlanetocentricData]` | All targets from observer body |
-| `mean_node(jd_ut)` | `NodeData` | Mean lunar ascending node |
+| `mean_node(jd_ut, *, nutation=True)` | `NodeData` | IERS 2003 mean lunar ascending node; true equinox of date by default |
 | `true_node(jd_ut, reader=None)` | `NodeData` | True (osculating) ascending node |
-| `mean_lilith(jd_ut)` | `NodeData` | Mean Black Moon Lilith (mean apogee) |
+| `mean_lilith(jd_ut, *, nutation=True)` | `NodeData` | Mean Black Moon Lilith (mean apogee); true equinox of date by default |
 | `true_lilith(jd_ut)` | `NodeData` | True Lilith (osculating apogee) |
 | `next_moon_node_crossing(jd_start, reader=None, ascending=True)` | `float` | Next Moon ecliptic crossing (JD UT) |
 | `nodes_and_apsides_at(jd_ut)` | `NodesAndApsides` | Combined node/apsides vessel (mean/true node, Lilith, perigee, apogee) |
@@ -4151,9 +4584,19 @@ from moira.sky.events import (
 from moira.sky.eclipse import (
     EclipseCalculator, EclipseType,
     EclipseData, EclipseEvent,
+    SolarBesselianElements,
+    SolarEclipseFootprintBoundaryKind, SolarEclipsePenumbralContactKind,
+    SolarEclipseFootprintTopology, SolarEclipseFootprintPoint,
+    SolarEclipsePenumbralContact, SolarEclipseFootprintContacts,
+    SolarEclipseLimitTrack, SolarEclipseVisibilityFootprint,
+    EclipseEpoch, EclipseGeocentricBodyState,
+    SolarEclipseGlobalCircumstances, SolarEclipseCartography,
+    LunarEclipseGlobalCircumstances,
     SolarEclipsePath, SolarEclipseLocalCircumstances,
     SolarBodyCircumstances, LocalContactCircumstances,
     LunarEclipseAnalysis, LunarEclipseLocalCircumstances, LunarEclipseContacts,
+    LunarEclipseVisibilityContactKind, LunarEclipseVisibilityPoint,
+    LunarEclipseVisibilityLimit, LunarEclipseVisibilityMap,
     next_solar_eclipse_at_location, find_lunar_contacts,
 )
 ```
@@ -4162,27 +4605,149 @@ from moira.sky.eclipse import (
 
 ```python
 calc = EclipseCalculator()
+jd_start = 2460676.5
+lat, lon = 40.7, -74.0
 
 # Solar eclipse search and local circumstances
-ev   = calc.next_solar_eclipse(lat, lon)
-circ = calc.solar_local_circumstances(ev, lat, lon, elev_m=0.0)
-path = calc.solar_eclipse_path(ev)
-full = calc.next_solar_eclipse_at_location(lat, lon)   # search + circumstances combined
+ev        = calc.next_solar_eclipse(jd_start, kind="any")
+circ      = calc.solar_local_circumstances(
+    jd_start, lat, lon, elevation_m=0.0, kind="any"
+)
+path      = calc.solar_eclipse_path(jd_start, kind="any", sample_count=9)
+footprint = calc.solar_eclipse_footprint(
+    jd_start, kind="any", sample_count=181
+)
+solar_global = calc.solar_global_circumstances(jd_start, kind="any")
+solar_map = calc.solar_eclipse_cartography(
+    jd_start,
+    kind="any",
+    magnitude_levels=(0.2, 0.4, 0.6, 0.8, 0.9),
+    obscuration_levels=(0.2, 0.4, 0.6, 0.8, 0.9),
+    mesh_depth=1,
+    time_samples=17,
+    angular_tolerance_deg=8.0,
+    field_tolerance=0.01,
+)
+full      = calc.next_solar_eclipse_at_location(
+    jd_start, lat, lon, elevation_m=0.0, kind="any"
+)  # search + circumstances combined
 
 # Lunar eclipse search and analysis
-ev   = calc.next_lunar_eclipse()
-ana  = calc.analyze_lunar_eclipse(ev)
-lc   = calc.lunar_local_circumstances(ev, lat, lon, elev_m=0.0)
+lunar_event = calc.next_lunar_eclipse(jd_start, kind="any")
+ana = calc.analyze_lunar_eclipse(jd_start, kind="any", mode="native")
+nasa_ana = calc.analyze_lunar_eclipse(
+    jd_start, kind="any", mode="nasa_compat"
+)
+lc = calc.lunar_local_circumstances(
+    jd_start, lat, lon, elevation_m=0.0, kind="any", mode="native"
+)
+lunar_map = calc.lunar_eclipse_visibility_map(
+    jd_start, kind="any", mode="native", sample_count=181
+)
+lunar_global = calc.lunar_global_circumstances(
+    jd_start, kind="any", mode="native"
+)
+
+# Inclusive bulk ranges (global maxima in UT1)
+solar_range = calc.solar_eclipses_in_range(jd_start, jd_start + 3652.5)
+lunar_range = calc.lunar_eclipses_in_range(jd_start, jd_start + 3652.5)
 
 # Geometry snapshot at any epoch
-snap = calc.calculate_jd(jd_ut)   # → EclipseData
+snap = calc.calculate_jd(jd_start)   # → EclipseData
 ```
+
+`solar_eclipses_in_range(jd_start, jd_end)` and
+`lunar_eclipses_in_range(jd_start, jd_end)` include maxima on both interval
+boundaries and return time-ordered `EclipseEvent` lists. With a compatible
+content-identified planetary reader, C++ scans a padded TT interval for a
+conservative two-degree syzygy-candidate superset. Python remains authoritative
+for reader-bound TT/UT1 conversion, physical maximum refinement, eclipse
+classification, deduplication, inclusive filtering, and public vessel assembly.
+If one native evaluator cannot cover the padded interval, the same methods use
+the explicit Python manuscript. The older native generic-event scanners are not
+used as public classification or contact products.
+
+**Lunar visibility-map engine signatures**
+
+| Surface | Exact signature | Returns |
+|---|---|---|
+| `EclipseCalculator` | `lunar_eclipse_visibility_map(jd_start, *, kind="any", backward=False, mode="native", sample_count=181)` | `LunarEclipseVisibilityMap` |
+| `Moira` facade | `lunar_eclipse_visibility_map(jd_start, *, kind="any", backward=False, mode="native", sample_count=181)` | `LunarEclipseVisibilityMap` |
+
+The map contains one `LunarEclipseVisibilityLimit` for every contact that
+exists for the selected eclipse, in chronological order. Each limit carries
+its contact kind, UT1 epoch, closed geographic ring, and sublunar point; the
+visible side is the side containing the sublunar point. Total eclipses expose
+P1/U1/U2/greatest/U3/U4/P4, partial eclipses omit U2/U3, and penumbral-only
+eclipses expose P1/greatest/P4.
+
+The boundary is an exact ellipsoid-tangency product in scaled WGS-84 space,
+using the retarded DE441/LE441 Moon-center reception vector. It deliberately
+excludes atmosphere, terrain, observer elevation, and lunar-limb relief and
+therefore does not replace observer-local apparent circumstances. The Python
+layer owns contact policy and public semantics; no native C++ port is used for
+this seven-contact assembly.
+
+**Global-circumstances and cartography signatures**
+
+| Surface | Exact signature | Returns |
+|---|---|---|
+| `EclipseCalculator` / `Moira` | `solar_global_circumstances(jd_start, *, kind="any", backward=False)` | `SolarEclipseGlobalCircumstances` |
+| `EclipseCalculator` / `Moira` | `solar_eclipse_cartography(jd_start, *, kind="any", backward=False, magnitude_levels=(0.2, 0.4, 0.6, 0.8, 0.9), obscuration_levels=(0.2, 0.4, 0.6, 0.8, 0.9), mesh_depth=1, time_samples=17, angular_tolerance_deg=8.0, field_tolerance=0.01)` | `SolarEclipseCartography` |
+| `EclipseCalculator` / `Moira` | `lunar_global_circumstances(jd_start, *, kind="any", backward=False, mode="native")` | `LunarEclipseGlobalCircumstances` |
+
+Solar global circumstances distinguish greatest eclipse from greatest duration,
+carry separate equatorial/ecliptic conjunction epochs, expose U1-U4 only for
+central events, and preserve explicit TT/UT1/Delta-T metadata. Lunar global
+circumstances retain mode-pure shadow geometry, contacts, phase durations, and
+geocentric body parameters. The cartography method emits observer-local maximum
+magnitude and obscuration as distinct contour families. Contour identity is
+`(component_id, segment_id)`; antimeridian splits are open transport-safe
+segments of one spherical component. Duration contours are not admitted.
+The result reports the achieved conforming refinement depth, triangle count,
+maximum angular edge, and unresolved-edge convergence state.
+
+**Solar footprint engine signatures**
+
+| Surface | Exact signature | Returns |
+|---|---|---|
+| `EclipseCalculator` | `solar_eclipse_footprint(jd_start, *, kind="any", backward=False, sample_count=181)` | `SolarEclipseVisibilityFootprint` |
+| `Moira` facade | `solar_eclipse_footprint(jd_start, *, kind="any", backward=False, sample_count=181)` | `SolarEclipseVisibilityFootprint` |
+
+`kind` accepts `"any"`, `"total"`, `"annular"`, `"partial"`, `"central"`,
+or `"hybrid"`. `sample_count` is an integer in `9..721`; it controls only
+presentation density. The governing solve, contacts, horizon incidences,
+temporal folds, and `(kind, component_id, segment_id)` graph do not change
+with that requested density.
+
+**Solar footprint vessel contract**
+
+| Vessel | Fields |
+|---|---|
+| `SolarEclipseFootprintPoint` | `jd_ut`, `latitude_deg`, `longitude_deg`; computed `datetime_utc` and BCE-safe `calendar_utc` |
+| `SolarEclipsePenumbralContact` | `kind`, `point` |
+| `SolarEclipseFootprintContacts` | required `p1`/`p4`, paired optional `p2`/`p3` |
+| `SolarEclipseLimitTrack` | `kind`, `component_id`, `segment_id`, immutable time-ordered `points` |
+| `SolarEclipseVisibilityFootprint` | `event`, `greatest`, `topology`, `contacts`, `tracks`, `ephemeris`, `surface_model`, `limb_model`, `time_scale`, `atmospheric_refraction` |
+
+Boundary kinds are `penumbral_north`, `penumbral_south`, `sunrise`, and
+`sunset`. Every penumbral kind admitted by the topology contains exactly one
+connected component, identified as `component_id=0`. A component that folds in
+UT1 is emitted as strictly time-ordered tracks with contiguous `segment_id`
+values `0..n-1`; adjacent folded segments share the solver-refined fold point.
+Each penumbral component has exactly two incidences on the sunrise/sunset
+graph. In `two_limit_two_loop`, the north and south incidence sets are
+disjoint, the event is globally central rather than partial, and every horizon
+track lies wholly within P1-P2 or P3-P4 rather than crossing P2-P3. Topology is
+`one_limit_connected` or `two_limit_two_loop`.
 
 **Convenience function**
 
 ```python
 from moira.sky.eclipse import next_solar_eclipse_at_location
-result = next_solar_eclipse_at_location(lat, lon, jd_ut)
+result = next_solar_eclipse_at_location(
+    jd_start, lat, lon, elevation_m=0.0, kind="any", max_lunations=360
+)
 ```
 
 **Key vessel fields**
@@ -4191,7 +4756,11 @@ result = next_solar_eclipse_at_location(lat, lon, jd_ut)
 
 `EclipseEvent`: `jd_ut`, `eclipse_type`, `datetime_utc` (computed property).
 
-`LunarEclipseContacts`: precise TT contact times P1 (1st penumbral), U1 (1st umbral), U2 (start of totality), U3 (end of totality), U4 (last umbral), P4 (last penumbral).
+`LunarEclipseContacts`: precise UT1 contact times P1 (1st penumbral), U1 (1st umbral), U2 (start of totality), U3 (end of totality), U4 (last umbral), P4 (last penumbral), plus the separate greatest-eclipse instant.
+
+For `mode="nasa_compat"`, `LunarEclipseAnalysis.canon_method` is
+`nasa_shadow_axis_apparent_sun_moon`; `source_model` names the same declared
+reduction. Native mode and its contact policy are unchanged.
 
 > **Note:** `next_solar_eclipse_at_location` is also available directly from `moira.facade` and `moira.eclipse`. It is not re-exported through `moira.predictive`.
 
@@ -4201,11 +4770,16 @@ result = next_solar_eclipse_at_location(lat, lon, jd_ut)
 
 ```python
 from moira.sky.occultation import (
-    CloseApproach, LunarOccultation, OccultationPathGeometry,
+    CloseApproach, LunarOccultation, OccultationPathGeometry, OccultationPathTopology,
+    OccultationPathPoint, OccultationPathBoundaryPoint, OccultationPathBoundaryTrack,
+    OccultationPathBoundarySide, OccultationPathTopologyKind,
+    OccultationGeographicPole, OccultationPoleCrossingPhase, OccultationPoleCrossing,
     GrazeCircumstances, GrazeTableRow, GrazeProductGeometry, GrazeProductTrack,
     close_approaches, lunar_occultation, lunar_occultation_path_at, lunar_occultation_path,
+    lunar_occultation_path_topology_at, lunar_occultation_path_topology,
     all_lunar_occultations,
     lunar_star_occultation, lunar_star_occultation_path_at, lunar_star_occultation_path,
+    lunar_star_occultation_path_topology_at, lunar_star_occultation_path_topology,
     lunar_star_graze_circumstances, lunar_star_graze_latitude,
     lunar_star_practical_graze_latitude, lunar_star_graze_line,
     lunar_star_graze_table, lunar_star_graze_product_at, lunar_star_graze_product_track,
@@ -4216,11 +4790,16 @@ from moira.sky.occultation import (
 |---|---|---|
 | `close_approaches(body1, body2, jd_start, jd_end)` | `→ list[CloseApproach]` | All minimum-separation events between two bodies |
 | `lunar_occultation(body, jd_start, jd_end)` | `→ list[LunarOccultation]` | Moon occultations of a named planet |
-| `all_lunar_occultations(jd_start, jd_end)` | `→ dict[str, list[LunarOccultation]]` | Occultations of all visible planets |
-| `lunar_occultation_path_at(event, jd_ut)` | `→ OccultationPathGeometry` | Path geometry at a given moment |
-| `lunar_occultation_path(event)` | `→ OccultationPathGeometry` | Full geographic path of a planetary occultation |
+| `all_lunar_occultations(jd_start, jd_end, planets=None, reader=None)` | `→ list[LunarOccultation]` | Occultations of the default visible-planet set or caller-supplied targets |
+| `lunar_occultation_path_at(target, jd_mid, *, sample_count=9, observer_elev_m=0.0, limb_profile_provider=None, reader=None)` | `→ OccultationPathGeometry` | Compatibility center/width/duration summary at a supplied greatest epoch |
+| `lunar_occultation_path(target, jd_start, jd_end, step_days=0.25, sample_count=9, observer_elev_m=0.0, limb_profile_provider=None, reader=None)` | `→ list[OccultationPathGeometry]` | Compatibility summaries for planetary events in a search interval |
+| `lunar_occultation_path_topology_at(target, jd_mid)` | `→ OccultationPathTopology` | Polar-safe planetary path band at one greatest epoch |
+| `lunar_occultation_path_topology(target, jd_start, jd_end)` | `→ list[OccultationPathTopology]` | Detailed planetary path bands in a search interval |
 | `lunar_star_occultation(star, jd_start, jd_end)` | `→ list[LunarOccultation]` | Moon occultations of a named fixed star |
-| `lunar_star_occultation_path(event)` | `→ OccultationPathGeometry` | Geographic path of a stellar occultation |
+| `lunar_star_occultation_path_at(star_lon, star_lat, star_name, jd_mid, *, sample_count=9, observer_elev_m=0.0, limb_profile_provider=None, reader=None)` | `→ OccultationPathGeometry` | Compatibility center/width/duration summary at a supplied greatest epoch |
+| `lunar_star_occultation_path(star_lon, star_lat, star_name, jd_start, jd_end, step_days=0.25, sample_count=9, observer_elev_m=0.0, limb_profile_provider=None, reader=None)` | `→ list[OccultationPathGeometry]` | Compatibility summaries for fixed-star events in a search interval |
+| `lunar_star_occultation_path_topology_at(star_lon, star_lat, star_name, jd_mid)` | `→ OccultationPathTopology` | Polar-safe fixed-star path band at one greatest epoch |
+| `lunar_star_occultation_path_topology(star_lon, star_lat, star_name, jd_start, jd_end)` | `→ list[OccultationPathTopology]` | Detailed fixed-star path bands in a search interval |
 | `lunar_star_graze_table(star, event)` | `→ list[GrazeTableRow]` | Latitude-keyed graze contact table |
 | `lunar_star_graze_product_track(star, event)` | `→ GrazeProductTrack` | Full graze track across a latitude band |
 
@@ -4262,7 +4841,7 @@ from moira.sky.visibility import (
 
 ## 21. `moira.vedic` — Vedic Astrology Surface
 
-`moira.vedic` collects every Vedic-domain subsystem into a single coherent import surface. It inherits the full `moira.essentials` surface and adds: sidereal positioning, nakshatras, panchanga, all 16 vargas, Vedic dignities, Vimshottari and alternate dasha systems (Ashtottari, Yogini), Jaimini karakas, Ashtakavarga, and Shadbala.
+`moira.vedic` collects every Vedic-domain subsystem into a single coherent import surface. It inherits the full `moira.essentials` surface and adds: sidereal positioning, nakshatras, panchanga, source-scoped Pancha Pakshi, all 16 vargas, Vedic dignities, Vimshottari and alternate dasha systems (Ashtottari, Yogini), Jaimini karakas, Ashtakavarga, and Shadbala.
 
 It does not include the Western classical surface (Arabic lots, Firdaria, Zodiacal Releasing, Huber, etc.). For that, use `moira.classical`. For the complete surface, use `moira.facade`.
 
@@ -4278,6 +4857,47 @@ naks = all_nakshatras_at(chart.longitudes(), chart.jd)
 
 # Panchanga
 pg   = panchanga_at(chart.longitudes()['Sun'], chart.longitudes()['Moon'], chart.jd)
+
+# Source-scoped nominal Pancha Pakshi; no datetime, location, or default profile
+pp = pancha_pakshi_schedule(
+    'agastya_madras_1879_akshara_fixed_clock',
+    paksha=PanchaPakshiPaksha.PURVA,
+    half=PanchaPakshiHalf.DAY,
+    weekday=PanchaPakshiWeekday.SUNDAY,
+)
+
+# Standalone source-mapped lunar-half inference; no location or schedule routing
+pp_paksha = m.pancha_pakshi_astronomical_paksha(
+    'agastya_madras_1879_akshara_fixed_clock',
+    datetime(1985, 3, 21, 6, 0, tzinfo=timezone.utc),
+)
+
+# Modern local-solar context; caller still supplies the source-label paksha
+pp_context = m.pancha_pakshi_local_solar_context(
+    'agastya_madras_1879_akshara_fixed_clock',
+    datetime(1985, 3, 21, 6, 0, tzinfo=timezone.utc),
+    28.6,
+    77.2,
+    paksha=PanchaPakshiPaksha.PURVA,
+)
+
+# Explicit modern fixed-clock materialization; no current-cell selection
+pp_fixed = m.pancha_pakshi_fixed_clock_materialization(
+    'agastya_madras_1879_akshara_fixed_clock',
+    datetime(1985, 3, 21, 6, 0, tzinfo=timezone.utc),
+    28.6,
+    77.2,
+    paksha=PanchaPakshiPaksha.PURVA,
+)
+
+# Separate solar-half-first current-cell selection; paksha remains explicit
+pp_current = m.pancha_pakshi_fixed_clock_current_cell(
+    'agastya_madras_1879_akshara_fixed_clock',
+    datetime(1985, 3, 21, 6, 0, tzinfo=timezone.utc),
+    28.6,
+    77.2,
+    paksha=PanchaPakshiPaksha.PURVA,
+)
 
 # Vedic dignities
 d    = vedic_dignity('Mars', chart.longitudes()['Mars'])
@@ -4321,6 +4941,376 @@ from moira.vedic import (
 
 ---
 
+### Pancha Pakshi (Named Source-Scoped Profiles)
+
+```python
+from moira.vedic import (
+    available_pancha_pakshi_profiles,
+    pancha_pakshi_profile_info,
+    pancha_pakshi_identity_from_initial_vowel,
+    pancha_pakshi_schedule,
+    pancha_pakshi_first_eat_bird_mapping,
+    pancha_pakshi_astronomical_paksha_at,
+    pancha_pakshi_nakshatra_bird_mapping,
+    pancha_pakshi_natal_moon_identity_at,
+    pancha_pakshi_padu_bird_mapping,
+    pancha_pakshi_sookshma_temporal_selection,
+    pancha_pakshi_schedule_sookshma_temporal_selection,
+    pancha_pakshi_civil_time_sookshma_selection_at,
+    pancha_pakshi_local_solar_context_at,
+    pancha_pakshi_fixed_clock_materialization_at,
+    pancha_pakshi_fixed_clock_current_cell_at,
+    pancha_pakshi_solar_proportional_materialization_at,
+    pancha_pakshi_solar_proportional_current_cell_at,
+    pancha_pakshi_directed_relationship,
+    PanchaPakshiCurrentCellSelectionStatus,
+    PanchaPakshiFixedClockCell,
+    PanchaPakshiFixedClockCurrentCellSelection,
+    PanchaPakshiFixedClockCurrentCellSelectionPolicy,
+    PanchaPakshiFixedClockMaterialization,
+    PanchaPakshiFixedClockMaterializationPolicy,
+    PanchaPakshiLocalSolarContext,
+    PanchaPakshiLocalSolarContextPolicy,
+    PanchaPakshiMaterializedCellRelation,
+    PanchaPakshiSolarProportionalCell,
+    PanchaPakshiSolarProportionalCurrentCellSelection,
+    PanchaPakshiSolarProportionalCurrentCellSelectionPolicy,
+    PanchaPakshiSolarProportionalMaterialization,
+    PanchaPakshiSolarProportionalMaterializationPolicy,
+    PanchaPakshiSolarBoundaryRelation,
+    PanchaPakshiAstronomicalPaksha,
+    PanchaPakshiAstronomicalPakshaInference,
+    PanchaPakshiAstronomicalPakshaInferencePolicy,
+    PanchaPakshiNakshatraBirdMapping,
+    PanchaPakshiNatalMoonIdentity,
+    PanchaPakshiNatalMoonIdentityPolicy,
+    PanchaPakshiFirstEatBirdMapping,
+    PanchaPakshiPaduBirdMapping,
+    PanchaPakshiSookshmaInterval,
+    PanchaPakshiSookshmaSelection,
+    PanchaPakshiSookshmaSelectorPolicy,
+    PanchaPakshiSookshmaSelectorPolicyId,
+    PanchaPakshiSookshmaTimingPolicyId,
+    PanchaPakshiScheduleSookshmaCompositionPolicy,
+    PanchaPakshiScheduleSookshmaSelection,
+    PanchaPakshiCivilTimeSookshmaRoutingPolicy,
+    PanchaPakshiCivilTimeSookshmaSelection,
+    PanchaPakshiBird,
+    PanchaPakshiPaksha,
+    PanchaPakshiHalf,
+    PanchaPakshiWeekday,
+)
+```
+
+| Function | Return | Description |
+|---|---|---|
+| `available_pancha_pakshi_profiles()` | `tuple[PanchaPakshiProfileDescriptor, ...]` | List public named profiles without selecting a default |
+| `pancha_pakshi_uromarisi_constitution_status()` | `PanchaPakshiUromarisiConstitutionStatus` | Return immutable SCP closure and admission metadata without exposing private historical/network research |
+| `pancha_pakshi_profile_info(profile_id)` | `PanchaPakshiProfileInfo` | Inspect admission, capabilities, source, locators, conflicts, and omissions |
+| `pancha_pakshi_identity_from_initial_vowel(profile_id, initial_vowel)` | `PanchaPakshiInitialVowelIdentity` | Resolve one explicitly listed aksara/query-or-name initial; not natal Moon identity |
+| `pancha_pakshi_schedule(profile_id, *, paksha, half, weekday)` | `PanchaPakshiSchedule` | Materialize one exact nominal fixed-clock schedule from explicit source labels |
+| `pancha_pakshi_first_eat_bird_mapping(profile_id, *, profile_paksha, half, weekday)` | `PanchaPakshiFirstEatBirdMapping` | Return one named generator's directly attested first-samam EAT seed without materializing its schedule or assigning whole-day/authority semantics |
+| `pancha_pakshi_astronomical_paksha_at(profile_id, jd_ut1, *, reader=None)` | `PanchaPakshiAstronomicalPakshaInference` | Classify apparent geocentric Moon-minus-Sun elongation on one reader-bound TT and map Shukla/waxing to Purva or Krishna/waning to Amara for the named profile; no location or schedule routing |
+| `pancha_pakshi_nakshatra_bird_mapping(profile_id, *, profile_paksha, nakshatra_index)` | `PanchaPakshiNakshatraBirdMapping` | Return one directly attested source-table cell without computing or claiming a natal Moon |
+| `pancha_pakshi_natal_moon_identity_at(profile_id, jd_ut1, *, reader=None)` | `PanchaPakshiNatalMoonIdentity` | Apply the named Bogamuni table through the fixed modern apparent-geocentric, Lahiri-true, equal-27-sector natal-Moon policy while exposing every intermediate and source mapping |
+| `pancha_pakshi_padu_bird_mapping(profile_id, *, profile_paksha, weekday)` | `PanchaPakshiPaduBirdMapping` | Return one directly attested Padu bird from the explicit Paksha-by-weekday table; no day/night, instant, schedule, or activity conversion |
+| `pancha_pakshi_sookshma_temporal_selection(profile_id, *, policy_id, parent_activity, elapsed_nazhigai)` | `PanchaPakshiSookshmaSelection` | Select one exact half-open interval within a six-nazhigai samam under a mandatory weighted or equal-fifths policy; no default, clock, astronomy, schedule, Uromarisi outcome, or prognostic interpretation |
+| `pancha_pakshi_schedule_sookshma_temporal_selection(schedule_profile_id, selector_profile_id, *, profile_paksha, half, weekday, samam_index, subject_bird, selector_policy_id, elapsed_nazhigai)` | `PanchaPakshiScheduleSookshmaSelection` | Compose one explicit nominal schedule samam and subject bird with one explicit selector policy and exact elapsed fraction; no clock or outcome binding |
+| `pancha_pakshi_civil_time_sookshma_selection_at(schedule_profile_id, selector_profile_id, jd_ut1, latitude, longitude, *, profile_paksha, subject_bird, timing_policy_id, selector_policy_id, reader=None)` | `PanchaPakshiCivilTimeSookshmaSelection` | Route one instant through an explicit fixed-clock or solar-proportional materialization, derive samam and exact elapsed fraction, and invoke Stage 2N without policy fallback or outcome interpretation |
+| `pancha_pakshi_local_solar_context_at(profile_id, jd_ut1, latitude, longitude, *, paksha, reader=None)` | `PanchaPakshiLocalSolarContext` | Resolve topocentric local-solar half and local-mean-solar weekday from UT1, retain caller-supplied paksha, and select the existing nominal schedule |
+| `pancha_pakshi_fixed_clock_materialization_at(profile_id, jd_ut1, latitude, longitude, *, paksha, reader=None)` | `PanchaPakshiFixedClockMaterialization` | Anchor the selected nominal schedule at governing sunrise or sunset, apply its exact offsets on reader-bound TT, project endpoints to UT1, and report unclipped solar-boundary topology without selecting a current cell |
+| `pancha_pakshi_fixed_clock_current_cell_at(profile_id, jd_ut1, latitude, longitude, *, paksha, reader=None)` | `PanchaPakshiFixedClockCurrentCellSelection` | Resolve the governing solar half first, then return its unique half-open fixed-clock cell or the explicit unmaterialized long-half-tail status |
+| `pancha_pakshi_solar_proportional_materialization_at(profile_id, jd_ut1, latitude, longitude, *, paksha, reader=None)` | `PanchaPakshiSolarProportionalMaterialization` | Map every exact nominal offset fraction independently across the actual governing solar half on reader-bound TT, publish TT and UT1 endpoints, and return the complete 25-cell half-open schedule without current-cell selection |
+| `pancha_pakshi_solar_proportional_current_cell_at(profile_id, jd_ut1, latitude, longitude, *, paksha, reader=None)` | `PanchaPakshiSolarProportionalCurrentCellSelection` | Resolve the governing solar half first, materialize its complete Stage 2D proportional schedule, and return the unique cell containing the requested reader-bound TT instant under exact half-open ownership |
+| `pancha_pakshi_directed_relationship(profile_id, subject, target)` | `PanchaPakshiDirectedRelationship` | Return one stored ordered non-self relation without reciprocal inference |
+
+`PanchaPakshiAstronomicalPakshaInferencePolicy` is immutable and has no
+caller-configurable switches. Its only policy ID is
+`apparent_geocentric_moon_sun_longitude_paksha_half_open_v1`: UT1 is converted
+once to reader-bound TT, and apparent geocentric Sun and Moon longitudes are
+evaluated in the true ecliptic of date on that shared TT coordinate with
+aberration, gravitational deflection, and nutation enabled. The normalized
+`Moon - Sun` longitude occupies `[0, 360)` degrees. Exact half-open ownership is
+`[0, 180)` Shukla and `[180, 360)` Krishna with `0.0`-degree tolerance and no
+snapping. A common ayanamsa is not applied because it cancels from this
+difference.
+
+The named profile's source-attested mapping is Shukla/waxing to Purva at IA
+leaf `n16`, and Krishna/waning to Amara at `n26`. That machine-assisted visual
+reading remains source-scoped with explicit uncertainty and no human-review
+dependency; it is not an independent-witness or universal-canon claim.
+
+| Stage 2F vessel | Public contract |
+|---|---|
+| `PanchaPakshiAstronomicalPaksha` | Finite astronomical phase-half enum: `shukla` or `krishna`; it remains distinct from the profile-owned `purva`/`amara` enum |
+| `PanchaPakshiAstronomicalPakshaInferencePolicy` | Origin, frame, corrections, time scales, elongation definition, exact half-open boundary ownership, source mapping basis and locators, plus explicit non-performance of schedule selection, materialization, and natal identity |
+| `PanchaPakshiAstronomicalPakshaInference` | Profile ID, requested UT1 and TT, Sun/Moon longitudes, normalized elongation, astronomical and profile labels, exactly one direct mapping locator, immutable policy, and route-specific provenance |
+
+The inference accepts no location or caller-supplied paksha. It never selects or
+materializes a schedule, identifies a current cell, feeds the result into
+another operation, or infers natal identity.
+
+`PanchaPakshiNakshatraBirdMapping` is the pure Stage 2G source-table vessel. The
+named `bogamuni_chennai_2024_nakshatra_natal_identity` profile contains exactly
+54 cells: two profile Paksha labels by 27 named nakshatras. Purva mappings cite
+the rendered original at IA leaf `n52`; Amara mappings cite the complete verse
+at `n64`. The adjacent Amara commentary duplicates Shravana and omits Revati,
+so `assembly_policy="verse_precedence_for_nakshatra_partition"` preserves that
+commentary as rejected conflict evidence and does not repair or blend it. The
+source-table vessel states
+`source_table_semantics="nakshatra_bird_table_not_explicitly_natal_moon"`.
+The strict transport equivalent is
+`POST /v1/pancha-pakshi/mappings/nakshatra-bird`; it accepts only explicit
+profile, source Paksha, and zero-based nakshatra index.
+
+`PanchaPakshiNatalMoonIdentityPolicy` is fixed, immutable, and has policy ID
+`bogamuni_2024_apparent_lahiri_natal_moon_identity_v1`. One UT1 instant becomes
+one reader-bound TT epoch. Apparent geocentric Sun and Moon longitudes in the
+true ecliptic of date determine the half-open Shukla/Krishna phase; the source
+binding at Bogamuni leaf `n167` maps that half to Purva or Amara. The same TT
+epoch supplies Lahiri true ayanamsa and the sidereal Moon, which is classified
+into 27 equal half-open `40/3`-degree sectors. Exact internal boundaries belong
+to the following nakshatra, with maximum-one-ULP-below recovery only for the
+binary representation of an exact mathematical boundary.
+The policy's public token is exactly `ayanamsa_system="Lahiri"`, matching
+`Ayanamsa.LAHIRI` and the strict sidereal transport vocabulary.
+
+The policy explicitly reports
+`composition_status="modern_moira_policy_not_source_claim"` and
+`ayanamsa_status="fixed_modern_moira_policy_not_source_attested"`: the source
+attests phase labels and nakshatra birds, not birth-Moon application, Lahiri, or
+the equal-sector computational partition. The result exposes requested UT1/TT,
+Sun and tropical Moon, elongation, astronomical and profile Paksha, phase
+locator, ayanamsa, sidereal Moon, nakshatra index/name/degrees, nested bird
+mapping and locator, full policy, and provenance. It performs no schedule
+selection, materialization, current-cell selection, scoring, or forecast.
+
+| Stage 2G vessel | Public contract |
+|---|---|
+| `PanchaPakshiNakshatraBirdMapping` | Pure source-table Paksha, nakshatra index/name, bird, direct-attestation status, declared verse precedence, one mapping locator, and profile provenance; no epoch or natal claim |
+| `PanchaPakshiNatalMoonIdentityPolicy` | Fixed astronomical origin/frame/corrections/time scales, half-open phase and nakshatra ownership, source phase binding, Lahiri-true modern composition, verse precedence, and explicit non-performance fields |
+| `PanchaPakshiNatalMoonIdentity` | All astronomical and sidereal intermediates, phase mapping, nakshatra placement, nested source-table mapping, immutable policy, and route-specific provenance |
+
+`PanchaPakshiPaduBirdMapping` is the pure Stage 2H source-table vessel. The
+separate `bogamuni_chennai_2024_padu_bird_mapping` profile contains exactly
+fourteen cells: two explicit source Paksha labels by seven weekdays, with no
+day/night axis. Purva cells cite the governing `n52` stanza; Amara cells cite
+`n60`; every result also cites the repeated combined table at `n157` and its
+restating commentary at `n158`. Its assembly policy is
+`paksha_stanzas_govern_repeated_combined_table_confirms`, and its source
+semantics are
+`profile_paksha_weekday_death_or_inoperative_bird_not_schedule_rule_activity`.
+The lookup accepts no instant, location, half, schedule, natal, condition,
+score, or forecast input. It neither converts Padu to `RULE` nor relabels
+`first_eat_bird`, authority day, Adhikara, or Bharana.
+
+| Stage 2H vessel | Public contract |
+|---|---|
+| `PanchaPakshiPaduBirdMapping` | Explicit profile Paksha and weekday, one directly attested Padu bird, three canonical locators, stanza-precedence assembly policy, source-table semantics, and profile provenance; no temporal or schedule claim |
+
+`PanchaPakshiFirstEatBirdMapping` is the pure Stage 2I source-table vessel on
+the unchanged 1879 profile. Its 28 possible cells cover two explicit profile
+Pakshas, two day/night halves, and seven weekdays. Each result identifies the
+canonical generator, its first-samam EAT bird, direct-attestation status, fixed
+source semantics, complete generator locator tuple, and profile provenance.
+It accepts no instant, location, inferred Paksha, schedule-materialization,
+Padu/authority/Adhikara/Bharana, natal, condition, score, or forecast input.
+
+| Stage 2I vessel | Public contract |
+|---|---|
+| `PanchaPakshiFirstEatBirdMapping` | Explicit profile, Paksha, half, and weekday; canonical generator ID; one directly attested `first_eat_bird`; full generator locator tuple and provenance; no temporal, whole-day, authority, or materialized-schedule claim |
+
+Stage 2K adds the separate
+`bogamuni_chennai_2024_sookshma_temporal_selector` profile. Its sole capability
+is `sookshma_temporal_selection`; `default_selection_allowed` remains false.
+Every call names one `PanchaPakshiSookshmaSelectorPolicyId`, a parent activity,
+and an exact `Fraction` offset in `[0, 6)`. The weighted policy rotates the
+source-attested activity-duration vector from the parent activity. The
+equal-fifths policy returns five exact `6/5`-nazhigai ordinal cells with
+`activity=None`, because the source does not attest a subactivity assignment.
+Both policies use exact `[start, end)` ownership and return their five cells,
+the unique selected ordinal and interval, source locators, and provenance.
+They perform no datetime, astronomy, schedule, Uromarisi outcome, condition,
+score, electional, or forecast composition and have no human-review
+dependency.
+
+| Stage 2K vessel | Public contract |
+|---|---|
+| `PanchaPakshiSookshmaSelectorPolicy` | Mandatory policy ID, exact container and duration doctrine, half-open ownership, explicit no-default/no-Uromarisi-composition statuses, and two source locators |
+| `PanchaPakshiSookshmaInterval` | Ordinal, optional source-attested activity, and exact rational start, end, and duration |
+| `PanchaPakshiSookshmaSelection` | Explicit profile, policy, parent activity, exact elapsed offset, all five intervals, unique selected interval, source locators, and provenance; no outcome semantics |
+
+`PanchaPakshiLocalSolarContextPolicy` is fixed and inspectable:
+`policy_id="local_solar_day_explicit_paksha_v1"`, caller-supplied source-label
+paksha, topocentric sunrise-to-next-sunrise day, `-0.833`-degree solar-event
+altitude, fixed `0 m` observer elevation, unrefracted altitude signal with
+conventional standard refraction and solar semidiameter incorporated in the
+threshold, sunrise/sunset half, local-mean-solar weekday at governing sunrise,
+and `offset_materialization_status="not_performed"`. The result exposes the
+requested UT1 JD, sunrise/sunset/next-sunrise UT1 JDs, location, paksha, half,
+weekday, policy, selected nominal schedule, and provenance. Its provenance
+routing status is
+`local_solar_half_and_weekday_performed_paksha_caller_supplied`.
+
+`PanchaPakshiFixedClockMaterializationPolicy` admits only
+`policy_id="fixed_24_minute_nazhigai_from_local_solar_half_start_v1"`. Day
+anchors at governing topocentric sunrise and night at governing topocentric
+sunset. One nazhigai is exactly `1440` SI seconds; the fixed 30-nazhigai half is
+`43200` seconds. Exact offsets are added on reader-bound TT, endpoints are
+projected to UT1, intervals are half-open, and the fixed end is never clipped
+or stretched to the solar end. The result reports
+`fixed_end_jd_tt_minus_solar_end_jd_tt` with `0.0001 s` numerical coalescence,
+per-cell solar-half relations, and routing status
+`fixed_clock_materialization_performed_paksha_caller_supplied_no_current_cell`.
+It performs neither current-cell selection nor solar-proportional scaling.
+
+`PanchaPakshiFixedClockCurrentCellSelectionPolicy` admits only
+`policy_id="fixed_clock_current_cell_half_open_solar_precedence_v1"` and binds
+the Stage 2B materialization policy. The governing solar half is resolved
+before selection; membership uses reader-bound TT, exact half-open ownership,
+and `0.0 s` tolerance. Shared endpoints belong to the following cell. Cells
+from a prior short half are ineligible after its solar boundary, while a long
+half that outlasts the fixed span returns
+`selection_status="unmaterialized_solar_half_tail"` and `current_cell=None`.
+The selector performs no clipping, wrapping, repeating, proportional scaling,
+or astronomical paksha inference. Its other finite status is `selected`.
+
+`PanchaPakshiSolarProportionalMaterializationPolicy` is the separate Stage 2D
+policy and admits only
+`policy_id="solar_proportional_nominal_offsets_over_governing_half_tt_v1"`.
+Each exact source nominal offset is divided by the complete 30-nazhigai nominal
+span, and every resulting rational endpoint fraction is mapped independently
+as anchor plus that fraction of the actual governing local-solar half on
+reader-bound TT. Interior endpoints are projected to UT1 through the same
+reader; the outer endpoints close exactly on the TT and UT1 anchor and
+governing solar-half end. The result contains exactly 25 contiguous, positive,
+half-open cells and performs no clipping, wrapping, repetition, fixed
+1,440-second nazhigai conversion, current-cell selection, or astronomical
+paksha inference.
+
+| Stage 2D vessel | Public contract |
+|---|---|
+| `PanchaPakshiSolarProportionalMaterialization` | Stage 2A `context`, immutable `policy`, TT/UT1 anchor and governing-half-end fields, `solar_half_duration_seconds_tt`, 25 `cells`, and profile-owned `provenance` |
+| `PanchaPakshiSolarProportionalMaterializationPolicy` | Explicit caller-supplied-paksha, topocentric solar-half, reader-bound-TT mapping, UT1 publication, exact endpoint-closure, and half-open ownership doctrine, with fixed-clock seconds and current-cell selection marked not used or not performed |
+| `PanchaPakshiSolarProportionalCell` | Ordered schedule index, unchanged nominal cell, exact `start_offset_fraction`, `end_offset_fraction`, and `span_fraction`, TT/UT1 endpoints, and TT duration |
+
+`PanchaPakshiSolarProportionalCurrentCellSelectionPolicy` admits only
+`policy_id="solar_proportional_current_cell_half_open_solar_precedence_v1"`
+and binds the Stage 2D materialization policy. Stage 2A resolves the governing
+solar half before selection; the requested instant is converted to reader-bound
+TT once; and membership is exactly
+`start_jd_tt <= requested_jd_tt < end_jd_tt` with `0.0 s` tolerance. The anchor
+belongs to cell zero, shared endpoints belong to the following cell, and exact
+sunrise or sunset belongs to the new half. Complete Stage 2D coverage makes
+`selection_status="selected"` and one non-null materialization member the only
+lawful result. Zero or multiple matches fail closed. The selector admits no
+tail, fallback, fixed-clock mixing, clipping, wrapping, borrowing, astronomical
+paksha inference, or natal identity.
+
+| Stage 2E vessel | Public contract |
+|---|---|
+| `PanchaPakshiSolarProportionalCurrentCellSelection` | Complete governing Stage 2D `materialization`, immutable selection `policy`, requested TT witness, selected-only status, one non-null materialization member, and route-specific provenance |
+| `PanchaPakshiSolarProportionalCurrentCellSelectionPolicy` | Stage 2D policy binding, caller-supplied paksha, reader-bound-TT selection, exact half-open ownership, solar-half-first precedence, zero tolerance, complete-coverage requirement, exactly-one-match failure policy, and explicit non-use of fixed-clock mixing or paksha inference |
+
+The current `agastya_madras_1879_akshara_fixed_clock` profile is
+`source_scoped_public` and can never be selected implicitly. It performs no
+natal mapping, subdivision, or scoring computation. Its separately admitted
+Stage 2F product performs only explicit astronomical paksha inference and
+source-label mapping; it does not alter any schedule route. Its Stage 2I
+capability exposes only one named generator's first-samam EAT seed and performs
+no time routing, schedule materialization, or authority-role inference. The modern
+`local_solar_day_explicit_paksha_v1` policy derives only topocentric
+sunrise/sunset context, day/night half, and local-mean-solar weekday while the
+paksha remains explicit. It returns the nominal schedule, not a current cell or
+clock-time interval. Stage 2B separately materializes fixed 1,440-second
+nazhigai offsets, and Stage 2C selects a current cell only from that fixed-clock
+materialization. Stage 2D is a distinct explicit modern Moira policy that maps
+the exact nominal fractions across the actual solar half. Stage 2E separately
+selects the unique current cell from that complete materialization. The named
+1879 witness attests the nominal schedule, rational offsets, bird/activity
+assignments, chronology, locators, and the waxing/Purva and waning/Amara
+mapping; it does not attest Moira's exact numerical phase boundaries or
+proportional sunrise-to-sunset timing. Every result carries immutable
+profile-owned provenance and declared omissions. See the
+[governing admission standard](PANCHA_PAKSHI_RESEARCH_STANDARD.md) for the
+source and evidence boundary.
+
+The separate `bogamuni_chennai_2024_nakshatra_natal_identity` profile is also
+`source_scoped_public` and can never be selected implicitly. It admits only the
+pure 54-cell `nakshatra_bird_mapping` product and its explicitly modern
+`natal_identity` composition. It supplies no aksara identity, operating
+schedule, relationship, materialization, current cell, authority bird,
+subdivision, condition, score, or window search. It does not alter or extend
+the 1879 profile.
+
+The separate `bogamuni_chennai_2024_padu_bird_mapping` profile is likewise
+`source_scoped_public`, no-default, and Padu-only. It admits exactly one
+Paksha-by-weekday lookup capability and supplies no day/night axis, identity,
+schedule, materialization, current cell, authority-bird alias, condition,
+score, or forecast. The primary evidence distinguishes eating bird and
+authority day rather than attesting an `Adhikara Pakshi` table; Bharana remains
+secondary-only terminology. Neither term aliases the public Padu vessel.
+
+The `Moira` facade supplies these ten kernel-free operations:
+`pancha_pakshi_profiles`, `pancha_pakshi_profile_info`,
+`pancha_pakshi_identity_from_initial_vowel`,
+`pancha_pakshi_schedule`, `pancha_pakshi_directed_relationship`,
+`pancha_pakshi_nakshatra_bird_mapping`, and
+`pancha_pakshi_padu_bird_mapping`,
+`pancha_pakshi_first_eat_bird_mapping`, and
+`pancha_pakshi_sookshma_temporal_selection`, and
+`pancha_pakshi_schedule_sookshma_temporal_selection`. It
+additionally supplies the kernel-backed
+`pancha_pakshi_astronomical_paksha(profile_id, dt)`,
+`pancha_pakshi_natal_moon_identity(profile_id, dt)`,
+`pancha_pakshi_local_solar_context(profile_id, dt, latitude, longitude, *,
+paksha)` and `pancha_pakshi_fixed_clock_materialization(profile_id, dt,
+latitude, longitude, *, paksha)`, plus the
+`pancha_pakshi_fixed_clock_current_cell(profile_id, dt, latitude, longitude,
+*, paksha)` and
+`pancha_pakshi_solar_proportional_materialization(profile_id, dt, latitude,
+longitude, *, paksha)` and
+`pancha_pakshi_solar_proportional_current_cell(profile_id, dt, latitude,
+longitude, *, paksha)` and
+`pancha_pakshi_civil_time_sookshma_selection(schedule_profile_id,
+selector_profile_id, dt, latitude, longitude, *, profile_paksha, subject_bird,
+timing_policy_id, selector_policy_id)` adapters for aware datetimes. The low-level
+engine functions accept UT1 JD, while the facade preserves UTC civil anchoring
+before the UT1 conversion. Fixed-clock and solar-proportional offset arithmetic
+use reader-bound TT under their distinct policies, with both TT and projected
+UT1 endpoints returned. The Stage 2D and Stage 2E engine functions, result,
+policy, and cell vessels are first-class exports from `moira`, `moira.facade`,
+and `moira.vedic`; the Stage 2F function, enum, result, and policy vessels are
+exported through those same surfaces, as are the Stage 2G mapping, natal result,
+policy, and functions. The astronomical-paksha and natal-Moon facades accept an
+aware datetime but no location or caller-supplied paksha. The former's inferred
+label is never ambiently routed into the six location-bearing operations, and
+the latter returns an identity only without routing into any schedule family.
+The Stage 2H function, vessel, and facade lookup are also exported through all
+three Python surfaces and perform no clock or kernel access.
+The Stage 2I function, vessel, and facade lookup are likewise exported through
+all three surfaces and return only the named generator's first-samam EAT seed.
+The Stage 2K selector function, policy ID, policy, interval, result vessel, and
+facade method are exported through the same surfaces. The method requires an
+explicit policy and exact elapsed `Fraction`; it performs no clock, astronomy,
+schedule, Uromarisi outcome, condition, score, or forecast composition.
+The separate Stage 2N method requires both profile IDs, explicit schedule
+axes, samam, subject bird, selector policy, and exact elapsed `Fraction`. It
+derives the subject bird's parent activity from the named schedule samam under
+the modern `explicit_schedule_samam_subject_bird_sookshma_v1` policy. It still
+performs no clock, astronomy, Uromarisi outcome, condition, score, or forecast
+operation. The matching strict route is
+`POST /v1/pancha-pakshi/sookshma/schedule-select`.
+The Stage 2O method additionally requires an aware datetime, location, source
+Paksha, subject bird, explicit timing policy, and explicit selector policy. It
+derives samam and elapsed nazhigai from the selected materialized reader-bound
+TT interval under `civil_time_materialized_samam_to_stage2n_v1`. A fixed-clock
+long-half tail remains an explicit null composition and never falls back to
+solar-proportional timing. The matching strict route is
+`POST /v1/pancha-pakshi/sookshma/civil-time-select`.
+
+---
+
 ### Panchanga
 
 ```python
@@ -4338,6 +5328,13 @@ from moira.vedic import (
 | `sankranti_at(jd_start, jd_end, reader=None)` | `→ SankrantiResult` | Solar ingress into each rashi in a date range |
 | `tithi_condition_profile(result)` | `→ TithiConditionProfile` | Tithi quality assessment |
 | `panchanga_profile(result)` | `→ PanchangaProfile` | Aggregate Panchanga quality profile |
+
+Tithi and Karana share the normalized tropical `Moon - Sun` phase coordinate.
+The common ayanamsa would cancel from that difference, so Moira does not derive
+these boundaries by subtracting two separately rounded sidereal longitudes.
+This preserves exact conjunction, opposition, tithi, and half-tithi ownership;
+the Panchanga result still publishes the selected sidereal longitudes for the
+products that use them.
 
 #### `PanchangaResult` fields
 

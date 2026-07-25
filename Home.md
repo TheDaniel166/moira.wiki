@@ -20,11 +20,13 @@ The engine is composed of sovereign, constitutionalized subsystems:
 - **[Aspects & Orbs](ASPECT_BACKEND_STANDARD.md)**
 - **[Houses & Cusps](HOUSES_BACKEND_STANDARD.md)**
 - **[Dignities & Sect](DIGNITIES_BACKEND_STANDARD.md)**
+- **[Church of Light Astrodynes](ASTRODYNES_BACKEND_STANDARD.md)**
 - **[Timing & Timelords](TIMELORDS_BACKEND_STANDARD.md)**
 - **[Vimshottari Dasha](DASHA_BACKEND_STANDARD.md)**
 - **[Fixed Star Logic](STARS_BACKEND_STANDARD.md)**
 - **[Service Layer Guide](SERVICE_LAYER_GUIDE.md)**
-- **[API Reference](API_REFERENCE.md)**
+- **[Python API Reference](API_REFERENCE.md)**
+- **[REST API Reference](REST_API_REFERENCE.md)**
 
 ---
 
@@ -47,4 +49,3 @@ Every calculation is benchmarked against physical oracles:
 ---
 
 **"Transparency is the Primary Metric of Accuracy."**
-

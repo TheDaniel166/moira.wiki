@@ -74,6 +74,26 @@ subdivision is admitted, deep-method truth.
 `Hephaistio L4` is not constitutionalized by this standard and remains
 deferred.
 
+#### §1.4 Valens Distributions (Quarantined Candidate Layer)
+
+The Valens distributions/transmissions delineation layer is **not admitted**.
+The earlier implementation did not preserve the receiver relation needed to
+select a source item, duplicated incomplete tables, attached effects
+automatically, and inferred benefic/malefic scores from English keywords. Those
+behaviours are not source-owned doctrine and have been removed.
+
+This quarantine is separate from
+`DecennialPolicy.deep_subdivision_method="valens"`. That explicit policy selects
+the admitted Valens chronological subdivision described in §1.2; it does not
+enable delineations, effects, polarities, or dignity scores.
+
+While quarantined, the interpretive layer has no public export, period/profile
+field, automatic attachment, REST option, score, aggregate, or dignity bridge.
+Admission requires an item-complete source transcription; explicit distributor,
+receiver, sect, operative-place, aspect, and Lot policies; typed unscored result
+semantics; and source-owned fixtures proving each admitted relation. Generic
+good/bad labels and numerical scores are outside the admitted design.
+
 The internal arithmetic is doctrinal rather than astronomical:
 
 - major periods are fixed at `129` months
@@ -140,6 +160,9 @@ according to the constitutional dependency graph.
 | 8 | Aggregate Intelligence | `FirdarSequenceProfile`, `firdar_sequence_profile()` | `DecennialSequenceProfile`, `decennial_sequence_profile()` | `ZRSequenceProfile`, `zr_sequence_profile()` |
 | 9 | Network Intelligence | `FirdarActivePair`, `firdar_active_pair()` | `DecennialActivePair`, `DecennialActivePath`, `decennial_active_pair()`, `decennial_active_path()` | `ZRLevelPair`, `zr_level_pair()` |
 | 10 | Hardening | `validate_firdaria_output()` | `validate_decennials_output()` | `validate_releasing_output()` |
+
+**Valens Distributions:** quarantined under §1.4. They are not an additional
+layer on the admitted Decennials or Zodiacal Releasing architecture.
 
 ---
 
