@@ -2,16 +2,21 @@
 
 # Decennials Admission Doctrine
 
-> **Corrective admission status — 2026-07-21.** Core Decennials chronology,
-> including explicit `valens` L3/L4 and `hephaistio` L3 subdivision policies,
-> remains admitted. The separate Valens distributions/transmissions
-> *interpretive* layer is quarantined and not part of Moira's public engine or
-> REST surface. Earlier P1–P12 completion declarations later in this historical
-> research record are rescinded: the implementation duplicated incomplete
-> tables, omitted the required receiver/context relation during automatic
-> attachment, inferred polarity and scores from English keywords, and lacked
-> item-level source fixtures. Re-admission requires a new source-complete,
-> unscored doctrine and validation pass.
+> **Corrective admission status — 2026-07-25.** Only the shared Decennials
+> L1/L2 chronology is admitted. The `valens` and `hephaistio` L3/L4 policies
+> are quarantined because the current recursive implementation lacks a
+> source-backed rule for projecting those deeper periods onto Moira's explicit
+> time bases. The separate Valens distributions/transmissions *interpretive*
+> layer also remains quarantined. Later historical completion declarations in
+> this research record are superseded by this notice. Re-admission requires
+> source-complete, unscored doctrine and validation passes for each boundary.
+
+> **Phase-2 implementation receipt — 2026-07-25.** The admitted L1/L2 engine
+> now exposes the dual-basis rule directly on every period and through REST:
+> `time_basis=valens_lived_days_to_360_day_distribution`,
+> `calendar_projection_basis=elapsed_julian_days_from_natal_jd`, and the natal
+> `sequence_origin_jd`. Calendar dates are projections from elapsed lived
+> days, not assertions that schematic 30-day months are civil months.
 
 ## Purpose
 
@@ -333,12 +338,33 @@ In other words, the technique is not simply "365.25 everywhere" and not simply
 "360 everywhere." The doctrinal core is the interaction between real elapsed
 life and a schematic 360-day distribution model.
 
+The 2026-07-25 implementation resolves that projection for the shared L1/L2
+core. Let `elapsed_lived_days = current_jd - natal_jd`. That same elapsed-day
+count is located in the half-open 360-day distribution sequence. A period
+boundary at distribution offset `d` is projected as `natal_jd + d`. This
+matches Valens's procedure of counting the actual days lived (whole lived
+years at 365¼ days plus the partial year) and then expressing that total in
+360-day distribution years.
+
+Every generated `DecennialPeriod` therefore preserves:
+
+- `sequence_origin_jd`
+- `time_basis=valens_lived_days_to_360_day_distribution`
+- `calendar_projection_basis=elapsed_julian_days_from_natal_jd`
+- `start_distribution_day` and `end_distribution_day`
+- `distribution_years`
+
+`start_jd`, `end_jd`, and their ISO calendar renderings remain useful
+projections, but they must not be described as adding 10 years 9
+civil-calendar months.
+
 ### 6. Variants and policy surfaces
 
-The research pass supports one immediately admissible future policy distinction
-and two deferred ones.
+The historical research pass proposed one future policy distinction. The
+2026-07-25 containment review did not find enough authority to keep it
+admitted.
 
-Phase-4 policy candidate now admitted:
+Quarantined Phase-4 policy candidates:
 
 - **deep-subdivision method**: `valens` vs `hephaistio`
 
@@ -347,26 +373,25 @@ Reason:
 - modern operational witnesses consistently report that Valens and Hephaistio
   agree on the first internal layer but diverge once deeper day/hour-style
   subdivision is pursued
-- the present source pass supports a sharper admission boundary:
-  - `valens`: admissible for day and hour subdivision
-  - `hephaistio`: admissible for day subdivision, but not yet for hour
-    subdivision
+- modern operational witnesses are insufficient to define Moira's time-basis
+  projection contract for either candidate
+- direct source recovery and an explicit projection rule are required before
+  either candidate can be readmitted
 
 Policy surfaces still deferred:
 
 - alternate starting-lord doctrine
-- alternate calendar projection conventions beyond the explicit dual-basis core
+- alternate calendar projection conventions beyond the admitted elapsed-day
+  projection
 
 So the minimum constitutional stance is:
 
 - admit one canonical sect-light start
 - admit L1 + L2 as the minimum engine
-- admit `valens|hephaistio` as the one clean policy branch for future deeper
-  implementation
-- admit `valens` for `L3 + L4`
-- admit `hephaistio` for `L3` only
-- keep `hephaistio L4` deferred pending a stronger direct witness
-- keep that branch dormant unless deeper subdivision is actually implemented
+- retain `valens|hephaistio` only as named research candidates
+- reject both candidates at runtime
+- keep all L3/L4 output deferred until the source and projection contracts are
+  separately admitted
 
 ### 7. Minimum engine vs deferred work
 
@@ -409,18 +434,18 @@ The research pass therefore admits the following Decennials doctrine packet:
 - **starting lord:** sect light only
 - **sequence rule:** planets encountered in zodiacal order from the sect light
 - **major period length:** 129 months for each major lord
-- **cycle length:** 75 years 3 months across seven major lords
+- **cycle length:** 75 years 3 months in distribution notation across seven
+  major lords
 - **minimum depth:** L1 + L2
 - **internal arithmetic basis:** 360-day distribution logic
-- **projection doctrine:** explicit conversion from lived chronology to
-  schematic distribution time
-- **admitted future policy branch:** `valens|hephaistio` for deeper
+- **projection doctrine:** locate actual elapsed lived days in schematic
+  360-day distribution time; project boundaries from natal JD by that elapsed
+  day offset
+- **quarantined future policy candidates:** `valens|hephaistio` for deeper
   subdivision only
-- **admitted deeper-boundary:** `valens` supports `L3 + L4`; `hephaistio`
-  supports `L3` only on current evidence
-- **deferred variants:** alternate start doctrine, alternate calendar
-  projection doctrine, `hephaistio L4`, richer delineational and aggregate
-  layers
+- **admitted deeper-boundary:** none; L3/L4 are rejected
+- **deferred variants:** alternate start doctrine, alternate projection
+  conventions, all L3/L4 chronology, and richer delineational layers
 
 
 ## Admission Boundary

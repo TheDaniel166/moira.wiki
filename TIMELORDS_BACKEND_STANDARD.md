@@ -7,6 +7,25 @@
 **Constitutional Phase:** 11 — Architecture Freeze and Validation Codex
 **Status:** Constitutional
 
+> **Phase-1 containment correction — 2026-07-25.** Decennials Levels 3–4
+> and both named deep-subdivision policies are quarantined. The admitted
+> runtime and REST surface ends at L2. Zodiacal Releasing now classifies all
+> twelve places from Fortune, identifies only angular places as peaks, and
+> rejects queries at or beyond the exact full-circuit endpoint.
+
+> **Phase-2 time-basis correction — 2026-07-25.** Decennials now preserves a
+> machine-readable dual-basis receipt. Its periods are measured on the
+> Valens 360-day distribution coordinate, while `start_jd`/`end_jd` are
+> explicitly identified as elapsed-Julian-day projections from the natal
+> instant. Annual profection schedule ages are civil-anniversary ages.
+> Zodiacal Releasing profile requests must ask for a level that was generated.
+
+> **Phase-2 ZR source lock — 2026-07-25.** Valens IV.4 now owns the
+> Spirit/Fortune same-sign start shift and the exact 211-month
+> Loosing-of-the-Bond boundary. These rules are covered by a source-locked
+> fixture; the inconsistent intervening numerical table is not treated as an
+> oracle against the source prose.
+
 ---
 
 ## Part I — Architecture Standard
@@ -46,15 +65,37 @@ structure; only the planet ordering changes.
 Decennials is a Hellenistic planetary time-lord technique assigning major life
 periods to the sect light and then proceeding through the seven classical
 planets in zodiacal order from that luminary. The admitted Moira doctrine uses
-129-month major periods and a 360-day internal month basis. The complete major
-cycle spans 903 months, or 75 years 3 months.
+129-month major periods, 30-day schematic months, and a 360-day distribution
+year. The complete major cycle spans 903 schematic months, or 75 years
+3 months in distribution notation.
 
 The authoritative engine is `decennials(natal_jd, natal_positions, is_day_chart)`.
 It accepts a natal Julian Day, the seven classical longitudes, and a sect
 indicator and returns a flat list of `DecennialPeriod` records covering the
 complete admitted sequence. Each record preserves level, planet, sequence
-truth, major lineage, parent lineage, duration, sequence kind, and, when deep
-subdivision is admitted, deep-method truth.
+truth, major lineage, parent lineage, duration, sequence kind, and the full
+time-basis receipt.
+
+Valens distinguishes the 365¼-day universal/lived year from the 360-day
+distribution year. Moira therefore does not describe a 129-month major as
+129 civil-calendar months. The engine:
+
+1. counts the target instant by elapsed lived days from `natal_jd`;
+2. locates that elapsed-day coordinate within the 360-day distribution
+   sequence; and
+3. exposes the resulting civil JD/date only as a projection of the symbolic
+   boundary from the natal instant.
+
+The following fields make that distinction inspectable:
+
+| Surface | Value / meaning |
+|---|---|
+| `DecennialTimeBasis.VALENS_LIVED_DAYS_TO_360_DAY_DISTRIBUTION` | Frozen distribution-time doctrine token |
+| `DecennialTimeBasis.ELAPSED_JULIAN_DAYS_FROM_NATAL_JD` | Frozen calendar-projection token |
+| `sequence_origin_jd` | Natal JD from which elapsed lived days are counted |
+| `start_distribution_day`, `end_distribution_day` | Half-open elapsed-day bounds in distribution space |
+| `distribution_years` | Period duration divided by 360 |
+| `start_jd`, `end_jd` | Calendar projections, not claims of civil-month anniversaries |
 
 **Sequence kinds (`DecennialSequenceKind`):**
 
@@ -63,16 +104,31 @@ subdivision is admitted, deep-method truth.
 | `DIURNAL_SOLAR` | Day chart: Sun-led sequence |
 | `NOCTURNAL_LUNAR` | Night chart: Moon-led sequence |
 
+**Sequence assembly truth:** `decennial_sequence_truth()` evaluates the
+Classic 7 dependencies before any period is generated. Its
+`DecennialSequenceAssemblyTruth` preserves chart sect, sect light, sequence
+kind, normalized sect-light longitude, one `DecennialSequenceBodyTruth` per
+classical planet, the final sequence when evaluable, and any ambiguous
+non-sect-light groups.
+
+The sect light is always the first lord. One non-sect-light planet may share
+its longitude because the starting-lord rule resolves that ordering. Two or
+more non-sect-light planets at the same longitude are not ordered by a private
+planet list: the assembly is typed `not_evaluable` with
+`reason="non_sect_longitude_tie"`, and `decennials()` fails closed. Every
+generated L1/L2 period carries the same evaluated assembly receipt.
+
 **Admitted levels and deep doctrine:**
 
 | Doctrine | Admitted levels |
 |---|---|
 | Shared Decennials core | `L1 + L2` |
-| `deep_subdivision_method="valens"` | `L3 + L4` |
-| `deep_subdivision_method="hephaistio"` | `L3` only |
+| `deep_subdivision_method="valens"` | Not admitted |
+| `deep_subdivision_method="hephaistio"` | Not admitted |
 
-`Hephaistio L4` is not constitutionalized by this standard and remains
-deferred.
+Any request for L3/L4 or either named deep method fails closed. Readmission
+requires a source-backed rule for projecting the deeper historical periods
+onto the engine's explicit time bases.
 
 #### §1.4 Valens Distributions (Quarantined Candidate Layer)
 
@@ -82,10 +138,10 @@ select a source item, duplicated incomplete tables, attached effects
 automatically, and inferred benefic/malefic scores from English keywords. Those
 behaviours are not source-owned doctrine and have been removed.
 
-This quarantine is separate from
-`DecennialPolicy.deep_subdivision_method="valens"`. That explicit policy selects
-the admitted Valens chronological subdivision described in §1.2; it does not
-enable delineations, effects, polarities, or dignity scores.
+This quarantine is separate from the Decennial deep-chronology quarantine.
+Neither `DecennialPolicy.deep_subdivision_method="valens"` nor
+`"hephaistio"` is selectable in the admitted runtime. Neither quarantine
+enables delineations, effects, polarities, or dignity scores.
 
 While quarantined, the interpretive layer has no public export, period/profile
 field, automatic attachment, REST option, score, aggregate, or dignity bridge.
@@ -99,7 +155,7 @@ The internal arithmetic is doctrinal rather than astronomical:
 - major periods are fixed at `129` months
 - the month basis is fixed at `30` days
 - `L2` rotates the minor-month allotments from each major lord
-- deeper levels recurse proportionally within the admitted method boundary
+- no L3/L4 recursion is admitted
 
 #### §1.3 Zodiacal Releasing
 
@@ -119,16 +175,41 @@ the module. It assigns years-per-sign based on planetary minor years under the
 Hellenistic system. This mapping is the foundational arithmetic of the technique and
 is not configurable at call time.
 
-**Loosing of the Bond:** When the Level-1 and Level-2 releasing signs are the same or
-are in a relationship defined by the technique's doctrine, a Loosing of the Bond
-condition fires. The `is_loosing_of_bond` field on `ReleasingPeriod` preserves this
-designation; it is not recomputed from the sign names after the fact.
+**Valens IV.4 start shift:** When Spirit and Fortune occupy the same sign and
+releasing is requested from Spirit, bodily matters remain with that sign while
+the activity sequence begins from the following sign. The engine therefore
+advances the starting sign by one only for this explicitly supplied
+Spirit/Fortune same-sign case.
+
+**Loosing of the Bond:** Valens' complete circuit is 17 years 7 months, or 211
+symbolic months. After a complete twelve-sign subcycle that began in a sign
+whose allotment exceeds that circuit, the admitted generator transfers the
+next period to the opposite sign and marks that receiving period as a Loosing
+of the Bond.
+`ReleasingPeriod.is_loosing_of_bond` preserves this generative event; it is not
+inferred from an upper/lower-level sign match after the fact.
+
+The source-locked Gemini fixture is exact: inside a 20-year Gemini major, Level
+2 reaches its 211-month circuit boundary, transfers to Sagittarius for 12
+months, and then uses the final 17 months in Capricorn. The prose and
+explanatory note govern this fixture; the internally inconsistent numerical
+table on the intervening annotated-PDF page is not used.
 
 **Angularity from Fortune:** Each sign's relationship to the natal Lot of Fortune
 determines its angularity class. Angular signs (1, 4, 7, 10 from Fortune) carry the
 `ANGULAR` classification; the following signs carry `SUCCEDENT`; the remaining carry
 `CADENT`. This classification is preserved as an integer (1-based distance) and a
 typed `ZRAngularityClass` on each period.
+
+When Fortune is supplied, every period receives an evaluated
+`ZRFortuneAngularityTruth` with one of the twelve integer places, one of the
+three classes, and a peak boolean that is true only for the four angular
+places. When Fortune is omitted, the raw receipt is typed `not_evaluable` with
+`reason="fortune_not_supplied"`; its Fortune sign, place, class, and peak truth
+are all `None`. The legacy `ReleasingPeriod.is_peak_period` field remains
+`False` as a compatibility projection, so callers must use
+`fortune_angularity_truth` when they need to distinguish unevaluated from an
+evaluated non-peak period.
 
 | `ZRAngularityClass` Value | Meaning |
 |---|---|
@@ -139,6 +220,19 @@ typed `ZRAngularityClass` on each period.
 **Levels:** Four levels of releasing are computed simultaneously. Level 1 is the
 outermost (slowest), Level 4 is the innermost (fastest). All four are returned in a
 single flat list discriminated by the `level` field.
+
+`zr_sequence_profile(periods, level)` rejects an empty period list and rejects
+any requested level absent from the supplied periods. The REST
+`profile_level` must therefore be less than or equal to the request's generated
+`levels`; an impossible profile request is never serialized as an empty,
+apparently valid aggregate.
+
+**Full-circuit boundary:** The twelve `MINOR_YEARS` values sum to 211 symbolic
+years. `current_releasing()` accepts instants inside that half-open interval
+and rejects an instant exactly at, or later than, its endpoint.
+
+Source receipt: `tests/golden/hellenistic_zr_valens_iv4.json`, backed by
+Valens, *Anthologies* IV.4 (Riley annotated PDF pp. 329, 331, and 333).
 
 ---
 
@@ -153,7 +247,7 @@ according to the constitutional dependency graph.
 | 1 | Truth Preservation | `FirdarPeriod` | `DecennialPeriod` | `ReleasingPeriod` |
 | 2 | Classification | `FirdarSequenceKind` | `DecennialSequenceKind` | `ZRAngularityClass` |
 | 3 | Inspectability | `is_active_at()`, duration properties | lineage helpers, `is_active_at()`, duration properties | `is_active_at()`, duration properties |
-| 4 | Policy | `sequence_kind` parameter | `DecennialPolicy`, `deep_subdivision_method` | `lot_name`, `use_loosing_of_bond` |
+| 4 | Policy | `sequence_kind` parameter | `DecennialPolicy` (deep method fixed to `None`) | `lot_name`, `use_loosing_of_bond` |
 | 5 | Relational Formalization | `FirdarMajorGroup`, `group_firdaria()` | `DecennialMajorGroup`, `DecennialPeriodGroup`, `group_decennials()` | `ZRPeriodGroup`, `group_releasing()` |
 | 6 | Relational Hardening | subset properties, chronological guard | recursive containment and chronology guards | containment guard, `is_leaf`, `all_periods_flat()` |
 | 7 | Integrated Local Condition | `FirdarConditionProfile`, `firdar_condition_profile()` | `DecennialConditionProfile`, `decennial_condition_profile()` | `ZRConditionProfile`, `zr_condition_profile()` |
@@ -227,7 +321,7 @@ The doctrinal choices made by the timelords subsystem are explicit and located.
 | `L2` subdivision mode | `DecennialPolicy.subperiod_mode` | `rotated_minor_months` |
 | Major period length | `DecennialPolicy.major_months` | `129` |
 | Month basis | `DecennialPolicy.month_basis_days` | `30` |
-| Deep method | `DecennialPolicy.deep_subdivision_method` | `None` |
+| Deep method | `DecennialPolicy.deep_subdivision_method` | `None`; all non-`None` values rejected |
 
 ---
 
@@ -237,8 +331,19 @@ The following are the constitutional public vessels of the timelords subsystem.
 
 **Enumerations:**
 - `FirdarSequenceKind` — discriminates the Firdaria sequence variant
+- `TimelordEvaluationStatus` — discriminates evaluated from not-evaluable
+  atomic timelord truth
 - `DecennialSequenceKind` — discriminates the Decennials sequence variant
+- `DecennialTimeBasis` — names the admitted distribution and projection bases
 - `ZRAngularityClass` — discriminates the angularity of a releasing period from Fortune
+
+**Atomic truth vessels:**
+- `DecennialSequenceBodyTruth` — one classical planet's normalized longitude
+  and forward arc from the sect light
+- `DecennialSequenceAssemblyTruth` — complete sect-light dependency,
+  ordering, ambiguity, and final-sequence receipt
+- `ZRFortuneAngularityTruth` — Fortune dependency, place, class, and raw peak
+  truth for one releasing sign
 
 **Truth-preservation vessels:**
 - `FirdarPeriod` — a single Firdaria period at any level
@@ -269,7 +374,11 @@ The following are the constitutional public vessels of the timelords subsystem.
 
 **Computational functions:**
 - `firdaria(natal_jd, is_day_chart, ...)` — core Firdaria engine
+- `decennial_sequence_truth(natal_positions, is_day_chart)` — typed
+  sect-light sequence-assembly receipt
 - `decennials(natal_jd, natal_positions, is_day_chart, ...)` — core Decennials engine
+- `zr_fortune_angularity_truth(period_sign, fortune_sign)` — typed Fortune
+  dependency and angular-place receipt
 - `zodiacal_releasing(lot_longitude, natal_jd, ...)` — core Zodiacal Releasing engine
 - `group_firdaria(periods)` — relational grouping for Firdaria
 - `group_decennials(periods)` — relational grouping for Decennials
@@ -302,14 +411,16 @@ used loosely.
 | **major period** | A `FirdarPeriod` with `level=1`; one of the 9 time-lord allocations spanning the full 75-year cycle |
 | **sub-period** | A `FirdarPeriod` with `level=2`; a subdivision of a major period |
 | **sequence kind** | The `FirdarSequenceKind` value determining which planet leads the Firdaria sequence |
-| **level** | An integer 1–4 in Zodiacal Releasing, 1–4 in admitted Decennials doctrine, or 1–2 in Firdaria, identifying the recursive depth of a period |
-| **Loosing of the Bond** | The specific Hellenistic condition where Level-1 and Level-2 releasing align according to doctrine; preserved as a boolean on `ReleasingPeriod` |
+| **level** | An integer 1–4 in Zodiacal Releasing, or 1–2 in admitted Decennials and Firdaria output, identifying the recursive depth of a period |
+| **Loosing of the Bond** | The opposite-sign transfer after a complete subcycle beginning in a long-period sign; preserved as a boolean on the receiving `ReleasingPeriod` |
 | **angularity from Fortune** | The 1-based sign distance of a releasing period's sign from the natal Lot of Fortune; typed as `ZRAngularityClass` |
 | **lot** | The natal Lot (Spirit, Fortune, or other) from which releasing proceeds; identified by `lot_name` only |
 | **MINOR_YEARS** | The immutable sign-to-duration mapping; the arithmetic basis of the releasing technique |
 | **lord type** | The doctrinal classification of a Firdaria planet: `luminary`, `planet`, or `node`; not a concept in Zodiacal Releasing |
 | **sect light** | The luminary of sect that leads the admitted Decennials sequence: `Sun` by day, `Moon` by night |
-| **deep subdivision method** | The admitted Decennials lineage for recursive subdivision beyond `L2`: `valens` or `hephaistio` |
+| **distribution day** | An elapsed lived-day coordinate interpreted inside the 360-day Decennials distribution model |
+| **calendar projection** | A JD/date obtained by adding the distribution-day offset to `sequence_origin_jd`; not a civil-month anniversary claim |
+| **deep subdivision method** | A quarantined Decennials policy field; `valens` and `hephaistio` are named research candidates but neither is admitted |
 | **condition profile** | A flat doctrinal summary of a single period, integrating all layers from truth preservation through relational hardening |
 | **sequence profile** | A chart-wide or sequence-wide aggregate derived from a full list of condition profiles |
 | **active pair** | The simultaneous major/sub lord combination at a point in time; a network node in Firdaria |
@@ -338,9 +449,8 @@ major periods, these are equal. For sub-periods, they differ.
 
 **`is_loosing_of_bond` and `is_peak_period`**
 `is_loosing_of_bond` is a doctrinal Hellenistic designation preserved from the
-engine. `is_peak_period` on `ZRConditionProfile` is a derived convenience boolean
-(always equal to `is_loosing_of_bond` for the period it summarizes). The former is
-canonical; the latter is a profile convenience.
+engine's opposite-sign transfer. `is_peak_period` is independently derived from
+the period's angular place relative to Fortune. Neither flag implies the other.
 
 **`angularity_from_fortune` and `ZRAngularityClass`**
 `angularity_from_fortune` is the raw 1-based integer distance. `ZRAngularityClass`
@@ -379,15 +489,21 @@ active admitted levels. They must not be conflated.
 - `start_jd < end_jd`
 - `angularity_from_fortune`, if set, is an integer in the range [1, 12]
 - `angularity_class`, if set, is a valid `ZRAngularityClass` value
+- engine-generated periods carry `fortune_angularity_truth`; evaluated raw
+  truth exactly matches all compatibility fields
+- a missing Fortune produces raw `is_peak_period=None` while the compatibility
+  field remains `False`
 
 **`DecennialPeriod`:**
-- `level` is 1, 2, 3, or 4
+- admitted engine output has `level` 1 or 2; the vessel can still deserialize
+  legacy L3/L4 records, but those records fail admitted-output validation
 - `start_jd < end_jd`
 - `planet` is one of the seven classical planets
 - `level=1` periods preserve no `major_planet`, `parent_planet`, or `ancestor_planets`
 - `level>=2` periods preserve `major_planet`, `parent_planet`, `parent_level`, and `ancestor_planets`
-- `level>=3` periods preserve `deep_subdivision_method`
-- `level=4` periods are admitted only under `deep_subdivision_method='valens'`
+- every admitted period has `deep_subdivision_method is None`
+- engine-generated periods carry the same evaluated `sequence_truth`; its
+  sequence, sect, sect light, and sequence kind match period metadata
 
 **`FirdarMajorGroup`:**
 - `subs` contains only `FirdarPeriod` records with `major_planet == self.period.planet`
@@ -420,7 +536,7 @@ active admitted levels. They must not be conflated.
 **`DecennialConditionProfile`:**
 - `years > 0`, `months > 0`, and `days > 0`
 - `lord_type` is one of `'luminary'` or `'planet'`
-- `level>=3` profiles preserve `deep_subdivision_method`
+- admitted profiles have `level <= 2` and `deep_subdivision_method is None`
 
 **`DashaActiveLine` (dasha domain — not in scope here):** see `DASHA_BACKEND_STANDARD.md`
 
@@ -437,10 +553,19 @@ active admitted levels. They must not be conflated.
 - The sum of all level-1 Firdaria period durations in a complete sequence equals
   exactly 75 years (modulo floating-point accumulation).
 - The sum of all level-1 Decennials period durations in a complete sequence equals
-  exactly 903 months, or 75 years 3 months, on the admitted 360-day month basis.
+  exactly 903 schematic months, or 75 years 3 months, on the admitted
+  30-day-month / 360-day-year distribution basis.
+- All periods in one Decennials sequence preserve the same time-basis and
+  sequence-origin receipt.
+- All periods in one Decennials sequence preserve one identical evaluated
+  `DecennialSequenceAssemblyTruth`; a non-sect-light longitude tie prevents
+  period generation.
 - `DecennialPeriod.sequence_kind` is preserved across all admitted Decennials levels.
-- `DecennialPeriod.deep_subdivision_method` is `None` for `L1/L2`, required for
-  admitted deep levels, and never admits `Hephaistio L4`.
+- `DecennialPeriod.deep_subdivision_method` is `None` for every admitted
+  runtime output; L3/L4 output validation fails closed.
+- Every engine-generated `ReleasingPeriod` preserves one
+  `ZRFortuneAngularityTruth` matching its sign and compatibility projection.
+  Missing Fortune is raw `not_evaluable`, not an evaluated non-peak result.
 
 ---
 
@@ -456,10 +581,13 @@ active admitted levels. They must not be conflated.
 - `level_count_map[1] == major_count`
 - `sum(level_count_map.values()) == profile_count`
 - `deepest_level == max(level_count_map)`
-- `deep_subdivision_method` is `None` for non-deep output and matches all deep profiles otherwise
+- `deepest_level <= 2`
+- `deep_subdivision_method is None`
 
 **`ZRSequenceProfile`:**
-- `angular_count + succedent_count + cadent_count == peak_period_count`
+- `angular_count + succedent_count + cadent_count` equals the number of
+  profiles classified relative to Fortune
+- `angular_count == peak_period_count`
 - `period_count == len(profiles)`
 - `total_years > 0`
 
@@ -480,7 +608,7 @@ active admitted levels. They must not be conflated.
 - `profiles` is never empty
 - the first profile is always level 1
 - levels advance one step at a time
-- `deepest_level >= 3` if and only if `has_deep_subdivision`
+- admitted paths have `deepest_level <= 2` and `has_deep_subdivision == False`
 
 **`ZRLevelPair`:**
 - `house_distance` is in the range [1, 12]
@@ -591,12 +719,16 @@ active admitted levels. They must not be conflated.
 The following commands must pass without error on any constitutionally correct
 installation of this subsystem:
 
-```
-python -m pytest tests/unit/test_timelords.py -v
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests\unit\test_timelords.py tests\unit\test_hellenistic_source_goldens.py -q
 ```
 
 All tests in `test_timelords.py` must pass. The test suite validates:
 - `firdaria()`, `decennials()`, and `zodiacal_releasing()` correctness
+- Valens IV.4 same-sign Spirit/Fortune start shift and the exact 211-month
+  Gemini Loosing-of-the-Bond fixture
+- source-owned Decennial 129-unit circuit, minor-period allotments, and admitted
+  L1/L2 arithmetic
 - `FirdarMajorGroup` grouping and `group_firdaria()` fidelity
 - `DecennialMajorGroup` and `DecennialPeriodGroup` grouping and `group_decennials()` fidelity
 - `ZRPeriodGroup` nesting and `group_releasing()` fidelity
@@ -627,6 +759,11 @@ Any validation suite for this subsystem must demonstrate the following:
 - A `ReleasingPeriod` returned by `zodiacal_releasing()` carries `sign`, `ruler`,
   `level`, `lot_name`, `years`, `is_loosing_of_bond`, and `angularity_from_fortune`
   without truncation.
+- A `DecennialPeriod` carries one consistent `time_basis`,
+  `calendar_projection_basis`, `sequence_origin_jd`, and distribution-day
+  interval without forcing consumers to infer them from JD arithmetic.
+- The Valens IV.4 fixture preserves its source receipt separately from the
+  expected same-sign start shift and exact Loosing-of-the-Bond boundaries.
 
 **Relational integrity:**
 - All sub-periods in a `FirdarMajorGroup` have `major_planet` matching the group's
@@ -646,8 +783,9 @@ Any validation suite for this subsystem must demonstrate the following:
   in any `FirdarSequenceProfile` constructed from a valid sequence.
 - `luminary_major_count + planetary_major_count == major_count`
   in any `DecennialSequenceProfile` constructed from a valid sequence.
-- `angular_count + succedent_count + cadent_count == peak_period_count`
-  in any `ZRSequenceProfile` constructed from a valid sequence.
+- `angular_count + succedent_count + cadent_count` equals the number of profiles
+  with a non-null Fortune angularity classification.
+- `angular_count == peak_period_count`.
 
 **Network correctness:**
 - `firdar_active_pair()` returns `None` for JDs outside the sequence.
@@ -701,8 +839,9 @@ The following are explicitly outside the scope of this subsystem as constitution
 - **Triacontaeteris.** This adjacent 30-year chronocrator family is not admitted by
   this standard and remains constitutionally deferred pending source recovery.
 
-- **Hephaistio L4.** The Hephaistio deep-subdivision lineage is constitutionalized
-  through `L3` only. `L4` under `hephaistio` is explicitly out of scope.
+- **Decennial L3/L4.** Both Valens and Hephaistio deep-subdivision lineages are
+  quarantined pending a source-backed projection doctrine. No named deep
+  method is selectable in the admitted engine or REST surface.
 
 - **Transit and progression overlay.** Correlating time-lord periods with transit or
   progression charts is a cross-subsystem concern and is not part of this standard.

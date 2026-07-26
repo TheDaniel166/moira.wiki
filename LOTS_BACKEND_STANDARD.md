@@ -13,6 +13,19 @@ This document reflects current implementation truth as of Lots Phase 11. It
 describes the subsystem that actually exists in `moira/lots.py`; it does not
 describe aspirational future capabilities.
 
+> **Hellenistic doctrine correction — 2026-07-25.** Projector and arc policy
+> are now explicit computation truth. Valens Theft uses Saturn as projector;
+> Valens Basis uses the shorter Fortune/Spirit interval. Conflicted Debt and
+> Knowledge formulas are preserved under source-specific names rather than
+> collapsed into generic labels.
+
+> **Angle-identity correction — 2026-07-26.** Lot entrypoints accept explicit
+> `asc_longitude` and `mc_longitude`. Facade and REST chart calls always pass
+> the actual angles. House cusp 1/10 remain their house-system boundaries and
+> never replace the angles merely because Whole Sign houses are selected. Raw
+> compatibility callers that omit explicit angles still fall back to cusp
+> 1/10, and the reference receipt labels that fallback.
+
 ---
 
 ## Part I - Architecture Standard
@@ -24,16 +37,18 @@ describe aspirational future capabilities.
 An **Arabic Part** in Moira is:
 
 > The authoritative result of `ArabicPartsService.calculate_parts`, computed
-> from the doctrinal formula `Asc + Add - Subtract (mod 360)` after reference
-> resolution and day/night reversal where the catalogue definition requires it.
+> by projecting a catalogue-defined directed or shortest operand interval from
+> a catalogue-defined reference point after reference resolution and
+> day/night reversal.
 
 The computational core remains the authority for:
 
 - lot longitude
+- effective projector and arc policy
 - effective formula operands
 - day/night reversal behavior
 - reference resolution
-- lot admission or omission under the current policy
+- typed computed or `not_evaluable` catalogue evaluation under the current policy
 
 Later layers may preserve, classify, inspect, aggregate, or network this truth.
 They may not recompute lot doctrine independently.
@@ -43,8 +58,8 @@ They may not recompute lot doctrine independently.
 A **part definition** in Moira is:
 
 > One immutable doctrinal catalogue entry represented by `PartDefinition`,
-> declaring the lot name, day operands, reversal rule, category string, and
-> optional description.
+> declaring the lot name, day operands, projector, arc policy, reversal rule,
+> category string, and optional source description.
 
 `PARTS_DEFINITIONS` is the authoritative lot catalogue.
 
@@ -53,19 +68,25 @@ A **part definition** in Moira is:
 An **Arabic part computation truth** in Moira is:
 
 > The preserved doctrinal and computational path that records which operand
-> keys were requested, which keys actually resolved, whether reversal applied,
-> and which structured references were used for the returned longitude.
+> keys and projector were requested, which keys actually resolved, which arc
+> policy applied, whether reversal applied, and which structured references
+> were used for the returned longitude.
 
 This truth is carried by `ArabicPart.computation_truth`. It is descriptive
 only. It does not change the formula or result.
+
+`Asc`, `Dsc`, `MC`, and `IC` references resolve from explicit actual angles
+when supplied. `H1` through `H12` always resolve from the supplied house-cusp
+mapping. These identities are separate even when a quadrant system happens to
+place cusp 1/10 on the angles.
 
 #### 1.4 Dependency
 
 A **lot dependency** in Moira is:
 
-> One formal operand relation derived from preserved computation truth,
-> expressing whether a lot depends on a given add or subtract operand and how
-> that operand was resolved.
+> One formal formula-input relation derived from preserved computation truth,
+> expressing whether a lot depends on its projector, add operand, or subtract
+> operand and how that reference was resolved.
 
 The dependency layer distinguishes:
 
@@ -78,16 +99,21 @@ The dependency layer distinguishes:
 
 Under the current default policy, `dependencies == all_dependencies`.
 
+Every computed lot has exactly one `PROJECTOR`, one `ADD_OPERAND`, and one
+`SUB_OPERAND` dependency. `LotDependencyCompletenessTruth` proves that all
+three roles resolved.
+
 #### 1.5 Lot condition profile
 
-A **lot condition profile** in Moira is:
+A historical **lot condition profile** in Moira is:
 
 > A backend-only integrated structural summary derived from one `ArabicPart`,
 > combining lot category, reversal state, and dependency composition into a
-> single per-lot condition vessel.
+> single per-lot structural dependency-composition vessel.
 
-`LotConditionProfile` is derived only from lower-layer truth. It is not a
-second lot engine.
+Despite its historical name, `LotConditionProfile` is not astrological
+condition or favorability. `LotAstrologicalConditionTruth` is a separate typed
+boundary and remains `not_evaluable` until an independent doctrine is admitted.
 
 #### 1.6 Chart condition profile
 
@@ -197,6 +223,12 @@ The current engine supports the following reference classes where resolvable:
   - `Spirit`
   - `Eros (Valens)`
 
+`Fortune` and `Spirit` are resolvable only when both Sun and Moon are present.
+`Eros (Valens)` is resolvable only when both of those derived references were
+actually admitted and built. Missing luminaries never fall back to 0°; every
+direct and transitive dependency follows the configured unresolved-reference
+policy (`SKIP` or `RAISE`).
+
 No additional reference doctrine is implied by this document.
 
 #### 4.3 Reversal doctrine
@@ -207,7 +239,30 @@ Day/night reversal doctrine is embodied directly by each `PartDefinition`’s
 - `reverse_at_night` is `True`
 - the chart is not a day chart
 
-#### 4.4 Policy doctrine
+The source-verified Dorothean entries `Siblings (Number)` (I.21) and
+`Time of Children` (II.11) reverse at night.
+
+#### 4.4 Projector and arc doctrine
+
+Every definition names a `projector`, defaulting to `Asc`, and an
+`arc_policy`, defaulting to `LotArcPolicy.DIRECTED`.
+
+| Policy | Computation |
+|---|---|
+| `DIRECTED` | `projector + effective_add - effective_sub (mod 360)` |
+| `SHORTEST` | `projector + unsigned shorter arc between the effective operands (mod 360)` |
+
+Source-locked exceptions include:
+
+- `Theft (Valens)`: Saturn is the projector; the Mercury/Mars operands reverse
+  at night.
+- `Basis (Valens)`: the Ascendant is the projector and the Fortune/Spirit
+  interval uses `SHORTEST`.
+
+An unresolved projector follows the same `SKIP` or `RAISE` doctrine as an
+unresolved operand. It never falls back to the Ascendant or 0°.
+
+#### 4.5 Policy doctrine
 
 `LotsComputationPolicy` makes current doctrine explicit without changing the
 default result.
@@ -220,8 +275,9 @@ default result.
 
 The normative default is:
 
-> `LotsComputationPolicy()` must preserve the current historical subsystem
-> behavior exactly.
+> `LotsComputationPolicy()` preserves the current admitted failure and
+> derived-reference doctrine exactly; it does not preserve superseded
+> fabricated-luminary behavior.
 
 ---
 
@@ -232,6 +288,7 @@ The normative default is:
 - deterministic category tags
 - deterministic primary category
 - reversal state
+- projector-reference kind
 - add-reference kind
 - sub-reference kind
 
@@ -291,6 +348,7 @@ Current explicit failures include:
 - unsupported policy enum values
 - malformed nested policy objects
 - non-boolean nested policy flags
+- non-finite explicit Ascendant or Midheaven longitudes
 
 #### 7.2 Unresolved reference behavior
 
@@ -298,8 +356,12 @@ Unresolved doctrinal references are governed by policy:
 
 | Mode | Behavior |
 |---|---|
-| `SKIP` | omit the lot silently from the returned result set |
+| `SKIP` | `evaluate_lots` preserves a `LotNotEvaluable` receipt; legacy `calculate_lots` projects only computed parts |
 | `RAISE` | raise `ValueError("Unresolved lot ingredient reference: ...")` |
+
+`LotsEvaluation` is the authoritative non-erasing aggregate. Its status is
+`evaluated`, `partial`, or `not_evaluable` according to the contained computed
+parts and unresolved catalogue receipts.
 
 This doctrine applies only after input validation and policy validation have
 already succeeded.
@@ -317,7 +379,7 @@ Silent internal drift is prohibited.
 
 For identical validated inputs and policy, the subsystem guarantees:
 
-- deterministic lot inclusion / omission
+- deterministic computed / `not_evaluable` catalogue partition
 - deterministic lot ordering
 - deterministic category parsing
 - deterministic dependency ordering
@@ -339,7 +401,10 @@ The following invariants are normative.
 
 #### 9.1 `ArabicPartComputationTruth`
 
-- `formula` must match the effective operand keys
+- `formula` must match the projector, arc policy, and effective operand keys
+- `projector_reference.key` must match `projector_key`
+- explicit `Asc`/`MC` references must preserve actual angle longitudes while
+  `H1`/`H10` references preserve house-cusp longitudes
 - `reversed_for_chart` requires `reversed_at_night`
 - `add_reference.key` must match `effective_add_key`
 - `sub_reference.key` must match `effective_sub_key`
@@ -352,6 +417,7 @@ The following invariants are normative.
 #### 9.3 `LotDependency`
 
 - each dependency must have a non-empty `effective_key`
+- every computed lot has one projector, one add, and one sub dependency
 - `source_part` and `target_part` are not permitted to collapse into a self-edge later in the network layer
 
 #### 9.4 `LotConditionProfile`
@@ -367,6 +433,9 @@ The following invariants are normative.
 - `formula` must match `computation_truth.formula` when truth is present
 - classification must agree with category ordering and reversal truth
 - dependencies must agree with preserved computation truth
+- dependency-completeness roles must match the dependency list
+- computed lots require complete dependency truth
+- astrological condition remains separate from dependency composition
 - `dependencies` must be a subset of `all_dependencies`
 - `condition_profile` must agree with lot classification and dependencies
 
@@ -413,6 +482,10 @@ The stable lots backend surface is the combination of:
   - `LotReferenceClassification`
   - `ArabicPartClassification`
   - `LotDependency`
+  - `LotDependencyCompletenessTruth`
+  - `LotAstrologicalConditionTruth`
+  - `LotNotEvaluable`
+  - `LotsEvaluation`
   - `LotConditionProfile`
   - `LotChartConditionProfile`
   - `LotConditionNetworkNode`
@@ -421,7 +494,9 @@ The stable lots backend surface is the combination of:
 - enums:
   - `LotReferenceKind`
   - `LotReversalKind`
+  - `LotArcPolicy`
   - `LotDependencyRole`
+  - `LotEvaluationStatus`
   - `LotConditionState`
   - `LotConditionNetworkEdgeMode`
   - `LotsReferenceFailureMode`
@@ -432,7 +507,8 @@ The stable lots backend surface is the combination of:
 - service:
   - `ArabicPartsService`
 - module entrypoints:
-  - `calculate_lots`
+  - `calculate_lots(..., asc_longitude=None, mc_longitude=None, ...)`
+  - `evaluate_lots(..., asc_longitude=None, mc_longitude=None, ...)`
   - `calculate_lot_dependencies`
   - `calculate_all_lot_dependencies`
   - `calculate_lot_condition_profiles`
@@ -448,7 +524,7 @@ Internal helpers remain implementation detail unless explicitly exported later.
 
 Any substantive change to `moira/lots.py` must, at minimum, preserve:
 
-1. lot formula and longitude semantics
+1. lot formula, projector, arc-policy, and longitude semantics
 2. structured truth consistency
 3. classification consistency
 4. dependency consistency
@@ -456,14 +532,21 @@ Any substantive change to `moira/lots.py` must, at minimum, preserve:
 6. chart-profile consistency
 7. network consistency
 8. deterministic failure behavior
+9. source-owned formula and day/night output agreement for the four lots
+   admitted by the unified Hellenistic profile
 
 Minimum validation commands:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests\unit\test_dignities_and_lots.py -q
+.\.venv\Scripts\python.exe -m pytest tests\unit\test_moira_dignities_and_lots.py -q
 .\.venv\Scripts\python.exe -m pytest tests\unit\test_rule_engine_validation.py -q -k lots
-.\.venv\Scripts\python.exe -m py_compile moira\lots.py tests\unit\test_dignities_and_lots.py
+.\.venv\Scripts\python.exe -m pytest tests\unit\test_hellenistic_source_goldens.py -q -k profile_lots
+.\.venv\Scripts\python.exe -m py_compile moira\lots.py tests\unit\test_moira_dignities_and_lots.py
 ```
+
+The source-owned golden covers Fortune, Spirit, Eros, and Necessity as admitted
+by `HellenisticChartProfile`. It does not promote the broader heterogeneous lot
+catalog into a uniformly source-validated corpus.
 
 If the public package surface changes later, the matching API-freeze test must
 also be included in the minimum validation set.

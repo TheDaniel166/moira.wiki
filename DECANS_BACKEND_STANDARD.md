@@ -2,23 +2,32 @@
 
 # Moira Decans Backend Standard
 
-Version: 1.0
-Date: 2026-06-11
-Status: Current implementation truth; P9-12 REST admission prerequisite
+Version: 1.4
+Date: 2026-07-26
+Status: Classical decanates admitted; source-reconstructed Hermetic catalog in research quarantine
+
+> **Doctrine-pass correction.** The 36 names, zodiacal order, planetary faces,
+> and edition pages in `moira.hermetic_decans` have been reconstructed from
+> Wilhelm Gundel's 1936 transcription of British Library Harley MS 3731,
+> ff. 1r-50r. The former fixed-star assignments are not present in that
+> identified edition and now fail closed. The complete edited text supports
+> Aries-starting 10-degree segmentation. The modern tropical-frame and rising
+> composition remain explicit research projections, while the unsupported
+> sunset/MC night-hour experiment has been removed from executable code.
 
 ## Governing Principle
 
-Moira has two related but distinct decan subsystems:
+Moira has one admitted decan subsystem and one quarantined research module:
 
 - `moira.decanates` owns classical Chaldean faces, triplicity decans, and
   Vedic drekkana placement.
-- `moira.hermetic_decans` owns the tropical Hermetic 36-decan name order,
-  ruling-star table, rising-decan lookup, and nightly decan-hour division.
+- `moira.hermetic_decans` preserves a source-identified 36-name/planetary-face
+  catalog plus still-quarantined longitude/rising projections for research
+  only.
 
-These surfaces must not be collapsed into one vague "decan" product. The REST
-surface must preserve which doctrine produced the result, which zodiacal frame
-was consumed, and whether the computation is simple longitude placement or an
-astronomical night-hour product.
+These surfaces must not be collapsed into one vague "decan" product. Only
+`moira.decanates` may be presented as admitted doctrine. The quarantined module
+must not appear in the REST route registry or curated Python import surfaces.
 
 ---
 
@@ -47,40 +56,50 @@ Chaldean faces and triplicity decans consume tropical longitude directly.
 Vedic drekkana consumes tropical longitude plus JD and delegates sidereal
 reduction to `moira.sidereal.tropical_to_sidereal(...)`.
 
-#### 1.2 Hermetic decan
+#### 1.2 Source-reconstructed Hermetic catalog
 
-A **Hermetic decan** is:
+A `HermeticDecanCatalogEntry` is:
 
-> One of the 36 tropical Hellenistic-Hermetic decan names in ecliptic order,
-> paired with its magical/astrological ruling star assignment.
+> One of 36 source-ordered records preserving sign, ordinal within sign, name,
+> planetary face, Gundel edition page, and source identifier.
 
-The ruling stars are not positional markers and are not expected to lie inside
-their assigned tropical 10-degree spans.
+The record's name/order/face/page receipt is reconstructed from Gundel,
+*Dekane und Dekansternbilder* (1936), pp. 379-383, section “Die lateinische
+Dekanliste des Hermes Trismegistos,” which identifies the Harley witness.
+The complete edition's opening text also begins the decans from Aries and
+assigns ten degrees to each. That supports equal segmentation but does not
+silently settle Moira's modern equinox-fixed tropical frame or the
+Ascendant-composition policy.
 
-#### 1.3 Hermetic decan night
+The identified edition supplies no one-fixed-star-per-decan table.
+`DECAN_RULING_STARS` is therefore an empty compatibility marker;
+`decan_ruling_star()` and `decan_star_at()` fail closed.
 
-A **DecanHoursNight** is:
+#### 1.3 Removed night-hour experiment
 
-> The 12 Hermetic decan hours spanning sunset to next sunrise for one observer
-> location and date.
+The former `decan_hours()` experiment selected the zodiacal decan culminating
+at sunset and assigned twelve consecutive catalog entries to twelve equal
+sunset-to-sunrise intervals. No identified passage in the Gundel/Harley edition
+establishes that composition. The function and its result vessels were removed
+on 2026-07-26 rather than retained as misleading executable research.
 
-Its hour vessels preserve hour number, decan name, ruling star, and exact JD
-boundaries.
+Any future Egyptian decanal-clock product must be a separate stellar model
+with an identified table family, epoch, observer location, rising-versus-
+transit event semantics, visibility policy, and source-owned validation.
 
 ---
 
 ### 2. Layer Structure
 
-Current implemented layers:
+Current implemented layers and admission states:
 
 ```text
 P1 - Decanate truth               (DecanatePosition)
-P2 - Hermetic catalog truth       (DECAN_NAMES, DECAN_RULING_STARS, list_decans)
-P3 - Hermetic longitude lookup    (decan_for_longitude, decan_index)
-P4 - Hermetic rising decan        (decan_at)
-P5 - Hermetic night-hour vessel   (DecanHour, DecanHoursNight)
-P6 - Hermetic night-hour compute  (decan_hours)
-P7 - Public API curation          (root/classical/facade exports)
+P2 - Source catalog data          (HermeticDecanCatalogEntry, names, faces, pages)
+P3 - Research lookup geometry     (decan_for_longitude, decan_index)
+P4 - Research rising lookup       (decan_at)
+P5 - Fixed-star fail-closed gate  (empty table; accessors reject)
+P6 - Public containment           (excluded from root/facade/REST)
 ```
 
 Layer boundary rules:
@@ -88,9 +107,12 @@ Layer boundary rules:
 - Decanate routes must expose the producing doctrine.
 - Tropical Chaldean and triplicity routes must not imply sidereal reduction.
 - Vedic drekkana routes must expose JD and ayanamsa policy input.
-- Hermetic catalog routes must not imply fixed-star positional computation.
-- Hermetic night-hour routes may call the existing astronomical engine but must
-  validate finite JD/location inputs before doing so.
+- No Hermetic catalog, longitude, rising, or night-hour transport model,
+  serializer, service, router, or route may exist while those surfaces remain
+  quarantined.
+- Any future Hermetic transport requires a new source-admission decision and
+  must be implemented from that admitted contract rather than dormant
+  scaffolding.
 
 ---
 
@@ -105,19 +127,27 @@ Layer boundary rules:
 | `triplicity_decan(longitude)` | Tropical triplicity decan placement |
 | `vedic_drekkana(longitude, jd, ayanamsa_system="Lahiri")` | Vedic D3 placement after sidereal reduction |
 
-#### `moira.hermetic_decans`
+#### `moira.hermetic_decans` (direct research import only)
+
+The symbols below are retained to support reconstruction and structural
+testing. They are not part of `moira`, `moira.facade`, or the REST contract.
 
 | Name | Meaning |
 |---|---|
-| `DecanHour` | Frozen vessel for one night hour |
-| `DecanHoursNight` | Frozen vessel for a complete night |
+| `HermeticDecanCatalogEntry` | Frozen source record for one catalog entry |
+| `HERMETIC_DECAN_CATALOG` | 36 source records in zodiacal order |
+| `HERMETIC_CATALOG_SOURCE_ID` | Stable reconstruction-source identifier |
 | `DECAN_NAMES` | Decan constant-to-name mapping |
-| `DECAN_RULING_STARS` | Decan name-to-ruling-star mapping |
+| `DECAN_PLANETARY_FACES` | Decan name-to-planetary-face mapping |
+| `DECAN_SOURCE_PAGES` | Decan name-to-Gundel-page mapping |
+| `DECAN_RULING_STARS` | Empty compatibility marker; no admitted star assignments |
 | `list_decans()` | 36 decan names in ecliptic order |
-| `available_decans()` | Decans whose ruling star exists in the star catalog |
+| `list_decan_catalog()` | Copy of all 36 typed source records |
+| `decan_catalog_entry(name)` | Typed source record for one decan |
+| `decan_planetary_face(name)` | Source-reconstructed planetary face |
+| `available_decans()` | Empty because no star-backed decans are source-admitted |
 | `decan_for_longitude(lon)` | Tropical longitude to Hermetic decan name |
 | `decan_at(jd, lat, lon)` | Ascendant decan for a time/location |
-| `decan_hours(jd, lat, lon)` | Twelve night hours for the containing night |
 
 ---
 
@@ -131,22 +161,25 @@ Layer boundary rules:
   with Mars at Aries 0 degrees.
 - Triplicity and Vedic drekkana rulership use the same-element sign sequence:
   own sign, fifth sign, ninth sign.
-- Hermetic decan names are ordered by fixed tropical 10-degree spans.
-- Hermetic night hours partition the computed sunset-to-sunrise interval into
-  twelve contiguous equal temporal hours.
+- The source catalog preserves three ordered entries beneath each sign exactly
+  as transcribed in the identified edition.
+- The quarantined lookup maps the source-supported 10-degree order through an
+  explicit tropical-frame projection; the source receipt does not by itself
+  publicly admit that projection.
 
 #### 4.2 Failure doctrine
 
-Current engine truth:
+Current admitted and quarantined structural behavior:
 
 - `chaldean_face`, `triplicity_decan`, `vedic_drekkana`, and
   `decan_for_longitude` reject non-finite longitudes.
-- `DecanatePosition`, `DecanHour`, and `DecanHoursNight` validate structural
+- `HermeticDecanCatalogEntry` and `DecanatePosition` validate structural
   invariants at construction.
-- `decan_hours` fails if finite sunset/sunrise boundaries cannot be found.
+- Fixed-star compatibility queries return no availability, and attempts to
+  obtain or position a star ruler raise `LookupError`.
 
 REST transport must additionally reject non-finite JD/location inputs before
-calling rising-decan or night-hour computations.
+calling any future admitted rising-decan computation.
 
 ---
 
@@ -154,28 +187,33 @@ calling rising-decan or night-hour computations.
 
 ### 5. Validation Scope
 
-The decan backend is currently validated through:
+The admitted decanate backend and quarantined research module are tested
+separately through:
 
 - `tests/unit/test_decanates.py`
 - `tests/unit/test_hermetic_decans.py`
 
 ### 6. Validation Claims
 
-The following claims are currently verified:
+The following admitted claims are currently verified:
 
 1. `DecanatePosition` is frozen and enforces system/range invariants.
-2. Chaldean faces preserve the declared Mars-starting planetary cycle.
+2. Chaldean faces preserve the declared Mars-starting planetary cycle across
+   all 36 faces against an independent Agrippa golden. Agrippa is a later
+   witness for this ordinary face cycle, not evidence for the quarantined
+   Hermetic image geometry.
 3. Triplicity decans preserve same-element ruling-sign doctrine.
 4. Vedic drekkana performs sidereal reduction and preserves traditional rulers.
-5. Hermetic decan longitude lookup rejects non-finite inputs and normalizes
-   longitudes.
-6. Hermetic catalog/index/ruling-star functions preserve the 36-decan order.
-7. Hermetic rising decan uses TT obliquity and agrees with house-engine
-   Ascendant mapping for representative cases.
-8. `DecanHour` and `DecanHoursNight` are frozen and validate hour/night
-   partition invariants.
-9. Decan night-hour computation preserves sunset-to-sunrise boundary truth in
-   focused tests.
+5. Source-locked catalog tests verify all 36 names, signs, ordinals, planetary
+   faces, source pages, and the common source identifier against the identified
+   Gundel/Harley reconstruction.
+6. Fixed-star access fails closed because the identified edition does not
+   provide those assignments.
+7. Lookup and rising tests establish segmentation and composition behavior;
+   they do not turn the tropical-frame/rising projections into admitted
+   Hermetic doctrine.
+8. Regression guards prove that the unsupported night-hour function, vessels,
+   server plumbing, and route definition remain absent.
 
 ### 7. Validation Commands
 
@@ -183,24 +221,23 @@ The minimum verification slice for this standard is:
 
 ```powershell
 .\.venv\Scripts\python.exe -m py_compile moira\decanates.py moira\hermetic_decans.py tests\unit\test_decanates.py tests\unit\test_hermetic_decans.py
-.\.venv\Scripts\python.exe -m pytest tests\unit\test_decanates.py tests\unit\test_hermetic_decans.py -q
+.\.venv\Scripts\python.exe -m pytest tests\unit\test_decanates.py tests\unit\test_hermetic_decans.py tests\unit\test_hellenistic_source_goldens.py tests\unit\test_hellenistic_contract_parity.py tests\server\test_server_decans_routes.py -q
 ```
 
 ---
 
 ## Part III - REST Admission Frontier
 
-P9-12 may proceed to REST transport after this standard.
-
-First admitted REST shape:
+The admitted REST shape is:
 
 - direct-sync decanate routes for Chaldean face, triplicity decan, and Vedic
   drekkana
-- Hermetic catalog and longitude routes
-- Hermetic rising-decan and night-hour routes with explicit JD/location inputs
+- chart-backed Vedic drekkana and complete decanate-set routes
 
 Deferred:
 
-- chart-backed routes that derive planetary longitudes from a natal/event chart
-- fixed-star positional routes for decan ruling stars
 - interpretive decan meanings
+- every Hermetic catalog/longitude/rising route until the catalog and each
+  projection are separately admitted through the later engine gates
+- any stellar decanal-clock implementation until a separately identified
+  source model and validation contract are approved

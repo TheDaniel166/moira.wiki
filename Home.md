@@ -31,9 +31,14 @@ The engine is composed of sovereign, constitutionalized subsystems:
 ---
 
 ### ✅ Validation & Evidence
-Every calculation is benchmarked against physical oracles:
+Each claim uses evidence appropriate to its domain: physical oracles where
+available, named source editions for doctrine tables, and explicit policy or
+invariant tests where no external software can be authoritative.
 - **[Astronomical Validation](VALIDATION_ASTRONOMY.md)**
 - **[Astrological Invariants](VALIDATION_ASTROLOGY.md)**
+- **[Hellenistic Source Validation](HELLENISTIC_SOURCE_VALIDATION_2026-07.md)**
+- **[Generated Hellenistic Capability Matrix](HELLENISTIC_CAPABILITY_MATRIX.generated.md)**
+- **[Generated Hellenistic API Inventory](HELLENISTIC_API_INVENTORY.generated.md)**
 - **[Experimental Validation](VALIDATION_EXPERIMENTAL.md)**
 - **[Killer Validation Index](KILLER_VALIDATION_INDEX.md)**
 - **[Polar House External Reference](POLAR_HOUSE_EXTERNAL_REFERENCE.md)**

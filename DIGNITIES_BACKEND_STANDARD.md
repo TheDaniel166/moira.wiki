@@ -44,21 +44,21 @@ not recompute the doctrine independently.
 
 An **essential dignity** in Moira is:
 
-> The first matching essential condition under the current essential doctrine
-> tables, evaluated in this fixed priority order: domicile, exaltation,
-> triplicity, detriment, fall, peregrine.
+> A typed composition of independently evaluated domicile, exaltation,
+> triplicity, bound, face, detriment, fall, and peregrine components.
 
 | Element | Definition |
 |---|---|
-| doctrine tables | `DOMICILE`, `MODERN_DOMICILE`, `EXALTATION`, `DETRIMENT`, `MODERN_DETRIMENT`, `FALL` |
+| doctrine tables | `DOMICILE`, `MODERN_DOMICILE`, `EXALTATION`, Egyptian bounds, Chaldean faces, `DETRIMENT`, `MODERN_DETRIMENT`, `FALL` |
 | subject set | Classic 7 by default; Classic 7 plus Uranus, Neptune, Pluto under `MODERN_CO_RULERS` |
-| sign source | sign derived from planet longitude |
-| priority | domicile > exaltation > triplicity > detriment > fall > peregrine |
-| score source | `SCORE_DOMICILE`, `SCORE_EXALTATION`, `SCORE_TRIPLICITY`, `SCORE_DETRIMENT`, `SCORE_FALL`, `SCORE_PEREGRINE` |
+| component source | sign, chart sect, exact longitude, Egyptian-bound ruler, and Chaldean-face ruler |
+| compatibility priority | domicile > exaltation > triplicity > bound > face > detriment > fall > peregrine |
+| compatibility score source | `SCORE_DOMICILE`, `SCORE_EXALTATION`, `SCORE_TRIPLICITY`, `SCORE_BOUND`, `SCORE_FACE`, `SCORE_DETRIMENT`, `SCORE_FALL`, `SCORE_PEREGRINE` |
 
 The returned `essential_dignity` string and `essential_score` integer remain the
-legacy public surface. `essential_truth` and `essential_classification` are
-descriptive preservation layers over that same result.
+legacy single-label compatibility projection. `essential_truth.components` is
+the authoritative non-erasing receipt and may preserve simultaneous positive
+and negative facts that the compatibility label cannot express.
 
 #### 1.3 Accidental dignity
 
@@ -75,11 +75,16 @@ The currently embodied accidental dimensions are:
 - solar condition
 - admitted mutual reception
 - sect / hayz truth
+- planetary joy
+- oriental / occidental solar-relative phase
+- malefic besieging
 
-Only house strength, motion, solar condition, and admitted mutual reception
-contribute to `accidental_score` under the current engine behavior. Sect and
-hayz are preserved and classified truth, not independent additive scoring
-components.
+Every condition admitted by the active accidental policy is assembled as an
+explicit `AccidentalDignityCondition` before it contributes to
+`accidental_score`. The underlying `PlanetarySolarPhaseTruth`,
+`SolarProximityTruth`, and `BesiegingTruth` are preserved independently of
+whether policy admits a compatibility condition or the required chart
+dependencies are complete.
 
 #### 1.4 Reception
 
@@ -236,22 +241,26 @@ The accidental doctrine surface is explicit through:
 
 The default policy is normative:
 
-> `DignityComputationPolicy()` must preserve the current historical subsystem
-> behavior exactly.
+> `DignityComputationPolicy()` preserves the currently admitted, named
+> doctrine. It must not preserve a legacy behavior after that behavior has
+> been shown to contradict the admitted source.
 
 The accidental inclusion controls include:
 
 | Policy field | Default | Governs |
 |---|---:|---|
 | `AccidentalDignityPolicy.include_oriental_occidental` | `True` | Oriental/Occidental phase classification and its score contribution |
+| `SectHayzPolicy.doctrine` | `AL_QABISI_BONATTI_DYKES_2007` | Named Halb/Hayz lineage |
 | `SectHayzPolicy.include_hayz` | `True` | Full-Hayz condition and score contribution |
-| `SectHayzPolicy.include_halb` | `True` | Exact-two-of-three Halb condition and score contribution |
+| `SectHayzPolicy.include_halb` | `True` | Sect-relative hemisphere condition and score contribution |
 
-Setting one of these fields to `False` removes that condition from labels,
-structured accidental truth, and additive scoring without changing the
-underlying sign, sect, house, or longitude inputs. Hayz and Halb are separately
-selectable; when both are enabled, full Hayz takes precedence and Halb remains
-the partial, exactly-two-of-three state.
+Setting one of these fields to `False` removes that admitted condition from
+labels, the condition list, and additive scoring without changing the
+underlying sign, sect, house, or longitude inputs. Atomic truth remains
+preserved when it can be evaluated independently of policy. Hayz and Halb are
+separately selectable; when both are enabled, full Hayz takes precedence in
+the additive label/score while the underlying `in_halb` truth remains
+preserved.
 
 #### 4.3 Sect, hayz, and halb doctrine
 
@@ -260,25 +269,113 @@ Sect, Hayz, and Halb doctrine is embodied by:
 - `SECT`
 - `PREFERRED_HEMISPHERE`
 - `PREFERRED_GENDER`
-- the current Mercury sect model
+- `HalbHayzDoctrine.AL_QABISI_BONATTI_DYKES_2007`
+- the explicit Mercury phase model
+
+Under the admitted al-Qabisi/Bonatti lineage, Halb is not an
+exact-two-of-three approximation to Hayz. It is the planet's sect-relative
+hemisphere condition:
+
+| Planetary sect | Day chart | Night chart |
+|---|---|---|
+| Diurnal | Above horizon | Below horizon |
+| Nocturnal | Below horizon | Above horizon |
+
+Hayz is Halb plus placement in a sign of the planet's own gender. The admitted
+gender table treats Sun, Jupiter, and Saturn as masculine; Moon, Venus, and
+Mars as feminine; and Mercury as neutral. Because no source-owned Mercury
+gender assignment is admitted, Mercury can receive explicit sect and Halb
+truth but `hayz_evaluable=False` and no invented Hayz judgment.
+
+Mercury sect is phase-dependent. Standalone Mercury sect/Halb calls require an
+explicit `mercury_rises_before_sun` value. Chart-level dignity computation
+derives that phase only when both Sun and Mercury are present. It never
+substitutes a conjunction or another synthetic value for a missing Mercury.
+Exact Mercury/Sun conjunction returns typed `not_evaluable` phase, sect, Halb,
+and Hayz components rather than a false nocturnal default.
+An explicit Sun is mandatory because chart sect and solar conditions cannot be
+computed truthfully without it.
+
+`DignityHorizonFrame` carries the actual Ascendant and Midheaven. When present,
+the engine identifies the open ecliptic semicircle containing the Midheaven as
+above the horizon, independently of house-system cusp numbering. Bodies on the
+Ascendant or Descendant receive typed `not_evaluable` Halb/Hayz truth; a Sun on
+that boundary fails chart-sect computation closed. Raw legacy callers that do
+not yet supply a horizon frame remain explicitly identified by
+`HorizonComputationMethod.LEGACY_HOUSE_NUMBER`.
 
 This truth is preserved and classified explicitly even where it does not affect
 the current additive score.
 
-#### 4.4 Solar-condition doctrine
+#### 4.4 Oriental / occidental phase doctrine
 
-Solar condition doctrine is embodied by the current distance bands:
+`planetary_solar_phase_truth()` is the governing object for the admitted
+longitude-only phase model. It applies to Mercury, Venus, Mars, Jupiter, and
+Saturn and preserves the forward zodiacal arc from the planet to the Sun.
 
-| Condition | Current band | Score |
+- an arc strictly between 0 and 180 degrees is `oriental`;
+- an arc strictly between 180 and 360 degrees is `occidental`;
+- exact conjunction and exact opposition are direction boundaries and return
+  typed `not_evaluable` truth;
+- luminaries and bodies outside the admitted five-body set return typed
+  `not_evaluable` truth rather than a fabricated phase.
+
+`oriental_occidental()` remains the compatibility projection and returns
+`None` for every non-evaluable receipt. An Oriental/Occidental condition and
+score may be assembled only from an evaluated receipt and only when
+`include_oriental_occidental=True`. Disabling that policy suppresses the
+condition and score but does not erase evaluated geometric truth.
+
+#### 4.5 Solar-condition doctrine
+
+`solar_proximity_truth()` is the governing raw geometric object. It computes
+the minimum angular distance from the body to the Sun and assigns exactly one
+exclusive band:
+
+| Raw band | Exclusive angular-distance interval | Compatibility score when admitted |
 |---|---|---|
-| Cazimi | within 17 arcminutes of the Sun | `SCORE_CAZIMI` |
-| Combust | within 8 degrees of the Sun | `SCORE_COMBUST` |
-| Under Sunbeams | greater than 8 and within 17 degrees | `SCORE_SUNBEAMS` |
+| `cazimi` | 0 through 0.283 degrees, inclusive | `SCORE_CAZIMI` |
+| `combust` | greater than 0.283 through 8 degrees, inclusive | `SCORE_COMBUST` |
+| `under_sunbeams` | greater than 8 through 17 degrees, inclusive | `SCORE_SUNBEAMS` |
+| `clear` | greater than 17 degrees | no solar-condition score |
 
-The default policy governs whether each band is admitted. The band arithmetic
-itself remains the authority of the computational core.
+The raw truth is independent of policy admission. The Sun returns typed
+`not_evaluable` because solar proximity is not applicable to the Sun itself.
+The Moon receives raw geometric truth, but the default accidental policy does
+not assemble a solar condition for either luminary. Explicit
+`include_for_luminaries=True` may admit a Moon condition; it never turns the
+Sun into its own Cazimi condition.
 
-#### 4.5 Reception doctrine
+Compatibility assembly retains the historical policy fall-through: if a
+narrower condition is disabled, the same distance may be admitted by an
+enabled wider condition. This does not alter the exclusive raw band preserved
+in `SolarProximityTruth`. Inclusive boundary comparisons use a
+`1e-12`-degree arithmetic tolerance solely to contain floating-point
+subtraction error; it is not an observational or doctrinal orb.
+
+#### 4.6 Besieging doctrine
+
+`besieging_truth()` is the governing enclosure object. It requires the complete
+Classic 7 longitude set plus an explicit or uniquely inferable target identity.
+It then preserves the nearest distinct classical body in each directed
+zodiacal direction.
+
+- missing required bodies or target identity return typed `not_evaluable`;
+- a body conjunct the target, a tied nearest neighbour, or an unresolved
+  direction boundary returns typed `not_evaluable`;
+- an evaluated result is besieged only when the two directional neighbours are
+  Mars and Saturn and each is within the configured orb;
+- directed neighbour distances occupy `(0, 360)` degrees; the independently
+  configured eligibility orb remains limited to `(0, 180]` degrees;
+- an evaluated `False` remains distinct from incomplete dependencies or
+  ambiguous geometry;
+- only evaluated `True` truth may assemble the `besieged` condition and score.
+
+`is_besieged()` remains the flattened compatibility projection and therefore
+returns `None` for both evaluated absence and non-evaluable truth. Consumers
+that need to distinguish those states must use `besieging_truth()`.
+
+#### 4.7 Reception doctrine
 
 The formal reception basis currently supported is limited to what the engine
 already computes cleanly:
@@ -304,6 +401,13 @@ The following public backend entry points are authoritative:
 | `ConditionNetworkEdge` | canonical directed network edge |
 | `ConditionNetworkProfile` | canonical network aggregation |
 | `DignityComputationPolicy` | canonical explicit doctrine/policy surface |
+| `DignityHorizonFrame` | actual Asc/MC zodiacal geometry for house-system-independent sect truth |
+| `EssentialDignityComponentTruth` | one atomic essential-dignity receipt |
+| `PlanetarySolarPhaseTruth` / `planetary_solar_phase_truth()` | typed oriental/occidental geometry and its governing computation |
+| `SolarProximityTruth` / `solar_proximity_truth()` | typed exclusive solar-distance band before policy assembly |
+| `BesiegingDependencyCompletenessTruth` | typed required, supplied, and missing chart-body dependencies for enclosure evaluation |
+| `BesiegingTruth` / `besieging_truth()` | typed directional-neighbour enclosure truth and its governing computation |
+| `HorizonTruth` / `MercuryPhaseTruth` / `SectComponentTruth` | typed component receipts with explicit evaluation status |
 | `DignitiesService.calculate_dignities` | authoritative core computation |
 | `DignitiesService.calculate_receptions` | authoritative formal reception projection |
 | `DignitiesService.calculate_condition_profiles` | authoritative per-planet condition integration |
@@ -373,7 +477,8 @@ The dignity backend does not, in this frozen phase:
 |---|---|
 | authoritative runtime | project `.venv` |
 | test runner | `.venv\Scripts\python.exe -m pytest` |
-| primary test file | `tests/unit/test_dignities_and_lots.py` |
+| primary test file | `tests/unit/test_moira_dignities_and_lots.py` |
+| source-owned Hellenistic golden | `tests/unit/test_hellenistic_source_goldens.py` |
 | dignity regression seam | `tests/unit/test_rule_engine_validation.py -k dignity` |
 | focused baseline | 34 dignity/lots tests + 1 dignity rule-engine regression |
 | acceptable result | 0 failures, 0 errors |
@@ -387,8 +492,9 @@ is treated as an implementation defect unless the test itself is proven wrong.
 
 | File | Scope | Focus |
 |---|---|---|
-| `tests/unit/test_dignities_and_lots.py` | subsystem-focused | legacy score preservation, truth/classification consistency, policy, reception, condition, chart-wide aggregation, network, malformed input, deterministic failure behavior |
+| `tests/unit/test_moira_dignities_and_lots.py` | subsystem-focused | legacy score preservation, truth/classification consistency, policy, reception, condition, chart-wide aggregation, network, malformed input, deterministic failure behavior |
 | `tests/unit/test_rule_engine_validation.py -k dignity` | cross-subsystem regression seam | dignity result compatibility with the rule-engine validation surface |
+| `tests/unit/test_hellenistic_source_goldens.py` | independent source evidence | Egyptian/Ptolemaic/Chaldaean bounds and planetary joys; policy-derived accidental conditions remain outside that source claim |
 
 ---
 
@@ -399,7 +505,7 @@ is treated as an implementation defect unless the test itself is proven wrong.
 | Layer | Must test |
 |---|---|
 | core dignity computation | `total_score == essential_score + accidental_score`; legacy labels and scores remain unchanged under default policy |
-| truth preservation | essential, accidental, sect, solar, and mutual-reception truth align with the legacy result fields they preserve |
+| truth preservation | essential, accidental, sect, solar phase/proximity, besieging, and mutual-reception truth align with the compatibility result fields they preserve |
 | classification | every classification field aligns with its source truth and remains deterministic |
 | inspectability | convenience properties are derived only and add no new doctrine or scoring |
 | policy | default policy preserves historical behavior exactly; narrower policy changes only its explicit admission surface |
@@ -428,9 +534,9 @@ This register is the normative source of truth for subsystem invariants.
 | Code | Invariant |
 |---|---|
 | D-1 | `total_score == essential_score + accidental_score` for every `PlanetaryDignity` |
-| D-2 | `essential_dignity` and `essential_score` are preserved unchanged by truth or classification layers |
+| D-2 | `essential_dignity` and `essential_score` are the deterministic compatibility projection of component truth |
 | D-3 | `accidental_dignities` labels and `accidental_score` remain the authority for current accidental scoring semantics |
-| D-4 | default-policy results are semantically identical to the historical subsystem behavior |
+| D-4 | component truth may correct historical collapse or omission while the compatibility projection remains deterministic |
 
 #### INV-TRUTH - Truth preservation invariants
 
@@ -439,7 +545,10 @@ This register is the normative source of truth for subsystem invariants.
 | T-1 | `essential_truth.label == essential_dignity` when `essential_truth` is present |
 | T-2 | `essential_truth.score == essential_score` when `essential_truth` is present |
 | T-3 | accidental truth labels preserve the same condition labels exposed in `accidental_dignities` |
-| T-4 | sect, hayz, solar, and mutual-reception truth preserve already-computed logic rather than reconstructing it later |
+| T-4 | sect, Halb, Hayz, horizon, Mercury phase, planetary solar phase, solar proximity, besieging, solar condition, and reception truth preserve atomic evaluation status rather than fabricating defaults |
+| T-5 | an Oriental/Occidental condition exists only when its `PlanetarySolarPhaseTruth` is evaluated and names the same phase |
+| T-6 | a solar condition can be assembled only from evaluated `SolarProximityTruth`; policy suppression never erases or changes the exclusive raw band |
+| T-7 | a besieged condition exists only when `BesiegingTruth` is evaluated `True` with complete dependencies and Mars/Saturn as the two directional neighbours |
 
 #### INV-CLASS - Classification invariants
 
@@ -531,6 +640,7 @@ The following inputs must always fail clearly and consistently.
 
 | Function / vessel | Bad input or drift | Error |
 |---|---|---|
+| `calculate_dignities` | missing Sun position | `ValueError` |
 | `calculate_dignities` | duplicate classic planet entry | `ValueError` |
 | `calculate_dignities` | non-finite longitude | `ValueError` |
 | `calculate_dignities` | non-boolean `is_retrograde` | `ValueError` |
@@ -555,14 +665,15 @@ reason must remain stable.
 The minimum validation commands for this subsystem freeze are:
 
 ```powershell
-.venv\Scripts\python.exe -m pytest tests\unit\test_dignities_and_lots.py -q
+.venv\Scripts\python.exe -m pytest tests\unit\test_moira_dignities_and_lots.py -q
 .venv\Scripts\python.exe -m pytest tests\unit\test_rule_engine_validation.py -q -k dignity
+.venv\Scripts\python.exe -m pytest tests\unit\test_hellenistic_source_goldens.py -q -k "bound or planetary_joy"
 ```
 
 When implementation files change, syntax validation may also be run:
 
 ```powershell
-python -m py_compile moira\dignities.py tests\unit\test_dignities_and_lots.py
+.venv\Scripts\python.exe -m py_compile moira\dignities.py tests\unit\test_moira_dignities_and_lots.py tests\unit\test_hellenistic_source_goldens.py
 ```
 
 ---

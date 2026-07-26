@@ -14,14 +14,19 @@ presence here means the endpoint is registered by the live FastAPI application;
 it does not imply that the corresponding engine family is complete beyond the
 transport contract documented for that family.
 
+The exact Hellenistic and supporting route/schema subset is regenerated in the
+[Hellenistic API inventory](HELLENISTIC_API_INVENTORY.generated.md).
+It also asserts that Hermetic geometry, Triacontaeteris, and Decennial L3/L4
+have no registered route.
+
 ## Current Surface Summary
 
 <!-- BEGIN GENERATED REST SURFACE SUMMARY -->
 - Application: `Moira Server` `0.1.0`
-- Registered OpenAPI paths: 438
-- Registered OpenAPI operations: 438 (GET 36, POST 402)
+- Registered OpenAPI paths: 435
+- Registered OpenAPI operations: 435 (GET 35, POST 400)
 - Operational/meta paths: 4
-- Versioned `/v1` paths: 434
+- Versioned `/v1` paths: 431
 - OpenAPI path, when enabled by server configuration: `/openapi.json`
 - Interactive docs, when enabled by server configuration: `/docs` and `/redoc`
 - Generation source: `moira_server.app.create_app().openapi()` via `scripts/sync_rest_api_reference.py`
@@ -50,9 +55,12 @@ Implemented:
   Ashtakavarga direct and chart-backed result/profile/sign-profile/
   transit-strength routes, and alternate dasha direct and chart-backed
   Ashtottari/Yogini sequence/profile plus period-profile
-  routes, Varga direct and chart-backed generic/named/Shodashvarga/batch routes, and
-  Decans/Decanates direct and chart-backed decanate-placement plus Hermetic
-  catalog/longitude/rising/night-hour routes
+  routes, Varga direct and chart-backed generic/named/Shodashvarga/batch routes,
+  and Decanates direct and chart-backed decanate-placement routes. The
+  source-reconstructed Hermetic name-and-face catalog and its still-quarantined
+  longitude/rising projections are absent from the application registry. The
+  unsupported Hermetic night-hour implementation and transport scaffolding
+  have been removed rather than retained behind an unregistered router
 - source-scoped Pancha Pakshi admission adds explicit-profile discovery,
   governance-only Uromarisi constitutional status, aksara and natal identity,
   a pure nakshatra-to-bird source-table lookup, exact nominal schedule,
@@ -182,7 +190,6 @@ Not yet broadly exposed as REST families:
 | hellenistic-aspects | 2 |
 | harmograms | 5 |
 | harmonics | 10 |
-| hermetic-decans | 4 |
 | houses | 2 |
 | huber | 6 |
 | jaimini | 8 |
@@ -1214,13 +1221,55 @@ not a Muhurta product or a search route.
 All six routes accept the shared optional dignity policy. Its accidental
 branch exposes `include_oriental_occidental` (default `true`), while
 `accidental.sect` exposes independent `include_hayz` and `include_halb`
-controls (both default `true`). Disabling a condition removes its label,
-structured truth vessel, and score contribution. These fields are explicit
-selection policy; they do not change the underlying phase or sect geometry.
+controls (both default `true`). Disabling a condition removes the assembled
+label and score contribution, but preserves available raw phase, proximity,
+besieging, horizon, Mercury-phase, and sect-component truth. These fields are
+explicit selection policy; they do not rewrite the underlying geometry.
+
+The response models use concrete nested receipt schemas for essential
+components, accidental truth, solar truth, sect truth, and mutual reception.
+They are not open-ended dictionaries in OpenAPI.
 
 The REST dignity policy does not admit
 `include_timelord_distributions`. Valens distribution scoring is quarantined;
 supplying that former option is a `422 validation_error`, not an inert no-op.
+
+## Unified Hellenistic Profile Route
+
+| Method | Path | Handler | Kernel |
+|---|---|---|---|
+| POST | `/v1/hellenistic/chart-profile` | `hellenistic_chart_profile_route` | Yes |
+
+The request requires timezone-aware natal and current datetimes plus observer
+latitude, longitude, and optional elevation. The server always derives a
+strict, no-fallback Whole Sign figure and the seven classical planets; callers
+cannot select another house system. Optional syzygy, prenatal lunation, and
+lord-of-hour longitudes support catalogued lot dependencies.
+
+The seven planetary positions and longitude rates use the default apparent
+geocentric, true-ecliptic-of-date product. Observer coordinates are applied to
+the Whole Sign house figure and exact Ascendant/Midheaven, not silently to the
+planetary position frame. The response records that separation in provenance.
+
+The policy surface keeps Classic-7 dignity doctrine, Dorothean triplicity,
+typed skip-and-report lot failure behavior, and Decennial L1/L2 fixed.
+Zodiacal Releasing supports Fortune, Spirit, Eros, or Necessity and one to four
+levels. No Decennial deep-subdivision selector is present.
+
+`HellenisticChartProfileResponse` transports explicit typed models for:
+
+- score-free planet component receipts;
+- Whole Sign aspects and Hellenistic superiority;
+- Fortune, Spirit, Valens Eros, and Valens Necessity;
+- profection activation;
+- current Decennial L1/L2 and Zodiacal Releasing periods;
+- observer, policy, included/excluded component, kernel, source, timescale,
+  position-frame, warning, and `not_evaluable` provenance.
+
+The reachable OpenAPI response graph contains no synthetic score field. The
+response explicitly excludes Firdaria, medieval almutens, later electional
+rules, unscoped primary directions, Decennial L3/L4, Hermetic-decan geometry,
+and Valens distribution interpretation.
 
 ## Hellenistic Whole-Sign Aspect Routes
 
@@ -1232,10 +1281,13 @@ supplying that former option is a `422 validation_error`, not an inert no-op.
 Both routes accept caller-supplied tropical ecliptic longitudes in degrees and
 perform no ephemeris or chart-motion calculation. The whole-sign route returns
 the admitted aspect relation, aspect direction, sign degrees, typed
-classification, and both directed overcoming predicates for every relation.
-The direct overcoming route returns both predicates and the winning body, or
-`null` when neither body is in the tenth-sign overcoming relation. Longitudes
-are normalized modulo 360; names are trimmed, longitudes must be finite, and a
+classification, both compatibility overcoming predicates, and the complete
+`hellenistic_superiority_truth` receipt for every relation. The direct
+overcoming route returns that same aggregate plus both predicates and the
+winning body, or `null` when neither body is in the tenth-sign overcoming
+relation. Direction is explicitly `not_evaluable` when no aspect angle is
+supplied or at a conjunction/opposition boundary. Longitudes are normalized
+modulo 360; names are trimmed, longitudes must be finite, and a
 whole-sign request is bounded to 2–64 uniquely named bodies.
 
 ## Church of Light Astrodynes Routes
@@ -1324,6 +1376,16 @@ is not caller-selectable or blended with conventional dignity tables.
 | POST | `/v1/lots/chart/profile` | `lots_chart_profile_route` |
 | POST | `/v1/lots/chart/network` | `lots_chart_network_route` |
 
+`POST /v1/lots/chart` returns a `LotsEvaluation` transport aggregate:
+`parts`, `not_evaluable`, aggregate `status`, `evaluated_count`, and
+`not_evaluable_count`. Each computed part carries typed computation,
+classification, dependency-completeness, and astrological-condition receipts.
+Missing optional references therefore produce named `not_evaluable` entries
+instead of disappearing from the response. Dependency completeness is not an
+astrological condition judgment. Chart-backed routes pass the actual
+Ascendant and Midheaven separately from house cusp 1/10; Whole Sign sign
+boundaries do not silently replace those angles.
+
 ## Triplicity Routes
 
 | Method | Path | Handler |
@@ -1397,10 +1459,6 @@ include the primary-source citation for the selected variant.
 | POST | `/v1/decanates/set` | `decanate_set_route` |
 | POST | `/v1/decanates/chart/vedic-drekkana` | `vedic_drekkana_chart_route` |
 | POST | `/v1/decanates/chart/set` | `decanate_set_chart_route` |
-| GET | `/v1/hermetic-decans/catalog` | `hermetic_decan_catalog_route` |
-| POST | `/v1/hermetic-decans/longitude` | `hermetic_decan_longitude_route` |
-| POST | `/v1/hermetic-decans/rising` | `hermetic_rising_decan_route` |
-| POST | `/v1/hermetic-decans/night-hours` | `hermetic_decan_night_hours_route` |
 
 ## Astrocartography Routes
 
@@ -1545,6 +1603,16 @@ direction.
 | POST | `/v1/profections/annual` | `annual_profection_route` |
 | POST | `/v1/profections/monthly` | `monthly_profection_route` |
 | POST | `/v1/profections/schedule` | `profection_schedule_route` |
+
+`/v1/profections/schedule` requires timezone-aware natal and current
+datetimes. It computes completed age at the natal civil anniversary in the
+natal timezone, rejects pre-birth instants, and requires
+`leap_day_policy="february_28"` or `"march_1"` for a February 29 nativity.
+The natal request's `activation_orb` applies to both annual and schedule
+routes. Their responses include `age_basis`, `leap_day_policy`, and a typed
+`activation_truth` with per-body distances; `activated_planets` is its
+compatibility projection.
+
 | POST | `/v1/timelords/firdaria/sequence` | `firdaria_sequence_route` |
 | POST | `/v1/timelords/firdaria/groups` | `firdaria_groups_route` |
 | POST | `/v1/timelords/firdaria/current` | `firdaria_current_route` |
@@ -1562,12 +1630,30 @@ direction.
 | POST | `/v1/timelords/zodiacal-releasing/profile` | `zr_profile_route` |
 | POST | `/v1/timelords/zodiacal-releasing/level-pair` | `zr_level_pair_route` |
 
-Every Decennials request carries `levels` and an explicit optional
-`deep_subdivision_method`. Levels 1–2 reject a deep method; levels 3–4 reject
-an omitted method; `hephaistio` admits level 3 only; `valens` admits levels 3
-and 4. Responses preserve the selected method at the top level and on every
-deep period/profile. This `valens` value selects chronological subdivision
-only and does not enable the quarantined Valens delineation layer.
+Every Decennials request is limited to `levels` 1–2.
+`deep_subdivision_method` remains a compatibility field but every non-null
+value is rejected. Valens and Hephaistio L3/L4 chronology is quarantined
+separately from the already quarantined Valens delineation layer.
+
+Decennials period responses preserve
+`time_basis="valens_lived_days_to_360_day_distribution"`,
+`calendar_projection_basis="elapsed_julian_days_from_natal_jd"`,
+`sequence_origin_jd`, `start_distribution_day`, `end_distribution_day`, and
+`distribution_years`. Sequence, current, and profile responses repeat the
+basis and origin at top level. ISO dates and JDs are projections from elapsed
+lived days, not civil-month anniversary claims.
+
+Every transported Decennial period also preserves its typed
+`sequence_truth`, including sect light, each Classic 7 forward arc, the
+assembled sequence, any ambiguity groups, and evaluation reason.
+
+For `/v1/timelords/zodiacal-releasing/profile`, `profile_level` must be less
+than or equal to the request's generated `levels`. Empty or unavailable-level
+profiles fail validation instead of returning an empty aggregate.
+
+Every transported ZR period carries `fortune_angularity_truth`. When Fortune
+is omitted its raw status is `not_evaluable` and raw peak truth is `null`,
+while the legacy `is_peak_period` compatibility field remains `false`.
 
 | POST | `/v1/dasha/vimshottari/sequence` | `dasha_sequence_route` |
 | POST | `/v1/dasha/vimshottari/balance` | `dasha_balance_route` |
@@ -2820,10 +2906,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/harmonics/transit-forecast` | harmonics | `harmonic_transit_forecast_route_v1_harmonics_transit_forecast_post` |
 | `POST` | `/v1/heliacal/planet` | phenomena | `planet_heliacal_event_route_v1_heliacal_planet_post` |
 | `POST` | `/v1/heliacal/visibility-event` | phenomena | `general_visibility_event_route_v1_heliacal_visibility_event_post` |
-| `GET` | `/v1/hermetic-decans/catalog` | hermetic-decans | `hermetic_decan_catalog_route_v1_hermetic_decans_catalog_get` |
-| `POST` | `/v1/hermetic-decans/longitude` | hermetic-decans | `hermetic_decan_longitude_route_v1_hermetic_decans_longitude_post` |
-| `POST` | `/v1/hermetic-decans/night-hours` | hermetic-decans | `hermetic_decan_night_hours_route_v1_hermetic_decans_night_hours_post` |
-| `POST` | `/v1/hermetic-decans/rising` | hermetic-decans | `hermetic_rising_decan_route_v1_hermetic_decans_rising_post` |
+| `POST` | `/v1/hellenistic/chart-profile` | hellenistic-profile | `hellenistic_chart_profile_route_v1_hellenistic_chart_profile_post` |
 | `POST` | `/v1/houses` | chart | `houses_route_v1_houses_post` |
 | `POST` | `/v1/houses/reduction` | chart | `houses_reduction_route_v1_houses_reduction_post` |
 | `POST` | `/v1/huber/age-point` | huber | `huber_age_point_route_v1_huber_age_point_post` |
