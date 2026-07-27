@@ -14,8 +14,9 @@ audit of the active website checkout before implementation.
 > geometry and all Hermetic product transport are closed exclusions. They are
 > not work items in this product plan.
 
-**Release posture:** The completed engine contract is being released as
-`moira-astro 6.0.0`. Package and REST closure are recorded in
+**Release posture:** The six-gate engine contract shipped in
+`moira-astro 6.0.0`; the additive dated monthly-profection contract is the
+`6.1.0` release-candidate delta. Package and REST closure are recorded in
 `hellenistic_completion/HELLENISTIC_ENGINE_GATES_2026-07.md`; hosted website
 entitlement work remains separate.
 

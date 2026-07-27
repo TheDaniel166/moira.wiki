@@ -2,9 +2,9 @@
 
 ﻿# Moira API Reference
 
-**Document revision:** 2.0.0
-**Engine baseline:** 6.0.0
-**Last verified:** 2026-07-26
+**Document revision:** 2.1.0
+**Engine baseline:** 6.1.0
+**Last verified:** 2026-07-27
 **Coverage:** 13 200 BC → 17 191 AD (JPL DE441)
 **Import surface:** `import moira` provides the curated stable root, while `from moira.facade import ...` exposes the complete admitted facade surface.
 
@@ -16,7 +16,8 @@ For the Hellenistic surface, use the generated
 for current export-tier receipts and the
 [source validation audit](HELLENISTIC_SOURCE_VALIDATION_2026-07.md)
 for evidence qualifications. Those artifacts distinguish admitted engine truth
-from quarantined, deferred, and non-Hellenistic branches.
+from research-only, closed-exclusion, out-of-contract, and non-Hellenistic
+branches.
 
 ---
 
