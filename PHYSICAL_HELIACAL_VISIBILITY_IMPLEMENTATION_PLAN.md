@@ -916,9 +916,10 @@ An independent read-only validator rederived the profiles from the locked
 Payne, Mallama, CIE, and solar-spectrum sources without importing either the
 builder or engine. A second immutable build reproduced all 13 files exactly.
 
-The two stale legacy test fixtures were completed at their resource
-boundaries. The full focused legacy selection now passes 496 tests with one
-pre-existing empty optional enumeration skipped; no failure is deselected.
+The three stale legacy fixture boundaries were completed at their mocked
+resource edges, including the Yallop event, fixed-star not-found, and KS1991
+assessment cases. The full focused legacy selection now passes 496 tests with
+one pre-existing empty optional enumeration skipped; no failure is deselected.
 The focused Phase 2 selection passes all 88 tests. The combined gate collects
 585 tests, passes 584, skips that same optional enumeration, and deselects
 nothing.

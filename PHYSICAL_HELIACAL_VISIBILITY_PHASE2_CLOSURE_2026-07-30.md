@@ -256,13 +256,16 @@ pre-existing empty optional enumeration; nothing was deselected.
 
 ## Legacy Regression Gate
 
-Two incomplete test fixtures found during the checkpoint were repaired only
+Three incomplete fixture boundaries found during the checkpoint were repaired
+only
 at their resource boundaries:
 
 - the mocked Yallop event fixture now supplies the later assessment geometry,
-  photometry, and crescent detail dependencies; and
+  photometry, and crescent detail dependencies;
 - the fixed-star not-found fixture now supplies its mocked twilight boundary
-  rather than falling through to live `sky_position_at`.
+  rather than falling through to live `sky_position_at`; and
+- the two KS1991 assessment cases now pin their mocked phase and signed
+  elongation inputs rather than falling through to live ephemeris geometry.
 
 The focused legacy gate collected 497 tests. It passed 496 and skipped one
 pre-existing empty optional enumeration. No failure was deselected. The gate
