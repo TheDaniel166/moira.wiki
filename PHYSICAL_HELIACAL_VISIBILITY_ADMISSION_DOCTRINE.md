@@ -2,8 +2,9 @@
 
 # Physical Heliacal Visibility Admission Doctrine
 
-Date: 2026-07-29
-Status: Phase 0 doctrine lock; Phases 1-2 implemented and closed
+Date: 2026-08-07
+Status: additive engine, facade, REST, data, validation, and local Phase 7
+artifact gates closed; publication and deployment remain separate
 Governing roadmap:
 [PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md](PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md)
 
@@ -13,10 +14,12 @@ This document freezes the meanings, supported domain, failure law, data
 boundary, and additive public-contract shape for Moira's physical
 heliacal-visibility project.
 
-It is an implementation authority, not a claim that the physical event model
-already exists. The existing legacy search remains the admitted public
-behavior until the later implementation, validation, transport, and release
-gates close.
+It is the implementation authority for the admitted opt-in physical assessment
+and event model. The existing legacy search remains the default
+public/facade/REST behavior; the additive physical contract does not silently
+reinterpret that compatibility surface. Phase 5 admitted the dedicated facade
+and REST transports, Phase 6 admitted two private numerical kernels, and Phase
+7 binds the evidence, external resource, packaging, and release boundary.
 
 ## Compatibility Boundary
 
@@ -57,7 +60,7 @@ This is a first-class immutable model family, not a moving alias for “best
 available.” A policy preset may select it, but the preset must resolve to this
 exact identifier and expose every component identity.
 
-The initial component identities are planned as:
+The initial component identities are:
 
 | Component | Frozen identifier | Role |
 |---|---|---|
@@ -66,12 +69,13 @@ The initial component identities are planned as:
 | Spectral response | `cie_mes2_2010_v1` | Declared photopic/scotopic interpolation, never an unnamed conversion |
 | Observational lineage | `tousey_koomen_twilight_1953_v1` | Independent twilight comparison cases |
 
-These identifiers are reserved by this doctrine. They do not become admitted
-API until their source, numerical, packaging, and public-contract gates pass.
+These identifiers have passed the Phase 1-3 engine gates, the Phase 5-6
+transport and native gates, and the local Phase 7 offline artifact gate. They
+stay opt-in and do not become facade or REST defaults.
 
 ## Physical Phase Taxonomy
 
-The new public enum is planned as `PhysicalVisibilityPhase` with exactly these
+The additive direct-module enum is `PhysicalVisibilityPhase` with exactly these
 four strings:
 
 | Value | Within-day event | Across-day ownership |
@@ -159,6 +163,13 @@ The solver must find every candidate crossing and must separately detect a
 tangent or near-zero interval. Returning the first sampled visible time is
 not an event solution.
 
+The first event admission binds a source-controlled Lipschitz/zero-enclosure
+certificate to the exact version 1.2 data pack. Same-sign intervals are
+excluded only when the admitted rate bound proves they cannot contain zero;
+otherwise they are recursively enclosed. A possible-zero interval without a
+witness fails closed as `crossing_completeness_not_certified`. Dense sampling
+alone is not called a completeness certificate.
+
 ## First-Day and Last-Day Law
 
 A morning phase is returned only if:
@@ -210,13 +221,21 @@ If the admitted threshold equations require a fixed field factor, the value
 and source equation are part of the component receipt. It is not a mutable
 proxy for observer skill.
 
+For `known_location_directed_averted_observation_v1`, the admitted contract is
+the fixed Crumey equation-53 notional value `F = 2`. Crumey's `F` can combine
+target, medium, laboratory-scaling, detection-practice, and personal effects;
+it is not a separable generic observer variable. The physical policy therefore
+exposes no experience or confidence slider. A different calibrated value
+requires a separately versioned observer protocol with its own experimental
+receipt and validity domain.
+
 The first planetary candidates are Mercury, Venus, Mars, Jupiter, and Saturn.
 A planet enters the public model only after its dynamic visual magnitude and
 target spectral treatment carry source receipts and pass independent
 validation.
 
-Those five candidates have passed the Phase 2 engine gate through external
-data-pack version 1.1. Their planetary response profiles are pack-owned and
+Those five candidates have passed the Phase 2 single-epoch engine gate. Their
+planetary response profiles are pack-owned and
 cannot be replaced by caller-supplied weights. Phase angle and, for Saturn,
 effective ring sub-latitude must remain inside the source-owned profile domain
 or the assessment fails closed.
@@ -224,6 +243,20 @@ or the assessment fails closed.
 A fixed star enters only when its identity, visual photometry, and spectral or
 color transformation are source-identified and complete. An ambiguous catalog
 `color_index` must not be guessed to be B-V, Gaia BP-RP, or another system.
+
+The first Phase 3 event admission is deliberately narrower:
+
+- Mars, Jupiter, and Saturn admit all four physical event phases;
+- Sirius admits all four phases through the sovereign star registry, BSC5
+  Johnson V photometry, and a CALSPEC/CIE spectral response;
+- Mercury and Venus remain admitted for Phase 2 single-epoch assessment but
+  return `body_phase_not_admitted` for physical event search because required
+  guard days can leave their source-owned phase-angle domains; and
+- every other fixed star remains `target_not_admitted`.
+
+Sirius never enters the legacy native arcus accelerator. Its exact catalog
+identity, visual magnitude, source receipts, and response weights must agree
+with the external pack or evaluation fails closed.
 
 Uranus, Neptune, minor planets, comets, novae, and other targets require
 separate target-admission evidence. They are not accepted merely because the
@@ -269,18 +302,61 @@ model identity survive in the receipt. Refraction is applied exactly once.
 
 ### Horizon
 
-The initial physical admission supports an explicit scalar apparent horizon
-altitude. A directional azimuth/elevation horizon profile enters only after
-Phase 4 closes.
+The scalar apparent-horizon altitude remains the compatibility path. Phase 4
+also admits an explicit caller-supplied circular azimuth/apparent-altitude
+terrain profile. The profile is never inferred from coordinates, downloaded,
+or substituted for a missing input. It must carry a profile identifier, source
+identifier, and lowercase SHA-256 source receipt.
 
-For the later profile:
+The exact pack begins at 0.25 degrees true target altitude. When its refracted
+apparent equivalent is above the caller's scalar horizon, that pack floor
+narrows the event window and is reported as
+`target_data_pack_altitude_floor`. It is not mislabeled as a measured or
+visual horizon.
+
+For the directional profile:
 
 - azimuth is normalized to `[0, 360)`;
 - interpolation is linear between sorted samples;
 - the last-to-first segment wraps through 360 degrees;
-- duplicate azimuths, gaps beyond the admitted maximum, and missing coverage
-  fail validation; and
+- normalized duplicate azimuths fail validation;
+- every circular segment must be at most 10 degrees, so missing coverage fails
+  construction rather than falling back;
+- sample and interpolated altitudes are apparent degrees in `[-5, 90)`;
+- a nonzero scalar horizon and a directional profile are competing
+  authorities and cannot be supplied together; and
 - no missing direction falls back silently to zero altitude.
+
+The profile applies to both the target and the Sun. The exact-pack target
+floor remains a separate boundary and the effective target boundary is the
+maximum of the directional terrain altitude and the refracted pack floor.
+The event solver does not use `apparent altitude - H(azimuth)` as its
+certified signal because azimuth is undefined at the zenith. Instead it uses
+the local unit direction's vertical component `z`, horizontal magnitude `r`,
+and terrain altitude `H(theta)`:
+
+```text
+g = z - r * tan(H(theta))
+```
+
+For admitted altitudes, `g` has exactly the sign and zeros of
+`apparent altitude - H`; at the zenith `r = 0`, so the signal is independent
+of undefined azimuth. Let `S` be the profile's maximum absolute
+circular-linear slope, `T` the maximum `abs(tan(H))`, and `Q` the maximum
+`sec(H)^2`. The horizontal cone has Lipschitz factor
+`K = sqrt(T^2 + (Q*S)^2)`. With the conservative admitted local-direction
+angular-rate ceiling of 1024 degrees/day, the runtime certificate is:
+
+```text
+maximum absolute signal rate =
+    radians(1024) * (1 + K) signal units/day
+```
+
+Taking the maximum with the constant pack floor preserves the slope ceiling;
+the floor altitude is also included when computing `T` and `Q`. Profile
+identity, resolution, `S`, `K`, queried azimuths, effective boundaries, and
+certificate identity survive in the receipts. If the certificate cannot
+exclude an unresolved crossing, the event fails closed.
 
 ## Input Precedence and Completeness
 
@@ -297,6 +373,19 @@ Only one authority may supply the same physical component. A measured
 background that already contains airglow, zodiacal light, integrated
 starlight, or artificial light cannot be combined with modeled copies of
 those components.
+
+A separately modeled airglow, zodiacal-light, integrated-starlight, or
+artificial-light input is caller-supplied evidence, not an engine default. It
+must carry positive photopic/scotopic directional luminance, model and source
+identity, a source SHA-256, spatial/temporal/directional applicability,
+validity-domain identity, and uncertainty authority. Combining any such
+component with a dark-sky anchor requires the anchor to declare that its
+component inventory is complete. Duplicate component kinds, overlap with the
+anchor inventory, or combination with a measured total fail closed.
+
+The engine receipts each separately modeled component. It does not silently
+include that component's unadmitted scientific uncertainty in the data-pack
+numerical-error envelope.
 
 An SQM input must record:
 
@@ -351,8 +440,17 @@ never downloads or updates the pack.
 Pack version 1.0 remains loadable for its Phase 1 atmospheric tables but
 contains no admitted planetary target profiles. Pack version 1.1 adds the
 source-locked Mercury-through-Saturn profiles required by the Phase 2 public
-assessment. A caller may pin the exact 1.1 root manifest SHA-256 in both
-runtime configuration and policy.
+assessment. Pack version 1.2 preserves every version 1.1 numerical payload
+byte and adds the source-locked Sirius profile required by Phase 3. Physical
+event search admits only version 1.2 with root manifest:
+
+```text
+cf93433a9f66a5ea92832271ce3c4b023fcc8693164803539a9f1be85b17468c
+```
+
+Single-epoch assessment remains compatible with the admitted 1.0, 1.1, and
+1.2 contracts according to their capabilities. Callers may pin the exact root
+manifest SHA-256 in both runtime configuration and policy.
 
 Missing, incompatible, or corrupt data is a typed non-evaluable outcome.
 
@@ -393,9 +491,9 @@ provenance receipts may cross the build boundary.
 This is the project's packaging disposition, not legal advice. Release notice
 and artifact review remain mandatory before public distribution.
 
-## Additive Public-Contract Sketch
+## Additive Public Contract
 
-Planned Python types:
+Representative additive Python types:
 
 - `PhysicalVisibilityPhase`
 - `PhysicalVisibilityStatus`
@@ -405,7 +503,7 @@ Planned Python types:
 - `VisibilityDataPackReceipt`
 - `VisibilityComponentReceipt`
 
-Planned functions:
+Additive functions:
 
 ```text
 physical_visibility_assessment(...)
@@ -423,8 +521,9 @@ The assessment request carries:
 - no caller-supplied planetary photometry or spectral-profile override for the
   first Phase 2 planetary contract.
 
-A future additive fixed-star or other target contract may define a
-source-identified caller vessel only after its separate target-admission gate.
+The first fixed-star contract is Sirius and consumes only the pack-owned
+source-identified identity, Johnson V, and CALSPEC/CIE response. Other targets
+still require a separate admission gate.
 
 The event request additionally carries:
 
@@ -449,7 +548,7 @@ engine configuration. A REST client never supplies an arbitrary server path.
 The REST deployment binds its allowed pack path and clients may assert only
 the expected public pack identity/checksum.
 
-Planned dedicated REST routes:
+Admitted dedicated REST routes:
 
 ```text
 POST /v1/visibility/physical-assessment
@@ -515,6 +614,7 @@ The following identifiers are reserved:
 - `atmosphere_input_incomplete`
 - `atmosphere_input_out_of_domain`
 - `background_input_incomplete`
+- `background_component_inventory_incomplete`
 - `background_components_conflict`
 - `local_horizon_coverage_missing`
 - `solar_rise_missing`
@@ -527,6 +627,9 @@ The following identifiers are reserved:
 - `observer_protocol_not_admitted`
 - `phase_ownership_not_evaluable`
 - `solver_domain_disconnected`
+- `body_phase_not_admitted`
+- `visibility_event_data_pack_not_admitted`
+- `crossing_completeness_not_certified`
 
 The stable `not_found` reason is:
 
@@ -549,7 +652,7 @@ The first physical admission excludes:
 - lunar-crescent visibility;
 - targets without admitted photometry and spectral treatment;
 - global airglow inferred from a single observatory;
-- a directional horizon profile before Phase 4;
+- inferred, downloaded, source-free, or under-resolved directional horizons;
 - observer-population probabilities;
 - a synthetic confidence score;
 - astrological interpretation; and
@@ -570,7 +673,7 @@ The physical doctrine is frozen for implementation planning:
 - input precedence and no-double-counting law are explicit;
 - physical data is an offline caller-supplied data pack;
 - missing evidence is typed rather than fabricated; and
-- the later public work is additive.
+- public work remains additive and opt-in.
 
 Any implementation that contradicts this document must stop and amend Phase 0
 before continuing.

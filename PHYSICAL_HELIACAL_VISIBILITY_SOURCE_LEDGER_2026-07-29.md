@@ -2,10 +2,16 @@
 
 # Physical Heliacal Visibility Source Ledger
 
-Date: 2026-07-30
-Status: Phase 0 source disposition and Phases 1-2 closed
+Date: 2026-07-31
+Status: core source ledger; Phases 1-6 closed; site-specific moonlight branch
+quarantined
 Doctrine:
 [PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md](PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md)
+
+> **Supersession notice (2026-08-07):** Jones/Paranal entries below document
+> historical source research only. The experiment has no runtime, public API,
+> packaged resource, release gate, or active-roadmap dependency. See the
+> [quarantine decision](PHYSICAL_HELIACAL_VISIBILITY_JONES_PARANAL_QUARANTINE_2026-08-07.md).
 
 ## Purpose
 
@@ -17,7 +23,8 @@ It prevents formulas, coefficients, event meanings, or data identities from
 being reconstructed from memory.
 
 Access date for every online source below: 2026-07-29 unless separately
-stated. The REPTRAN module was accessed on 2026-07-30.
+stated. The REPTRAN module was accessed on 2026-07-30. The Jones solar,
+ROLO, and Oxford EODG input authorities were accessed on 2026-07-31.
 
 ## Governing Sources
 
@@ -40,7 +47,10 @@ stated. The REPTRAN module was accessed on 2026-07-30.
 | Shettle aerosol model family | E. P. Shettle, “Models of aerosols, clouds and precipitation for atmospheric propagation studies,” AGARD Conference Proceedings 454 (1989), as implemented by the pinned libRadtran 2.0.6 source and data | Named rural, maritime, urban, and tropospheric aerosol profiles in summer and winter | Checkpoint 5 binds all eight supported haze/season optical-depth files and fixes vulcan code 1; the direct-extinction oracle and directional-radiance uses remain distinct | Source/data remain inside the external GPL research laboratory; no libRadtran profile file enters Moira or the future data pack |
 | libRadtran REPTRAN module | `reptran_2024_all.tar.gz`, accessed 2026-07-30 from the [official download page](https://www.libradtran.org/doku.php?id=download) | Full-spectral molecular-absorption research input for libRadtran 2.0.6 | REPTRAN fine is the admitted 380-780 nm reference; medium is characterization only | External operator-supplied research data; the archive has no embedded notice or license file and is not redistributed by Moira |
 | ESO Advanced Cerro Paranal Sky Model | [ESO project page](https://www.eso.org/sci/software/pipelines/skytools/skymodel) | Component comparison and validation reference | Explicitly developed for Cerro Paranal; adapting it to other sites is not straightforward | Code GPLv2; no copying or runtime integration; reference-only |
-| Jones et al., “An advanced scattered moonlight model for Cerro Paranal” | A&A 560 (2013), A91, DOI [10.1051/0004-6361/201322433](https://doi.org/10.1051/0004-6361/201322433) | Candidate later moonlight model | Site and model assumptions must remain explicit; not part of the clear-sky twilight baseline | Paper-derived new component only after a separate equation and licensing audit |
+| Jones et al., “An advanced scattered moonlight model for Cerro Paranal” | A&A 560 (2013), A91, DOI [10.1051/0004-6361/201322433](https://doi.org/10.1051/0004-6361/201322433) | Candidate separately versioned spectral moonlight component | Evaluated for 0.36–0.89 μm and conditioned on Cerro Paranal atmosphere/aerosols; not a scalar K&S replacement or global default | Independently derived data/model component only; ESO GPL code remains external and is not copied or linked at runtime |
+| Colina, Bohlin, and Castelli solar reference | AJ 112 (1996), 307, DOI [10.1086/118016](https://doi.org/10.1086/118016); [NMSU source page](https://atmos.nmsu.edu/planetary_datasets/solar_spectra.html); STScI CALSPEC `sun_reference_stis_002.fits` | Independent top-of-atmosphere solar-spectrum authority for the Jones candidate | The exact ESO/STIS comparison is bound over the STIS rows; first admission uses only the 380–780 nm response domain | External source files are checksum-locked research inputs and are not redistributed in the repository |
+| Kieffer and Stone ROLO lunar model | AJ 129 (2005), 2887–2901, DOI [10.1086/430185](https://doi.org/10.1086/430185); [USGS publication record](https://pubs.usgs.gov/publication/70029564); [USGS ROLO data](https://www.usgs.gov/media/files/rolo-lunar-model-and-database) | Independent lunar-reflectance coefficient authority for the Jones candidate | The 32 wavelength rows and four constants are bound directly; first admission is restricted to the 1.55–97 degree empirical phase domain and omits libration terms | US Government data are public domain; the external source receipt is retained without copying the ESO member |
+| Oxford EODG Mie routines | [Oxford EODG Mie page](https://eodg.atm.ox.ac.uk/MIE/index_nocol.html), `eodg_mie.tar.gz` | Falsification authority for reconstructing the Jones aerosol phase function from published particle parameters | The identified log-normal Mie procedure does not reproduce ESO `mie_m15s1.dat`; the undisclosed transform or smoothing may not be invented | Archive states no license; external inspection and experiment only, with no source redistribution or runtime dependency |
 | PALACE v1.0 | GMD 18 (2025), 4353–4389, DOI [10.5194/gmd-18-4353-2025](https://doi.org/10.5194/gmd-18-4353-2025), data/code DOI [10.5281/zenodo.14064022](https://doi.org/10.5281/zenodo.14064022) | Later airglow comparison and component-validation reference | Paranal model built from site-specific X-shooter/UVES evidence; not a global default | Data CC BY 4.0, code GPLv3; reference-only in the current project |
 
 ## Source Conclusions
@@ -52,6 +62,112 @@ existing named components only. Their formulas and outputs remain regression
 protected. They are not blended into
 `clear_sky_naked_eye_point_source_v1`, and newer evidence does not mutate
 their identifiers.
+
+### Phase 4 moonlight disposition
+
+Jones et al. 2013 is a spectral radiative-transfer model, not a replacement
+coefficient for the existing Krisciunas-Schaefer photometric option. Its
+governing object combines an observed solar spectrum, ROLO lunar albedo,
+molecular and aerosol scattering, absorption, and single-, double-, and
+approximated multiple-scattering terms. The paper evaluates the optical
+0.36–0.89 μm range and reports a moon-model uncertainty near 0.15 magnitude
+under its study conditions. Its aerosol decomposition and validation corpus
+are explicitly Cerro Paranal conditioned.
+
+The Phase 4 admission therefore uses these boundaries:
+
+- `krisciunas_schaefer_1991` remains the unchanged legacy model identifier;
+- the Jones path, when admitted, receives the separate identifier
+  `jones_paranal_scattered_moonlight_2013_v1`;
+- no Jones term is collapsed into a broadband scalar or silently applied
+  outside a declared site/atmosphere domain;
+- the ESO GPL implementation remains an external comparison tool, not an MIT
+  engine dependency; and
+- implementation requires a separately versioned immutable spectral component
+  artifact, source/generator receipts, lunar-geometry domain, and independent
+  numerical fixtures with source-owned comparisons labelled separately.
+
+That component is not yet admitted. The paper does not provide a small
+machine-readable reference table sufficient to validate an independent engine
+implementation, so copying equations alone would not close the gate.
+
+The
+[Phase 4 Jones source-audit checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE4_JONES_SOURCE_AUDIT_CHECKPOINT_2026-07-31.md)
+now locks the official 431,651,392-byte SM-01 release and all 18 governing
+members without redistributing them. The inventory includes the default
+`mie_m15s1.dat` aerosol phase function selected by the package dependency
+map. It also proves that the official package
+fixture has a 102.1-degree phase angle, outside the 1.55–97-degree empirical
+ROLO range chosen for the first Moira candidate domain. That fixture remains
+lineage evidence rather than an admission golden. An isolated in-domain
+SkyCalc 2.0.9 `flux_sml` capture is separately locked as an operational
+comparison, not an independent oracle.
+
+The source audit closes the package, license, candidate-domain, and artifact
+schema decisions. The follow-on
+[input-authority checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE4_JONES_INPUT_AUTHORITY_CHECKPOINT_2026-07-31.md)
+separately classifies the governing inputs. The solar spectrum is
+independently matched to STIS inside the candidate response domain, and the
+32-row ROLO table is independently bound to Kieffer and Stone with its
+1.55–97 degree empirical phase limit.
+
+The published particle parameters and identified Oxford EODG Mie routine do
+not regenerate ESO's selected `mie_m15s1.dat` phase table. That table is now
+explicitly `source_owned_checksum_locked_not_reconstructable`. It may remain
+an exact external input to an independent radiative-transfer pilot, but it is
+not an independent aerosol oracle and no undocumented transform may be
+invented.
+
+The
+[Phase 4 Jones MYSTIC pilot checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE4_JONES_MYSTIC_PILOT_CHECKPOINT_2026-07-31.md)
+now closes the corrected-v2 bounded 550 nm pilot and pre-holdout threshold
+gate. The
+[v1 invalidation checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE4_JONES_MYSTIC_V1_INVALIDATION_CHECKPOINT_2026-07-31.md)
+preserves the discovery that the original explicit-aerosol writer assigned
+physical files to upper rather than lower layer boundaries. Because the v1
+builder and validator shared that error, the v1 pilot, threshold, and holdout
+results are historical but inadmissible. No engine, public API, runtime model,
+or production data pack consumed them.
+
+The corrected v2 profile has a top marker, an explicit null gap, and physical
+files bound to their inclusive lower boundaries. Fifteen replacement cases
+passed independent reconstruction, exact fixed-seed repeat, Monte Carlo
+convergence, aerosol-representation, lunar-source-linearity, and bounded
+source-owned operational comparison checks. V2 thresholds were frozen only
+after pilot measurement and before any of the three fresh holdouts were used.
+The
+[Phase 4 Jones MYSTIC holdout checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE4_JONES_MYSTIC_HOLDOUT_CHECKPOINT_2026-07-31.md)
+then closes the three replacement 550 nm geometry holdouts, using new seed
+`271828183`, against the frozen `0.005` relative-error ceiling and independently
+verifies the exact repeat. None of these checkpoints admits a runtime or
+spectral model.
+
+The
+[Phase 4 Jones MYSTIC lower-boundary checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE4_JONES_MYSTIC_LOWER_BOUNDARY_CHECKPOINT_2026-08-02.md)
+now resolves the atmosphere limitation in favor of the source-owned geometry:
+a 2,000 m lower model boundary and explicit 2,640 m observer. It preserves
+744 hPa and the same ozone number density at the observer, restores the Jones
+aerosol column below the observer, exactly reproduces the corrected-v2
+control, passes all frozen checks, and independently validates two
+byte-identical final artifact trees. The observed 0.6-5.5% radiance changes
+were not used to select the profile. Admission still requires an independently
+generated spectral grid with frozen interpolation thresholds and untouched
+spectral holdouts, plus a release/distribution disposition for any derived
+artifact.
+
+### Phase 4 observer-factor disposition
+
+Crumey's equation-53 field factor is an overall multiplier that may combine
+target, medium, laboratory scaling, detection practice, and the observer. The
+paper's contextual examples do not define a universal personal-factor domain,
+and its `F = 2` value is explicitly notional and illustrative.
+
+The physical observer protocol therefore keeps `F = 2` as a fixed,
+source-receipted singleton. It does not expose an experience, skill,
+probability, or confidence input. Any future calibrated alternative requires
+a new observer-protocol identifier, calibration receipt, and validity domain.
+This decision does not alter the separate legacy
+`VisibilityPolicy.crumey_field_factor` contract.
 
 ### Event doctrine
 
@@ -263,6 +379,58 @@ Windows; the latter used an immutable tar transport to local NTFS to avoid
 the WSL UNC per-file traversal penalty. The compact receipt is recorded in
 [PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ALTITUDE_PRESSURE_INTERPOLATION_CHECKPOINT_2026-07-30.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ALTITUDE_PRESSURE_INTERPOLATION_CHECKPOINT_2026-07-30.md).
 
+### ESO SM-01 Jones moonlight source
+
+```text
+URL:
+  https://ftp.eso.org/pub/dfs/pipelines/skytools/skymodel/SM-01.tar.gz
+Release:
+  1.0.0
+Release date:
+  2018-08-30
+Retrieved bytes:
+  431651392
+SHA-256:
+  e09b1d62c8af212486f50097fe76d9dcbb242f4fbadf720a4a85be361cc9116b
+License:
+  GPL-2.0-or-later
+```
+
+The Phase 4 audit binds 18 individual package members and the official
+`flux_sml` regression signature. The package remains external: it is not
+copied, linked, compiled, executed, or installed by Moira. Its test geometry
+is outside the first candidate phase domain and is used only to confirm
+official-implementation lineage.
+
+The separately retained SkyCalc 2.0.9 operational comparison has FITS
+SHA-256
+`12d7625e1ec1afc718928d873fdb0001d3fd800b19d33a6c5dc2ce135dbbc230`
+and isolated-component signature SHA-256
+`8e15e62b5aa5cab32961f3be7ba300f46217d20614e91bdc131aa8ee8b2e1c29`.
+Only those receipts are committed; the FITS bytes are not redistributed.
+
+### Jones Phase 4 input authorities
+
+The input-authority checkpoint independently replays the first 1,467 ESO
+solar rows against STScI CALSPEC and locks the 325 samples inside the
+380–780 nm candidate domain. The external STIS file has SHA-256
+`20133cdf2a402655e3726de6b334bf09d05c9429ebd27ebf5492dc37fc89cfd8`;
+the candidate-domain ESO numeric signature is
+`fcdb33a16166f8ee3e9f894371f3d79e14efddb063753104d547897071be9024`.
+
+Kieffer and Stone's four constants and all 32 published wavelength rows match
+the locked ESO `moonalbedo.dat` numeric table. The Table 4 numeric signature
+is
+`620b1ca086edda0221a1db7461d69602479c5c584aa403843084786b5608278e`.
+
+The Oxford EODG archive used for the aerosol reconstruction falsification has
+SHA-256
+`a026c570b2d39988e597fb7ce5b7bc3e451f650a8d6013670e68af5343cf9561`.
+The identified public calculation gives `g = 0.595268389115` at 0.55
+micrometres, while the selected ESO table gives `g = 0.680602583549528` and a
+materially different phase curve. The repository records the failure and the
+external source receipt, not the source bytes or an invented correction.
+
 ### CIE photopic table
 
 ```text
@@ -345,9 +513,10 @@ No formula is admitted merely by appearing in this ledger.
 | Spectral radiance to named photometric quantity | CIE TN 004:2016 | Phase 1/2 | Phase 1 source-locks the official CIE tables and admits response-integrated photopic/scotopic data-pack products; Phase 2 owns single-epoch composition and limiting-magnitude propagation |
 | Direct transmission | libRadtran 2.0.6 DISORT pseudo-spherical configuration with external REPTRAN fine data | Phase 1 | Deterministic smoke and exact repeat reproduced; elevated-site construction matched 45 oracle cases; the surface midpoint-Chapman implementation is source-traced; the 290-level clear molecular grid is bounded across all six AFGL profiles; REPTRAN fine is the full-spectral research reference; Checkpoint 5 source-binds AOD550, Angstrom, ozone, pressure, albedo, and all eight Shettle profiles and admits a delta-M-safe aerosol direct-extinction oracle; Checkpoint 6 admits site-relative altitude/pressure interpolation against 12,636 withheld spectral values; the first pack admits a 57-node, 400-bin direct surface with 22,400 untouched holdout bins |
 | Directional twilight radiance | libRadtran 2.0.6 MYSTIC configuration | Phase 1 | The final v9 artifact admits adaptive 531 nm anchored REPTRAN-fine response products over a 4-by-4-by-4 grid, nine untouched response holdouts, per-cell uncertainty, and a typed boundary below -9 degrees |
-| Physical event root | Moira-defined margin law and admission doctrine | Phase 3 | Semantic law fixed; numerical solver pending |
-| Moonlight | Jones 2013 or existing named legacy option | Phase 4 | Excluded from baseline |
-| Airglow | measured local background; ESO/PALACE comparison | Phase 4 | Excluded from baseline |
+| Physical event root | Moira-defined margin law and admission doctrine | Phase 3 | Implemented with certified zero enclosure, four typed phase semantics, exact-pack admission, and independent planetary/stellar validation |
+| Directional terrain horizon | Caller-supplied source-receipted apparent-altitude profile plus Phase 3 horizontal-rate certificate | Phase 4 | Implemented with circular-linear interpolation, 10-degree maximum segment, scalar compatibility, exact slope-derived event certificate, and no missing-direction fallback |
+| Moonlight | Jones 2013 or existing named legacy option | Phase 4 | Legacy K&S identifier preserved; Jones source, license, domain, artifact contract, and solar/ROLO/aerosol authority classifications are frozen; the external 550 nm MYSTIC pilot, pre-holdout thresholds, three sealed geometry holdouts, and source-faithful 2,000 m lower-boundary gate pass; a spectral grid with interpolation validation, release disposition, and runtime admission remain open |
+| Airglow and other separable sky components | caller-supplied source-receipted directional output; ESO/PALACE comparison | Phase 4 | Typed composition and double-count prevention implemented; no built-in airglow, zodiacal, integrated-starlight, artificial-light, or Paranal-global model admitted |
 
 Phase implementation documents must quote no more source text than needed,
 name exact equation or section identifiers, and attach independent numerical
