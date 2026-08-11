@@ -2,15 +2,15 @@
 
 # Moira Astrology Coverage Frontier Gap Audit (2026-08)
 
-**Document:** `wiki/07_audit/ASTROLOGY_COVERAGE_FRONTIER_AUDIT_2026-08.md`  
-**Audit date:** 2026-08-09  
+**Document:** `wiki/07_audit/ASTROLOGY_COVERAGE_FRONTIER_AUDIT_2026-08.md`
+**Audit date:** 2026-08-09
 **Last amended:** 2026-08-11 — Track A admission
 
 **Original repository baseline:** `c868fd082ceabda16793e1c3d6c26218ad8d83b6` (`origin/main` at the original audit)
 
 **Track A admission baseline:** `7090255e2d6cc41f7b4df15417512412f0ad5366`
 
-**Scope:** Moira calculation engine, facade, registered server contracts, tests, standards, and doctrine records  
+**Scope:** Moira calculation engine, facade, registered server contracts, tests, standards, and doctrine records
 **Change type:** Capability assessment amended to record an admitted implementation; this document does not authorize another implementation, release, website work, or Workspace adoption
 
 ---
@@ -189,8 +189,8 @@ decision to reopen it. It must never happen through roadmap wording alone.
 
 ### 5.1 Horary/interrogational astrology
 
-**Status:** Absent  
-**Strategic value:** Highest coherent Western gap  
+**Status:** Absent
+**Strategic value:** Highest coherent Western gap
 **Likely scope:** Large and doctrine-heavy
 
 **Existing substrate**
@@ -225,8 +225,8 @@ should expose significators and perfection evidence, not a yes/no oracle.
 
 ### 5.2 Mundane astrology
 
-**Status:** Partial substrate; no first-class mundane profile  
-**Strategic value:** Highest-value new composition domain  
+**Status:** Partial substrate; no first-class mundane profile
+**Strategic value:** Highest-value new composition domain
 **Likely scope:** Medium for a neutral v1; large for historical judgement
 
 **Existing substrate**
@@ -327,8 +327,8 @@ than relying on incidental planet-compatible behavior.
 
 ### 5.5 Birth-time rectification evidence
 
-**Status:** Absent as a subsystem; strong substrate  
-**Strategic value:** High practitioner utility, high epistemic risk  
+**Status:** Absent as a subsystem; strong substrate
+**Strategic value:** High practitioner utility, high epistemic risk
 **Likely scope:** Medium for evidence tooling; unacceptable as an automatic
 truth oracle
 
@@ -357,8 +357,8 @@ versioned, optional, and decomposable into its observed components.
 
 ### 5.6 Western annual revolutions
 
-**Status:** Partial substrate; doctrine family absent  
-**Strategic value:** Medium-high traditional expansion  
+**Status:** Partial substrate; doctrine family absent
+**Strategic value:** Medium-high traditional expansion
 **Likely scope:** Medium-to-large
 
 **Existing substrate**
