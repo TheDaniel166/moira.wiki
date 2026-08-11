@@ -2,8 +2,8 @@
 
 # Migrating from Swiss Ephemeris to Moira
 
-**Verified against:** `moira-astro` 6.1.0  
-**Last verified:** 2026-08-11  
+**Verified against:** `moira-astro` 6.1.0<br>
+**Last verified:** 2026-08-11<br>
 **Audience:** maintainers porting a Python, C/C++, JavaScript, or service-based
 application from Swiss Ephemeris to Moira
 
