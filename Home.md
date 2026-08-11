@@ -25,6 +25,7 @@ The engine is composed of sovereign, constitutionalized subsystems:
 - **[Vimshottari Dasha](DASHA_BACKEND_STANDARD.md)**
 - **[Fixed Star Logic](STARS_BACKEND_STANDARD.md)**
 - **[Service Layer Guide](SERVICE_LAYER_GUIDE.md)**
+- **[Migrating from Swiss Ephemeris](MIGRATING_FROM_SWISS_EPHEMERIS.md)**
 - **[Python API Reference](API_REFERENCE.md)**
 - **[REST API Reference](REST_API_REFERENCE.md)**
 
