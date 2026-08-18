@@ -798,6 +798,7 @@ has a Moira alias. For specialized work, use these current documents:
 - [`Houses Backend Standard`](HOUSES_BACKEND_STANDARD.md)
 - [`Validation — Astronomy`](VALIDATION_ASTRONOMY.md)
 - [`Beyond Swiss Ephemeris`](BEYOND_SWISS_EPHEMERIS.md)
+- [`Why Moira Does Not Compress DExx Files`](WHY_MOIRA_DOES_NOT_COMPRESS_DEXX.md)
 
 Swiss behavior and flags should be checked against the official
 [Swiss Ephemeris Programmer's Manual](https://www.astro.com/swisseph/swephprg.2.10.pdf)
