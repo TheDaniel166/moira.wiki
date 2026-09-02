@@ -23,10 +23,10 @@ have no registered route.
 
 <!-- BEGIN GENERATED REST SURFACE SUMMARY -->
 - Application: `Moira Server` `0.1.0`
-- Registered OpenAPI paths: 452
-- Registered OpenAPI operations: 452 (GET 35, POST 417)
+- Registered OpenAPI paths: 453
+- Registered OpenAPI operations: 453 (GET 35, POST 418)
 - Operational/meta paths: 4
-- Versioned `/v1` paths: 448
+- Versioned `/v1` paths: 449
 - OpenAPI path, when enabled by server configuration: `/openapi.json`
 - Interactive docs, when enabled by server configuration: `/docs` and `/redoc`
 - Generation source: `moira_server.app.create_app().openapi()` via `scripts/sync_rest_api_reference.py`
@@ -395,6 +395,7 @@ Admitted products:
 | Method | Path | Handler |
 |---|---|---|
 | POST | `/v1/transits/search` | `transit_search_route` |
+| POST | `/v1/transits/natal-aspects` | `natal_aspect_search_route` |
 | POST | `/v1/transits/ingresses` | `ingress_search_route` |
 | POST | `/v1/transits/next-ingress` | `next_ingress_route` |
 | POST | `/v1/returns/solar` | `solar_return_route` |
@@ -439,6 +440,20 @@ return sky into caller-supplied source and relocated house frames. The response
 preserves search-policy truth, return-moment truth, both chart contexts, and a
 relocation receipt proving that the epoch and celestial positions did not
 change. It adds no second return solver, place ranking, or interpretation.
+
+`POST /v1/transits/natal-aspects` searches one moving planet (`body`, Sun
+through Pluto) against a grid of frozen ecliptic longitudes
+(`natal_longitudes`, degrees) for every `aspect_angles` entry, with an
+optional parallel `aspect_orbs` list (empty means exact hits). It transports
+`Moira.natal_aspect_transits()`: one native longitude series of the mover is
+scanned over the window and each `(longitude, angle)` pair is refined from it,
+so a full natal grid costs one scan rather than one search per pair. The
+response is `events`, ordered by `jd_exact`, in the same `aspect_transit`
+event shape as `/v1/batch/events`. The batch route accepts the same search as
+`kind: "natal_aspect_transits"` with `natal_longitudes`, `aspect_angles`, and
+`aspect_orbs` on the item; when `aspect_orbs` is omitted there, the item's
+`orb` applies to every angle. Neither surface adds an interpretation layer or
+a second solver.
 
 ## Phenomena Routes
 
@@ -3292,6 +3307,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/timelords/zodiacal-releasing/profile` | timelords | `zr_profile_route_v1_timelords_zodiacal_releasing_profile_post` |
 | `POST` | `/v1/timelords/zodiacal-releasing/sequence` | timelords | `zr_sequence_route_v1_timelords_zodiacal_releasing_sequence_post` |
 | `POST` | `/v1/transits/ingresses` | predictive | `ingress_search_route_v1_transits_ingresses_post` |
+| `POST` | `/v1/transits/natal-aspects` | predictive | `natal_aspect_search_route_v1_transits_natal_aspects_post` |
 | `POST` | `/v1/transits/next-ingress` | predictive | `next_ingress_route_v1_transits_next_ingress_post` |
 | `POST` | `/v1/transits/search` | predictive | `transit_search_route_v1_transits_search_post` |
 | `POST` | `/v1/triplicity/assignment` | triplicity | `triplicity_assignment_route_v1_triplicity_assignment_post` |
