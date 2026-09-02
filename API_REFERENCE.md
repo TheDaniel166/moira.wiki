@@ -3,7 +3,7 @@
 ﻿# Moira API Reference
 
 **Document revision:** 2.3.0
-**Engine baseline:** 6.4.0
+**Engine baseline:** 6.4.1
 **Last verified:** 2026-08-11
 **Coverage:** 13 200 BC → 17 191 AD (JPL DE441)
 **Import surface:** `import moira` provides the curated stable root, while `from moira.facade import ...` exposes the complete admitted facade surface.
@@ -2104,6 +2104,9 @@ Both return `AspectTransitEvent` objects (`body`, `target`, `angle`, `orb`,
 `search_motion`) ordered by `jd_exact`. `Moira.natal_aspect_transits(body,
 natal_longitudes, aspect_angles, jd_start, jd_end, aspect_orbs=None)` builds
 the same specs as the full product of longitudes and angles.
+`NATAL_ASPECT_MOVERS` lists every admitted mover. Planets and asteroids are
+scanned natively; nodes and Liliths are sampled through the transit resolver
+at the engine's step for that body.
 
 ### Stations & Retrograde
 
