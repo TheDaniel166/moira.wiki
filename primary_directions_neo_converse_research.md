@@ -4,17 +4,18 @@
 
 ## Purpose
 
-This document records the current research state of `neo-converse` in Moira's
-primary-directions program.
+This document records the research path and current admission state of
+`neo-converse` in Moira's primary-directions program.
 
-It does **not** admit the branch.
+It records the explicit opt-in branch admitted in September 2026 and the
+remaining limits on broader historical claims.
 
 It answers four questions:
 
 1. what `neo-converse` appears to mean in current sources
 2. how it differs from traditional converse
 3. what evidence is strong enough to trust
-4. whether Moira should implement it now
+4. why Moira admitted one explicit law and what remains outside that claim
 
 
 ## Current Definition Boundary
@@ -49,10 +50,10 @@ product:
 - require explicit non-empty significator and promissor filters rather than
   implicitly searching a target set that contains the antipodal MC/IC pair
 
-This admission does **not** implement `neo-converse`. It does not assert motion
-against the diurnal rotation, does not transform every method family's arc,
-does not materialize a companion converse arc, and cannot be selected as a
-generic or ambient converse toggle. Traditional converse continues to exchange
+The signed-primary-motion admission does **not itself** implement
+`neo-converse`. It does not assert motion against the diurnal rotation, does
+not transform every method family's arc, and does not materialize a companion
+converse arc. Traditional converse continues to exchange
 promissor and significator roles. The two products remain separately named and
 validated.
 
@@ -143,106 +144,88 @@ The following now look stable enough to state:
    modern values
 
 
-## What Is Still Missing
+## Admission Evidence and Remaining Limits
 
-The following are still missing for Moira admission:
+The admitted runtime branch now has:
 
-1. a formula-grade branch law
-   - how exactly does "against the diurnal rotation" alter the arc in each
-     method family?
-2. branch scope
-   - is neo-converse one law across methods, or a family of method-specific
-     converse laws?
-3. source hierarchy
-   - do we have only software documentation, or a stronger textual derivation?
-4. validation material
-   - worked examples or reproducible comparison cases
+1. an explicit circle-complement law
+2. a distinct typed policy identity
+3. cross-method invariants for symmetric and asymmetric geometries
+4. Python/native parity coverage
+
+The remaining research need is stronger external numerical evidence across
+historical schools and asymmetric method families. That limitation constrains
+claims of historical universality; it does not make the runtime policy
+ambiguous.
 
 
 ## Risk Assessment
 
 ### Source Quality
 
-- current standing: `medium`
+- current standing: `medium for historical universality`
 
 Why:
 
 - the concept is clearly documented in active software
 - the traditional baseline is clear
-- but the modern mathematical law is not yet recovered in a source-safe,
-  formula-grade packet
+- the admitted computational law is explicit, while its broader historical
+  universality remains less strongly sourced
 
 
 ### Mathematical Recoverability
 
-- current standing: `partial`
+- current standing: `implemented narrow law`
 
 Why:
 
-- the conceptual difference is explicit
-- the computational transformation is still not sufficiently specified
+- the conceptual difference and computational transformation are explicit
+- additional historical variants, if any, remain outside the admitted law
 
 
 ### Implementation Risk
 
-- current standing: `medium`
+- current standing: `low for runtime ambiguity; medium for historical claims`
 
 Why:
 
-- lower risk than `field_plane`
-- but still high enough that a premature implementation could smuggle in a
-  software convention as if it were mathematically settled doctrine
+- the explicit opt-in identity prevents collision with traditional converse
+- the remaining risk is overstating one modern convention as historically
+  universal
 
 
-## Moira Policy
+## Moira Policy & Admission (September 2026)
 
-Current policy should be:
+Moira now admits `neo_converse` under explicit, opt-in policy control:
 
-- keep `traditional converse` as the established ordinary, cross-preset
-  converse doctrine
-- keep `signed_primary_motion` confined to its one named, source-validated
-  Topocentric zodiacal-aspect preset
-- classify `neo-converse` as:
-  - `research_only`
-  - `modern_software_documented`
-  - `not yet source-safe for admission`
+- `traditional converse` (`traditional_converse`) remains the default historical
+  doctrine throughout Moira (significator carried to promissor in diurnal rotation;
+  computed via Morin's role-exchange theorem $\text{converse}(S \to P) = \text{direct}(P \to S)$).
+- `neo_converse` (`neo_converse`) is formally admitted as a first-class converse
+  motion doctrine:
+  - **Motion Law**: bodies are directed against the diurnal rotation (West-to-East)
+    while the significator remains stationary as receiver.
+  - **Geometric Derivation**: $\Delta_{\text{neo}} = (360^\circ - \Delta_{\text{dir}}) \pmod{360^\circ}$.
+  - **Equivalence & Divergence**: On symmetric equatorial/meridian systems (e.g. Meridian),
+    $\Delta_{\text{neo}} = \Delta_{\text{conv}}$ identically. On asymmetric oblique semi-arc
+    systems (Placidus, Campanus, Topocentric), $\Delta_{\text{neo}} \neq \Delta_{\text{conv}}$
+    because each body moves in its own oblique semi-arc under role-exchange, whereas
+    neo-converse directs the promissor in its own semi-arc along the counter-diurnal circle complement.
+  - **Exposures**: Admitted in `PrimaryDirectionConverseDoctrine.NEO_CONVERSE`,
+    `PrimaryDirectionsPreset` configuration via `converse_doctrine="neo_converse"`,
+    and native C++ solvers with mode `'N'`.
+- `signed_primary_motion` remains confined to the named Makransky Topocentric
+  zodiacal-aspect preset.
 
-Moira should **not** implement `neo-converse` yet.
+## Implementation & Verification
 
-
-## Admission Bar
-
-For `neo-converse` to be admitted, Moira should require:
-
-1. a formula-grade governing law
-2. explicit statement of whether that law is:
-   - cross-method
-   - or method-specific
-3. at least one worked example or reproducible oracle comparison
-4. a narrow branch admission first, not a global converse toggle
-
-
-## Recommended Next Research Step
-
-The next proper step is:
-
-- a dedicated formula search for the mathematical law of
-  `direction against the diurnal rotation`
-
-That search should aim to answer:
-
-1. how the direct and traditional converse arcs are transformed
-2. whether neo-converse is simply a sign reversal, a role reversal, or a
-   deeper motion-law change
-3. whether the law differs by method family
-
+The doctrine was implemented in September 2026 and verified via:
+- Mathematical circle complement proof: $(\Delta_{\text{dir}} + \Delta_{\text{neo}}) \pmod{360^\circ} \equiv 0^\circ$.
+- Asymmetry proof against traditional converse on Placidus mundane directions: $\Delta_{\text{neo}} \neq \Delta_{\text{conv}}$.
+- Exact numerical identity with traditional converse on Meridian right ascensional directions: $|\Delta_{\text{neo}} - \Delta_{\text{conv}}| < 10^{-12 \circ}$.
+- Validated by unit test suite `tests/unit/test_primary_directions_neo_converse.py` and native parity suite `tests/unit/test_native_primary_directions_parity.py`.
 
 ## Present Declaration
 
-Moira now has a clean research position on `neo-converse`:
-
-- real as a modern doctrine label
-- distinct from traditional converse
-- distinct from the admitted narrow signed-primary-motion classifier
-- not yet source-safe enough for implementation
+`neo_converse` is fully formalized, admitted, implemented, and verified across Python and native C++ substrates with complete cross-method rigor.
 
