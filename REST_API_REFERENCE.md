@@ -23,10 +23,10 @@ have no registered route.
 
 <!-- BEGIN GENERATED REST SURFACE SUMMARY -->
 - Application: `Moira Server` `0.1.0`
-- Registered OpenAPI paths: 460
-- Registered OpenAPI operations: 460 (GET 36, POST 424)
+- Registered OpenAPI paths: 466
+- Registered OpenAPI operations: 466 (GET 36, POST 430)
 - Operational/meta paths: 4
-- Versioned `/v1` paths: 456
+- Versioned `/v1` paths: 462
 - OpenAPI path, when enabled by server configuration: `/openapi.json`
 - Interactive docs, when enabled by server configuration: `/docs` and `/redoc`
 - Generation source: `moira_server.app.create_app().openapi()` via `scripts/sync_rest_api_reference.py`
@@ -292,6 +292,10 @@ Not yet broadly exposed as REST families:
 | POST | `/v1/chart/reduction` | `chart_reduction_route` |
 | POST | `/v1/houses` | `houses_route` |
 | POST | `/v1/houses/reduction` | `houses_reduction_route` |
+| POST | `/v1/houses/dynamics` | `house_dynamics_route` |
+| POST | `/v1/houses/dynamics/armc` | `house_dynamics_from_armc_route` |
+| POST | `/v1/houses/dynamics/analytical` | `analytical_house_dynamics_route` |
+| POST | `/v1/houses/polar-admissibility` | `houses_polar_admissibility_route` |
 | POST | `/v1/positions/planet` | `planet_position_route` |
 | POST | `/v1/positions/planet/reduction` | `planet_position_reduction_route` |
 | POST | `/v1/positions/sky` | `sky_position_route` |
@@ -303,6 +307,52 @@ Not yet broadly exposed as REST families:
 | POST | `/v1/pipeline/chart` | `pipeline_chart_route` |
 | POST | `/v1/pipeline/positions/planet` | `pipeline_planet_position_route` |
 | POST | `/v1/pipeline/positions/sky` | `pipeline_sky_position_route` |
+
+### House Dynamics And Polar Admissibility Contracts
+
+The house-dynamics family exposes the existing public engine primitives without
+changing their mathematical doctrine:
+
+- `POST /v1/houses/dynamics` computes the epoch-complete centered time
+  difference through `Moira.house_dynamics`. `dt_minutes` defaults to `1.0`
+  and is restricted to `0.00144 <= dt_minutes <= 1.0`: the lower bound is the
+  engine's documented numerical-noise floor, while the upper bound preserves
+  its canonical one-minute half-step for an instantaneous transport product.
+- `POST /v1/houses/dynamics/armc` computes
+  `moira.houses.house_dynamics_from_armc` with obliquity held fixed. It accepts
+  ARMC in `[0, 360)`, true obliquity in `(0, 90)`, latitude in `(-90, 90)`,
+  optional house policy and solar longitude, and a validated ARMC half-step in
+  `[0.001, 1.0]` degrees.
+- `POST /v1/houses/dynamics/analytical` exposes the exact public MC,
+  Ascendant, and Vertex derivative functions. Singular Ascendant or Vertex
+  results are represented by `null` plus an availability flag and reason;
+  non-finite JSON numbers are never emitted.
+
+Finite-difference responses include a `computation` receipt naming the engine
+surface, method, independent variable, half-step and unit, speed unit, and
+whether obliquity was held fixed. The analytical response carries the same
+receipt with no finite-difference step. Whole Sign cusps are piecewise constant
+with discontinuous sign-boundary jumps, so both finite-difference routes reject
+them instead of publishing step-dependent finite spikes. The time-based route
+likewise rejects Solar Sign cusp dynamics because solar-sign ingress is
+discontinuous; the analytical endpoint remains available for continuous angle
+velocities.
+
+`POST /v1/houses/polar-admissibility` accepts the six experimental scanner
+systems (Placidus, Campanus, Regiomontanus, Topocentric, Koch, and Alcabitius)
+by canonical code or case-insensitive name. Obliquity must be in `(0, 90)`;
+`rho_max`, when supplied, must be at least `1`; and any supplied datetime must
+be timezone-aware. ARMC bounds stay within `[0, 360]`, and the range is sampled
+on a grid containing no more than `3,601` points. `stability_radius` must fit
+inside that grid. The requested end is an inclusive upper bound rather than a
+required sample; `last_sampled_armc` reports the final grid point when the span
+is not exactly divisible by the step. Because each Placidus outer sample owns
+four fixed 12,001-point root scans, its system-specific ceiling is `73` samples,
+which still admits the default five-degree full-circle grid. The other five
+scanners retain the `3,601`-sample ceiling. These checks run before scanner
+dispatch, preventing non-advancing loops and bounding system-specific work. The
+response echoes the resolved system and complete scan policy alongside the
+windows.
 
 ## Profile Bundle Routes
 
@@ -776,6 +826,7 @@ never satisfy the count. Legacy `/v1/patterns/*` remains unchanged. See
 | POST | `/v1/davison/transits` | `davison_transits_route` |
 | POST | `/v1/chart-shape/classify` | `chart_shape_route` |
 | POST | `/v1/patterns/find` | `patterns_route` |
+| POST | `/v1/patterns/coherence` | `pattern_coherence_route` |
 | POST | `/v1/patterns/chart-profile` | `pattern_chart_profile_route` |
 | POST | `/v1/patterns/network` | `pattern_network_route` |
 | POST | `/v1/midpoints/calculate` | `midpoints_route` |
@@ -800,13 +851,14 @@ contract.
 
 ### Pattern Search And Dominance Policy
 
-The shared `PatternRequest` for `/v1/patterns/find`,
+The shared `PatternRequest` for `/v1/patterns/find`, `/v1/patterns/coherence`,
 `/v1/patterns/chart-profile`, and `/v1/patterns/network` accepts `chart`,
 `include_nodes`, finite `orb_factor` in `(0, 10]`, optional detector-name
-`include`, and `dominant_only` (default `false`). The three routes use the same
-filtered pattern set so their events, chart condition, and network views cannot
-drift. `dominant_only` must be an actual JSON boolean, and `orb_factor` must be
-a JSON number; coercive strings and booleans are rejected.
+`include`, and `dominant_only` (default `false`). The routes use the same
+filtered pattern set so their events, chart condition, network views, and
+coherence evaluations cannot drift. `dominant_only` must be an actual JSON
+boolean, and `orb_factor` must be a JSON number; coercive strings and booleans
+are rejected.
 
 `dominant_only=true` retains maximal structural aspect patterns. A candidate is
 contained only when its bodies and full preserved aspect signatures are both
@@ -822,6 +874,67 @@ not applying/separating motion or astrological strength. The structured role
 repair means canonical Grand Trine, Minor Grand Trine, Cradle, and Trapeze
 responses no longer report `mixed` solely because their detectors lacked role
 labels.
+
+### Aspect Pattern Qualitative Scoring And Coherence Policy
+
+Aspect pattern qualitative evaluation implements policy
+`moira.pattern_coherence.qualitative.v1-draft`. It provides deterministic,
+astronomically disciplined assessment of closed multi-body aspect patterns
+without ad-hoc scoring or ungrounded scalar percentages.
+
+The policy is exposed via two complementary REST access patterns:
+1. **Dedicated Coherence Endpoint** (`POST /v1/patterns/coherence`): Returns a
+   `PatternCoherenceSearchResponse` containing a list of `PatternCoherenceResponse`
+   objects with bands, motion qualifiers, limiting aspect ledgers, and plain language
+   summaries for each pattern detected in the chart.
+2. **Enriched Pattern Discovery** (`POST /v1/patterns/find`): Returns standard
+   `PatternSearchResponse` where each `AspectPatternResponse` in `events` now
+   embeds an optional `coherence: PatternCoherenceResponse | None` populated with
+   its instantaneous qualitative score and motion witness data.
+
+Both access patterns derive positions and speeds from one chart computation per
+request. When `include_nodes=true`, node longitude and node speed are admitted
+together, so node-linked aspects do not become indeterminate merely because
+planet-only speed accessors were used. Chart construction and coherence
+evaluation failures propagate through the standard error handling contract;
+they are not converted to missing or `null` coherence.
+
+#### Reference Constants & Admitted Topologies
+Reference orbs are frozen and independent of caller `orb_factor`:
+- Opposition: `8.0°`
+- Square: `7.0°`
+- Trine: `7.0°`
+- Sextile: `5.0°`
+- Quincunx: `3.0°`
+
+Admitted topologies include: `T-Square`, `Grand Trine`, `Grand Cross`, `Yod`,
+`Mystic Rectangle`, and `Kite`. Other patterns (e.g., Stelliums or non-closed
+geometries) evaluate to the `Not assessed` band.
+
+#### Weakest-Link Principle & Coherence Bands
+Coherence is governed by the weakest link: the largest normalized orb ratio $R$
+among all required topological links:
+$$R = \max_{a \in \text{required}} \frac{\text{actual\_orb}(a)}{\text{reference\_orb}(a)}$$
+
+The ratio maps deterministically to qualitative bands:
+- `Very strong`: $R \le 0.10$
+- `Strong`: $0.10 < R \le 0.25$
+- `Moderate`: $0.25 < R \le 0.50$
+- `Loose`: $0.50 < R \le 0.75$
+- `Marginal`: $R > 0.75$
+- `Not assessed`: Unmatched topology, unadmitted pattern, or missing required links.
+
+#### Instantaneous Motion Qualifiers
+Each required link is evaluated via `aspect_motion_witness` using chart longitudes
+and instantaneous daily speeds (`chart.speeds()`). The pattern-level motion qualifier
+is evaluated in strict precedence order:
+1. `Motion unavailable`: All required links lack motion data.
+2. `Partial motion`: At least one link lacks motion data while others have it.
+3. `Station-sensitive`: At least one required link involves a stationary planet.
+4. `Exact`: All required links are exact within exact tolerance ($10^{-9}$ deg).
+5. `Applying`: All required links are actively applying.
+6. `Separating`: All required links are actively separating.
+7. `Mixed motion`: Both applying and separating links exist in the pattern.
 
 ### Positions-In Aspect REST Admission Boundary
 
@@ -3190,6 +3303,10 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/hellenistic/twelfth-parts` | hellenistic-atoms | `twelfth_parts_route_v1_hellenistic_twelfth_parts_post` |
 | `POST` | `/v1/horary/evidence-profile` | horary | `horary_evidence_profile` |
 | `POST` | `/v1/houses` | chart | `houses_route_v1_houses_post` |
+| `POST` | `/v1/houses/dynamics` | chart | `house_dynamics_route_v1_houses_dynamics_post` |
+| `POST` | `/v1/houses/dynamics/analytical` | chart | `analytical_house_dynamics_route_v1_houses_dynamics_analytical_post` |
+| `POST` | `/v1/houses/dynamics/armc` | chart | `house_dynamics_from_armc_route_v1_houses_dynamics_armc_post` |
+| `POST` | `/v1/houses/polar-admissibility` | chart | `houses_polar_admissibility_route_v1_houses_polar_admissibility_post` |
 | `POST` | `/v1/houses/reduction` | chart | `houses_reduction_route_v1_houses_reduction_post` |
 | `POST` | `/v1/huber/age-point` | huber | `huber_age_point_route_v1_huber_age_point_post` |
 | `POST` | `/v1/huber/age-point-contacts` | huber | `huber_age_point_contacts_route_v1_huber_age_point_contacts_post` |
@@ -3297,6 +3414,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/parans/site` | phenomena | `paran_site_route_v1_parans_site_post` |
 | `GET` | `/v1/parans/star-canon` | phenomena | `paran_star_canon_route_v1_parans_star_canon_get` |
 | `POST` | `/v1/patterns/chart-profile` | relationship | `pattern_chart_profile_route_v1_patterns_chart_profile_post` |
+| `POST` | `/v1/patterns/coherence` | relationship | `pattern_coherence_route_v1_patterns_coherence_post` |
 | `POST` | `/v1/patterns/find` | relationship | `patterns_route_v1_patterns_find_post` |
 | `POST` | `/v1/patterns/network` | relationship | `pattern_network_route_v1_patterns_network_post` |
 | `POST` | `/v1/phase/angle` | phase | `phase_angle_route_v1_phase_angle_post` |
@@ -3329,6 +3447,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/primary-directions/profile/reduction` | primary-directions | `primary_directions_profile_reduction_route_v1_primary_directions_profile_reduction_post` |
 | `POST` | `/v1/primary-directions/relations` | primary-directions | `primary_directions_relations_route_v1_primary_directions_relations_post` |
 | `POST` | `/v1/primary-directions/speculum` | primary-directions | `primary_directions_speculum_route_v1_primary_directions_speculum_post` |
+| `POST` | `/v1/primary-directions/timeline` | primary-directions | `primary_directions_timeline_route_v1_primary_directions_timeline_post` |
 | `POST` | `/v1/profections/annual` | timelords | `annual_profection_route_v1_profections_annual_post` |
 | `POST` | `/v1/profections/monthly` | timelords | `monthly_profection_route_v1_profections_monthly_post` |
 | `POST` | `/v1/profections/schedule` | timelords | `profection_schedule_route_v1_profections_schedule_post` |
