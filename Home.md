@@ -30,6 +30,7 @@ The engine is composed of sovereign, constitutionalized subsystems:
 - **[Daily Panchanga](DAILY_PANCHANGA_STANDARD.md)**
 - **[Lunar Months & Festival Policy](LUNAR_MONTH_AND_FESTIVAL_POLICY.md)**
 - **[Date-derived Gochar](GOCHARA_DATE_DERIVED_STANDARD.md)**
+- [Personalized Muhurta policy and sampled search](MUHURTA_PERSONAL_SEARCH_STANDARD.md)
 - **[Fixed Star Logic](STARS_BACKEND_STANDARD.md)**
 - **[Service Layer Guide](SERVICE_LAYER_GUIDE.md)**
 - **[Migrating from Swiss Ephemeris](MIGRATING_FROM_SWISS_EPHEMERIS.md)**
