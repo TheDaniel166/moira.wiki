@@ -31,6 +31,8 @@ The engine is composed of sovereign, constitutionalized subsystems:
 - **[Lunar Months & Festival Policy](LUNAR_MONTH_AND_FESTIVAL_POLICY.md)**
 - **[Date-derived Gochar](GOCHARA_DATE_DERIVED_STANDARD.md)**
 - [Personalized Muhurta policy and sampled search](MUHURTA_PERSONAL_SEARCH_STANDARD.md)
+- [Bounded Chara Dasha cycles](CHARA_DASHA_CYCLE_STANDARD.md)
+- [D60 source and positional admission](D60_SOURCE_ADMISSION_STANDARD.md)
 - **[Fixed Star Logic](STARS_BACKEND_STANDARD.md)**
 - **[Service Layer Guide](SERVICE_LAYER_GUIDE.md)**
 - **[Migrating from Swiss Ephemeris](MIGRATING_FROM_SWISS_EPHEMERIS.md)**
@@ -45,6 +47,13 @@ available, named source editions for doctrine tables, and explicit policy or
 invariant tests where no external software can be authoritative.
 - **[Astronomical Validation](VALIDATION_ASTRONOMY.md)**
 - **[Astrological Invariants](VALIDATION_ASTROLOGY.md)**
+- [Chara/D60 implementation evidence](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
+- [D60 full-profile research](D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
+- [D60 bounded evidence adjudication](D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
+- [D60 full-profile validation](D60_FULL_POSITION_VALIDATION_2026-10-07.md)
+- [D60 broader computational validation](D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
+- [D60 classical-derived source admission](D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
+- [D60 classical-derived validation](D60_CLASSICAL_DERIVED_VALIDATION_2026-10-07.md)
 - **[Hellenistic Source Validation](HELLENISTIC_SOURCE_VALIDATION_2026-07.md)**
 - **[Generated Hellenistic Capability Matrix](HELLENISTIC_CAPABILITY_MATRIX.generated.md)**
 - **[Generated Hellenistic API Inventory](HELLENISTIC_API_INVENTORY.generated.md)**
