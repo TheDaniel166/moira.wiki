@@ -31,6 +31,7 @@ The engine is composed of sovereign, constitutionalized subsystems:
 - **[Lunar Months & Festival Policy](LUNAR_MONTH_AND_FESTIVAL_POLICY.md)**
 - **[Date-derived Gochar](GOCHARA_DATE_DERIVED_STANDARD.md)**
 - [Personalized Muhurta policy and sampled search](MUHURTA_PERSONAL_SEARCH_STANDARD.md)
+- [Panchanga Shuddhi source profiles and bounded day](PANCHANGA_SHUDDHI_STANDARD.md)
 - [Bounded Chara Dasha cycles](CHARA_DASHA_CYCLE_STANDARD.md)
 - [D60 source and positional admission](D60_SOURCE_ADMISSION_STANDARD.md)
 - **[Fixed Star Logic](STARS_BACKEND_STANDARD.md)**
@@ -47,6 +48,7 @@ available, named source editions for doctrine tables, and explicit policy or
 invariant tests where no external software can be authoritative.
 - **[Astronomical Validation](VALIDATION_ASTRONOMY.md)**
 - **[Astrological Invariants](VALIDATION_ASTROLOGY.md)**
+- [Panchanga Shuddhi implementation evidence](PANCHANGA_SHUDDHI_VALIDATION_2026-10-09.md)
 - [Chara/D60 implementation evidence](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
 - [D60 full-profile research](D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
 - [D60 bounded evidence adjudication](D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
