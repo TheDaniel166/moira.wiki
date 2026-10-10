@@ -249,7 +249,8 @@ included in this marriage admission.
 
 `source-state-final.json` records 41 runtime, test, source-fixture and workflow
 files against the baseline above, hashing UTF-8 text with LF newlines.
-Every fingerprint matches the final working files. All 35 Python files in
+Every fingerprint matches the accepted implementation files before the
+publication-only whitespace normalization recorded in section 8. All 35 Python files in
 that manifest also parse with Python 3.10 grammar. The manifest excludes
 documentation, generated publication metadata and the compiled native binary;
 the serving binary has its own identity below.
@@ -293,3 +294,11 @@ plus `-o addopts='' -o junit_family=legacy -q`; its XML is
 `publication-acceptance.xml` in the receipt directory.
 The two expensive full HTTP receipts remain the unchanged successful runs
 recorded above, rather than being reported as repeated publication tests.
+
+The staged whitespace gate subsequently identified one terminal blank line
+in `tests/unit/test_muhurta_marriage.py`, which had been untracked during the
+earlier unstaged whitespace check. Publication removes that blank line.
+`publication-whitespace-receipt.json` preserves both normalized-text hashes
+and confirms an identical full Python AST, including source locations.
+Original validation manifests remain immutable; `publication-manifest.json`
+records the exact normalized files being committed.
