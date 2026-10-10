@@ -34,6 +34,7 @@ The engine is composed of sovereign, constitutionalized subsystems:
 - [Panchanga Shuddhi source profiles and bounded day](PANCHANGA_SHUDDHI_STANDARD.md)
 - [Muhurta Lagna, Navamsa and strength composition](MUHURTA_LAGNA_STANDARD.md)
 - [Muhurta dosha and scoped Parihara](MUHURTA_DOSHA_STANDARD.md)
+- [Marriage election source composition and numerical contracts](MARRIAGE_ELECTION_STANDARD.md)
 - [Bounded Chara Dasha cycles](CHARA_DASHA_CYCLE_STANDARD.md)
 - [D60 source and positional admission](D60_SOURCE_ADMISSION_STANDARD.md)
 - **[Fixed Star Logic](STARS_BACKEND_STANDARD.md)**
@@ -53,6 +54,7 @@ invariant tests where no external software can be authoritative.
 - [Panchanga Shuddhi implementation evidence](PANCHANGA_SHUDDHI_VALIDATION_2026-10-09.md)
 - [Muhurta Lagna implementation evidence](MUHURTA_LAGNA_VALIDATION_2026-10-09.md)
 - [Muhurta dosha implementation evidence](MUHURTA_DOSHA_VALIDATION_2026-10-09.md)
+- [Marriage election implementation evidence](MARRIAGE_ELECTION_VALIDATION_2026-10-10.md)
 - [Chara/D60 implementation evidence](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
 - [D60 full-profile research](D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
 - [D60 bounded evidence adjudication](D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
