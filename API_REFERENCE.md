@@ -1,9 +1,7 @@
-<!-- Generated from wiki/02_standards/API_REFERENCE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira API Reference
 
 **Document revision:** 2.3.0
-**Engine baseline:** 6.10.0
+**Engine baseline:** 6.9.9
 **Last verified:** 2026-09-26
 **Coverage:** 13 200 BC → 17 191 AD (JPL DE441)
 **Import surface:** `import moira` provides the curated stable root, while `from moira.facade import ...` exposes the complete admitted facade surface.
@@ -11,19 +9,10 @@
 This is the Python engine/import reference. The HTTP transport surface is
 documented separately in `wiki/02_services/REST_API_REFERENCE.md`.
 
-VED-013 adds `JaiminiChart`, `ArgalaReference`, `CharaProjection`,
-`list_jaimini_profiles()`, `evaluate_chara_profile()` and `assess_argala()` with
-their immutable evidence vessels to root, facade and `moira.vedic`.
-`Moira` exposes the same three operations without chart-reader dependence.
-The [Jaimini profile standard](JAIMINI_PROFILE_ASSESSMENT_STANDARD.md) defines
-the three Chara and three Argala selectors, source precision, optional clock,
-uncertainty states and legacy compatibility. Research-only catalogue identities
-cannot be passed to the evaluators.
-
 For the Hellenistic surface, use the generated
-[capability matrix](HELLENISTIC_CAPABILITY_MATRIX.generated.md)
+[capability matrix](../03_validation/HELLENISTIC_CAPABILITY_MATRIX.generated.md)
 for current export-tier receipts and the
-[source validation audit](HELLENISTIC_SOURCE_VALIDATION_2026-07.md)
+[source validation audit](../03_validation/HELLENISTIC_SOURCE_VALIDATION_2026-07.md)
 for evidence qualifications. Those artifacts distinguish admitted engine truth
 from research-only, closed-exclusion, out-of-contract, and non-Hellenistic
 branches.
@@ -60,7 +49,7 @@ branches.
 
 The VED-011 marriage composition is documented in the
 [marriage election standard](MARRIAGE_ELECTION_STANDARD.md), with its
-[current acceptance receipt](MARRIAGE_ELECTION_VALIDATION_2026-10-10.md).
+[current acceptance receipt](../03_validation/MARRIAGE_ELECTION_VALIDATION_2026-10-10.md).
 `marriage_election_catalogue`, `assess_marriage_election`,
 `marriage_election_for_datetime` and `marriage_election_windows` share owning
 engine objects across root, facade and `vedic`, with matching REST operations.
@@ -332,17 +321,6 @@ from moira.vedic import *   # includes everything from essentials, plus the full
 
 A parallel surface for Vedic work. Inherits all of `moira.essentials` and adds:
 
-Source-defined yoga extensions expose `list_yoga_extension_rules()` and
-`evaluate_yoga_extensions(sidereal_longitudes, lagna_sidereal_lon, *, profile_ids)`.
-The required selection admits four named profiles containing 21 rules; the
-catalogue also records non-executable BPHS 39.35. Inputs are seven canonical
-sidereal D1 longitudes and Lagna in `[0,360)`. The same immutable objects are
-curated at root/facade/`vedic`, with
-`Moira.yoga_extensions_from_longitudes` as the direct-input facade. See the
-[yoga extension standard](YOGA_EXTENSION_STANDARD.md) for exact source
-interpretations, proof states, examples, and the additive legacy evidence
-and strict-admission migration notes.
-
 The unified surface also includes the already-curated yoga, avastha, extended
 Jaimini, Muhurta, upagraha and Sade Sati families; Vimshopaka/Vargottama,
 Kakshya/Shodhya Pinda and Bhava Bala helpers; and the source-bound Gochara
@@ -360,14 +338,11 @@ strict name/ghati context, optional chart evaluation and reader-bound
 previous-sunrise birth composition through root/facade/`vedic`. See the
 [Sayanadi standard](SAYANADI_ADMISSION_STANDARD.md) for source variants,
 inspectable trace, unavailable clocks and conditional-prose provenance.
-Special Lagnas remain a separate admission. Kalachakra now has a named
-Santhanam/BPHS profile with exact source years, bounded MD/AD trees and five
-REST operations; see the [Kalachakra API](KALACHAKRA_DASHA_API.md).
-Daily sunrise-owned Panchanga has its separately
+Special Lagnas and Kalachakra remain separate admissions. Daily sunrise-owned Panchanga has its separately
 admitted policy and [standard](DAILY_PANCHANGA_STANDARD.md). See the
-[Vedic surface ledger](VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md)
+[Vedic surface ledger](../06_roadmap/VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md)
 for the completed package and the
-[Vedic remaining work register](VEDIC_REMAINING_WORK_REGISTER.md)
+[Vedic remaining work register](../06_roadmap/VEDIC_REMAINING_WORK_REGISTER.md)
 for current integration and enrichment gaps.
 
 | Added domain | Key symbols |
@@ -932,11 +907,21 @@ family-local name rules.
 
 ### Lunar nodes
 
+```python
+from moira.facade import (
+    mean_node, true_node, mean_lilith, true_lilith,
+    TrueLilithReductionTruth, TrueLilithWithTruth,
+    true_lilith_with_truth,
+)
+```
+
 | Function | Returns | Description |
 |---|---|---|
 | `true_node(jd_ut, reader=None)` | `NodeData` | True (osculating) lunar node; speed is the differentiated true-of-date longitude, not the mean-node rate |
 | `mean_node(jd_ut, *, nutation=True)` | `NodeData` | IERS 2003 mean lunar node; true equinox of date by default, raw mean equinox with `nutation=False` |
 | `mean_lilith(jd_ut, *, nutation=True)` | `NodeData` | IERS 2003 mean lunar apogee (F+Ω−l+180°); true equinox of date by default, raw mean equinox with `nutation=False` |
+| `true_lilith(jd_ut, reader=None)` | `NodeData` | True Lilith (osculating lunar apogee); compatibility result only |
+| `true_lilith_with_truth(jd_ut, reader=None)` | `TrueLilithWithTruth` | The same `NodeData` plus UT1/TT/TDB, Delta-T branch, DE/LE identity, lunar tidal basis, gravitational parameter, frame, method, corrections, and finite-difference half-span |
 
 ### Nodes & apsides bundle
 
@@ -1068,7 +1053,9 @@ does not have an ordinary rise/set pair at the selected horizon.
 ```python
 from moira.facade import (
     icrf_to_ecliptic, icrf_to_equatorial, ecliptic_to_equatorial,
-    equatorial_to_horizontal, horizontal_to_equatorial,
+    ecliptic_to_equatorial_with_truth,
+    equatorial_to_horizontal, equatorial_to_horizontal_with_truth,
+    horizontal_to_equatorial,
     cotrans_sp,
     atmospheric_refraction, atmospheric_refraction_extended,
     equation_of_time,
@@ -1079,7 +1066,9 @@ from moira.facade import (
 | Function | Signature | Description |
 |---|---|---|
 | `ecliptic_to_equatorial` | `(lon, lat, obliquity) -> (ra, dec)` | Ecliptic -> equatorial (degrees) |
-| `equatorial_to_horizontal` | `(ha, dec, lat) -> (az, alt)` | Hour angle/Dec -> azimuth/altitude |
+| `ecliptic_to_equatorial_with_truth` | `(lon, lat, obliquity) -> EquatorialCoordinatesTruth` | Same transform with explicit caller-epoch source and target frames |
+| `equatorial_to_horizontal` | `(ra, dec, lst, lat) -> (az, alt)` | Equatorial -> azimuth/altitude; rejects non-finite coordinates and latitudes/declinations outside `[-90, 90]` |
+| `equatorial_to_horizontal_with_truth` | `(ra, dec, lst, lat) -> HorizontalCoordinatesTruth` | Same transform with hour angle, frame/convention identity, and an `azimuth_defined` singularity flag |
 | `horizontal_to_equatorial` | `(azimuth_deg, altitude_deg, lst_deg, lat_deg) -> (ra, dec)` | Horizontal coordinates -> equatorial coordinates |
 | `cotrans_sp` | `(lon, lat, dist, lon_speed, lat_speed, dist_speed, obliquity) -> tuple[...]` | Simultaneous spherical coordinate and speed transformation |
 | `atmospheric_refraction` | `(altitude_deg, *, pressure_mbar=..., temperature_c=...) -> float` | Standard apparent-altitude refraction correction (degrees) |
@@ -1114,7 +1103,9 @@ t = twilight_times(jd, latitude=51.5, longitude=-0.1)
 
 ```python
 from moira.facade import (
-    planet_relative_to, next_heliocentric_transit,
+    PlanetRelativeReductionTruth, PlanetRelativeWithTruth,
+    planet_relative_to, planet_relative_to_with_truth,
+    next_heliocentric_transit,
     PlanetPhenomena, planet_phenomena_at,
     OrbitalCenter, OrbitalFrame, OrbitShape, ApsidalDirection,
     ApsidalPassageStatus, OsculatingElements, ApsidalPassages,
@@ -1126,6 +1117,7 @@ from moira.facade import (
 | Function | Returns | Description |
 |---|---|---|
 | `planet_relative_to(body, center_body, jd_ut, reader=None)` | `PlanetData` | Body position relative to another physical center body |
+| `planet_relative_to_with_truth(body, center_body, jd_ut, reader=None)` | `PlanetRelativeWithTruth` | The same `PlanetData` plus explicit body/center, UT1/TT/TDB, DE/LE identity, frame, geometric-correction policy, distance semantics, and speed sampling truth |
 | `next_heliocentric_transit(body, target_lon, jd_start, reader=None, max_days=400.0)` | `float` | Next heliocentric longitude crossing of a target longitude |
 | `planet_phenomena_at(body, jd_ut)` | `PlanetPhenomena` | Instantaneous elongation/phase-style observational summary for one body |
 | `osculating_elements(body, jd_ut, *, center, frame, reader=None)` | `OsculatingElements` | Strict source-receipted conic at one UT1 epoch; SPK state is evaluated in TDB and frame models in TT |
@@ -1553,11 +1545,27 @@ roles without arbitrary left/right labels.
 ### Chart shape (Jones types)
 
 ```python
-from moira.facade import classify_chart_shape, ChartShape, ChartShapeType
+from moira.facade import (
+    classify_chart_shape,
+    classify_chart_shape_with_truth,
+    ChartShape,
+    ChartShapeType,
+    ChartShapeGapTruth,
+    ChartShapeDetectorTruth,
+    ChartShapeComputationTruth,
+    ChartShapeWithTruth,
+)
 
 shape = classify_chart_shape(chart.longitudes(include_nodes=False))
 # ChartShape(shape, occupied_arc, largest_gap, leading_planet,
 #            handle_planet, clusters, handle_bodies)
+
+resolved = classify_chart_shape_with_truth(
+    chart.longitudes(include_nodes=False),
+    input_frame="apparent_geocentric_tropical_ecliptic_of_date",
+    input_source="caller_supplied_longitudes",
+)
+# ChartShapeWithTruth(result=ChartShape(...), truth=ChartShapeComputationTruth(...))
 ```
 
 `ChartShapeType` constants: `BUNDLE  BOWL  BUCKET  LOCOMOTIVE  SEESAW  SPLAY  SPLASH`
@@ -1570,8 +1578,12 @@ group boundaries use his functioning-sextile or greater-than-70-degree rule,
 and a Splay may have a singleton reins group. Jones also treats borderline
 classification as approximate, so the ordered detector precedence and final
 Splash tie-break are Moira engine policy, not claimed as source-supplied rigid
-bins. See [`PROVENANCE.md`](https://github.com/TheDaniel166/moira/blob/main/PROVENANCE.md#jones-chart-shape-doctrine) for
-the primary-source ledger and the source/policy boundary.
+bins. `classify_chart_shape_with_truth` preserves the normalized circular
+ordering, per-gap separation receipts (`ChartShapeGapTruth`), ordered detector
+attempts (`ChartShapeDetectorTruth`), selected detector rule, and explicit
+input frame/source labels alongside the `ChartShape` result. See
+[`PROVENANCE.md`](../../PROVENANCE.md#jones-chart-shape-doctrine) for the
+primary-source ledger and the source/policy boundary.
 
 ### Midpoints
 
@@ -4724,9 +4736,16 @@ All position computation delegates to `moira.stars.star_at` — the constellatio
 
 ```python
 from moira.facade import (
-    jd_from_datetime, datetime_from_jd, julian_day, calendar_from_jd,
+    DateTimeToJulianTruth, JulianToDateTimeTruth,
+    DeltaTTruth, UtcToUt1Truth, UtcToTtTruth, LocalSiderealTimeTruth,
+    jd_from_datetime, jd_from_datetime_with_truth,
+    datetime_from_jd, datetime_from_jd_with_truth,
+    julian_day, calendar_from_jd,
     calendar_datetime_from_jd, format_jd_utc, safe_datetime_from_jd,
-    greenwich_mean_sidereal_time, local_sidereal_time, delta_t,
+    greenwich_mean_sidereal_time,
+    local_sidereal_time, local_sidereal_time_with_truth,
+    delta_t, delta_t_from_jd, delta_t_from_jd_with_truth,
+    utc_to_ut1, utc_to_ut1_with_truth, utc_to_tt, utc_to_tt_with_truth,
     CalendarDateTime,
 )
 ```
@@ -4734,15 +4753,26 @@ from moira.facade import (
 | Function | Signature | Description |
 |---|---|---|
 | `jd_from_datetime` | `(dt: datetime) → float` | timezone-aware datetime → UTC-coded civil JD; naïve datetimes raise `ValueError` |
+| `jd_from_datetime_with_truth` | `(dt: datetime) → DateTimeToJulianTruth` | Same value plus the input datetime, normalized UTC datetime, and explicit civil/UTC-coded scale labels |
 | `datetime_from_jd` | `(jd: float) → datetime` | UTC-coded civil JD → UTC datetime |
+| `datetime_from_jd_with_truth` | `(jd, *, input_scale="unspecified_JD") → JulianToDateTimeTruth` | Same decomposition with the caller's scale label and an explicit declaration that no scale conversion occurred |
 | `julian_day` | `(year, month, day, hour=0.0) → float` | Calendar date → JD |
 | `calendar_from_jd` | `(jd: float) → CalendarDateTime` | JD → BCE-safe calendar breakdown |
 | `calendar_datetime_from_jd` | `(jd: float) → CalendarDateTime` | Alias for `calendar_from_jd` |
 | `format_jd_utc` | `(jd: float) → str` | Human-readable UTC string |
 | `safe_datetime_from_jd` | `(jd: float) → datetime \| None` | Returns None for out-of-range JDs |
 | `greenwich_mean_sidereal_time` | `(jd_ut: float) → float` | GMST in degrees |
-| `local_sidereal_time` | `(jd_ut, longitude, dpsi=None, obliq=None) → float` | LAST in degrees |
+| `local_sidereal_time` | `(jd_ut, longitude, nutation_longitude=0.0, obliquity=23.4392911) → float` | Compatibility surface; its defaults return local mean sidereal time, while supplied equinox terms produce local apparent sidereal time |
+| `local_sidereal_time_with_truth` | `(jd_ut, longitude, *, mode="apparent", nutation_longitude=None, obliquity=None) → LocalSiderealTimeTruth` | Explicit mean/apparent reduction; apparent mode derives IAU 2000A nutation and IAU 2006 mean obliquity on TT when terms are omitted |
 | `delta_t` | `(year: float) → float` | ΔT in seconds for a decimal year |
+| `delta_t_from_jd_with_truth` | `(jd_ut1: float) → DeltaTTruth` | ΔT plus the selected source product, retarget mode, and source-owned tidal-basis terms |
+| `utc_to_ut1_with_truth` | `(jd_utc: float) → UtcToUt1Truth` | UT1 plus the admitted EOP, historical proxy/handoff, or outer model branch used |
+| `utc_to_tt_with_truth` | `(jd_utc: float) → UtcToTtTruth` | TT plus atomic or historical conversion policy and Delta-T source identity |
+
+The `*_with_truth` functions are additive. Existing float/tuple/result APIs
+retain their signatures and valid-input return shapes. The new vessels expose
+the time-scale, frame, source, center, correction, and singularity facts that
+the compatibility results cannot carry.
 
 ### `CalendarDateTime` fields
 
@@ -4774,7 +4804,10 @@ print(cal2.is_bce, cal2.year)   # True, -68 (astronomical year numbering)
 ### Obliquity & nutation
 
 ```python
-from moira.facade import mean_obliquity, true_obliquity, nutation
+from moira.facade import (
+    ObliquityTruth,
+    mean_obliquity, true_obliquity, true_obliquity_with_truth, nutation,
+)
 
 # All take jd_tt (Terrestrial Time)
 from moira.facade import jd_from_datetime
@@ -4784,6 +4817,7 @@ jd_tt = utc_to_tt(jd_utc)
 
 obl_mean = mean_obliquity(jd_tt)         # degrees
 obl_true = true_obliquity(jd_tt)         # degrees (mean + nutation correction)
+obl_truth = true_obliquity_with_truth(jd_tt)  # components + IAU model identity
 dpsi, deps = nutation(jd_tt)             # nutation in longitude and obliquity (arcsec)
 ```
 
@@ -4933,7 +4967,7 @@ relation so a positive leap second is not smeared across the preceding day.
 | `greenwich_mean_sidereal_time` | `(jd_ut: float) → float` | GMST in degrees |
 | `apparent_sidereal_time` | `(jd_ut: float) → float` | GAST in degrees |
 | `apparent_sidereal_time_at` | `(jd_ut, dpsi, obliq) → float` | GAST with supplied nutation terms |
-| `local_sidereal_time` | `(jd_ut, longitude, dpsi=None, obliq=None) → float` | LAST in degrees |
+| `local_sidereal_time` | `(jd_ut, longitude, nutation_longitude=0.0, obliquity=23.4392911) → float` | Compatibility surface: LMST with default terms, LAST when explicit equinox terms are supplied |
 
 **ΔT — standard**
 
@@ -5129,7 +5163,7 @@ from moira.sky.bodies import (
 | `sky_position_at(body, jd_ut, observer_lat, observer_lon, observer_elev_m=0.0, reader=None)` | `SkyPosition` | Topocentric apparent RA/Dec + alt/az |
 | `all_planets_at(jd_ut, bodies=None, reader=None)` | `dict[str, PlanetData]` | All planets at one epoch |
 | `sun_longitude(jd_ut, reader=None)` | `float` | Solar ecliptic longitude (geocentric, true-of-date) |
-| `planet_relative_to(body, jd_ut, reference)` | `PlanetData` | Body position measured from reference body |
+| `planet_relative_to(body, center_body, jd_ut, reader=None)` | `PlanetData` | Geometric body position measured from an explicit center body |
 | `next_heliocentric_transit(body, jd_start, longitude)` | `float` | Next JD when body's heliocentric longitude equals target |
 | `heliocentric_planet_at(body, jd_ut, reader=None)` | `HeliocentricData` | Heliocentric ecliptic position |
 | `all_heliocentric_at(jd_ut, bodies=None, reader=None)` | `dict[str, HeliocentricData]` | All planets heliocentrically |
@@ -5654,17 +5688,30 @@ strength = m.shadbala_for_chart(chart, houses)
 ### Sidereal, Ayanamsa, and Nakshatras
 
 ```python
-from moira.vedic import (
-    UserDefinedAyanamsa, NakshatraPosition,
-    nakshatra_of, all_nakshatras_at,
-    # ayanamsa, tropical_to_sidereal, sidereal_to_tropical already in essentials
+from moira.facade import (
+    Ayanamsa, UserDefinedAyanamsa, NakshatraPosition,
+    AyanamsaComputationTruth, SiderealConversionTruth,
+    NakshatraComputationTruth, NakshatraPositionWithTruth, BulkNakshatraWithTruth,
+    ayanamsa, ayanamsa_with_truth,
+    tropical_to_sidereal, tropical_to_sidereal_with_truth,
+    sidereal_to_tropical, sidereal_to_tropical_with_truth,
+    nakshatra_of, nakshatra_of_with_truth,
+    all_nakshatras_at, all_nakshatras_at_with_truth,
 )
 ```
 
 | Function | Signature | Description |
 |---|---|---|
+| `ayanamsa(jd, system=Ayanamsa.LAHIRI, mode="true")` | `→ float` | Ayanamsa offset in degrees at a UT1-coded Julian Day |
+| `ayanamsa_with_truth(jd, system=Ayanamsa.LAHIRI, mode="true")` | `→ AyanamsaComputationTruth` | Same ayanamsa offset plus UT1/TT epochs, ΔT seconds, polynomial vs. live-star-anchor path, precession/drift/nutation terms, and explicit fallback disclosure |
+| `tropical_to_sidereal(longitude, jd, system=Ayanamsa.LAHIRI, mode="true")` | `→ float` | Convert tropical longitude to sidereal longitude in `[0°, 360°)` |
+| `tropical_to_sidereal_with_truth(longitude, jd, system=Ayanamsa.LAHIRI, mode="true")` | `→ SiderealConversionTruth` | Tropical-to-sidereal conversion with normalized input, unwrapped/wrapped output, and nested `AyanamsaComputationTruth` |
+| `sidereal_to_tropical(longitude, jd, system=Ayanamsa.LAHIRI, mode="true")` | `→ float` | Convert sidereal longitude to tropical longitude in `[0°, 360°)` |
+| `sidereal_to_tropical_with_truth(longitude, jd, system=Ayanamsa.LAHIRI, mode="true")` | `→ SiderealConversionTruth` | Sidereal-to-tropical conversion with normalized input, unwrapped/wrapped output, and nested `AyanamsaComputationTruth` |
 | `nakshatra_of(tropical_longitude, jd, ayanamsa_system=Ayanamsa.LAHIRI)` | `→ NakshatraPosition` | Nakshatra position for a tropical ecliptic longitude |
+| `nakshatra_of_with_truth(tropical_longitude, jd, ayanamsa_system=Ayanamsa.LAHIRI, mode="true")` | `→ NakshatraPositionWithTruth` | `NakshatraPosition` paired with `NakshatraComputationTruth` (ayanamsa receipt, equal `13°20′` / `3°20′` partition constants, raw index/pada before boundary clamping, and clamping flags) |
 | `all_nakshatras_at(positions: dict[str, float], jd, ayanamsa_system=Ayanamsa.LAHIRI)` | `→ dict[str, NakshatraPosition]` | Nakshatra positions for all bodies in a chart |
+| `all_nakshatras_at_with_truth(positions: dict[str, float], jd, ayanamsa_system=Ayanamsa.LAHIRI, mode="true")` | `→ BulkNakshatraWithTruth` | Shared single-evaluation `AyanamsaComputationTruth`, `results`, and per-body `NakshatraComputationTruth` map |
 
 #### `NakshatraPosition` fields
 
@@ -5972,7 +6019,7 @@ assignments, chronology, locators, and the waxing/Purva and waning/Amara
 mapping; it does not attest Moira's exact numerical phase boundaries or
 proportional sunrise-to-sunset timing. Every result carries immutable
 profile-owned provenance and declared omissions. See the
-[governing admission standard](PANCHA_PAKSHI_RESEARCH_STANDARD.md) for the
+[governing admission standard](./PANCHA_PAKSHI_RESEARCH_STANDARD.md) for the
 source and evidence boundary.
 
 The separate `bogamuni_chennai_2024_nakshatra_natal_identity` profile is also
@@ -6211,7 +6258,7 @@ degree arithmetic with the modern profile while preserving different
 provenance. `VargaPoint.d60_degree_attribution`, copied to REST, distinguishes
 `classical_derived`, `modern_composed`, `generic_harmonic` and unknown/null
 metadata. A directly prescribed classical continuous D60 degree law is not
-claimed. See the [source adjudication](D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md).
+claimed. See the [source adjudication](../06_roadmap/D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md).
 
 ```python
 position = shashtiamsha(31.125, d60_method=D60Method.CLASSICAL_DERIVED_LINEAR)
