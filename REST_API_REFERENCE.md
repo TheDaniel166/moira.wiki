@@ -23,40 +23,16 @@ have no registered route.
 
 <!-- BEGIN GENERATED REST SURFACE SUMMARY -->
 - Application: `Moira Server` `0.1.0`
-- Registered OpenAPI paths: 528
-- Registered OpenAPI operations: 528 (GET 48, POST 480)
+- Registered OpenAPI paths: 518
+- Registered OpenAPI operations: 518 (GET 45, POST 473)
 - Operational/meta paths: 4
-- Versioned `/v1` paths: 524
+- Versioned `/v1` paths: 514
 - OpenAPI path, when enabled by server configuration: `/openapi.json`
 - Interactive docs, when enabled by server configuration: `/docs` and `/redoc`
 - Generation source: `moira_server.app.create_app().openapi()` via `scripts/sync_rest_api_reference.py`
 <!-- END GENERATED REST SURFACE SUMMARY -->
 
 ## Present Expansion State
-
-VED-013 adds `GET /v1/jaimini/extended/profiles`,
-`POST /v1/jaimini/extended/chara-dasha/profile`, and
-`POST /v1/jaimini/extended/argala/assessment`. Three Rangacharya recipes and
-three bounded BPHS/PVR/Rath Argala assessments share canonical engine results
-with Python/facade consumers. Strict sign/longitude unions retain input precision;
-explicit references, count grades, directed quarters and unresolved comparison
-reasons survive transport. Legacy Argala receives an additive computation receipt
-and direct-input hardening. See the [profile standard](JAIMINI_PROFILE_ASSESSMENT_STANDARD.md)
-for executable IDs, required nodes, calendar scope and compatibility.
-
-VED-012 adds `GET /v1/yogas/extended/catalogue` and
-`POST /v1/yogas/extended/evaluate`. Discovery exposes four named profiles,
-21 admitted rules and BPHS 39.35 as `research_required`. Evaluation requires
-exactly seven classical `sidereal_longitudes`, `lagna_sidereal_lon` in
-`[0,360)`, and one to four unique `profile_ids`. Strict `include_absent`
-defaults to true; false retains formed proofs and all qualifications while
-preserving complete evaluated counts. Typed source/role/frame/branch evidence
-and applied-policy receipts survive transport. Extra inputs, coercible booleans
-and invalid values produce structured 422 validation errors. See the
-[source-defined yoga standard](YOGA_EXTENSION_STANDARD.md).
-Legacy `/v1/yogas/evaluate` now exposes condition/formation states and applied
-policy, retaining indeterminate motion-dependent results when filtered.
-Its finite-angle normalization and doctrine defaults remain unchanged.
 
 VED-008 adds `GET /v1/muhurta/shuddhi/catalogue` and
 `POST /v1/muhurta/shuddhi/direct` / `POST /v1/muhurta/shuddhi/day`.
@@ -595,6 +571,16 @@ a second solver.
 | POST | `/v1/eclipses/solar/path` | `solar_eclipse_path_route` |
 | POST | `/v1/eclipses/solar/footprint` | `solar_eclipse_footprint_route` |
 | POST | `/v1/eclipses/solar/global-circumstances` | `solar_eclipse_global_circumstances_route` |
+
+The four void-of-course responses preserve their legacy window, state, and
+range fields and add typed `computation_truth`. That receipt names the explicit
+traditional or modern body policy, directional Ptolemaic targets,
+exact-perfection rule and residual, tropical sign boundaries, inclusive state
+rule, scan and bisection policy, UT1/TT/TDB clock binding, apparent geocentric
+true-ecliptic frame and corrections, and serving DE/LE identity. A sign with no
+admitted exact aspect reports the sign-entry fallback rather than implying a
+hidden aspect. These fields describe Moira's declared VOC method; they do not
+claim that every astrological tradition uses the same definition.
 | POST | `/v1/eclipses/solar/cartography` | `solar_eclipse_cartography_route` |
 | POST | `/v1/occultations/close-approaches` | `close_approaches_route` |
 | POST | `/v1/occultations/lunar` | `lunar_occultations_route` |
@@ -3465,11 +3451,6 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/dasha/alternate/yogini/chart/sequence` | alternate-dashas | `yogini_chart_sequence_route_v1_dasha_alternate_yogini_chart_sequence_post` |
 | `POST` | `/v1/dasha/alternate/yogini/profile` | alternate-dashas | `yogini_profile_route_v1_dasha_alternate_yogini_profile_post` |
 | `POST` | `/v1/dasha/alternate/yogini/sequence` | alternate-dashas | `yogini_sequence_route_v1_dasha_alternate_yogini_sequence_post` |
-| `POST` | `/v1/dasha/kalachakra/chart/current` | kalachakra-dasha | `chart_current_v1_dasha_kalachakra_chart_current_post` |
-| `POST` | `/v1/dasha/kalachakra/chart/sequence` | kalachakra-dasha | `chart_sequence_v1_dasha_kalachakra_chart_sequence_post` |
-| `POST` | `/v1/dasha/kalachakra/current` | kalachakra-dasha | `current_v1_dasha_kalachakra_current_post` |
-| `GET` | `/v1/dasha/kalachakra/profiles` | kalachakra-dasha | `profiles_v1_dasha_kalachakra_profiles_get` |
-| `POST` | `/v1/dasha/kalachakra/sequence` | kalachakra-dasha | `sequence_v1_dasha_kalachakra_sequence_post` |
 | `POST` | `/v1/dasha/vimshottari/balance` | dasha | `dasha_balance_route_v1_dasha_vimshottari_balance_post` |
 | `POST` | `/v1/dasha/vimshottari/current` | dasha | `dasha_current_route_v1_dasha_vimshottari_current_post` |
 | `POST` | `/v1/dasha/vimshottari/lord-pair` | dasha | `dasha_lord_pair_route_v1_dasha_vimshottari_lord_pair_post` |
@@ -3602,12 +3583,9 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/jaimini/chart/pair` | jaimini | `jaimini_chart_pair_route_v1_jaimini_chart_pair_post` |
 | `POST` | `/v1/jaimini/chart/profile` | jaimini | `jaimini_chart_profile_route_v1_jaimini_chart_profile_post` |
 | `POST` | `/v1/jaimini/extended/argala` | jaimini | `argala_route_v1_jaimini_extended_argala_post` |
-| `POST` | `/v1/jaimini/extended/argala/assessment` | jaimini | `argala_assessment_route_v1_jaimini_extended_argala_assessment_post` |
 | `POST` | `/v1/jaimini/extended/arudhas` | jaimini | `arudhas_route_v1_jaimini_extended_arudhas_post` |
 | `POST` | `/v1/jaimini/extended/chara-dasha` | jaimini | `chara_dasha_route_v1_jaimini_extended_chara_dasha_post` |
-| `POST` | `/v1/jaimini/extended/chara-dasha/profile` | jaimini | `chara_profile_route_v1_jaimini_extended_chara_dasha_profile_post` |
 | `POST` | `/v1/jaimini/extended/karakamsa` | jaimini | `karakamsa_route_v1_jaimini_extended_karakamsa_post` |
-| `GET` | `/v1/jaimini/extended/profiles` | jaimini | `jaimini_profiles_route_v1_jaimini_extended_profiles_get` |
 | `POST` | `/v1/jaimini/karakas` | jaimini | `jaimini_karakas_route_v1_jaimini_karakas_post` |
 | `POST` | `/v1/jaimini/karakas/condition` | jaimini | `jaimini_karakas_condition_route_v1_jaimini_karakas_condition_post` |
 | `POST` | `/v1/jaimini/karakas/pair` | jaimini | `jaimini_karakas_pair_route_v1_jaimini_karakas_pair_post` |
@@ -3905,8 +3883,6 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/website/parans/packet` | website-parans | `paran_packet_route_v1_website_parans_packet_post` |
 | `POST` | `/v1/western/chart-profile` | western-profile | `western_chart_profile_route_v1_western_chart_profile_post` |
 | `POST` | `/v1/yogas/evaluate` | yogas | `yogas_evaluate_route_v1_yogas_evaluate_post` |
-| `GET` | `/v1/yogas/extended/catalogue` | yogas | `yoga_extensions_catalogue_route_v1_yogas_extended_catalogue_get` |
-| `POST` | `/v1/yogas/extended/evaluate` | yogas | `yoga_extensions_evaluate_route_v1_yogas_extended_evaluate_post` |
 <!-- END GENERATED REST ROUTE INVENTORY -->
 
 ## Documentation Boundary
