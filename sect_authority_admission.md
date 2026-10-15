@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/hellenistic_6_3/sect_authority_admission.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Hellenistic Sect Authority Admission
 
 **Verdict: admit horizon-frame authority for Hellenistic composition.**

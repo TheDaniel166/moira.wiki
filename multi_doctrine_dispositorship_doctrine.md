@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/dispositorship/multi_doctrine_dispositorship_doctrine.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Multi-Doctrine Dispositorship Doctrine
 
 ## Purpose

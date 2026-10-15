@@ -1,12 +1,14 @@
+<!-- Generated from wiki/03_validation/VEDIC_KALACHAKRA_VALIDATION_2026-10-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-014 Kalachakra validation receipt
 
 **Date:** 12 October 2026. **Version:** 6.9.9.
 **Status:** Selected Santhanam/BPHS profile implemented and validated locally.
 **Inspected parent:** `8852052f317d7f3841e1e390578e303f438140a8`.
 **Runtime:** `C:\dev\moira\.venv\Scripts\python.exe`, Python 3.14.3.
-**Scope:** [seven-stage plan](../06_roadmap/VEDIC_KALACHAKRA_IMPLEMENTATION_PLAN_2026-10-12.md),
-[backend standard](../02_standards/KALACHAKRA_DASHA_STANDARD.md) and
-[Python/REST API](../02_services/KALACHAKRA_DASHA_API.md).
+**Scope:** [seven-stage plan](VEDIC_KALACHAKRA_IMPLEMENTATION_PLAN_2026-10-12.md),
+[backend standard](KALACHAKRA_DASHA_STANDARD.md) and
+[Python/REST API](KALACHAKRA_DASHA_API.md).
 Source publication, release and deployment have not occurred in this package.
 
 ## Delivered contract
@@ -32,7 +34,7 @@ resource failures and internal defects retain distinct HTTP contracts.
 
 ## Independent authority and evidence classes
 
-The [research packet](../06_roadmap/VEDIC_KALACHAKRA_SOURCE_RESEARCH_2026-10-12.md)
+The [research packet](VEDIC_KALACHAKRA_SOURCE_RESEARCH_2026-10-12.md)
 records the inspected BPHS/Santhanam, JP/Sastri, Rao and Kapoor witnesses,
 their SHA-256 fingerprints, PDF/printed coordinates and source conflicts.
 The runtime is derived from those rules, not an external engine implementation.

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/ANTISCIA_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Antiscia Backend Standard
 
 **Subsystem:** `moira/antiscia.py`

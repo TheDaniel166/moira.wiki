@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_standards/VALIDATION_CASE_STELLAR_HELIACAL_RISING.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Validation Case: Stellar Heliacal Rising — Sirius and the Four Royal Stars (Babylon 2025)
 
 **Subject**: First morning visibility (heliacal rising) of five fixed stars  

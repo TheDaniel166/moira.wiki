@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/primary_directions/primary_directions_validation_codex.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Primary Directions Validation Codex
 
 ## Purpose
@@ -106,7 +108,7 @@ $tests = Get-ChildItem tests\unit -Filter 'test_primary_direction*.py' | ForEach
 
 Exact products, computed values, tolerance derivations, source rights, and
 unevaluable boundaries are recorded in the
-[Primary Directions External-Authority Ledger](../../03_validation/PRIMARY_DIRECTIONS_EXTERNAL_AUTHORITY_LEDGER_2026-07-19.md).
+[Primary Directions External-Authority Ledger](PRIMARY_DIRECTIONS_EXTERNAL_AUTHORITY_LEDGER_2026-07-19.md).
 
 - **Historical-authority comparison:** the Morin Book 22 Hemminga
   Mars-to-Jupiter worked arc. The printed source inputs are rounded; the test

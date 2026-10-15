@@ -1,7 +1,9 @@
+<!-- Generated from wiki/05_research/COLLABORATION_SYNC_POLICY_2026-05-30.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Collaboration Sync Policy
 
 > **Historical workflow record — superseded.** This file no longer governs AI
-> work in the repository. [AGENTS.md](../../AGENTS.md) is the sole canonical
+> work in the repository. [AGENTS.md](https://github.com/TheDaniel166/moira/blob/main/AGENTS.md) is the sole canonical
 > instruction source. The paths and automatic-sync promises below are retained
 > only to explain the earlier workflow.
 

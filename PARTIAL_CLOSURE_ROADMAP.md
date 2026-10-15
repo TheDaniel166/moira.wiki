@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/PARTIAL_CLOSURE_ROADMAP.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Partial Closure Roadmap
 
 **Date:** 2026-04-04  

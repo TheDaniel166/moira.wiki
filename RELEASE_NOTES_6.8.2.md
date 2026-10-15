@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_6.8.2.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 6.8.2 - KernelPool Native Planetary Evaluator & Ephemeris Graph Routing
 
 Release date: 2026-09-20. Upgrade path: 6.8.0 to 6.8.2.

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE6_CLOSURE_2026-08-04.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Physical Heliacal Visibility Phase 6 Closure
 
 Date: 2026-08-04
@@ -32,8 +34,8 @@ The baseline and profiling receipts are:
 
 - [Phase 6 benchmark checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE6_BENCHMARK_CHECKPOINT_2026-08-04.md);
 - [Phase 6 profile and census checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE6_PROFILE_CENSUS_CHECKPOINT_2026-08-04.md);
-- [baseline benchmark artifact](../../../tests/artifacts/benchmarks/physical_visibility_phase6_baseline_2026-08-04.json); and
-- [formal profile artifact](../../../tests/artifacts/benchmarks/physical_visibility_phase6_profile_jupiter_2026-08-04.json).
+- [baseline benchmark artifact](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/physical_visibility_phase6_baseline_2026-08-04.json); and
+- [formal profile artifact](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/physical_visibility_phase6_profile_jupiter_2026-08-04.json).
 
 The formal profile attributed only 0.78% of non-overlapping internal time to
 the event-solver implementation. Exact-input census runs found only 23 repeated
@@ -53,9 +55,9 @@ continues to validate every supplied weight.
 ## Exact differential admission
 
 The admission harness is
-[`scripts/validate_physical_visibility_phase6_native.py`](../../../scripts/validate_physical_visibility_phase6_native.py).
+[`scripts/validate_physical_visibility_phase6_native.py`](https://github.com/TheDaniel166/moira/blob/main/scripts/validate_physical_visibility_phase6_native.py).
 Its exact receipt is
-[`physical_visibility_phase6_native_validation_2026-08-04.json`](../../../tests/artifacts/benchmarks/physical_visibility_phase6_native_validation_2026-08-04.json),
+[`physical_visibility_phase6_native_validation_2026-08-04.json`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/physical_visibility_phase6_native_validation_2026-08-04.json),
 SHA-256
 `5ce3eb7a5100c15e8322e625da17624489a0ef874895f466e4cd749441c8e11e`.
 
@@ -97,7 +99,7 @@ not public service-level promises.
 ## End-to-end performance gate
 
 The final three-sample receipt is
-[`physical_visibility_phase6_native_admission_benchmark_2026-08-04.json`](../../../tests/artifacts/benchmarks/physical_visibility_phase6_native_admission_benchmark_2026-08-04.json),
+[`physical_visibility_phase6_native_admission_benchmark_2026-08-04.json`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/physical_visibility_phase6_native_admission_benchmark_2026-08-04.json),
 SHA-256
 `ec79280ebfd3653c81aaaf8eb566a12504539b5da9e0db34dbba6228213f28ad`.
 It cryptographically binds the passing native-admission receipt, clean

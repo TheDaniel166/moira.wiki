@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/primary_directions/primary_directions_truth_card_field_plane_directions.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Primary Directions Truth Card: Field-Plane Directions
 
 ## Status

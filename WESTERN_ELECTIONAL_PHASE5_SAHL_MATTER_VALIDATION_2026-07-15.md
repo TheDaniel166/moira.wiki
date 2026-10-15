@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/WESTERN_ELECTIONAL_PHASE5_SAHL_MATTER_VALIDATION_2026-07-15.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Western Electional Phase 5 — Sahl Matter-Profile Validation
 
 Date: 2026-07-15  

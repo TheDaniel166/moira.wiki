@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/KILLER_TEST_RESULTS.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Killer Test Results
 
 Status: verified in the project `.venv`

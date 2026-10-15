@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_JONES_PARANAL_QUARANTINE_2026-08-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Jones/Paranal Physical-Visibility Research Quarantine
 
 Date: 2026-08-07

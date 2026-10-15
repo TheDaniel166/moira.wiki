@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/LUNAR_DIRECTION_AND_BURNT_PATH_VALIDATION_2026-07-15.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Lunar Direction and Sahl Burnt-Path Validation — 2026-07-15
 
 ## Scope

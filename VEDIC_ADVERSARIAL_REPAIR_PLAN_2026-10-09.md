@@ -1,6 +1,8 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_ADVERSARIAL_REPAIR_PLAN_2026-10-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Vedic adversarial repair plan
 
-**Status:** Implemented and validated locally; all eleven VA repairs closed. [Completion receipt](../03_validation/VEDIC_ADVERSARIAL_REPAIR_VALIDATION_2026-10-09.md).
+**Status:** Implemented and validated locally; all eleven VA repairs closed. [Completion receipt](VEDIC_ADVERSARIAL_REPAIR_VALIDATION_2026-10-09.md).
 **Date:** 9 October 2026.
 **Baseline:** engine `b578ec89b90f709c8e64d5d9405ca06d29fcc69c`, generated wiki `9d3591367af6311bbec5f47afeab7918939b5724`, version 6.9.9.
 **Scope:** All eleven findings from the Vedic adversarial review, across engine, curated Python/facade surfaces, REST, source evidence and regression coverage.
@@ -47,7 +49,7 @@ Public exports, canonical vessels, facade and REST are protected contracts under
 
 ## Package A Dasha timing and fixture reconciliation
 
-Owners: [Vimshottari](../../moira/dasha.py), [alternate Dashas](../../moira/dasha_systems.py), their facade/model/serializer/service callers, and the existing Dasha unit/server tests.
+Owners: [Vimshottari](https://github.com/TheDaniel166/moira/blob/main/moira/dasha.py), [alternate Dashas](https://github.com/TheDaniel166/moira/blob/main/moira/dasha_systems.py), their facade/model/serializer/service callers, and the existing Dasha unit/server tests.
 
 ### Full parent intervals
 
@@ -74,7 +76,7 @@ The audit measured current balances 8.917206594818651 Ashtottari years and 2.868
 
 ## Package B Varga partition and angle normalization
 
-Owners: [Varga](../../moira/varga.py), shared Varga transport, and Varga-consuming dignity, Avastha, strength and Lagna paths.
+Owners: [Varga](https://github.com/TheDaniel166/moira/blob/main/moira/varga.py), shared Varga transport, and Varga-consuming dignity, Avastha, strength and Lagna paths.
 
 Generalize the exact partition approach used for D9. Derive the segment and within-segment degree from one exact representation of the supplied binary input. Compose a representable longitude on the same side of the half-open boundary; the sign label, sign degree and longitude must agree. Keep generic harmonic assignment separate from source-specific sign mappings.
 
@@ -92,7 +94,7 @@ Required checks:
 
 ## Package C Source-defined strengths and calculation context
 
-Owners: [Shadbala](../../moira/shadbala.py), source-specific Varga/relationship helpers, facade, [Shadbala service](../../moira_server/services/shadbala.py), models/serializers, Bhava Bala and [dated Lagna](../../moira/muhurta_lagna_dated.py).
+Owners: [Shadbala](https://github.com/TheDaniel166/moira/blob/main/moira/shadbala.py), source-specific Varga/relationship helpers, facade, [Shadbala service](https://github.com/TheDaniel166/moira/blob/main/moira_server/services/shadbala.py), models/serializers, Bhava Bala and [dated Lagna](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta_lagna_dated.py).
 
 ### Policy decisions
 
@@ -159,7 +161,7 @@ Required witnesses:
 
 ### VA-09 Kalavela
 
-Bind an explicitly supplied reader around the entire [Kalavela calculation](../../moira/upagrahas.py), including solar events and dependent house/sidereal services. Restore the previous context on success and every exception. Borrowing never transfers ownership or closes the caller's reader.
+Bind an explicitly supplied reader around the entire [Kalavela calculation](https://github.com/TheDaniel166/moira/blob/main/moira/upagrahas.py), including solar events and dependent house/sidereal services. Restore the previous context on success and every exception. Borrowing never transfers ownership or closes the caller's reader.
 
 Test valid explicit reader with no ambient reader; explicit reader A while reader B is active; nested overrides; event/coverage failures; and return to the original context. Include actual discovered/configured-kernel lifecycles and relevant facade/REST compositions. Existing tests that manually supply the missing ambient override must no longer be the only evidence.
 

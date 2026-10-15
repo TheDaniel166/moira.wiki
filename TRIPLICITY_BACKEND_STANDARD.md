@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/TRIPLICITY_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 ## Moira Triplicity Backend Standard
 
 ### Governing Principle

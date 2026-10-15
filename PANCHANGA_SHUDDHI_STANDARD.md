@@ -1,12 +1,14 @@
+<!-- Generated from wiki/02_standards/PANCHANGA_SHUDDHI_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Panchanga Shuddhi source-profile standard
 
 **Date:** 9 October 2026. **Owner:** VED-008; `moira/panchanga_shuddhi.py`
 and its private bounded-day composer. **Contract:** independent source
 restrictions and exceptions, with typed Python and REST access.
 
-The [approved research packet](../06_roadmap/VEDIC_PANCHANGA_SHUDDHI_SOURCE_RESEARCH_2026-10-08.md)
+The [approved research packet](VEDIC_PANCHANGA_SHUDDHI_SOURCE_RESEARCH_2026-10-08.md)
 records the inspected editions, pages, private scan hashes, online witnesses
-and unresolved readings. The [validation receipt](../03_validation/PANCHANGA_SHUDDHI_VALIDATION_2026-10-09.md)
+and unresolved readings. The [validation receipt](PANCHANGA_SHUDDHI_VALIDATION_2026-10-09.md)
 states what was executed. Existing Tara/Chandra, legacy Yoga/Karana
 classification, weighted scores and sampled searches retain their contracts.
 

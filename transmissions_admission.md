@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/hellenistic_6_3/transmissions_admission.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Valens Transmissions Admission
 
 **Verdict: admit a from→to computational graph only.**

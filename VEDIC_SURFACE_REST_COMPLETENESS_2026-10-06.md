@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Vedic Python and REST surface closure
 
 Date: 6 October 2026. Owner: `C:/dev/moira`, engine `main`.
@@ -5,8 +7,8 @@ Date: 6 October 2026. Owner: `C:/dev/moira`, engine `main`.
 Later admission: the Sayanadi deferral below describes this 6 October
 checkpoint. VED-002's selected BPHS calculation, chart/birth and Python/REST
 package is locally complete on 8 October; see the
-[owning standard](../02_standards/SAYANADI_ADMISSION_STANDARD.md) and
-[execution receipt](../03_validation/SAYANADI_VALIDATION_2026-10-08.md).
+[owning standard](SAYANADI_ADMISSION_STANDARD.md) and
+[execution receipt](SAYANADI_VALIDATION_2026-10-08.md).
 The remaining-work register owns current status; this receipt retains its
 original validation scope.
 

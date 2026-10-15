@@ -1,10 +1,12 @@
+<!-- Generated from wiki/03_validation/NAMED_MUHURTA_VALIDATION_2026-10-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-007 named Muhurta execution and validation receipt
 
 **Date:** 8 October 2026. **Runtime:** Moira 6.9.9, project Python 3.14.3.
 **Implementation base:** engine `acf5851c3b2369a9dd5630921437dc31c7064b4d`;
 published wiki `447768124157bc8df4d8be9347506da2d831b98d`.
-**Contract:** [named interval standard](../02_standards/NAMED_MUHURTA_STANDARD.md).
-**Authority:** [source decision and executed plan](../06_roadmap/VEDIC_NAMED_MUHURTA_SOURCE_AND_PLAN_2026-10-08.md).
+**Contract:** [named interval standard](NAMED_MUHURTA_STANDARD.md).
+**Authority:** [source decision and executed plan](VEDIC_NAMED_MUHURTA_SOURCE_AND_PLAN_2026-10-08.md).
 
 ## Result and ownership
 

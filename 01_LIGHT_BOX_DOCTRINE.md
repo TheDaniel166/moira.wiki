@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/01_LIGHT_BOX_DOCTRINE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # The Transparent Engine Doctrine
 ## Transparency as an Ephemeris Standard
 

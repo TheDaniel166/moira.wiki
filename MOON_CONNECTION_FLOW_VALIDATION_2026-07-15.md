@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/MOON_CONNECTION_FLOW_VALIDATION_2026-07-15.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moon Connection Flow Validation — 2026-07-15
 
 ## Product under test

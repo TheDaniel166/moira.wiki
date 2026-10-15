@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/COMPATIBILITY_NOTES_6.10.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Compatibility Notes - Moira 6.10.0
 
 ## Upgrade boundary
@@ -63,7 +65,7 @@ Packaged asteroid/comet manifests identify external release `2026.10.10.1`.
 The external catalogs are separately acquired resources; updating the Python
 package does not download or delete them. Historical authority fixtures stay
 bound to their historical release. See the
-[catalog receipt](../03_validation/SMALL_BODY_CATALOG_RELEASE_2026_10_10_1.md).
+[catalog receipt](SMALL_BODY_CATALOG_RELEASE_2026_10_10_1.md).
 
 The new products retain documented source, span, depth, node-count and search
 budgets. Broader traditions, special Lagnas and festival rules are not implied

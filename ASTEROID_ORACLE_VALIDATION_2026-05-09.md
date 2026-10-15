@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/ASTEROID_ORACLE_VALIDATION_2026-05-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Oracle Validation Complete
 
 > **Historical validation record (2026-05-09).** These results apply to the

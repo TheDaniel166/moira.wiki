@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/D60_EVIDENCE_ADJUDICATION_2026-10-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # D60 bounded evidence adjudication
 
 **Subsequent reconciliation:** [the wider-library admission](D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
@@ -11,14 +13,14 @@ evidence pass is complete; retain the explicitly composed modern profile.
 Classical continuous-degree attribution and a qualified planetary full-position
 oracle are **not established in the reviewed sources**.
 
-The subsequent [broader computational validation](../03_validation/D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
+The subsequent [broader computational validation](D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
 is complete: pinned software outputs corroborate 24,432 conditioned inputs,
 with permanent engine/facade/REST/strength checks. The historical admission
 result below does not block validation of the declared modern computation.
 Software captures are a separate evidence class from published chart pairs.
 
 This extends the [full-position source packet](D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
-and [source standard](../02_standards/D60_SOURCE_ADMISSION_STANDARD.md).
+and [source standard](D60_SOURCE_ADMISSION_STANDARD.md).
 The three questions were published D1/full-D60 comparisons, the integrity of
 the dated PVR composition, and a bounded classical passage/commentary review.
 This is an admission decision with a finite review scope, not a claim that a
@@ -154,6 +156,6 @@ natal parities and multiple signs. A rounding rule must be established or
 comparisons must remain explicitly conditional. New sources may corroborate
 or contradict the profile; do not adjust fixtures or runtime to force agreement.
 
-The [execution receipt](../03_validation/D60_FULL_POSITION_VALIDATION_2026-10-07.md)
+The [execution receipt](D60_FULL_POSITION_VALIDATION_2026-10-07.md)
 records the additional fixtures and documentation verification. Source
 comparison, computational consistency and predictive validation remain distinct.

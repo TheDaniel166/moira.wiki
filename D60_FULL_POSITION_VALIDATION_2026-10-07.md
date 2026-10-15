@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/D60_FULL_POSITION_VALIDATION_2026-10-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # D60 full-position validation receipt
 
 Date: 7 October 2026. Outcome: the named modern `pvr_textbook_linear` profile
@@ -8,11 +10,11 @@ adds 24,432 independent-software comparisons, frozen external coordinates,
 all-shape REST checks and sixteen real-reader chart batches. Modern computational
 validation is complete within that declared scope; historical source admission
 remains a separate frontier. Earlier runs below retain their original scope.
-The completed follow-up [evidence adjudication](../06_roadmap/D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
+The completed follow-up [evidence adjudication](D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
 adds independent source signs and one conditional rounded arudha-point pair;
 its execution is recorded separately at the end of this receipt.
-The [source/admission packet](../06_roadmap/D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
-and [owning standard](../02_standards/D60_SOURCE_ADMISSION_STANDARD.md) govern
+The [source/admission packet](D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
+and [owning standard](D60_SOURCE_ADMISSION_STANDARD.md) govern
 the composed profile and evidence limits.
 
 ## Environment and ownership

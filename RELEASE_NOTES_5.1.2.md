@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_5.1.2.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 5.1.2 - Eclipse Geometry and Native Footprint Hardening
 
 **Release date:** 2026-07-22

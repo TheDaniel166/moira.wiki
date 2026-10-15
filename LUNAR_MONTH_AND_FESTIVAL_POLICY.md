@@ -1,7 +1,9 @@
+<!-- Generated from wiki/02_standards/LUNAR_MONTH_AND_FESTIVAL_POLICY.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Lunar-month and festival policy surface — VED-023/024
 
 **Date:** 6 October 2026.
-**Owners:** [lunar-month engine](../../moira/lunar_month.py), [facade](../../moira/_facade_vedic.py), [request/response](../../moira_server/models/lunar_month.py), [service](../../moira_server/services/lunar_month.py), [serializer](../../moira_server/serializers/lunar_month.py), [router](../../moira_server/routers/panchanga.py).
+**Owners:** [lunar-month engine](https://github.com/TheDaniel166/moira/blob/main/moira/lunar_month.py), [facade](https://github.com/TheDaniel166/moira/blob/main/moira/_facade_vedic.py), [request/response](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/lunar_month.py), [service](https://github.com/TheDaniel166/moira/blob/main/moira_server/services/lunar_month.py), [serializer](https://github.com/TheDaniel166/moira/blob/main/moira_server/serializers/lunar_month.py), [router](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/panchanga.py).
 **Status:** Bounded lunar-month implementation and festival research/admission policy. A universal festival calendar is not admitted.
 
 The user explicitly selected festivals and lunar-month rules after Daily
@@ -190,9 +192,9 @@ by having a matching tithi or a date in PAC's list.
 
 Validation files:
 
-- [analytic and assembly tests](../../tests/unit/test_lunar_month.py);
-- [DE441 and PAC comparisons](../../tests/integration/test_lunar_month.py);
-- [strict request/OpenAPI and HTTP parity](../../tests/server/test_server_lunar_month.py);
+- [analytic and assembly tests](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_lunar_month.py);
+- [DE441 and PAC comparisons](https://github.com/TheDaniel166/moira/blob/main/tests/integration/test_lunar_month.py);
+- [strict request/OpenAPI and HTTP parity](https://github.com/TheDaniel166/moira/blob/main/tests/server/test_server_lunar_month.py);
 - existing public export audit, Vedic surface/facade and Panchanga neighbours.
 
 The first focused run passed 82 cases and found a failed proposed
@@ -205,7 +207,7 @@ the **original 60-second gate**, with a maximum measured residual of 25.296
 seconds and about 0.33 seconds at the June instant. No constant was fitted
 and no authority threshold was loosened. Independent ERFA scalar validation
 and the complete source/measurement/compatibility receipt are in
-[Sidereal general-precession reconciliation](../03_validation/SIDEREAL_GENERAL_PRECESSION_RECONCILIATION.md).
+[Sidereal general-precession reconciliation](SIDEREAL_GENERAL_PRECESSION_RECONCILIATION.md).
 Three published conjunction timings and the selected month labels remain
 separate comparisons. Printed minute precision and an internal 0.1-second
 root bracket do not establish subsecond external reduction agreement.

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/astrodynes/astrodynes_class5_summary_source_capture_2026-07-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Astrodynes Class 5 Summary Source Capture (2026-07-12)
 
 Status: admitted source packet for natal summary aggregation

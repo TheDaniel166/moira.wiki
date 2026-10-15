@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/SMALL_BODY_CATALOG_RELEASE_2026_10_10_1.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Small-body catalog release 2026.10.10.1
 
 Publication and activation were verified on October 12, 2026. This is a data
@@ -56,7 +58,7 @@ validation/support files are byte-bound in each release manifest and its
 The original September 28 element/node admission, holdouts and scientific
 tolerances remain immutable. Its exact September asteroid and July comet
 manifests are archived in
-[tests/fixtures/small_body_release_manifests](../../tests/fixtures/small_body_release_manifests/README.md).
+[tests/fixtures/small_body_release_manifests](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/small_body_release_manifests/README.md).
 Those historical authority results are not relabelled to admit different
 catalog bytes or Encke's newer solution. No new historical geometric-node
 oracle sweep is claimed by the October release closure.

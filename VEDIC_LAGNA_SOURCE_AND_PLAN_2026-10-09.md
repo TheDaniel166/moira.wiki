@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_LAGNA_SOURCE_AND_PLAN_2026-10-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-010: Muhurta Lagna, strength and Navamsa source record
 
 **Date:** 9 October 2026. **Baseline:** engine `571788a1fe705b096d5a69911f30be583c7c45d7`,
@@ -180,7 +182,7 @@ methods and three strict REST routes. Verification requires source tables,
 printed examples, exact/adjacent boundaries, partial truth, opt-in exception
 scope, malformed input rejection, canonical serialization, real-reader
 lifecycle/HTTP parity, shared-owner regressions and release artifact checks.
-See the [standard](../02_standards/MUHURTA_LAGNA_STANDARD.md) and
-[execution receipt](../03_validation/MUHURTA_LAGNA_VALIDATION_2026-10-09.md).
+See the [standard](MUHURTA_LAGNA_STANDARD.md) and
+[execution receipt](MUHURTA_LAGNA_VALIDATION_2026-10-09.md).
 This closes the selected VED-010 composition package; complete purpose-policy
 coverage remains VED-011, with named exclusions available for subsequent scope.

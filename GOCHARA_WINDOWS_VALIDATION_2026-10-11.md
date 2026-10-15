@@ -1,12 +1,14 @@
+<!-- Generated from wiki/03_validation/GOCHARA_WINDOWS_VALIDATION_2026-10-11.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-017 bounded Gochar windows validation
 
 Date: 11 October 2026. Baseline: engine `main`, version 6.9.9,
 `524a8d3caf3470634080fc930479625e0f7f29c9`. Status: LOCAL_COMPLETE for the
 bounded modern whole-sign profile. The authorized 12 October source-publication
 checkpoint is recorded below; release and deployment remain separate.
-Owner: [window standard](../02_standards/GOCHARA_WINDOWS_STANDARD.md).
-The [approved seven-stage plan](../06_roadmap/VEDIC_GOCHAR_WINDOWS_IMPLEMENTATION_PLAN_2026-10-11.md)
-and [source research](../06_roadmap/VEDIC_GOCHAR_WINDOWS_SOURCE_RESEARCH_2026-10-11.md)
+Owner: [window standard](GOCHARA_WINDOWS_STANDARD.md).
+The [approved seven-stage plan](VEDIC_GOCHAR_WINDOWS_IMPLEMENTATION_PLAN_2026-10-11.md)
+and [source research](VEDIC_GOCHAR_WINDOWS_SOURCE_RESEARCH_2026-10-11.md)
 define the admitted source and product scope.
 
 ## Runtime and preservation
@@ -75,7 +77,7 @@ reader-cap tests first warm the serving owner's cache to expose bypasses.
 ## Astronomical evidence
 
 The corpus specification was frozen before selecting candidates:
-[`gochara_windows_validation_spec.json`](../../tests/fixtures/gochara_windows_validation_spec.json).
+[`gochara_windows_validation_spec.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/gochara_windows_validation_spec.json).
 It separates four evidence classes: analytic completeness, classical source
 fixtures, serving-model containment and primary astronomical comparison.
 
@@ -89,7 +91,7 @@ fixtures, serving-model containment and primary astronomical comparison.
 
 The 101 external comparisons retain raw responses, exact requests, hashes,
 candidate brackets, event evidence, coverage and serving identities under
-[`tests/artifacts/oracle/gochara_windows_2026-10-11`](../../tests/artifacts/oracle/gochara_windows_2026-10-11).
+[`tests/artifacts/oracle/gochara_windows_2026-10-11`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/oracle/gochara_windows_2026-10-11).
 Candidate daily scans choose fixtures only; the interval engine must separately
 retain and classify each selected crossing. The final 84/15 reruns replay
 checksum-verified responses from this session when exact query parameters
@@ -332,7 +334,7 @@ bounded worker finishes, restores context and leaves the reader usable for
 the next request. Server concurrency was not benchmarked with annual payloads.
 
 Raw performance receipts are retained under
-[`tests/artifacts/benchmarks/gochara_windows_2026-10-11`](../../tests/artifacts/benchmarks/gochara_windows_2026-10-11).
+[`tests/artifacts/benchmarks/gochara_windows_2026-10-11`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/gochara_windows_2026-10-11).
 They were rerun after the cache-ownership and full-family bracket repairs.
 Earlier exploratory timings do not govern the published limits.
 

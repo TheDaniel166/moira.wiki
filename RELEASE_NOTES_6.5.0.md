@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_6.5.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 6.5.0 - Source-Bound Cosmic Catalogs
 
 **Release date:** 2026-09-09

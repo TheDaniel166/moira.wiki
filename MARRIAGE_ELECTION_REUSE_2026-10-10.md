@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/MARRIAGE_ELECTION_REUSE_2026-10-10.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-011 marriage exact-reuse performance validation
 
 **Date:** 10 October 2026. **Status:** accepted locally; focused, broader and
@@ -18,7 +20,7 @@ times, not additive contributions or production latencies. The initial paired
 experiment showed that single-body cases benefit differently; a complete
 request is also measured before asserting practical improvement.
 
-The [bounded reuse standard](../02_standards/BOUNDED_COMPUTATION_REUSE_STANDARD.md)
+The [bounded reuse standard](BOUNDED_COMPUTATION_REUSE_STANDARD.md)
 defines the governing deterministic computation, source/owner boundaries and
 admission contract. One private, standard-library helper is independent of
 marriage. Five request-owned memos reuse clock conversion, record arguments,

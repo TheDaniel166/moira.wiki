@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/astrodynes/church_of_light_progression_geometry_2026-07-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Church of Light Progression Geometry
 
 Status: implemented chart-backed adapter with primary-source worked-example

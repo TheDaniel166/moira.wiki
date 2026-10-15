@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/hellenistic_completion/HELLENISTIC_ENGINE_GATES_2026-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Hellenistic Engine Gate Roadmap
 
 Date: 2026-07-27

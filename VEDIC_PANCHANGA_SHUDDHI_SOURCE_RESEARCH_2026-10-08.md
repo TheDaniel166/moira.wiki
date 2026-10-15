@@ -1,9 +1,11 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_PANCHANGA_SHUDDHI_SOURCE_RESEARCH_2026-10-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-008: Panchanga Shuddhi source research and admission proposal
 
 **Date:** 8 October 2026. **State:** research complete for the decisions below.
 The user subsequently approved the named profiles together; the 9 October
-[implementation standard](../02_standards/PANCHANGA_SHUDDHI_STANDARD.md) and
-[validation receipt](../03_validation/PANCHANGA_SHUDDHI_VALIDATION_2026-10-09.md)
+[implementation standard](PANCHANGA_SHUDDHI_STANDARD.md) and
+[validation receipt](PANCHANGA_SHUDDHI_VALIDATION_2026-10-09.md)
 record their engine/REST admission. Proposal language below preserves the
 research decision sequence, not current implementation status.
 **Baseline:** engine `c647363a342a7756d85a5b012ff0e9004ba2ce80`, version 6.9.9;
@@ -327,12 +329,12 @@ favorable boolean should hide this unresolved precedence.
 
 | Existing surface | Verified limitation | Proposed addition |
 | --- | --- | --- |
-| [tara_bala](../../moira/muhurta.py) | Inclusive count and nine-tara polarity; no cycle/pada exception evaluator | Separate source-policy assessment retaining base identity/polarity |
-| [chandra_bala and personal score](../../moira/muhurta.py) | Existing bounded rule/weight profile | Preserve compatibility; expose the new assessment separately |
-| [Panchanga Yoga classification](../../moira/panchanga.py) | Adverse indices `{5,8,9,16,26}` zero-based; five entire Yoga labels | New nine-Yoga timing profile with start/end evidence; no silent replacement of shared constants |
-| [Karana classifier](../../moira/muhurta.py) | Vishti adverse; every other Karana neutral | Source-owned eleven-entry evidence and Bhadra components |
-| [Daily Panchanga](../../moira/daily_panchanga.py) | Sunrise-owned day, phase transitions and uncertainty already exist | Reuse solver/reader/frame policy; obtain preceding and following event bounds where fractional rules require them |
-| [Muhurta REST models](../../moira_server/models/muhurta.py) and [router](../../moira_server/routers/muhurta.py) | Strict current personal score; no VED-008 source-policy result | New typed direct and dated assessment; catalogue/policy discovery; canonical serialization |
+| [tara_bala](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta.py) | Inclusive count and nine-tara polarity; no cycle/pada exception evaluator | Separate source-policy assessment retaining base identity/polarity |
+| [chandra_bala and personal score](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta.py) | Existing bounded rule/weight profile | Preserve compatibility; expose the new assessment separately |
+| [Panchanga Yoga classification](https://github.com/TheDaniel166/moira/blob/main/moira/panchanga.py) | Adverse indices `{5,8,9,16,26}` zero-based; five entire Yoga labels | New nine-Yoga timing profile with start/end evidence; no silent replacement of shared constants |
+| [Karana classifier](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta.py) | Vishti adverse; every other Karana neutral | Source-owned eleven-entry evidence and Bhadra components |
+| [Daily Panchanga](https://github.com/TheDaniel166/moira/blob/main/moira/daily_panchanga.py) | Sunrise-owned day, phase transitions and uncertainty already exist | Reuse solver/reader/frame policy; obtain preceding and following event bounds where fractional rules require them |
+| [Muhurta REST models](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/muhurta.py) and [router](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/muhurta.py) | Strict current personal score; no VED-008 source-policy result | New typed direct and dated assessment; catalogue/policy discovery; canonical serialization |
 
 Suggested new owning module: `moira/panchanga_shuddhi.py`. Its data structures
 should distinguish `detected`, `restricted`, `exception_applies`, `not_applicable`,

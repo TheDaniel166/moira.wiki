@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/ANCIENT_OCCULTATION_VALIDATION_PROGRAM.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Ancient Occultation Validation Program
 
 This note defines the separate validation track for ancient occultations.

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_6.9.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 6.9.0 - Lunar Orientation and Source-Aligned Astrology
 
 Release date: 2026-09-26. Upgrade path: 6.8.2 to 6.9.0.

@@ -1,11 +1,13 @@
+<!-- Generated from wiki/02_standards/KALACHAKRA_DASHA_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Kalachakra Dasha backend contract
 
 VED-014 implements the selected `bphs_santhanam_longitude_row_cycle_v1`
-profile under the [implementation plan](../06_roadmap/VEDIC_KALACHAKRA_IMPLEMENTATION_PLAN_2026-10-12.md)
-and [source ledger](../06_roadmap/VEDIC_KALACHAKRA_SOURCE_RESEARCH_2026-10-12.md).
+profile under the [implementation plan](VEDIC_KALACHAKRA_IMPLEMENTATION_PLAN_2026-10-12.md)
+and [source ledger](VEDIC_KALACHAKRA_SOURCE_RESEARCH_2026-10-12.md).
 The selected scope is locally implemented and validated as of 12 October 2026;
-see the [execution receipt](../03_validation/VEDIC_KALACHAKRA_VALIDATION_2026-10-12.md)
-and [Python/REST contract](../02_services/KALACHAKRA_DASHA_API.md). Publication is separate.
+see the [execution receipt](VEDIC_KALACHAKRA_VALIDATION_2026-10-12.md)
+and [Python/REST contract](KALACHAKRA_DASHA_API.md). Publication is separate.
 
 BPHS 46.93 governs longitude balance. The reconciled sixteen nine-occurrence
 rows, Santhanam's row-repetition examples and chapter 64 govern continuation

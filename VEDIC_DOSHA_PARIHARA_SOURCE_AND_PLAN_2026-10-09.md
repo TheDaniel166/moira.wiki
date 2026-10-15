@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_DOSHA_PARIHARA_SOURCE_AND_PLAN_2026-10-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-009: Muhurta dosha and Parihara source record and implementation plan
 
 **Date:** 9 October 2026. **Baseline:** `c33dca1961381665bd08bf61a781ce1c852cb1bf`,
@@ -6,8 +8,8 @@ engine/REST implementation. This record separates textual facts, derived clocks,
 and explicit exclusions. It does not establish predictive efficacy.
 
 The selected package is now implemented and validated locally. Its
-[admission standard](../02_standards/MUHURTA_DOSHA_STANDARD.md) and
-[execution receipt](../03_validation/MUHURTA_DOSHA_VALIDATION_2026-10-09.md)
+[admission standard](MUHURTA_DOSHA_STANDARD.md) and
+[execution receipt](MUHURTA_DOSHA_VALIDATION_2026-10-09.md)
 record the final public/REST contract and acceptance evidence. The source
 decisions below remain authoritative for that finite scope.
 

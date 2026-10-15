@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE4_JONES_SOURCE_AUDIT_CHECKPOINT_2026-07-31.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Physical Heliacal Visibility Phase 4 Jones Source-Audit Checkpoint
 
 Date: 2026-07-31

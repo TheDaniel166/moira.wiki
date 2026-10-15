@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/MOON_LONGITUDE_RESIDUAL_INVESTIGATION_2026-05-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moon 0.255″ Longitude Error Investigation
 
 > **Historical research note (2026-05-09).** This investigation records a

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/ORBITAL_ELEMENTS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Orbital Elements Backend Standard
 
 Version: 1.1<br>
@@ -351,7 +353,7 @@ current-solution Halley/Encke events. The unchanged event gates are `8.64 s`
 and `1e-9 AU`. This is selected external-oracle coverage, not an independent
 all-body/all-epoch accuracy guarantee or a newly rerun historical geometric-node
 sweep. Exact manifest identities, adaptive policies and public evidence are
-recorded in [the release closure](../03_validation/SMALL_BODY_CATALOG_RELEASE_2026_10_10_1.md).
+recorded in [the release closure](SMALL_BODY_CATALOG_RELEASE_2026_10_10_1.md).
 
 The implementation worktree's compatibility captures use the same DE441,
 comet-release, and packaged-wheel hashes as baseline commit

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/primary_directions/primary_directions_constitutional_alignment.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Primary Directions Constitutional Alignment
 
 ## Purpose

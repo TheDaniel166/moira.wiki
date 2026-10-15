@@ -1,13 +1,15 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_NAMED_MUHURTA_SOURCE_AND_PLAN_2026-10-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-007 named Muhurta: source decision and execution plan
 
 **Date:** 8 October 2026. **Baseline:** engine `acf5851c3b2369a9dd5630921437dc31c7064b4d`, version 6.9.9, wiki `447768124157bc8df4d8be9347506da2d831b98d`.
 **Authorization:** proceed with VED-007 after publishing the completed Sayanadi package.
 **Scope:** Abhijit and Brahma intervals, explicit source/compatibility policies, engine/facade/public and REST. Other named windows require separate source admission.
-**Execution:** all four finite steps below are complete; see the [owning standard](../02_standards/NAMED_MUHURTA_STANDARD.md) and [224-test execution receipt](../03_validation/NAMED_MUHURTA_VALIDATION_2026-10-08.md). This implementation is included in the containing authorized engine/wiki source-publication package; release and deployment are separate.
+**Execution:** all four finite steps below are complete; see the [owning standard](NAMED_MUHURTA_STANDARD.md) and [224-test execution receipt](NAMED_MUHURTA_VALIDATION_2026-10-08.md). This implementation is included in the containing authorized engine/wiki source-publication package; release and deployment are separate.
 
 **Subsequent completion:** the five names left open by this historical two-window
 checkpoint are implemented in the [five-name source package](VEDIC_NAMED_MUHURTA_FIVE_SOURCE_AND_PLAN_2026-10-08.md).
-Their current status is in register section 27 and the [extension receipt](../03_validation/SPECIAL_MUHURTA_VALIDATION_2026-10-08.md).
+Their current status is in register section 27 and the [extension receipt](SPECIAL_MUHURTA_VALIDATION_2026-10-08.md).
 
 ## Source collation
 

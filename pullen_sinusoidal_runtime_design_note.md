@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/houses/pullen_sinusoidal_runtime_design_note.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Pullen Sinusoidal Houses Runtime Design Note
 
 ## Status
@@ -5,7 +7,7 @@
 Implemented in the live houses runtime.
 
 This note translates the governing doctrine in
-[pullen_sinusoidal_admission_doctrine.md](./pullen_sinusoidal_admission_doctrine.md)
+[pullen_sinusoidal_admission_doctrine.md](pullen_sinusoidal_admission_doctrine.md)
 into a concrete runtime design for Moira's houses Pillar.
 
 It is intentionally narrower than a roadmap and more executable than the
@@ -39,7 +41,7 @@ design has failed even before implementation begins.
 ### New `HouseSystem` codes
 
 This design assumes two new canonical codes will eventually be added in
-[moira/constants.py](../../../moira/constants.py):
+[moira/constants.py](https://github.com/TheDaniel166/moira/blob/main/moira/constants.py):
 
 - `HouseSystem.PULLEN_SD`
 - `HouseSystem.PULLEN_SR`
@@ -77,7 +79,7 @@ Topocentric / Campanus.
 ## Existing Runtime Anchors To Reuse
 
 The present extension seam in
-[moira/houses.py](../../../moira/houses.py)
+[moira/houses.py](https://github.com/TheDaniel166/moira/blob/main/moira/houses.py)
 already computes:
 
 - `mc = _mc_from_armc(armc, obliquity, lat)`
@@ -107,17 +109,17 @@ assembly helpers, not near Placidus/Koch/Regio families.
 
 ### Files to change at implementation time
 
-1. [moira/constants.py](../../../moira/constants.py)
+1. [moira/constants.py](https://github.com/TheDaniel166/moira/blob/main/moira/constants.py)
    - add the two `HouseSystem` codes
    - add display names to `HOUSE_SYSTEM_NAMES`
 
-2. [moira/houses.py](../../../moira/houses.py)
+2. [moira/houses.py](https://github.com/TheDaniel166/moira/blob/main/moira/houses.py)
    - add `_CLASSIFICATIONS` entries
    - add `_KNOWN_SYSTEMS` entries
    - add two private computation helpers
    - add dispatch branches inside `houses_from_armc(...)`
 
-3. [tests/unit/test_house_classification.py](../../../tests/unit/test_house_classification.py)
+3. [tests/unit/test_house_classification.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_house_classification.py)
    - family, basis, latitude-sensitive, polar-capable assertions
 
 4. new focused house tests
@@ -125,7 +127,7 @@ assembly helpers, not near Placidus/Koch/Regio families.
    - degeneracy tests
    - ordered-figure / invariant tests
 
-5. [wiki/02_standards/HOUSES_BACKEND_STANDARD.md](../../02_standards/HOUSES_BACKEND_STANDARD.md)
+5. [wiki/02_standards/HOUSES_BACKEND_STANDARD.md](HOUSES_BACKEND_STANDARD.md)
    - only after runtime admission is real
 
 ---

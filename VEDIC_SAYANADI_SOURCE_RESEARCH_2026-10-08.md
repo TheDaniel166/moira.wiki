@@ -1,6 +1,8 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_SAYANADI_SOURCE_RESEARCH_2026-10-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-002 Sayanadi source research and admission decision
 
-**Status:** Source audit complete for the selected BPHS Navamsa-ordinal profile; subsequent [implementation/public/REST admission is complete locally](../03_validation/SAYANADI_VALIDATION_2026-10-08.md). The unmodified-engine findings and research checkpoint below retain their dated scope.
+**Status:** Source audit complete for the selected BPHS Navamsa-ordinal profile; subsequent [implementation/public/REST admission is complete locally](SAYANADI_VALIDATION_2026-10-08.md). The unmodified-engine findings and research checkpoint below retain their dated scope.
 **Date:** 8 October 2026.
 **Baseline:** engine `main`, `77d34158cef7c936fdf6613f9be18ba5e8fad5aa`, Moira 6.9.9; generated wiki `293979c942b4083f59569f58a0e7b0d697bdbe39`.
 **Owners:** [remaining-work register](VEDIC_REMAINING_WORK_REGISTER.md), VED-002 with VED-021/022; [implementation plan](VEDIC_SAYANADI_IMPLEMENTATION_PLAN_2026-10-08.md).
@@ -52,7 +54,7 @@ Santhanam gives Sun at **7 degrees 12 minutes in Taurus**, Krittika, the third N
 
 The source supplies the Moon's star and Lagna sign, not exact degrees for either. A test may choose representative longitudes inside those cells, but must label them as synthetic coordinates implementing source-specified categories. The Sun longitude itself is given exactly by the printed degree/minute value.
 
-[The current test](../../tests/unit/test_sayanadi.py) uses Sun 38 degrees and syllable value 1, incorrectly labels 1 as Sa, misquotes the vighatis and describes a third Navamsa interval that is actually the ninth. Its final state/substate nevertheless match: name values 1 and 4 produce different first remainders but the same final remainder modulo 3. A final-label assertion therefore hides the source error. The new fixture must assert each intermediate value. Remove the helper's unsupported claim that it corrected a printed arithmetic inconsistency.
+[The current test](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_sayanadi.py) uses Sun 38 degrees and syllable value 1, incorrectly labels 1 as Sa, misquotes the vighatis and describes a third Navamsa interval that is actually the ninth. Its final state/substate nevertheless match: name values 1 and 4 produce different first remainders but the same final remainder modulo 3. A final-label assertion therefore hides the source error. The new fixture must assert each intermediate value. Remove the helper's unsupported claim that it corrected a printed arithmetic inconsistency.
 
 ### 3.2 Amsa is a real lineage difference
 
@@ -100,7 +102,7 @@ Nine-body Sayanadi support does not admit Baladi/dignity or other seven-body ava
 
 ### 3.5 There is an actual calculation defect beyond the fixture prose
 
-[The helper](../../moira/avasthas.py) computes a Navamsa ordinal using floating-point floor division by `30 / 9`. At exactly **10 degrees**, `10.0 // (30.0 / 9)` is 2, producing ordinal 3 where the source partition assigns ordinal 4. Replacing it with another unexamined floating-point expression is not a sufficient repair.
+[The helper](https://github.com/TheDaniel166/moira/blob/main/moira/avasthas.py) computes a Navamsa ordinal using floating-point floor division by `30 / 9`. At exactly **10 degrees**, `10.0 // (30.0 / 9)` is 2, producing ordinal 3 where the source partition assigns ordinal 4. Replacing it with another unexamined floating-point expression is not a sufficient repair.
 
 An independent private audit used `Fraction.from_float` to classify the actual supplied binary64 value exactly. It covered nine subjects, 108 global Navamsa boundaries, each boundary's lower/base/upper representable values, and all five name values: **14,580 cases; 1,015 current state/substate disagreements**. Moon subject cases independently account for Moon also owning the birth star. This is exact source-formula classification, not external-software agreement or predictive validation.
 
@@ -121,7 +123,7 @@ substate = {1: Drishti, 2: Cheshta, 0: Vicheshta}[stage2]
 
 All integer inputs and every intermediate result must be inspectable. Freeze a source/policy receipt specifying the selected edition, ordinal partition, time input basis, name input basis and actual node frame where applicable. Alternative readings are source records until implemented and verified; do not expose an enum choice that has no executing policy.
 
-The twelve state names and historical effects remain edition-owned. Existing [effect strings](../../moira/sayanadi_effects.py) are conditional traditional prose, not evaluated conclusions about dignity, houses, lunar phase, health or outcomes. Their source coordinates and unevaluated conditions need auditing before a response labels them as attributed text. No new interpretive scoring or numerical prediction-strength bands are authorized by the arithmetic evidence.
+The twelve state names and historical effects remain edition-owned. Existing [effect strings](https://github.com/TheDaniel166/moira/blob/main/moira/sayanadi_effects.py) are conditional traditional prose, not evaluated conclusions about dignity, houses, lunar phase, health or outcomes. Their source coordinates and unevaluated conditions need auditing before a response labels them as attributed text. No new interpretive scoring or numerical prediction-strength bands are authorized by the arithmetic evidence.
 
 ## 5. Verification performed and limits
 

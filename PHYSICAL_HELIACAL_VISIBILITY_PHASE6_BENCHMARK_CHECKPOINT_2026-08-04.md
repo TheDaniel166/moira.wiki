@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE6_BENCHMARK_CHECKPOINT_2026-08-04.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Physical Heliacal Visibility Phase 6 Benchmark Checkpoint
 
 Date: 2026-08-04
@@ -26,9 +28,9 @@ visibility-margin-zero event semantics as the Phase 3 goldens.
 ## Reproducible harness and resources
 
 The initial harness is
-[`scripts/benchmark_physical_visibility_phase6.py`](../../../scripts/benchmark_physical_visibility_phase6.py).
+[`scripts/benchmark_physical_visibility_phase6.py`](https://github.com/TheDaniel166/moira/blob/main/scripts/benchmark_physical_visibility_phase6.py).
 The generated receipt is
-[`tests/artifacts/benchmarks/physical_visibility_phase6_baseline_2026-08-04.json`](../../../tests/artifacts/benchmarks/physical_visibility_phase6_baseline_2026-08-04.json).
+[`tests/artifacts/benchmarks/physical_visibility_phase6_baseline_2026-08-04.json`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/physical_visibility_phase6_baseline_2026-08-04.json).
 
 The measured engine checkout was a clean detached worktree at the starting
 revision. Its native extension was rebuilt in that worktree from that

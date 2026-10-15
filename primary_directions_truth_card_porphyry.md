@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/primary_directions/primary_directions_truth_card_porphyry.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Porphyry Primary Directions Truth Card
 
 ## Historical Name

@@ -1,9 +1,11 @@
+<!-- Generated from wiki/02_services/KALACHAKRA_DASHA_API.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Kalachakra Dasha API
 
 The selected profile is `bphs_santhanam_longitude_row_cycle_v1`, governed by the
-[backend standard](../02_standards/KALACHAKRA_DASHA_STANDARD.md),
-[source ledger](../06_roadmap/VEDIC_KALACHAKRA_SOURCE_RESEARCH_2026-10-12.md)
-and [implementation plan](../06_roadmap/VEDIC_KALACHAKRA_IMPLEMENTATION_PLAN_2026-10-12.md).
+[backend standard](KALACHAKRA_DASHA_STANDARD.md),
+[source ledger](VEDIC_KALACHAKRA_SOURCE_RESEARCH_2026-10-12.md)
+and [implementation plan](VEDIC_KALACHAKRA_IMPLEMENTATION_PLAN_2026-10-12.md).
 It admits nine MD occurrences and optional nine full AD records per MD, preserving
 repeated signs and birth clipping. Other traditions remain named research candidates.
 Discovery and OpenAPI enumerate the same supported named ayanamsas.

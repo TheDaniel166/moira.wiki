@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/HELIACAL_CLOSURE_AUDIT_2026-04-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Heliacal Closure Audit (2026-04-09)
 
 > **Archived pre-physical-model audit.** This Swiss-checklist snapshot remains

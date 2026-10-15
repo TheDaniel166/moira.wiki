@@ -1,11 +1,13 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_CHARA_ARGALA_IMPLEMENTATION_PLAN_2026-10-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-013: Chara variants and Argala assessment implementation plan
 
 **Date:** 12 October 2026. **Status:** All seven stages implemented and validated locally.
 **Baseline:** `f8e9a615f04659c77a03713b302cb7189f4d890c`, Moira 6.9.9,
 project Python 3.14.3. **Owner:** [VED-013](VEDIC_REMAINING_WORK_REGISTER.md).
 **Evidence:** [source research packet](VEDIC_CHARA_ARGALA_SOURCE_RESEARCH_2026-10-12.md).
-**Execution:** [validation receipt](../03_validation/VEDIC_CHARA_ARGALA_VALIDATION_2026-10-12.md)
-and [public contract](../02_standards/JAIMINI_PROFILE_ASSESSMENT_STANDARD.md).
+**Execution:** [validation receipt](VEDIC_CHARA_ARGALA_VALIDATION_2026-10-12.md)
+and [public contract](JAIMINI_PROFILE_ASSESSMENT_STANDARD.md).
 
 Deliver three additional Chara calculation recipes and three bounded Argala
 assessment profiles, with the same discovery, admission, evidence and outcomes

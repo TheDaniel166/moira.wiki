@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/LIGHT_BOX_CONFORMANCE_PROGRAM.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Light Box Conformance Program
 
 This program implements GAP-007 without weakening the Light Box doctrine. Its governing object is conformance evidence, not a new claim that every calculation is correct. A source pointer proves ownership. A test-file mention is an evidence lead. Neither is an exact-release receipt.

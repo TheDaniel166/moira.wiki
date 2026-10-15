@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/VEDIC_REST_ADMISSION_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Vedic REST admission and policy receipts — VED-005
 
 **Scope:** the 30 existing Vimshottari, alternate-dasha, Shadbala, Vedic
@@ -11,7 +13,7 @@ registries own ayanamsas, house identities, dasha lords, year bases and
 calculations. The server must not reconstruct astronomy, invent eligibility,
 or rely on an ambient reader to complete an engine-owned calculation.
 
-The [validation receipt](../03_validation/VEDIC_REST_ADMISSION_VALIDATION_2026-10-08.md)
+The [validation receipt](VEDIC_REST_ADMISSION_VALIDATION_2026-10-08.md)
 records the reproduced defects and checks. Numerical/historical authority is
 distinct from admission, reader ownership and transport fidelity. This package
 changes no classical rules, source tables, numerical formulae or native code.

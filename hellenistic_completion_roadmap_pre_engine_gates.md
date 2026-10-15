@@ -1,7 +1,9 @@
+<!-- Generated from wiki/06_roadmap/hellenistic_completion/archive/hellenistic_completion_roadmap_pre_engine_gates.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Archived Hellenistic Astrology Completion Roadmap
 
 > **Current roadmap.** Active work now follows the six engine gates in
-> [HELLENISTIC_ENGINE_GATES_2026-07.md](../HELLENISTIC_ENGINE_GATES_2026-07.md).
+> [HELLENISTIC_ENGINE_GATES_2026-07.md](HELLENISTIC_ENGINE_GATES_2026-07.md).
 > Its Phase 2 is the doctrine-decision gate and is not the historical
 > “Bounds Expansion and Halb” phase retained below.
 
@@ -26,7 +28,7 @@
 > planetary faces are reconstructed from Gundel's identified edition, while
 > their unsupported fixed-star assignments fail closed.
 
-**Note (2026-05-29 code verification):** A documentation + code verification pass against this roadmap (cross-referenced with [WESTERN_HELLENISTIC_GAP_TRACKER.md](WESTERN_HELLENISTIC_GAP_TRACKER.md) and [FEATURE_AUDIT_2026.md](../../07_audit/FEATURE_AUDIT_2026.md)) found that many items listed as "Partial" or "Absent" below are now implemented in the live codebase (e.g., first-class triplicity/bound/face in EssentialDignityKind, PLANETARY_JOYS + is_in_joy, PTOLEMAIC/CHALDEAN bounds tables + doctrine support, is_in_halb + SCORE_HALB, oriental_occidental(), is_besieged(), AspectDomain.WHOLE_SIGN + find_whole_sign_aspects()). The roadmap text below is retained for historical reference but is partially outdated.
+**Note (2026-05-29 code verification):** A documentation + code verification pass against this roadmap (cross-referenced with [WESTERN_HELLENISTIC_GAP_TRACKER.md](https://github.com/TheDaniel166/moira/blob/main/wiki/06_roadmap/hellenistic_completion/archive/WESTERN_HELLENISTIC_GAP_TRACKER.md) and [FEATURE_AUDIT_2026.md](https://github.com/TheDaniel166/moira/blob/main/wiki/06_roadmap/07_audit/FEATURE_AUDIT_2026.md)) found that many items listed as "Partial" or "Absent" below are now implemented in the live codebase (e.g., first-class triplicity/bound/face in EssentialDignityKind, PLANETARY_JOYS + is_in_joy, PTOLEMAIC/CHALDEAN bounds tables + doctrine support, is_in_halb + SCORE_HALB, oriental_occidental(), is_besieged(), AspectDomain.WHOLE_SIGN + find_whole_sign_aspects()). The roadmap text below is retained for historical reference but is partially outdated.
 
 ## Purpose
 
@@ -45,10 +47,10 @@ phase is independently shippable and testable.
 
 Companion documents:
 
-- [DIGNITIES_BACKEND_STANDARD](../../02_standards/DIGNITIES_BACKEND_STANDARD.md)
-- [EGYPTIAN_BOUNDS_BACKEND_STANDARD](../../02_standards/EGYPTIAN_BOUNDS_BACKEND_STANDARD.md)
-- [TIMELORDS_BACKEND_STANDARD](../../02_standards/TIMELORDS_BACKEND_STANDARD.md)
-- [VALIDATION_ASTROLOGY](../../03_validation/VALIDATION_ASTROLOGY.md)
+- [DIGNITIES_BACKEND_STANDARD](https://github.com/TheDaniel166/moira/blob/main/wiki/06_roadmap/02_standards/DIGNITIES_BACKEND_STANDARD.md)
+- [EGYPTIAN_BOUNDS_BACKEND_STANDARD](https://github.com/TheDaniel166/moira/blob/main/wiki/06_roadmap/02_standards/EGYPTIAN_BOUNDS_BACKEND_STANDARD.md)
+- [TIMELORDS_BACKEND_STANDARD](https://github.com/TheDaniel166/moira/blob/main/wiki/06_roadmap/02_standards/TIMELORDS_BACKEND_STANDARD.md)
+- [VALIDATION_ASTROLOGY](https://github.com/TheDaniel166/moira/blob/main/wiki/06_roadmap/03_validation/VALIDATION_ASTROLOGY.md)
 
 ---
 
@@ -76,7 +78,7 @@ Companion documents:
 
 ### Partial / Verified Updates (as of 2026-05 code verification)
 
-**Note:** Several items below have been implemented since this roadmap was drafted. See code verification in [WESTERN_HELLENISTIC_GAP_TRACKER.md](WESTERN_HELLENISTIC_GAP_TRACKER.md).
+**Note:** Several items below have been implemented since this roadmap was drafted. See code verification in [WESTERN_HELLENISTIC_GAP_TRACKER.md](https://github.com/TheDaniel166/moira/blob/main/wiki/06_roadmap/hellenistic_completion/archive/WESTERN_HELLENISTIC_GAP_TRACKER.md).
 
 | Feature | What exists | What is missing (per original) | Verification Status |
 |---------|-------------|--------------------------------|---------------------|
@@ -149,7 +151,7 @@ accidental dignity scoring.
 
 ## Implementation Phases
 
-**Verification note (2026-05-29):** Per code review, the bulk of the tasks in Phases 1-4 below have been completed in the live code (see updated "Current Moira State" above and [WESTERN_HELLENISTIC_GAP_TRACKER.md](WESTERN_HELLENISTIC_GAP_TRACKER.md)). The detailed task lists are retained for reference. Remaining work is now concentrated on confirmed gaps from [FEATURE_AUDIT_2026.md](../../07_audit/FEATURE_AUDIT_2026.md) (aphesis/distributions, Triacontaeteris, synastry depth, full ACG, etc.).
+**Verification note (2026-05-29):** Per code review, the bulk of the tasks in Phases 1-4 below have been completed in the live code (see updated "Current Moira State" above and [WESTERN_HELLENISTIC_GAP_TRACKER.md](https://github.com/TheDaniel166/moira/blob/main/wiki/06_roadmap/hellenistic_completion/archive/WESTERN_HELLENISTIC_GAP_TRACKER.md)). The detailed task lists are retained for reference. Remaining work is now concentrated on confirmed gaps from [FEATURE_AUDIT_2026.md](https://github.com/TheDaniel166/moira/blob/main/wiki/06_roadmap/07_audit/FEATURE_AUDIT_2026.md) (aphesis/distributions, Triacontaeteris, synastry depth, full ACG, etc.).
 
 ### Phase 1 -- Essential Dignity Completion and Planetary Joys
 

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/HELLENISTIC_FREE_ENHANCED_WORKSPACE_PRODUCT_PLAN.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Hellenistic Free, Enhanced, and Workspace Product Plan
 
 **Status:** Archived pre-implementation product proposal. The six engine gates

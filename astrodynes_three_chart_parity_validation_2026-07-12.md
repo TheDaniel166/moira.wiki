@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/astrodynes/astrodynes_three_chart_parity_validation_2026-07-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Astrodynes Three-Chart Parity Validation (2026-07-12)
 
 Status: executable external-software parity corpus

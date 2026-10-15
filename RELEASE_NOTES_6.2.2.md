@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_6.2.2.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 6.2.2 - Lunar Node And Lilith Honesty
 
 **Release date:** 2026-08-15
@@ -30,7 +32,7 @@ function signatures and REST paths do not change.
   Lilith versus `SE_OSCU_APOG` remains the close numerical match.
 
 See
-[`MIGRATING_FROM_SWISS_EPHEMERIS.md`](../02_services/MIGRATING_FROM_SWISS_EPHEMERIS.md#why-a-swiss-number-is-not-a-moira-number).
+[`MIGRATING_FROM_SWISS_EPHEMERIS.md`](MIGRATING_FROM_SWISS_EPHEMERIS.md#why-a-swiss-number-is-not-a-moira-number).
 
 ## Not in 6.2.2
 

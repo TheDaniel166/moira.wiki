@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/dispositorship/dispositorship_method_matrix.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Dispositorship Method Matrix
 
 ## Purpose

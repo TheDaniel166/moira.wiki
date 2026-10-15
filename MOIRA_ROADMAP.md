@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/MOIRA_ROADMAP.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira Engine — Feature Roadmap & Mathematical Accuracy Register
 
 **Engine baseline**: 6.2.0
@@ -148,7 +150,7 @@ defaults or legacy outputs.
 
 The governing checklist, source boundaries, compatibility rules, phase gates,
 quarantines, and completion-receipt format are recorded in
-[PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md](heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md).
+[PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md](PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md).
 
 Phase 0 closed on 2026-07-29 with the four-phase event doctrine, physical
 validity and input boundaries, immutable external data-pack decision, exact

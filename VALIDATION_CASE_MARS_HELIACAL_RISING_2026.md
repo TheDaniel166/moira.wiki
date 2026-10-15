@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_standards/VALIDATION_CASE_MARS_HELIACAL_RISING_2026.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Validation Case: Mars Heliacal Rising at Babylon (2026)
 
 **Subject**: First morning visibility of Mars after solar conjunction  

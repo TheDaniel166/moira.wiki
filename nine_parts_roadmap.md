@@ -1,9 +1,11 @@
+<!-- Generated from wiki/06_roadmap/nine_parts/nine_parts_roadmap.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Nine Parts Roadmap
 
 > **Historical Phase 1 planning record.** The Nine Parts subsystem is now
 > constitutional. Current implementation truth and remaining explicitly
 > deferred doctrine are governed by
-> [NINE_PARTS_BACKEND_STANDARD.md](../../02_standards/NINE_PARTS_BACKEND_STANDARD.md).
+> [NINE_PARTS_BACKEND_STANDARD.md](NINE_PARTS_BACKEND_STANDARD.md).
 > Do not use the pre-constitutional phase labels below as a current backlog.
 
 ## Purpose
@@ -13,7 +15,7 @@ subsystem.
 
 It assumes the companion doctrine document exists:
 
-- [nine_parts_doctrine.md](../../01_doctrines/nine_parts/nine_parts_doctrine.md)
+- [nine_parts_doctrine.md](nine_parts_doctrine.md)
 
 This is an **additive roadmap**, not a refactor-first roadmap. The lot engine
 in `moira/lots.py` already provides the full arc-formula infrastructure. The

@@ -1,10 +1,12 @@
+<!-- Generated from wiki/02_standards/JAIMINI_PROFILE_ASSESSMENT_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Source-defined Chara and Argala profiles
 
 Date: 12 October 2026. Owners: `moira.chara_profiles`,
 `moira.argala_assessment`, `moira.jaimini_profile_policy`. Package: VED-013.
-See the [source packet](../06_roadmap/VEDIC_CHARA_ARGALA_SOURCE_RESEARCH_2026-10-12.md),
-[decisions and implementation plan](../06_roadmap/VEDIC_CHARA_ARGALA_IMPLEMENTATION_PLAN_2026-10-12.md)
-and [validation receipt](../03_validation/VEDIC_CHARA_ARGALA_VALIDATION_2026-10-12.md).
+See the [source packet](VEDIC_CHARA_ARGALA_SOURCE_RESEARCH_2026-10-12.md),
+[decisions and implementation plan](VEDIC_CHARA_ARGALA_IMPLEMENTATION_PLAN_2026-10-12.md)
+and [validation receipt](VEDIC_CHARA_ARGALA_VALIDATION_2026-10-12.md).
 
 ## Discovery and input precision
 

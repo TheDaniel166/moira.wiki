@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CHECKPOINT_2026-07-30.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Physical Heliacal Visibility Phase 2 Checkpoint
 
 Date: 2026-07-30

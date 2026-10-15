@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/BEYOND_SWISS_EPHEMERIS.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Beyond Swiss Ephemeris
 
 **Swiss Ephemeris** was built in 1997 by Alois Treindl and Dieter Koch at Astrodienst.
@@ -24,7 +26,7 @@ toward Swiss digits. The standing worked example is Mean Lilith: Moira
 `Body.LILITH` is the IERS secular mean apogee; Swiss `SE_MEAN_APOG` is an
 ELP hybrid that keeps periodic terms inside a “mean” label. The 4–7′
 residual is expected. See
-[Migrating from Swiss Ephemeris — Why a Swiss number is not a Moira number](../02_services/MIGRATING_FROM_SWISS_EPHEMERIS.md#why-a-swiss-number-is-not-a-moira-number).
+[Migrating from Swiss Ephemeris — Why a Swiss number is not a Moira number](MIGRATING_FROM_SWISS_EPHEMERIS.md#why-a-swiss-number-is-not-a-moira-number).
 
 Moira also does not ship a second Chebyshev pack of DExx. It evaluates
 the published Type-2/3 SPK; Swiss `.se1` is a packed refit of that
@@ -87,7 +89,7 @@ designations resolve to those admitted identities. The release retains a
 bodies in 40 rebuilt shards; 409 unchanged shards are byte-verified reuse.
 Type-13 Hermite interpolation is not a Chebyshev refit, and the release's
 selected external-oracle event checks do not imply a blanket all-epoch position
-accuracy guarantee. See [the release closure](../03_validation/SMALL_BODY_CATALOG_RELEASE_2026_10_10_1.md).
+accuracy guarantee. See [the release closure](SMALL_BODY_CATALOG_RELEASE_2026_10_10_1.md).
 
 Swiss Ephemeris ships direct built-in support for Ceres, Pallas, Juno, Vesta, Chiron,
 and Pholus. Additional asteroid coverage depends on separate asteroid ephemeris files,

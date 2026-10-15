@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_standards/VALIDATION_CASE_VENUS_HELIACAL_RISING.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Validation Case: Venus Heliacal Rising at Babylon (2023)
 
 **Subject**: First morning visibility of Venus after inferior conjunction  

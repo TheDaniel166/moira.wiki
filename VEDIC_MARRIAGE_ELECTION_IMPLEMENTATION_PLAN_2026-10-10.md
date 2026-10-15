@@ -1,9 +1,11 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_MARRIAGE_ELECTION_IMPLEMENTATION_PLAN_2026-10-10.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-011 marriage elections: implementation plan
 
 **Status:** Implemented and locally accepted, 10 October 2026.
 The user subsequently authorized execution. The
-[source standard](../02_standards/MARRIAGE_ELECTION_STANDARD.md) and
-[validation receipt](../03_validation/MARRIAGE_ELECTION_VALIDATION_2026-10-10.md)
+[source standard](MARRIAGE_ELECTION_STANDARD.md) and
+[validation receipt](MARRIAGE_ELECTION_VALIDATION_2026-10-10.md)
 record implementation and completed acceptance gates. Publication, release
 and deployment require their separate authorization.
 **Baseline:** engine `e7107267942d1926da9bcf8ba3d1299b4205ccf9`, generated wiki
@@ -244,18 +246,18 @@ New files below are proposed owners, not files already implemented:
 - `moira/muhurta_marriage_dated.py`: serving-reader evidence resolution,
   event dependency collection, bounded interval composition and budgets.
 - Existing `moira/muhurta.py`: marriage-only legacy correction/deprecation.
-  Reuse [Panchanga Shuddhi](../../moira/panchanga_shuddhi.py),
-  [doshas](../../moira/muhurta_dosha.py), [Lagna](../../moira/muhurta_lagna.py),
-  [dated Lagna](../../moira/muhurta_lagna_dated.py),
-  [special windows](../../moira/special_muhurta.py),
-  [lunar month](../../moira/lunar_month.py) and their admitted owners.
+  Reuse [Panchanga Shuddhi](https://github.com/TheDaniel166/moira/blob/main/moira/panchanga_shuddhi.py),
+  [doshas](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta_dosha.py), [Lagna](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta_lagna.py),
+  [dated Lagna](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta_lagna_dated.py),
+  [special windows](https://github.com/TheDaniel166/moira/blob/main/moira/special_muhurta.py),
+  [lunar month](https://github.com/TheDaniel166/moira/blob/main/moira/lunar_month.py) and their admitted owners.
 - `moira/__init__.py`, `moira/vedic.py`, `moira/facade.py`,
   `moira/_facade_vedic.py`: curated exports and matching facade delegation.
 - `moira_server/models/muhurta_marriage.py`,
   `moira_server/services/muhurta_marriage.py`,
   `moira_server/serializers/muhurta_marriage.py`, their required export
-  aggregators, [Muhurta router](../../moira_server/routers/muhurta.py) and
-  [error mapping](../../moira_server/errors.py): strict, thin transport.
+  aggregators, [Muhurta router](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/muhurta.py) and
+  [error mapping](https://github.com/TheDaniel166/moira/blob/main/moira_server/errors.py): strict, thin transport.
 - New source/geometry fixtures and unit/integration/server tests named in
   section 7; `wiki/02_standards/MARRIAGE_ELECTION_STANDARD.md` and a dated
   `wiki/03_validation/VEDIC_MARRIAGE_ELECTION_VALIDATION_YYYY-MM-DD.md`
@@ -432,7 +434,7 @@ restoration, no ambient fallback and validation before resource access.
 ### G. Build bounded transition-derived intervals
 
 Implement the windows operation as its own marriage product. The existing
-[sampled Muhurta search](../../moira/muhurta_search.py) remains a separate
+[sampled Muhurta search](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta_search.py) remains a separate
 contract. Use the transition ledger to partition the requested range, evaluate
 open interiors and handle endpoints under a single half-open convention.
 
@@ -637,10 +639,10 @@ and exclusions; the final validation receipt records source/geometry evidence,
 findings, operational limits and generated-documentation checks. The catalogue
 now reports `source_scoped_public`. The original six-hour request took about
 28 minutes on this host. The subsequent
-[first performance optimization](../03_validation/MARRIAGE_ELECTION_PERFORMANCE_2026-10-10.md)
+[first performance optimization](MARRIAGE_ELECTION_PERFORMANCE_2026-10-10.md)
 reduces that measured HTTP calculation to 8.3 minutes with the complete
 response preserved apart from its native-backend fingerprint. The subsequent
-[exact-reuse pass](../03_validation/MARRIAGE_ELECTION_REUSE_2026-10-10.md)
+[exact-reuse pass](MARRIAGE_ELECTION_REUSE_2026-10-10.md)
 records further optimization and reusable computation infrastructure.
 No background-job or website service is implied.
 Other VED-011 purpose profiles, publication and release remain separate.

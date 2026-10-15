@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/TOPOCENTRIC_JITTER_LEDGER_2026-05-04.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Topocentric Jitter Validation Ledger
 
 ## 1. Audit Context

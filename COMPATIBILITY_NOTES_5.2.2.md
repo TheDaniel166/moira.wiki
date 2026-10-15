@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/COMPATIBILITY_NOTES_5.2.2.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Compatibility Notes - Moira 5.2.2
 
 Date: 2026-07-25

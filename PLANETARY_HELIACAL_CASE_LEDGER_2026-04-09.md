@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/PLANETARY_HELIACAL_CASE_LEDGER_2026-04-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Planetary Heliacal Case Ledger (2026-04-09)
 
 Purpose:

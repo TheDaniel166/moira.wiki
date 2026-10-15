@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_6.7.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 6.7.0 - Strict Orbital Core, Ephemeris Apsides, and Doctrinal Chesta Bala
 
 Release date: 2026-09-17. Upgrade path: 6.6.0 to 6.7.0.
@@ -58,8 +60,8 @@ migration with sealed catalog holdouts, and source-correct Vedic Chesta Bala.
 
 ## Migration
 
-- Read [ORBITAL_ELEMENTS_BACKEND_STANDARD.md](../02_standards/ORBITAL_ELEMENTS_BACKEND_STANDARD.md),
-  [PLANETARY_NODES_BACKEND_STANDARD.md](../02_standards/PLANETARY_NODES_BACKEND_STANDARD.md),
-  [SHADBALA_BACKEND_STANDARD.md](../02_standards/SHADBALA_BACKEND_STANDARD.md),
+- Read [ORBITAL_ELEMENTS_BACKEND_STANDARD.md](ORBITAL_ELEMENTS_BACKEND_STANDARD.md),
+  [PLANETARY_NODES_BACKEND_STANDARD.md](PLANETARY_NODES_BACKEND_STANDARD.md),
+  [SHADBALA_BACKEND_STANDARD.md](SHADBALA_BACKEND_STANDARD.md),
   and [COMPATIBILITY_NOTES_6.7.0.md](COMPATIBILITY_NOTES_6.7.0.md).
 - Install `moira-astro==6.7.0`; server consumers use `moira-astro[server]==6.7.0`.

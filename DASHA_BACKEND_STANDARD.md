@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/DASHA_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Dasha Backend Standard
 
 **Subsystem:** `moira/dasha.py`
@@ -484,7 +486,7 @@ The existing five Vimshottari routes now use strict civil datetime, depth and
 registered policy admission before computation. A current snapshot cannot
 precede birth. Default arithmetic, year choices, levels and engine cycle
 coverage are retained. The [VED-005 standard](VEDIC_REST_ADMISSION_STANDARD.md)
-and [validation receipt](../03_validation/VEDIC_REST_ADMISSION_VALIDATION_2026-10-08.md)
+and [validation receipt](VEDIC_REST_ADMISSION_VALIDATION_2026-10-08.md)
 own transport and reader checks; they are not new historical authority claims.
 
 
@@ -503,7 +505,7 @@ Julian. REST carries these fields through sequence, current and recursive
 period input/output. Existing clocks and tolerances are unchanged. The corrected
 Einstein fixture independently checks general precession, frame and birth
 progress rather than replacing a scalar from current runtime output alone.
-See [repair validation](../03_validation/VEDIC_ADVERSARIAL_REPAIR_VALIDATION_2026-10-09.md).
+See [repair validation](VEDIC_ADVERSARIAL_REPAIR_VALIDATION_2026-10-09.md).
 
 The second adversarial repair validates the full child interval against its
 full parent whenever both are known. A known child's visible interval must

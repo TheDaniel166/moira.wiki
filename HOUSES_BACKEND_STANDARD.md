@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/HOUSES_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 ## Moira Houses Backend Standard
 
 ### Governing Principle
@@ -10,9 +12,9 @@ This document reflects current implementation truth for the public house-system
 surface. It does not describe aspirational future capabilities.
 
 For the clean-room sovereignty remediation path beyond current implementation truth,
-see [HOUSES_SOVEREIGNTY_REMEDIATION_ROADMAP.md](../06_roadmap/HOUSES_SOVEREIGNTY_REMEDIATION_ROADMAP.md).
+see [HOUSES_SOVEREIGNTY_REMEDIATION_ROADMAP.md](HOUSES_SOVEREIGNTY_REMEDIATION_ROADMAP.md).
 For the house-system derivation and discretionary divergence record, see
-[HOUSE_SYSTEM_DIVERGENCE.md](../01_doctrines/houses/HOUSE_SYSTEM_DIVERGENCE.md).
+[HOUSE_SYSTEM_DIVERGENCE.md](HOUSE_SYSTEM_DIVERGENCE.md).
 
 ---
 

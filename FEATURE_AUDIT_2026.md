@@ -1,3 +1,5 @@
+<!-- Generated from wiki/07_audit/FEATURE_AUDIT_2026.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira Feature Audit 2026
 
 **Audit date:** 2026-05-15  

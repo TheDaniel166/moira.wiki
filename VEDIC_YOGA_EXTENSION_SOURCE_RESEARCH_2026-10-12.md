@@ -1,8 +1,10 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_YOGA_EXTENSION_SOURCE_RESEARCH_2026-10-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-012: extended yoga source research
 
 Date: 12 October 2026. Status: completed research checkpoint preceding
 implementation. The subsequently authorized 21-entry package is now locally
-complete; see the [execution receipt](../03_validation/YOGA_EXTENSION_VALIDATION_2026-10-12.md).
+complete; see the [execution receipt](YOGA_EXTENSION_VALIDATION_2026-10-12.md).
 The research observations below retain their original checkpoint scope.
 
 Owning checkout: `C:\dev\moira`, inspected at

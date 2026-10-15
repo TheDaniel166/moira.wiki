@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/primary_directions/primary_directions_truth_card_ptolemy_semi_arc.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Ptolemy / Semi-Arc Primary Directions Truth Card
 
 ## Historical Name

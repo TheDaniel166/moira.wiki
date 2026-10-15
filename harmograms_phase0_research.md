@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/harmograms/harmograms_phase0_research.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Harmograms Phase 0 Research Note
 
 Status: pre-Phase 1 research

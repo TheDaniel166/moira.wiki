@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/primary_directions/primary_directions_feature_list.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Primary Directions Feature List
 
 ## Purpose

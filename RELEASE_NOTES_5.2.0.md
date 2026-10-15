@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_5.2.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 5.2.0 - Global Eclipse Circumstances and Adaptive Cartography
 
 **Release date:** 2026-07-23

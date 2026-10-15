@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/hellenistic_6_3/offices_admission.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Hellenistic Offices Admission
 
 **Verdict: admit only a fail-closed predominator hunt.**

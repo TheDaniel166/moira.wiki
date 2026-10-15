@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_services/REST_REDUCTION_VISIBILITY_IMPLEMENTATION_PLAN.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # REST Reduction Visibility Implementation Plan
 
 Status: active implementation plan
@@ -11,9 +13,9 @@ It is not the contract itself.
 It is not the audit ledger.
 
 Those roles remain owned by:
-- [ENGINE_VS_SERVICE_BOUNDARY.md](../00_foundations/ENGINE_VS_SERVICE_BOUNDARY.md)
-- [SERVICE_LAYER_GUIDE.md](./SERVICE_LAYER_GUIDE.md)
-- [REST_REDUCTION_VISIBILITY_AUDIT.md](./REST_REDUCTION_VISIBILITY_AUDIT.md)
+- [ENGINE_VS_SERVICE_BOUNDARY.md](ENGINE_VS_SERVICE_BOUNDARY.md)
+- [SERVICE_LAYER_GUIDE.md](SERVICE_LAYER_GUIDE.md)
+- [REST_REDUCTION_VISIBILITY_AUDIT.md](REST_REDUCTION_VISIBILITY_AUDIT.md)
 
 This plan governs rollout order, transport shape decisions, verification
 obligations, and deferral discipline.
@@ -70,7 +72,7 @@ As of 2026-06-04:
   how directly they expose reduction truth
 
 This baseline is tracked in the live audit:
-- [REST_REDUCTION_VISIBILITY_AUDIT.md](./REST_REDUCTION_VISIBILITY_AUDIT.md)
+- [REST_REDUCTION_VISIBILITY_AUDIT.md](REST_REDUCTION_VISIBILITY_AUDIT.md)
 
 ---
 

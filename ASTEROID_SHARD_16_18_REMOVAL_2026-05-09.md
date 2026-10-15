@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/ASTEROID_SHARD_16_18_REMOVAL_2026-05-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Shards 16 & 18 Removal - Summary
 
 > **Historical validation record (2026-05-09).** This report preserves the

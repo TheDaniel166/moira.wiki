@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/houses/savard_a_source_packet.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Savard-A Houses Source Packet
 
 Status: research packet only, not admitted

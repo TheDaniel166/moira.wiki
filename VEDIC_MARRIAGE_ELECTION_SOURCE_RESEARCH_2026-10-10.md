@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_MARRIAGE_ELECTION_SOURCE_RESEARCH_2026-10-10.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-011: marriage-election source research
 
 **Research checkpoint:** 10 October 2026. Research authorized; implementation
@@ -122,7 +124,7 @@ eligibility. MC also requires freedom from vedha; other sources attach
 different quarter exclusions. VV 1.4 explicitly argues against treating
 Pushya or Purva Phalguni as generally acceptable wedding stars.
 
-At the inspected baseline, [legacy guidance](../../moira/muhurta.py) contains:
+At the inspected baseline, [legacy guidance](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta.py) contains:
 
 - `good_nakshatras`: Pushya and Shravana instead of Magha and Mula;
 - `avoid_nakshatras`: Mula, despite its inclusion in the collated eleven;
@@ -176,7 +178,7 @@ exclusion. Passing a subset must not be relabelled “complete MC Vivaha”.
 | --- | --- | --- |
 | Samskara 26–28 | Guru/Shukra asta, balya, vriddha; variants and event context | New marriage availability layer over a named astronomical event definition. See section 7. |
 | Vivaha 12 | Bride Jupiter, groom Sun, both Moons relative to birth context | Reuse canonical sidereal positions and inclusive sign arithmetic; add source-specific role rules and personal completeness. Do not reuse a Moon-only Gochar verdict for the Sun/Jupiter roles. |
-| 13 | Solar signs and lunar-month qualifications | Reuse [lunar-month owner](../../moira/lunar_month.py); add marriage predicates and declared month/ayanamsa/precedence policy. Exceptional unavailable calendar evidence must propagate. |
+| 13 | Solar signs and lunar-month qualifications | Reuse [lunar-month owner](https://github.com/TheDaniel166/moira/blob/main/moira/lunar_month.py); add marriage predicates and declared month/ayanamsa/precedence policy. Exceptional unavailable calendar evidence must propagate. |
 | 14–16 | First-born/birth-period and family ceremony context | Optional separately declared personal/context extension; not inferred from a chart. Keep source-specific first-born differences. |
 | 21 onward, especially 24 | Couple matching, including Tara Kuta | Separate from election Tara Bala; excluded from ordinary astronomical-only assessment. |
 | 55 | Eleven permitted wedding stars, tithi and related qualifications | New typed purpose rule; reuse Panchanga identities, not the contradictory legacy dictionary. |
@@ -192,7 +194,7 @@ exclusion. Passing a subset must not be relabelled “complete MC Vivaha”.
 | 67–68 | Jamitra from Lagna/Moon; 55th Navamsa; specific relief | VED-010 covers selected Lagna occupancy, not all these source conditions. Preserve the precise and broader formulations as named rules. |
 | 69–71 | Regional treatment, Sun/Moon nakshatra combinations and scoped relief | New source-specific composition. Source relief must target the named detected restrictions. |
 | 72–74 | Two Bana calculations and their contextual applicability | New rules; neither is the existing Panchaka sum. Day/night and purpose applicability remain part of each finding. |
-| 75–78, 84–88, 92 | Aspects, Navamsa, placements, selected exceptions, source placement score | Reuse [VED-010 Lagna owner](../../moira/muhurta_lagna.py) and dated owner. It already exposes four/five-Navamsa choice and optional source exceptions. Its placement score is not the aggregate wedding verdict. |
+| 75–78, 84–88, 92 | Aspects, Navamsa, placements, selected exceptions, source placement score | Reuse [VED-010 Lagna owner](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta_lagna.py) and dated owner. It already exposes four/five-Navamsa choice and optional source exceptions. Its placement score is not the aggregate wedding verdict. |
 | 79–83 | Additional Lagna qualities and restrictions | New admission and fixtures required before a broad chapter-completion claim. The passage is located; source availability is not the obstacle. |
 | 88–91 | Kartari and wider cancellation prescriptions | Existing Lagna catalogue explicitly excludes Kartari and broad 89–91 relief. Add them as individually sourced rules, or name their exclusion and limit the profile claim. |
 | 93–95 | Strength/context and special marriage-form qualifications | Do not convert prose into an unexplained numeric cutoff or universal exception. First profile should state the selected ordinary-ceremony boundary. |
@@ -260,7 +262,7 @@ source rule; it is not inferred from the word “backward”.
 MC 72's southern Bana rule combines **elapsed tithi and Lagna**, modulo nine:
 remainders 8 illness, 2 fire, 4 royal, 6 theft, 1 death (printed 139, PDF 148).
 This corrects the initial research transcription. It differs from the
-existing [Panchaka](../../moira/panchanga_shuddhi.py) input sum of running
+existing [Panchaka](https://github.com/TheDaniel166/moira/blob/main/moira/panchanga_shuddhi.py) input sum of running
 tithi, weekday, nakshatra and Lagna. Elapsed versus running tithi changes
 boundary outcomes and must be transcribed into a worked fixture before
 admission.
@@ -321,10 +323,10 @@ The recommended first modern adapter must disclose that derivation, its
 coordinate/horizon conventions, event equality handling and polar limits.
 Independent worked examples must verify the translation from SS's units.
 
-Moira's [avastha combustion predicate](../../moira/avasthas.py) currently
+Moira's [avastha combustion predicate](https://github.com/TheDaniel166/moira/blob/main/moira/avasthas.py) currently
 uses Sun-relative longitude orbs; Venus has a fixed 10° direct-orb
 convention. Numerically sharing Jupiter's number 11 does not make the two
-quantities identical. The general [heliacal owner](../../moira/heliacal.py)
+quantities identical. The general [heliacal owner](https://github.com/TheDaniel166/moira/blob/main/moira/heliacal.py)
 has astronomical machinery and modern physical visibility models, but those
 models must not be relabelled SS IX either. An adapter must name the model
 it actually executes and preserve the event evidence.
@@ -434,7 +436,7 @@ their buffer edges. History-dependent conditions need a bounded lookback
 or an unavailable result. Compute complete parents before request clipping.
 Midnight, DST changes and longitude wrap must not corrupt event ordering.
 
-The existing [Muhurta search](../../moira/muhurta_search.py) explicitly owns
+The existing [Muhurta search](https://github.com/TheDaniel166/moira/blob/main/moira/muhurta_search.py) explicitly owns
 a bounded sampled-score product. It does not already supply this continuous
 intersection, sunrise-owned calendar or complete marriage policy. A sampled
 mode could remain available with its sample provenance, but must not export

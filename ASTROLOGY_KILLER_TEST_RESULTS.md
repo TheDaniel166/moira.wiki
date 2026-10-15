@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/ASTROLOGY_KILLER_TEST_RESULTS.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Astrology Killer Test Results
 
 Status: verified in the project `.venv`

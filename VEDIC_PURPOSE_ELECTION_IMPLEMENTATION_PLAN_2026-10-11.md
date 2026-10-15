@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_PURPOSE_ELECTION_IMPLEMENTATION_PLAN_2026-10-11.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-011: purpose elections implementation plan
 
 **Status:** P0–P6 locally complete and validated, 11 October 2026.
@@ -5,7 +7,7 @@ The user authorized following this plan through its end, beginning with
 housing/Vastu. Commit, push, release and deployment remain separate actions.
 The subsequent source-publication authorization packages the implementation
 and all four focused-review repairs together; see the
-[publication record](../03_validation/PURPOSE_ELECTION_VALIDATION_2026-10-11.md#7-source-publication-package).
+[publication record](PURPOSE_ELECTION_VALIDATION_2026-10-11.md#7-source-publication-package).
 Release and deployment remain separate actions.
 **Basis:** [four-area source research](VEDIC_PURPOSE_ELECTION_SOURCE_RESEARCH_2026-10-11.md),
 including complete MC48 scans, edition-separated variants, printed conflicts
@@ -63,7 +65,7 @@ Each immutable profile manifest identifies:
 The initial naming examples `mc_maniprabha_1948_house_entry.v1` and
 `vv_vasantalakshmi_ordinary.v1` were planning placeholders, not API values.
 Final runtime identities and their source/version distinctions are listed in
-the [execution receipt](../03_validation/PURPOSE_ELECTION_VALIDATION_2026-10-11.md#1-delivered-source-and-public-contracts).
+the [execution receipt](PURPOSE_ELECTION_VALIDATION_2026-10-11.md#1-delivered-source-and-public-contracts).
 
 MC04 retains its own identity for existing marriage and the new commerce
 loci. MC48 owns new housing/travel. The complete undated MC-F scan is a
@@ -405,7 +407,7 @@ requested, is generated wiki first and then the engine's exact wiki reference.
 ## 11. Execution checkpoint
 
 The user authorized and the implementation followed the full sequence,
-beginning with MC48 housing. The [execution receipt](../03_validation/PURPOSE_ELECTION_VALIDATION_2026-10-11.md)
+beginning with MC48 housing. The [execution receipt](PURPOSE_ELECTION_VALIDATION_2026-10-11.md)
 owns actual commands, completed source/numerical/HTTP evidence, performance
 measurements, compatibility hashes and remaining scope.
 

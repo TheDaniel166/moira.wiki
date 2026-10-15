@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/native_heliacal_parity_validation_2026-07-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Native Fixed-Star Heliacal Parity Validation
 
 Date: 2026-07-12

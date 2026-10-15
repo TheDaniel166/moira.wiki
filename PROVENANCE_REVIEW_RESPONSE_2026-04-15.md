@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/PROVENANCE_REVIEW_RESPONSE_2026-04-15.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Provenance Review Response (2026-04-15)
 
 ## Purpose

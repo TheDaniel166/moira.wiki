@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/hellenistic_6_3/exaltation_basis_admission.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Exaltation and Basis Supporting-Lots Admission
 
 **Verdict: admit as supporting lots.**

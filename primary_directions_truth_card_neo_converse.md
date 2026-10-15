@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/primary_directions/primary_directions_truth_card_neo_converse.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Neo-Converse Primary Directions Truth Card
 
 ## Historical Name
@@ -10,7 +12,7 @@
 
 - a **motion doctrine**, not a geometry method or a time key
 - it belongs on the same axis as the currently admitted converse doctrines in
-  [converse.py](../../../moira/primary_directions/converse.py):
+  [converse.py](https://github.com/TheDaniel166/moira/blob/main/moira/primary_directions/converse.py):
   - `DIRECT_ONLY`
   - `TRADITIONAL_CONVERSE`
   - `NEO_CONVERSE`
@@ -25,7 +27,7 @@ Moira's admitted mathematical law is the counter-diurnal circle complement:
 `neo_converse_arc = (360 degrees - direct_arc) mod 360 degrees`
 
 Conceptual definition (from the in-repo research packet
-[primary_directions_neo_converse_research.md](../../05_research/primary_directions/primary_directions_neo_converse_research.md)):
+[primary_directions_neo_converse_research.md](primary_directions_neo_converse_research.md)):
 
 - `traditional converse` (Gansten baseline, confirmed):
   the significator is carried by the **same** east-to-west diurnal rotation to
@@ -38,7 +40,7 @@ In Moira's current engine, traditional converse is realized as **role
 exchange**: the converse arc of significator-to-promissor is the direct arc of
 promissor-to-significator, computed in the preceding terminus's circle of
 position (see
-[geometry.py](../../../moira/primary_directions/geometry.py),
+[geometry.py](https://github.com/TheDaniel166/moira/blob/main/moira/primary_directions/geometry.py),
 `compute_primary_direction_arcs`). For the symmetric method families this
 reduces to `converse = -direct`; for the asymmetric families it does not.
 Neo-converse keeps the original ordered roles and applies the circle-complement

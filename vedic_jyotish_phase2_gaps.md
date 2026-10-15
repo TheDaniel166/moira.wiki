@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/vedic_jyotish_phase2_gaps.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Vedic Jyotish — Phase 2 Gap Register
 
 > **OUTDATED — superseded as a work register (6 October 2026).** The July

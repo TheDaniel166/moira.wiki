@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_standards/VALIDATION_CASE_VENUS_STAR.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Validation Case: Sun-Venus Conjunctions (2026-2032)
 
 **Subject**: Geocentric apparent Sun-Venus conjunctions  

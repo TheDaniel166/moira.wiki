@@ -1,8 +1,10 @@
+<!-- Generated from wiki/03_validation/VEDIC_ADVERSARIAL_REPAIR_VALIDATION_2026-10-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Vedic adversarial repair validation — 9 October 2026
 
 **Status: LOCAL_COMPLETE. All eleven repairs closed.** This receipt governs VA-01 through VA-11
 from the review of engine `b578ec89b90f709c8e64d5d9405ca06d29fcc69c`.
-The [approved plan](../06_roadmap/VEDIC_ADVERSARIAL_REPAIR_PLAN_2026-10-09.md)
+The [approved plan](VEDIC_ADVERSARIAL_REPAIR_PLAN_2026-10-09.md)
 retains all five packages. Implementation and documentation are local; no
 commit, push, tag, package publication or deployment is included.
 

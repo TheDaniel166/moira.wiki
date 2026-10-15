@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/astrodynes/astrodynes_parity_oracle_charts_2026-07-06.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Astrodynes Parity-Oracle Charts (2026-07-06)
 
 Status: executable end-to-end oracle (secondary / software source; validated

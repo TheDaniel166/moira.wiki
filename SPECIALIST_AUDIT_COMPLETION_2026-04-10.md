@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/SPECIALIST_AUDIT_COMPLETION_2026-04-10.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Specialist Audit Completion
 
 Date: 2026-04-10

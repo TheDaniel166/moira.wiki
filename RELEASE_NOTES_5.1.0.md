@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_5.1.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 5.1.0 — Source-Scoped Pancha Pakshi and Explicit Dignity Policy
 
 **Release date:** 2026-07-21

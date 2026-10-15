@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/primary_directions/primary_directions_phase10_audit.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Primary Directions Phase 10 Audit
 
 ## Purpose
@@ -18,7 +20,7 @@ subsystem as walked through Phase 10 and beyond.
 
 ## Governing Constitutional Standard
 
-From [wiki/00_foundations/CONSTITUTIONAL_PROCESS.md](../../00_foundations/CONSTITUTIONAL_PROCESS.md):
+From [wiki/00_foundations/CONSTITUTIONAL_PROCESS.md](CONSTITUTIONAL_PROCESS.md):
 
 - `Phase 10 - Full-Subsystem Hardening`
   - freeze cross-layer invariants
@@ -60,14 +62,14 @@ packet, includes:
   - antiscia / contra-antiscia
 
 The current backend standard in
-[PRIMARY_DIRECTIONS_BACKEND_STANDARD.md](../../02_standards/PRIMARY_DIRECTIONS_BACKEND_STANDARD.md)
+[PRIMARY_DIRECTIONS_BACKEND_STANDARD.md](PRIMARY_DIRECTIONS_BACKEND_STANDARD.md)
 now records this widened admitted surface, including the separately bounded
 signed-primary-motion preset. Earlier versions of that standard still declared
 themselves authoritative only for `Placidus mundane`, `In Mundo`, and
 `Traditional converse` or `Direct only`; that historical mismatch is closed.
 
 The doctrine packet in
-[primary_directions_doctrine.md](../../01_doctrines/primary_directions/primary_directions_doctrine.md)
+[primary_directions_doctrine.md](primary_directions_doctrine.md)
 formerly named itself as a `pre-constitutional doctrine layer`; the current alignment pass
 corrects that older packet language.
 

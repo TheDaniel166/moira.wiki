@@ -1,10 +1,12 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_KALACHAKRA_IMPLEMENTATION_PLAN_2026-10-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-014: Kalachakra Dasha implementation plan
 
 **Date:** 12 October 2026. **Status:** All seven stages implemented and validated locally.
 **Inspected baseline:** `8852052f317d7f3841e1e390578e303f438140a8`, Moira 6.9.9,
 project Python 3.14.3. **Owner:** [remaining-work register](VEDIC_REMAINING_WORK_REGISTER.md).
 **Evidence:** [online and local source research](VEDIC_KALACHAKRA_SOURCE_RESEARCH_2026-10-12.md).
-**Execution:** [validation receipt](../03_validation/VEDIC_KALACHAKRA_VALIDATION_2026-10-12.md) and [public API](../02_services/KALACHAKRA_DASHA_API.md).
+**Execution:** [validation receipt](VEDIC_KALACHAKRA_VALIDATION_2026-10-12.md) and [public API](KALACHAKRA_DASHA_API.md).
 
 Deliver the named `bphs_santhanam_longitude_row_cycle_v1` profile through the
 Python engine, public facades and REST, with identical doctrine, bounds,
@@ -242,7 +244,7 @@ which remains explicitly supplied provenance.
 ### Astronomy composition
 
 Use the existing engine primitives demonstrated by
-[dated Gochar](../../moira/gochara_dated.py): UTC→UT1, reader-bound
+[dated Gochar](https://github.com/TheDaniel166/moira/blob/main/moira/gochara_dated.py): UTC→UT1, reader-bound
 `_bind_ephemeris_time`, `planet_at("Moon", ..., jd_tt=bound.epoch_tt)`, and one
 true-ayanamsa evaluation at that same TT. Declare apparent geocentric,
 true-ecliptic-of-date longitude, with the established light-time, aberration,
@@ -269,14 +271,14 @@ reader coverage. This range applies to tropical/derived astronomical composition
 source-only arithmetic has no epoch and pure projection instead uses its finite
 and representability checks. Datetime normalization overflow is an input error.
 
-The current server [sidereal context](../../moira_server/services/sidereal_context.py)
+The current server [sidereal context](https://github.com/TheDaniel166/moira/blob/main/moira_server/services/sidereal_context.py)
 is a useful transport pattern, but its `jd_ut` field is UT1 and it independently
 calls the public ayanamsa helper. This package must not import that server service
 into the engine or blindly reuse its epoch/frame assumptions. Both new entry
 paths call the new engine-owned composition; legacy routes keep their current
 contracts. This refines the research packet's proposed reuse.
 
-Similarly, [_dasha_intervals.py](../../moira/_dasha_intervals.py) supplies useful
+Similarly, [_dasha_intervals.py](https://github.com/TheDaniel166/moira/blob/main/moira/_dasha_intervals.py) supplies useful
 full/visible interval doctrine and validators, but its float-based subdivision
 routine cannot own the new exact source partitions. Reuse compatible validation
 without changing legacy numerical behavior. Do not extend the two-system Literal,

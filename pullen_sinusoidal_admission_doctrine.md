@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/houses/pullen_sinusoidal_admission_doctrine.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Pullen Sinusoidal Houses Admission Doctrine
 
 ## Purpose

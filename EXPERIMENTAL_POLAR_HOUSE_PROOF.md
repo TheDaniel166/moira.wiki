@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/EXPERIMENTAL_POLAR_HOUSE_PROOF.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Experimental Polar House Proof Register
 
 Status: reproducible experiment register
@@ -1042,32 +1044,32 @@ It proves that:
 Proof surfaces
 --------------
 
-- [test_experimental_placidus.py](../../tests/unit/test_experimental_placidus.py)
+- [test_experimental_placidus.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_experimental_placidus.py)
 - [experimental_placidus_greenwich_2000_2h_by_latitude.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_placidus_greenwich_2000_2h_by_latitude.csv)
 - [experimental_placidus_greenwich_2000_2h_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_placidus_greenwich_2000_2h_summary.json)
 - [experimental_placidus_greenwich_2000_2h_daily_calendar.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_placidus_greenwich_2000_2h_daily_calendar.csv)
 - [experimental_placidus_greenwich_2000_2h_daily_calendar_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_placidus_greenwich_2000_2h_daily_calendar_summary.json)
-- [test_experimental_koch.py](../../tests/unit/test_experimental_koch.py)
+- [test_experimental_koch.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_experimental_koch.py)
 - [experimental_koch_greenwich_2000_2h_by_latitude.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_koch_greenwich_2000_2h_by_latitude.csv)
 - [experimental_koch_greenwich_2000_2h_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_koch_greenwich_2000_2h_summary.json)
 - [experimental_koch_greenwich_2000_2h_daily_calendar.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_koch_greenwich_2000_2h_daily_calendar.csv)
 - [experimental_koch_greenwich_2000_2h_daily_calendar_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_koch_greenwich_2000_2h_daily_calendar_summary.json)
-- [test_experimental_regiomontanus.py](../../tests/unit/test_experimental_regiomontanus.py)
+- [test_experimental_regiomontanus.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_experimental_regiomontanus.py)
 - [experimental_regiomontanus_greenwich_2000_2h_by_latitude.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_regiomontanus_greenwich_2000_2h_by_latitude.csv)
 - [experimental_regiomontanus_greenwich_2000_2h_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_regiomontanus_greenwich_2000_2h_summary.json)
 - [experimental_regiomontanus_greenwich_2000_2h_daily_calendar.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_regiomontanus_greenwich_2000_2h_daily_calendar.csv)
 - [experimental_regiomontanus_greenwich_2000_2h_daily_calendar_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_regiomontanus_greenwich_2000_2h_daily_calendar_summary.json)
-- [test_experimental_topocentric.py](../../tests/unit/test_experimental_topocentric.py)
+- [test_experimental_topocentric.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_experimental_topocentric.py)
 - [experimental_topocentric_greenwich_2000_2h_by_latitude.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_topocentric_greenwich_2000_2h_by_latitude.csv)
 - [experimental_topocentric_greenwich_2000_2h_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_topocentric_greenwich_2000_2h_summary.json)
 - [experimental_topocentric_greenwich_2000_2h_daily_calendar.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_topocentric_greenwich_2000_2h_daily_calendar.csv)
 - [experimental_topocentric_greenwich_2000_2h_daily_calendar_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_topocentric_greenwich_2000_2h_daily_calendar_summary.json)
-- [test_experimental_campanus.py](../../tests/unit/test_experimental_campanus.py)
+- [test_experimental_campanus.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_experimental_campanus.py)
 - [experimental_campanus_greenwich_2000_2h_by_latitude.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_campanus_greenwich_2000_2h_by_latitude.csv)
 - [experimental_campanus_greenwich_2000_2h_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_campanus_greenwich_2000_2h_summary.json)
 - [experimental_campanus_greenwich_2000_2h_daily_calendar.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_campanus_greenwich_2000_2h_daily_calendar.csv)
 - [experimental_campanus_greenwich_2000_2h_daily_calendar_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_campanus_greenwich_2000_2h_daily_calendar_summary.json)
-- [test_experimental_alcabitius.py](../../tests/unit/test_experimental_alcabitius.py)
+- [test_experimental_alcabitius.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_experimental_alcabitius.py)
 - [experimental_alcabitius_greenwich_2000_2h_by_latitude.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_alcabitius_greenwich_2000_2h_by_latitude.csv)
 - [experimental_alcabitius_greenwich_2000_2h_summary.json](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_alcabitius_greenwich_2000_2h_summary.json)
 - [experimental_alcabitius_greenwich_2000_2h_daily_calendar.csv](/C:/Users/nilad/OneDrive/Desktop/Moira%20C++/reports/validation/experimental_alcabitius_greenwich_2000_2h_daily_calendar.csv)

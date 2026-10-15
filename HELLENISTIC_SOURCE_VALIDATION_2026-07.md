@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/HELLENISTIC_SOURCE_VALIDATION_2026-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Hellenistic Source Validation and Admission Audit
 
 Date: 2026-07-26
@@ -130,7 +132,7 @@ heterogeneous Hellenistic/medieval/modern catalog and is not promoted to a
 single-authority validation claim.
 
 Research ledger:
-[Lots Source Verification](../05_research/lots/LOTS_SOURCE_VERIFICATION.md).
+[Lots Source Verification](LOTS_SOURCE_VERIFICATION.md).
 
 ### Decennials L1/L2
 

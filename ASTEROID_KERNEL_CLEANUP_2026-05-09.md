@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/ASTEROID_KERNEL_CLEANUP_2026-05-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira Asteroid Kernel Cleanup - Complete
 
 > **Historical validation record (2026-05-09).** This report describes the

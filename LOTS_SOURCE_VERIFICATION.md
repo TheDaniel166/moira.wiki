@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/lots/LOTS_SOURCE_VERIFICATION.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Lots — Source Verification and Correction Log
 
 Primary engine: `moira/lots.py` · `PARTS_DEFINITIONS` catalogue  

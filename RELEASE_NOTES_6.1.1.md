@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_6.1.1.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 6.1.1 - 10,025-Body Asteroid Identity Catalog
 
 **Release date:** 2026-08-13

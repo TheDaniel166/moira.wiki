@@ -1,10 +1,12 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_YOGA_EXTENSION_IMPLEMENTATION_PLAN_2026-10-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-012: source-defined yoga extensions implementation plan
 
 Date: 12 October 2026. Status: all seven stages executed; selected package locally complete.
 
 Governing evidence: [source research and current-runtime receipt](VEDIC_YOGA_EXTENSION_SOURCE_RESEARCH_2026-10-12.md).
 The user subsequently authorized implementation through all seven stages.
-The [execution receipt](../03_validation/YOGA_EXTENSION_VALIDATION_2026-10-12.md)
+The [execution receipt](YOGA_EXTENSION_VALIDATION_2026-10-12.md)
 records 573 passing selected tests, source/HTTP parity, regression and cost
 evidence, and the separate concurrent repository-wide docstring findings.
 Commit/push, release and deployment remain separate actions. The sections

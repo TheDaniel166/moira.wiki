@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/SIGNED_ASPECT_MOTION_VALIDATION_2026-07-15.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Signed Aspect Motion Validation — 2026-07-15
 
 ## Product

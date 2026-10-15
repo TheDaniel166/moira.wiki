@@ -1,6 +1,8 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_SAYANADI_IMPLEMENTATION_PLAN_2026-10-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-002 implementation plan: source-owned Sayanadi admission
 
-**Status:** Approved plan executed locally; see the [standard](../02_standards/SAYANADI_ADMISSION_STANDARD.md) and [validation receipt](../03_validation/SAYANADI_VALIDATION_2026-10-08.md). The original proposed slices below are retained as the governing plan.
+**Status:** Approved plan executed locally; see the [standard](SAYANADI_ADMISSION_STANDARD.md) and [validation receipt](SAYANADI_VALIDATION_2026-10-08.md). The original proposed slices below are retained as the governing plan.
 **Date:** 8 October 2026.
 **Baseline:** engine `77d34158cef7c936fdf6613f9be18ba5e8fad5aa`, Moira 6.9.9.
 **Authority:** [collated source research and admission decision](VEDIC_SAYANADI_SOURCE_RESEARCH_2026-10-08.md); [remaining-work register](VEDIC_REMAINING_WORK_REGISTER.md), VED-002 with VED-021/022.
@@ -20,7 +22,7 @@ Use four finite slices, each with its own relevant tests and one final package r
 
 ## 2. Slice A: source fixtures and arithmetic repair
 
-Keep the owning helper in [avasthas](../../moira/avasthas.py), retaining its existing positional argument order for valid callers. Require a recognized subject, its finite longitude, a finite supplied Moon longitude and finite Lagna. Reject boolean/string numeric coercion, missing Moon/subject, invalid name values and non-integer/non-positive supplied ghati ordinals before calculation. Preserve and document the longitude normalization domain, with exact wrap and boundary behavior; do not introduce an epsilon that moves a valid input across a classical cell boundary.
+Keep the owning helper in [avasthas](https://github.com/TheDaniel166/moira/blob/main/moira/avasthas.py), retaining its existing positional argument order for valid callers. Require a recognized subject, its finite longitude, a finite supplied Moon longitude and finite Lagna. Reject boolean/string numeric coercion, missing Moon/subject, invalid name values and non-integer/non-positive supplied ghati ordinals before calculation. Preserve and document the longitude normalization domain, with exact wrap and boundary behavior; do not introduce an epsilon that moves a valid input across a classical cell boundary.
 
 Establish a correct integer partition for the actual supplied float. An exact rational decomposition is an available standard-library reference/implementation approach; choose an efficient implementation only after it agrees with the independent audit at adjacent representable inputs. Partition ownership must be common to planet and Moon star classification and within-sign Navamsa classification. Do not change shared nakshatra or varga helpers beyond this technique without separately verifying their consumers.
 
@@ -42,7 +44,7 @@ Admit either strict numeric initial value 1-5 or one of the 35 canonical Devanag
 
 The direct path accepts a strict positive integer **ghati ordinal**, with receipt `caller_supplied_ordinal`. A separate elapsed-time adapter uses exact ghati/vighati or declared elapsed-second inputs and the source's ceiling convention, rather than coercing a decimal into the integer helper. One ghati is 1,440 seconds and one vighati 24 seconds. Declare zero elapsed -> ordinal 1 as Moira's exact-sunrise boundary choice. Reject negative, nonfinite, boolean and incompatible forms.
 
-For a birth datetime/location path, reuse the admitted [daily Panchanga](../../moira/daily_panchanga.py), [rise/set](../../moira/rise_set.py), [time conversion](../../moira/julian.py) and serving-reader conventions. Inspect their actual API before choosing the minimum composition. Do not alter astronomical substrate arithmetic to obtain a desired ghati. Require an aware civil instant and explicit valid location; convert to the existing admitted time basis once. Find the actual previous sunrise and retain its instant, uncertainty/bracket if available, horizon policy, elapsed seconds/ghatis, selected ordinal and reader/frame receipt.
+For a birth datetime/location path, reuse the admitted [daily Panchanga](https://github.com/TheDaniel166/moira/blob/main/moira/daily_panchanga.py), [rise/set](https://github.com/TheDaniel166/moira/blob/main/moira/rise_set.py), [time conversion](https://github.com/TheDaniel166/moira/blob/main/moira/julian.py) and serving-reader conventions. Inspect their actual API before choosing the minimum composition. Do not alter astronomical substrate arithmetic to obtain a desired ghati. Require an aware civil instant and explicit valid location; convert to the existing admitted time basis once. Find the actual previous sunrise and retain its instant, uncertainty/bracket if available, horizon policy, elapsed seconds/ghatis, selected ordinal and reader/frame receipt.
 
 Pre-sunrise births belong to the preceding sunrise, not the civil date's later sunrise. Validate ordering against the next sunrise where available. Missing/polar sunrise yields typed `unavailable` with a reason and no fabricated ghati. Boundary uncertainty that could alter the integer must remain visible or prevent claiming a single resolved result. Do not clamp an actual interval to 60 ghatis. If an operational request bound is needed, name it as an operational choice and validate it independently of classical authority.
 
@@ -58,13 +60,13 @@ Historical effect strings require source-located catalogue review. Keep their tr
 
 ## 4. Slice C: public and REST contracts
 
-Curate the admitted helper, policy/context, trace/status and result vessels through [root](../../moira/__init__.py), [vedic](../../moira/vedic.py) and owning [facade](../../moira/_facade_vedic.py), preserving object identity. Facade methods for supplied positions and birth composition must call canonical engine functions and use the facade's own reader for astronomical work.
+Curate the admitted helper, policy/context, trace/status and result vessels through [root](https://github.com/TheDaniel166/moira/blob/main/moira/__init__.py), [vedic](https://github.com/TheDaniel166/moira/blob/main/moira/vedic.py) and owning [facade](https://github.com/TheDaniel166/moira/blob/main/moira/_facade_vedic.py), preserving object identity. Facade methods for supplied positions and birth composition must call canonical engine functions and use the facade's own reader for astronomical work.
 
 Extend existing `POST /v1/avasthas/evaluate` with optional typed Sayanadi context and nullable/status-bearing Sayanadi response fields. Add a finite standalone Sayanadi route for all nine admitted subjects and a distinct birth-chart composition route. Settle exact route names in the implementation before generating OpenAPI/reference docs; this plan does not claim they exist already.
 
 Use existing strict REST scalar and error-envelope conventions. Reject unsupported profile identities, coercions, incomplete contexts, duplicate/extra body identities and invalid node maps before computation/resource allocation. Declare mutually exclusive direct ordinal/elapsed/time-derived request shapes. Return typed omitted/unavailable/evaluated states and canonical applied receipts. Copy engine values in serializers; never reconstruct state arithmetic, source provenance or clock selection in route code.
 
-Minimum current owners are [REST models](../../moira_server/models/vedic_extended.py) and [router](../../moira_server/routers/vedic_extended.py). The current route serializes inline; introduce scoped service/serializer modules only if composition warrants them. Reuse existing reader/resource lifecycle rather than adding another implicit global engine. Check OpenAPI shapes, nullable metadata, response validation and real HTTP JSON values, including failures.
+Minimum current owners are [REST models](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/vedic_extended.py) and [router](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/vedic_extended.py). The current route serializes inline; introduce scoped service/serializer modules only if composition warrants them. Reuse existing reader/resource lifecycle rather than adding another implicit global engine. Check OpenAPI shapes, nullable metadata, response validation and real HTTP JSON values, including failures.
 
 ## 5. Slice D: package acceptance and compatibility
 

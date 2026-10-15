@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/hellenistic_6_3/assemble_condition_admission.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Assemble-Condition Admission
 
 **Verdict: admit a score-free assembly of named receipts.**

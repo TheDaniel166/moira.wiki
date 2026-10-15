@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE6_PROFILE_CENSUS_CHECKPOINT_2026-08-04.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Physical Heliacal Visibility Phase 6 Profile and Census Checkpoint
 
 Date: 2026-08-04
@@ -23,9 +25,9 @@ event runs returned the exact Phase 3 event JDs with zero residual and retained
 ## Formal Jupiter profile
 
 The reproducible profiler is
-[`scripts/profile_physical_visibility_phase6.py`](../../../scripts/profile_physical_visibility_phase6.py),
+[`scripts/profile_physical_visibility_phase6.py`](https://github.com/TheDaniel166/moira/blob/main/scripts/profile_physical_visibility_phase6.py),
 and its receipt is
-[`tests/artifacts/benchmarks/physical_visibility_phase6_profile_jupiter_2026-08-04.json`](../../../tests/artifacts/benchmarks/physical_visibility_phase6_profile_jupiter_2026-08-04.json).
+[`tests/artifacts/benchmarks/physical_visibility_phase6_profile_jupiter_2026-08-04.json`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/physical_visibility_phase6_profile_jupiter_2026-08-04.json).
 
 The deterministic profile observed 231,955,642 calls and 84.314 seconds of
 profiled internal time. Profiler overhead makes that wall time unsuitable for
@@ -55,11 +57,11 @@ C++" is not an admission design.
 ## Exact-input call census
 
 The call-census harness is
-[`scripts/census_physical_visibility_phase6.py`](../../../scripts/census_physical_visibility_phase6.py).
+[`scripts/census_physical_visibility_phase6.py`](https://github.com/TheDaniel166/moira/blob/main/scripts/census_physical_visibility_phase6.py).
 Its Jupiter and Sirius receipts are:
 
-- [`physical_visibility_phase6_census_jupiter_2026-08-04.json`](../../../tests/artifacts/benchmarks/physical_visibility_phase6_census_jupiter_2026-08-04.json); and
-- [`physical_visibility_phase6_census_sirius_2026-08-04.json`](../../../tests/artifacts/benchmarks/physical_visibility_phase6_census_sirius_2026-08-04.json).
+- [`physical_visibility_phase6_census_jupiter_2026-08-04.json`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/physical_visibility_phase6_census_jupiter_2026-08-04.json); and
+- [`physical_visibility_phase6_census_sirius_2026-08-04.json`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/physical_visibility_phase6_census_sirius_2026-08-04.json).
 
 The census wraps selected Python call boundaries without changing return
 values or exceptions. Wrapper wall time is diagnostic only.
@@ -86,9 +88,9 @@ structural duplication.
 ## Candidate microbenchmarks
 
 The candidate harness is
-[`scripts/microbenchmark_physical_visibility_phase6.py`](../../../scripts/microbenchmark_physical_visibility_phase6.py),
+[`scripts/microbenchmark_physical_visibility_phase6.py`](https://github.com/TheDaniel166/moira/blob/main/scripts/microbenchmark_physical_visibility_phase6.py),
 and its clean-revision receipt is
-[`physical_visibility_phase6_microbenchmarks_2026-08-04.json`](../../../tests/artifacts/benchmarks/physical_visibility_phase6_microbenchmarks_2026-08-04.json).
+[`physical_visibility_phase6_microbenchmarks_2026-08-04.json`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/physical_visibility_phase6_microbenchmarks_2026-08-04.json).
 Each sample executed 2,000 operations; five samples were recorded.
 
 | Numerical boundary | Median per operation |

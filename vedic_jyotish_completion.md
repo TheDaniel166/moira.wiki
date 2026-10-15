@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/vedic_jyotish_completion.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Vedic Jyotish Systems — Pre-Phase 1 Implementation Roadmap
 
 > **OUTDATED — historical implementation blueprint (6 October 2026).**

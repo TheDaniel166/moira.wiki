@@ -1,8 +1,10 @@
+<!-- Generated from wiki/02_standards/SAYANADI_ADMISSION_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Sayanadi admission and birth-clock standard
 
 **Status:** Locally implemented for the selected BPHS Navamsa-ordinal profile, Moira 6.9.9, 8 October 2026.
-**Authority:** [edition collation and source decision](../06_roadmap/VEDIC_SAYANADI_SOURCE_RESEARCH_2026-10-08.md).
-**Execution:** [implementation plan](../06_roadmap/VEDIC_SAYANADI_IMPLEMENTATION_PLAN_2026-10-08.md) and [validation receipt](../03_validation/SAYANADI_VALIDATION_2026-10-08.md).
+**Authority:** [edition collation and source decision](VEDIC_SAYANADI_SOURCE_RESEARCH_2026-10-08.md).
+**Execution:** [implementation plan](VEDIC_SAYANADI_IMPLEMENTATION_PLAN_2026-10-08.md) and [validation receipt](SAYANADI_VALIDATION_2026-10-08.md).
 
 ## 1. Governing object and source policy
 
@@ -51,7 +53,7 @@ positions and Lagna. No Moon/body fallback or inferred frame exists.
 canonical Devanagari sound. There is no automatic transliteration, Unicode
 normalization or extraction from a personal name. The caller selects the
 personal-name convention. Resolved value, selected sound and mapping basis
-remain in the trace. The [research table](../06_roadmap/VEDIC_SAYANADI_SOURCE_RESEARCH_2026-10-08.md#34-name-and-planet-tables-can-be-made-explicit)
+remain in the trace. The [research table](VEDIC_SAYANADI_SOURCE_RESEARCH_2026-10-08.md#34-name-and-planet-tables-can-be-made-explicit)
 contains all 35 tokens: in particular, `स` is 4, `श` is 2, `ष` is 3 and
 `ह` is 5. A full name or ambiguous English `sa`/`sha` fails admission.
 

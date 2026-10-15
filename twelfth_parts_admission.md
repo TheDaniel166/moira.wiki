@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/hellenistic_6_3/twelfth_parts_admission.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Natal Twelfth-Parts Admission
 
 **Verdict: admit.**

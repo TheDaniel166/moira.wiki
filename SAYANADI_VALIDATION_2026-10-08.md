@@ -1,9 +1,11 @@
+<!-- Generated from wiki/03_validation/SAYANADI_VALIDATION_2026-10-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-002 Sayanadi execution and validation receipt
 
 **Date:** 8 October 2026.
 **Baseline:** engine `77d34158cef7c936fdf6613f9be18ba5e8fad5aa`, Moira 6.9.9; the validated implementation is included in the containing authorized source-publication package.
-**Contract:** [Sayanadi admission standard](../02_standards/SAYANADI_ADMISSION_STANDARD.md).
-**Authority:** [source research](../06_roadmap/VEDIC_SAYANADI_SOURCE_RESEARCH_2026-10-08.md) and [executed plan](../06_roadmap/VEDIC_SAYANADI_IMPLEMENTATION_PLAN_2026-10-08.md).
+**Contract:** [Sayanadi admission standard](SAYANADI_ADMISSION_STANDARD.md).
+**Authority:** [source research](VEDIC_SAYANADI_SOURCE_RESEARCH_2026-10-08.md) and [executed plan](VEDIC_SAYANADI_IMPLEMENTATION_PLAN_2026-10-08.md).
 
 ## 1. Result and implementation ownership
 

@@ -1,11 +1,13 @@
+<!-- Generated from wiki/03_validation/VEDIC_CHARA_ARGALA_VALIDATION_2026-10-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-013 Chara and Argala implementation validation
 
 **Date:** 12 October 2026. **Status:** All seven selected stages complete; authorized source-publication checkpoint below.
 **Baseline:** engine `main`, `f8e9a615f04659c77a03713b302cb7189f4d890c`,
 version 6.9.9; project `.venv`, Python 3.14.3, Windows.
-**Scope:** [executed plan](../06_roadmap/VEDIC_CHARA_ARGALA_IMPLEMENTATION_PLAN_2026-10-12.md),
-[source packet](../06_roadmap/VEDIC_CHARA_ARGALA_SOURCE_RESEARCH_2026-10-12.md),
-[public standard](../02_standards/JAIMINI_PROFILE_ASSESSMENT_STANDARD.md).
+**Scope:** [executed plan](VEDIC_CHARA_ARGALA_IMPLEMENTATION_PLAN_2026-10-12.md),
+[source packet](VEDIC_CHARA_ARGALA_SOURCE_RESEARCH_2026-10-12.md),
+[public standard](JAIMINI_PROFILE_ASSESSMENT_STANDARD.md).
 
 ## Delivered stages
 
@@ -26,9 +28,9 @@ cost is not attributed to the sign/degree arithmetic.
 
 ## Independent evidence and explicit conflicts
 
-The [fixture directory](../../tests/fixtures/jaimini_profiles/README.md) owns
+The [fixture directory](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/jaimini_profiles/README.md) owns
 small numerical transcriptions, not redistributed books. Its
-[source manifest](../../tests/fixtures/jaimini_profiles/sources.json) identifies
+[source manifest](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/jaimini_profiles/sources.json) identifies
 local-library files and primary author URLs. The local corpus is
 `C:\dev\ASTROLOGY-BOOKS-DATABASE`. Source identity includes:
 
@@ -138,9 +140,9 @@ invalid inputs retain explicit engine rejection and HTTP 422.
 
 ## Bounded cost
 
-The [benchmark tool](../../tests/tools/benchmark_jaimini_profiles.py) records
+The [benchmark tool](https://github.com/TheDaniel166/moira/blob/main/tests/tools/benchmark_jaimini_profiles.py) records
 first-call and thirty warm repetitions, full response sizes, pair counts and
-implementation hashes in the [performance receipt](../../tests/artifacts/benchmarks/jaimini_profiles_2026-10-12/receipt.json).
+implementation hashes in the [performance receipt](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/jaimini_profiles_2026-10-12/receipt.json).
 Every iteration preserves exact engine/HTTP output equality. It uses a deliberately
 reader-free application factory; startup cost is covered separately above.
 
@@ -297,7 +299,7 @@ error envelope. The subsequent focused run passed 175 cases; the complete
 ### Cost and documentation guards
 
 The existing benchmark tool now hashes the new internal error-boundary owner.
-The new [repair performance receipt](../../tests/artifacts/benchmarks/jaimini_profiles_repair_2026-10-12/receipt.json)
+The new [repair performance receipt](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/benchmarks/jaimini_profiles_repair_2026-10-12/receipt.json)
 preserves the prior benchmark artifact and uses the same six-profile workload,
 maximum 22 Argala references and thirty warm repetitions. Every repetition
 retains full engine/HTTP equality and unchanged response sizes.

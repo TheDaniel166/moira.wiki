@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/PHYSICAL_HELIACAL_VISIBILITY_RELEASE_NOTES_NEXT.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Physical Heliacal Visibility - Next-Release Notes
 
 Status: superseded by `wiki/03_release/RELEASE_NOTES_6.2.0.md`. Phase 7 is

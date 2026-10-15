@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_6.3.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 6.3.0 - Hellenistic Computation Deepening
 
 **Release date:** 2026-08-18

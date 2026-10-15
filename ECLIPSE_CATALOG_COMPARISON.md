@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/ECLIPSE_CATALOG_COMPARISON.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Eclipse Catalog Comparison
 
 This report summarizes the repository's selected eclipse catalog comparisons.

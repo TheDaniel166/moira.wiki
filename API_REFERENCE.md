@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/API_REFERENCE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira API Reference
 
 **Document revision:** 2.3.0
@@ -19,9 +21,9 @@ uncertainty states and legacy compatibility. Research-only catalogue identities
 cannot be passed to the evaluators.
 
 For the Hellenistic surface, use the generated
-[capability matrix](../03_validation/HELLENISTIC_CAPABILITY_MATRIX.generated.md)
+[capability matrix](HELLENISTIC_CAPABILITY_MATRIX.generated.md)
 for current export-tier receipts and the
-[source validation audit](../03_validation/HELLENISTIC_SOURCE_VALIDATION_2026-07.md)
+[source validation audit](HELLENISTIC_SOURCE_VALIDATION_2026-07.md)
 for evidence qualifications. Those artifacts distinguish admitted engine truth
 from research-only, closed-exclusion, out-of-contract, and non-Hellenistic
 branches.
@@ -58,7 +60,7 @@ branches.
 
 The VED-011 marriage composition is documented in the
 [marriage election standard](MARRIAGE_ELECTION_STANDARD.md), with its
-[current acceptance receipt](../03_validation/MARRIAGE_ELECTION_VALIDATION_2026-10-10.md).
+[current acceptance receipt](MARRIAGE_ELECTION_VALIDATION_2026-10-10.md).
 `marriage_election_catalogue`, `assess_marriage_election`,
 `marriage_election_for_datetime` and `marriage_election_windows` share owning
 engine objects across root, facade and `vedic`, with matching REST operations.
@@ -360,12 +362,12 @@ previous-sunrise birth composition through root/facade/`vedic`. See the
 inspectable trace, unavailable clocks and conditional-prose provenance.
 Special Lagnas remain a separate admission. Kalachakra now has a named
 Santhanam/BPHS profile with exact source years, bounded MD/AD trees and five
-REST operations; see the [Kalachakra API](../02_services/KALACHAKRA_DASHA_API.md).
+REST operations; see the [Kalachakra API](KALACHAKRA_DASHA_API.md).
 Daily sunrise-owned Panchanga has its separately
 admitted policy and [standard](DAILY_PANCHANGA_STANDARD.md). See the
-[Vedic surface ledger](../06_roadmap/VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md)
+[Vedic surface ledger](VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md)
 for the completed package and the
-[Vedic remaining work register](../06_roadmap/VEDIC_REMAINING_WORK_REGISTER.md)
+[Vedic remaining work register](VEDIC_REMAINING_WORK_REGISTER.md)
 for current integration and enrichment gaps.
 
 | Added domain | Key symbols |
@@ -1619,7 +1621,7 @@ bins. `classify_chart_shape_with_truth` preserves the normalized circular
 ordering, per-gap separation receipts (`ChartShapeGapTruth`), ordered detector
 attempts (`ChartShapeDetectorTruth`), selected detector rule, and explicit
 input frame/source labels alongside the `ChartShape` result. See
-[`PROVENANCE.md`](../../PROVENANCE.md#jones-chart-shape-doctrine) for the
+[`PROVENANCE.md`](https://github.com/TheDaniel166/moira/blob/main/PROVENANCE.md#jones-chart-shape-doctrine) for the
 primary-source ledger and the source/policy boundary.
 
 ### Midpoints
@@ -6073,7 +6075,7 @@ assignments, chronology, locators, and the waxing/Purva and waning/Amara
 mapping; it does not attest Moira's exact numerical phase boundaries or
 proportional sunrise-to-sunset timing. Every result carries immutable
 profile-owned provenance and declared omissions. See the
-[governing admission standard](./PANCHA_PAKSHI_RESEARCH_STANDARD.md) for the
+[governing admission standard](PANCHA_PAKSHI_RESEARCH_STANDARD.md) for the
 source and evidence boundary.
 
 The separate `bogamuni_chennai_2024_nakshatra_natal_identity` profile is also
@@ -6312,7 +6314,7 @@ degree arithmetic with the modern profile while preserving different
 provenance. `VargaPoint.d60_degree_attribution`, copied to REST, distinguishes
 `classical_derived`, `modern_composed`, `generic_harmonic` and unknown/null
 metadata. A directly prescribed classical continuous D60 degree law is not
-claimed. See the [source adjudication](../06_roadmap/D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md).
+claimed. See the [source adjudication](D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md).
 
 ```python
 position = shashtiamsha(31.125, d60_method=D60Method.CLASSICAL_DERIVED_LINEAR)

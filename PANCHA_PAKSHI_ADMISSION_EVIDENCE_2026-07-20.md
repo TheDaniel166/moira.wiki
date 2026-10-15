@@ -1,9 +1,11 @@
+<!-- Generated from wiki/05_research/PANCHA_PAKSHI_ADMISSION_EVIDENCE_2026-07-20.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Pancha Pakshi Admission Evidence — 2026-07-20
 
 ## Constitutional Phase 8 Aggregate Intelligence / Eight-Phase Closure — 2026-07-21
 
 The
-[`Phase 8 decision`](../../tests/fixtures/pancha_pakshi_uromarisi_phase8_aggregate_intelligence_2026_07_21.json)
+[`Phase 8 decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase8_aggregate_intelligence_2026_07_21.json)
 has canonical SHA-256
 `b193b3ba62d1c5eb57d526777310fa16f29c81fa999e69b813670c680ba2fd13`.
 It binds the exact Phase 7 decision at
@@ -32,7 +34,7 @@ unauthorized; either requires a new explicit decision.
 ## Constitutional Phase 7 Integrated Local Condition — 2026-07-21
 
 The
-[`Phase 7 decision`](../../tests/fixtures/pancha_pakshi_uromarisi_phase7_local_condition_2026_07_21.json)
+[`Phase 7 decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase7_local_condition_2026_07_21.json)
 has canonical SHA-256
 `401c90b7d7c15663427e034a527f983054800f948019cf12b404a0086b3203be`.
 It binds the exact Phase 6 decision at
@@ -62,7 +64,7 @@ stored structural facts unless a separate doctrine is lawfully established.
 ## Constitutional Phase 6 Relation Hardening/Inspectability — 2026-07-21
 
 The
-[`Phase 6 decision`](../../tests/fixtures/pancha_pakshi_uromarisi_phase6_relation_inspectability_2026_07_21.json)
+[`Phase 6 decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase6_relation_inspectability_2026_07_21.json)
 has canonical SHA-256
 `b175bcd1e537fb551cd26b18d6e6caa37f7a574b7e0a96b336d6fbb97eff9b12`.
 It binds the exact Phase 5 relation decision at
@@ -93,7 +95,7 @@ scoring doctrine from this closure.
 ## Constitutional Phase 5 Relational Formalization — 2026-07-21
 
 The
-[`Phase 5 decision`](../../tests/fixtures/pancha_pakshi_uromarisi_phase5_relations_2026_07_21.json)
+[`Phase 5 decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase5_relations_2026_07_21.json)
 has canonical SHA-256
 `e8e189f75418cc96bc6930e2e93d2cfcebc849cb4080001ee4b4b07b158908d1`.
 It binds the exact Phase 4 decision at
@@ -125,7 +127,7 @@ but inherits no resolved endpoint, direction, meaning, or scoring doctrine.
 ## Constitutional Phase 4 Doctrine/Policy Closure — 2026-07-21
 
 The
-[`Phase 4 decision`](../../tests/fixtures/pancha_pakshi_uromarisi_phase4_policy_2026_07_21.json)
+[`Phase 4 decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase4_policy_2026_07_21.json)
 has canonical SHA-256
 `4a444c91bab9a4949664e6bca4e64ad0ee341b439019db831429e4548bd2c4f9`
 and binds the exact Phase 3 decision at
@@ -155,7 +157,7 @@ meaning for the activity-relation clauses.
 ## Constitutional Phase 3 Inspectability Closure — 2026-07-21
 
 The
-[`Phase 3 decision`](../../tests/fixtures/pancha_pakshi_uromarisi_phase3_inspectability_2026_07_21.json)
+[`Phase 3 decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase3_inspectability_2026_07_21.json)
 has canonical SHA-256
 `2fd93585f8d2d439882ee77cdeb28e5509e916cd752357d60caaa003cc9fb2ca`
 and binds the exact Phase 2 closure at
@@ -185,7 +187,7 @@ authorization.
 ## Constitutional Phase 2 Classification Closure — 2026-07-21
 
 The
-[`Phase 2 closure decision`](../../tests/fixtures/pancha_pakshi_uromarisi_phase2_classification_closure_2026_07_21.json)
+[`Phase 2 closure decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase2_classification_closure_2026_07_21.json)
 has canonical SHA-256
 `a5cd64696d4c040554f2c235056dfd28477fd0796fc82306f44ae43473d434e2`.
 It binds the exact Stage 2Q–2U decisions and unchanged manifest rather than
@@ -218,7 +220,7 @@ product.
 
 Stage 2U reviews the five unconflicted DIE ordinals under the bounded semantic
 method. The
-[`Stage 2U research decision`](../../tests/fixtures/pancha_pakshi_uromarisi_die_semantics_stage2u_research_2026_07_21.json)
+[`Stage 2U research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_die_semantics_stage2u_research_2026_07_21.json)
 has canonical SHA-256
 `4954c13c33aa755bc0e8c6f47b7825d6ddb8346a2b6df39edf804872e81cbf70`
 and binds the unchanged Stage 2T, Stage 2P, and manifest hashes.
@@ -249,7 +251,7 @@ REST surface changes. No human-language reviewer is required.
 
 Stage 2T reviews the SLEEP locator sequence under the bounded semantic method.
 The
-[`Stage 2T research decision`](../../tests/fixtures/pancha_pakshi_uromarisi_sleep_semantics_stage2t_research_2026_07_21.json)
+[`Stage 2T research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_sleep_semantics_stage2t_research_2026_07_21.json)
 has canonical SHA-256
 `09f7651325cdac058d9816b85b031ef528f514ae91fb8cd9636452b8d7fb302a`
 and binds the unchanged Stage 2S, Stage 2P, and manifest hashes.
@@ -278,7 +280,7 @@ is required.
 ## Stage 2S Uromarisi RULE Semantic-Atom Extension — 2026-07-21
 
 Stage 2S extends the bounded method to RULE ordinals one through five. The
-[`Stage 2S research decision`](../../tests/fixtures/pancha_pakshi_uromarisi_rule_semantics_stage2s_research_2026_07_21.json)
+[`Stage 2S research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_rule_semantics_stage2s_research_2026_07_21.json)
 has canonical SHA-256
 `85142480188a00ddec3de6f192a36025f282ca0eefa4643a6f1d74da4cec811d`
 and binds the unchanged Stage 2R and manifest hashes.
@@ -308,7 +310,7 @@ is required.
 
 Stage 2R extends the bounded Stage 2Q transcription method to WALK ordinals one
 through five. The
-[`Stage 2R research decision`](../../tests/fixtures/pancha_pakshi_uromarisi_walk_semantics_stage2r_research_2026_07_21.json)
+[`Stage 2R research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_walk_semantics_stage2r_research_2026_07_21.json)
 has canonical SHA-256
 `361a0a334a73623cb0b2c1b0e73489db2c20d3c259e04540a303510113f0e0d6`
 and binds the unchanged Stage 2Q and manifest hashes.
@@ -339,7 +341,7 @@ is required.
 
 Stage 2Q continues from the complete Stage 2P locator grid without admitting
 an outcome product. The
-[`Stage 2Q research decision`](../../tests/fixtures/pancha_pakshi_uromarisi_eat_semantics_stage2q_research_2026_07_21.json)
+[`Stage 2Q research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_eat_semantics_stage2q_research_2026_07_21.json)
 has canonical SHA-256
 `7b4311912ece7f49b30773604c91537ca5fa2a9e02b75baeebfb5bdc2575bcd9`
 and binds the unchanged Stage 2P and manifest hashes.
@@ -369,7 +371,7 @@ machine-assisted and carries no human-language reviewer dependency.
 
 Stage 2P advances the remaining Uromarisi branch by recovering one provisional
 locator structure without translating or admitting its prognostic payload. The
-[`Stage 2P research decision`](../../tests/fixtures/pancha_pakshi_uromarisi_illness_grid_stage2p_research_2026_07_21.json)
+[`Stage 2P research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_illness_grid_stage2p_research_2026_07_21.json)
 has canonical SHA-256
 `449efb11b81741e1ac591d6a93033023f67892ac835cbcb178103606eb729dd2`.
 It binds the unchanged Stage 2J research decision, Stage 2O decision, and
@@ -400,7 +402,7 @@ required.
 
 Stage 2O binds the existing timing materializations to the Stage 2N
 composition under a new, explicitly modern routing policy. The
-[`Stage 2O decision`](../../tests/fixtures/pancha_pakshi_civil_time_sookshma_selection_stage2o_2026_07_21.json)
+[`Stage 2O decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_civil_time_sookshma_selection_stage2o_2026_07_21.json)
 has canonical SHA-256
 `2ea686e774ba4468c0515f621771b8a142c79f04d89b69839f482e05c37b40df`.
 It binds the unchanged Stage 2N decision SHA-256
@@ -431,7 +433,7 @@ is required.
 
 Stage 2N resumes the implementation sequence while leaving Commissionerate
 `A5` as optional future corroboration. The
-[`Stage 2N composition decision`](../../tests/fixtures/pancha_pakshi_schedule_sookshma_composition_stage2n_2026_07_21.json)
+[`Stage 2N composition decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_schedule_sookshma_composition_stage2n_2026_07_21.json)
 has canonical SHA-256
 `084190606dc358abce7cc1879aa898a0071bce421b1eda8845b113520a7c36a9`.
 It binds the unchanged 1879 schedule profile SHA-256
@@ -464,7 +466,7 @@ composition.
 
 Stage 2M follows the Ramadevar lead to the exact institutional record without
 turning a catalog title into computational evidence. The
-[`Stage 2M research decision`](../../tests/fixtures/pancha_pakshi_ramadevar_candidate_stage2m_research_2026_07_21.json)
+[`Stage 2M research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_ramadevar_candidate_stage2m_research_2026_07_21.json)
 has canonical SHA-256
 `921e604bcd81298aa6eb903acc967e68cfcf6e743c7d1379788ff9996212c6db`.
 It binds the unchanged Stage 2L decision SHA-256
@@ -511,7 +513,7 @@ facade method, or REST route. No human Tamil reviewer is required.
 
 Stage 2L completes the next research gate without admitting a new profile or
 raising an existing profile to `corroborated_public`. The
-[`Stage 2L research decision`](../../tests/fixtures/pancha_pakshi_independent_witness_stage2l_research_2026_07_21.json)
+[`Stage 2L research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_independent_witness_stage2l_research_2026_07_21.json)
 has canonical SHA-256
 `5534ddde1c0b87fa5fc3332112d02fd1c48c38e0a79f45f4a75a3e3c728a4c34`.
 It binds the unchanged Stage 2K manifest SHA-256
@@ -559,7 +561,7 @@ route. No human Tamil reviewer is required.
 
 Stage 2K admits the two source-attested Bogamuni 2024 editorial selectors as
 explicit, separate policies on a new source-scoped profile. The
-[`Stage 2K admission decision`](../../tests/fixtures/pancha_pakshi_bogamuni_2024_sookshma_temporal_selector_2026_07_21.json)
+[`Stage 2K admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_bogamuni_2024_sookshma_temporal_selector_2026_07_21.json)
 has SHA-256
 `10bcfbd70dda28fd399e5c95b8bfa237b8e48f3b2cb20901fc21e0261a73cf70`.
 It binds profile SHA-256
@@ -590,7 +592,7 @@ frozen historical receipts retain their original evidence labels.
 ## Stage 2J Vinadi Research Gate — 2026-07-21
 
 Stage 2J is a research recovery, not a public admission. The
-[`Stage 2J research decision`](../../tests/fixtures/pancha_pakshi_uromarisi_vinadi_stage2j_research_2026_07_21.json)
+[`Stage 2J research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_vinadi_stage2j_research_2026_07_21.json)
 has canonical SHA-256
 `d04ed0f3716fe605dc5d8172114dc759b30c4e87be968eebc36e35a23d789243`.
 It binds the unchanged Stage 2I manifest SHA-256
@@ -658,7 +660,7 @@ explicit normalization and admission.
 Stage 2I admits `first_eat_bird_mapping` as one granular capability of the
 unchanged `agastya_madras_1879_akshara_fixed_clock` profile. It does not add a
 fourth profile or alter the normalized 1879 source data. The
-[`Stage 2I admission decision`](../../tests/fixtures/pancha_pakshi_1879_first_eat_bird_mapping_2026_07_20.json)
+[`Stage 2I admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_first_eat_bird_mapping_2026_07_20.json)
 has canonical SHA-256
 `83c9bc0a423c09ccc113007625fee4a7d6b9ee1e890827f71595c96c3f826807`.
 It binds the unchanged profile SHA-256
@@ -731,7 +733,7 @@ Stage 2H admits the separate
 `bogamuni_chennai_2024_padu_bird_mapping` profile with product kind and sole
 capability `padu_bird_mapping`, `source_scoped_public` status, and no default.
 The
-[`Stage 2H admission decision`](../../tests/fixtures/pancha_pakshi_bogamuni_2024_padu_bird_mapping_2026_07_20.json)
+[`Stage 2H admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_bogamuni_2024_padu_bird_mapping_2026_07_20.json)
 has canonical SHA-256
 `9ea7c871643bb8fc68d420223d0090ca91699154c761c67ccaf9201f401906cd`.
 It binds profile SHA-256
@@ -803,7 +805,7 @@ Stage 2G admits the separate
 `bogamuni_chennai_2024_nakshatra_natal_identity` profile with product kind
 `natal_moon_bird_identity`, capabilities `nakshatra_bird_mapping` and
 `natal_identity`, `source_scoped_public` status, and no default. The
-[`Stage 2G admission decision`](../../tests/fixtures/pancha_pakshi_bogamuni_2024_natal_moon_identity_2026_07_20.json)
+[`Stage 2G admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_bogamuni_2024_natal_moon_identity_2026_07_20.json)
 has canonical SHA-256
 `3da998bc78c6c1fc4ec1c71629dc6b3872725ef25f73965474d5e894deec1575`.
 It binds profile SHA-256
@@ -880,7 +882,7 @@ Stage 2F admits `astronomical_paksha_inference` for the same explicitly named
 fact to the profile: machine-assisted visual reading of the exact 1879 witness
 directly maps waxing to Purva at IA leaf `n16` and waning to Amara at `n26`.
 The frozen
-[`source-reading record`](../../tests/fixtures/pancha_pakshi_1879_lunar_paksha_mapping_reading_2026_07_20.json)
+[`source-reading record`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_lunar_paksha_mapping_reading_2026_07_20.json)
 has canonical SHA-256
 `9ce3686a90a41af916a370b8d4ec04637f22a1d32f872180c6d8a1b790e25a0e`.
 Its status remains
@@ -890,7 +892,7 @@ does not create a human-review dependency. It does not claim independent-
 witness corroboration or a universal Pancha Pakshi vocabulary.
 
 The chained
-[`Stage 2F admission decision`](../../tests/fixtures/pancha_pakshi_1879_astronomical_paksha_inference_2026_07_20.json)
+[`Stage 2F admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_astronomical_paksha_inference_2026_07_20.json)
 has canonical SHA-256
 `1020b28d5da8d0e823cadd352ea2236c69cbb636660a573eb5d74b8c131bc5d8`.
 It freezes the Stage 2E decision at
@@ -953,7 +955,7 @@ Stage 2E admits one further capability,
 canonical SHA-256
 `876e4cc7cc5d894f5e558ac733913e84a8b779f72c77661e89d448fd1e05ced4`,
 and default selection remains forbidden. The chained decision is recorded in
-[`pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json),
+[`pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json),
 whose canonical SHA-256 is
 `4ddf0a5fa5b680fa83a7bb3052ecbc5d1a9c2f685c466290f22121dd02724d18`.
 It freezes the Stage 2D decision at SHA-256
@@ -1044,7 +1046,7 @@ Stage 2D admits one further capability,
 profile. The profile document remains unchanged at canonical SHA-256
 `876e4cc7cc5d894f5e558ac733913e84a8b779f72c77661e89d448fd1e05ced4`,
 and default selection remains forbidden. The chained decision is recorded in
-[`pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json),
+[`pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json),
 whose canonical SHA-256 is
 `e31e0664090b9a38bdcd52b660c04998a0412eab223f4a84fe745b9e54d25383`.
 It freezes the Stage 2C decision at SHA-256
@@ -1132,7 +1134,7 @@ Stage 2C admits one further capability,
 profile. The profile document remains unchanged at canonical SHA-256
 `876e4cc7cc5d894f5e558ac733913e84a8b779f72c77661e89d448fd1e05ced4`,
 and default selection remains forbidden. The chained decision is recorded in
-[`pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json),
+[`pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json),
 whose canonical SHA-256 is
 `b0698a4163a12dc6049cb30907d6e9dfebad790b35cc3661a41d77df89482976`.
 It freezes the Stage 2B decision at SHA-256
@@ -1186,7 +1188,7 @@ same `source_scoped_public` profile. The profile document remains unchanged at
 canonical SHA-256
 `876e4cc7cc5d894f5e558ac733913e84a8b779f72c77661e89d448fd1e05ced4`,
 and default selection remains forbidden. The chained decision is recorded in
-[`pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json).
+[`pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json).
 It freezes the prior Stage 2A decision at SHA-256
 `de8e40c161a327695702b9b152f89da8e848f32aafb4d0b155176d28381c9fd2`,
 the prior manifest at SHA-256
@@ -1241,7 +1243,7 @@ existing `agastya_madras_1879_akshara_fixed_clock` profile. Admission remains
 document is unchanged at canonical SHA-256
 `876e4cc7cc5d894f5e558ac733913e84a8b779f72c77661e89d448fd1e05ced4`.
 The additive decision is recorded in
-[`pancha_pakshi_1879_local_solar_context_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_local_solar_context_2026_07_20.json).
+[`pancha_pakshi_1879_local_solar_context_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_local_solar_context_2026_07_20.json).
 It hash-binds the frozen Phase 1 decision and the manifest transition rather
 than modifying the historical fixture.
 
@@ -1317,7 +1319,7 @@ prevent publication of this narrowly named witness product with its provenance
 and omissions attached to every result.
 
 The additive
-[`public admission fixture`](../../tests/fixtures/pancha_pakshi_1879_public_admission_2026_07_20.json)
+[`public admission fixture`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_public_admission_2026_07_20.json)
 preserves the former profile SHA-256
 `02f1252cbcff10f680148b0213021d30db043c0ecc7387be727ad5d60de04e98`,
 binds schema-v2 profile SHA-256
@@ -1367,13 +1369,13 @@ surfaces separately.
 The machine-readable evidence consists of four distinct records:
 
 - the frozen
-  [`blind reading`](../../tests/fixtures/pancha_pakshi_1879_blind_reading_2026_07_20.json);
+  [`blind reading`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_blind_reading_2026_07_20.json);
 - the frozen
-  [`representative-grid reading`](../../tests/fixtures/pancha_pakshi_1879_grid_reading_2026_07_20.json);
+  [`representative-grid reading`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_grid_reading_2026_07_20.json);
 - the frozen follow-up
-  [`page-image adjudication`](../../tests/fixtures/pancha_pakshi_1879_adjudication_2026_07_20.json); and
+  [`page-image adjudication`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_adjudication_2026_07_20.json); and
 - their hash-bound
-  [`reconciliation`](../../tests/fixtures/pancha_pakshi_1879_independent_review.json).
+  [`reconciliation`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_independent_review.json).
 
 The versioned reconciliation remains marked
 `private_executable_machine_reconciled` because it records that historical

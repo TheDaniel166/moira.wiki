@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/TIER2_VEDIC_WORK_TRACKER.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Tier 2 Vedic Competitive Edge Work – Paused State
 
 > **OUTDATED — historical record only (6 October 2026).** This May checkpoint
@@ -11,7 +13,7 @@
 **Status:** **Paused by user request** (new focus declared). Rich state captured for clean future resumption.
 
 **Context:**  
-Per [MOIRA_COMPETITIVE_ANALYSIS_2026-05-25.md](../07_audit/MOIRA_COMPETITIVE_ANALYSIS_2026-05-25.md), after Phase 8 the highest-leverage remaining work for competitive Vedic capability is in Tier 2 (practitioner workflow gaps). The user chose to prioritize closing these **before** moving into Phase 9 (Vedic transport surfaces).
+Per [MOIRA_COMPETITIVE_ANALYSIS_2026-05-25.md](MOIRA_COMPETITIVE_ANALYSIS_2026-05-25.md), after Phase 8 the highest-leverage remaining work for competitive Vedic capability is in Tier 2 (practitioner workflow gaps). The user chose to prioritize closing these **before** moving into Phase 9 (Vedic transport surfaces).
 
 ---
 

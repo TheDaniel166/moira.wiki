@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/POLAR_HOUSE_EXTERNAL_REFERENCE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Polar House External Reference
 
 Status: verified against the cached Swiss `setest/t.exp` fixture in the project `.venv`
@@ -44,8 +46,8 @@ What this proves
 What this does not prove
 ------------------------
 - It does not validate Placidus or Koch above the critical latitude as direct Swiss cusp outputs, because the relevant truth question in Moira is fallback doctrine, not unsupported cusp generation.
-- That fallback doctrine is covered separately by [tests/unit/test_polar_house_breadth_gauntlet.py](../../tests/unit/test_polar_house_breadth_gauntlet.py) and [tests/unit/test_polar_chart_public_gauntlet.py](../../tests/unit/test_polar_chart_public_gauntlet.py).
+- That fallback doctrine is covered separately by [tests/unit/test_polar_house_breadth_gauntlet.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_polar_house_breadth_gauntlet.py) and [tests/unit/test_polar_chart_public_gauntlet.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_polar_chart_public_gauntlet.py).
 
 Proof artifact
 --------------
-- [tests/integration/test_houses_polar_external_reference.py](../../tests/integration/test_houses_polar_external_reference.py)
+- [tests/integration/test_houses_polar_external_reference.py](https://github.com/TheDaniel166/moira/blob/main/tests/integration/test_houses_polar_external_reference.py)

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_services/MIGRATING_FROM_SWISS_EPHEMERIS.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Migrating from Swiss Ephemeris to Moira
 
 **Verified against:** `moira-astro` 6.9.0<br>
@@ -28,8 +30,8 @@ does not replace a legal review. The Swiss Ephemeris 2.10 programmer manual
 describes a GPL v2-or-later/Professional dual license, while the `pyswisseph`
 binding repository declares AGPL v3. Moira's source is MIT, while external
 kernels and catalogs retain their own notices. Confirm the exact components
-and versions your application distributes; see [`LICENSE`](../../LICENSE) and
-[`PROVENANCE.md`](../../PROVENANCE.md).
+and versions your application distributes; see [`LICENSE`](https://github.com/TheDaniel166/moira/blob/main/LICENSE) and
+[`PROVENANCE.md`](https://github.com/TheDaniel166/moira/blob/main/PROVENANCE.md).
 
 ## Why a Swiss number is not a Moira number
 
@@ -581,7 +583,7 @@ shown above. The REST service establishes that context for each request.
 
 Eclipse, occultation, heliacal, station, retrograde, ingress, return, and
 planetary-phenomena families have dedicated products. Use the
-[`Python API Reference`](../02_standards/API_REFERENCE.md) and
+[`Python API Reference`](API_REFERENCE.md) and
 [`REST API Reference`](REST_API_REFERENCE.md) for those families rather than
 guessing a function name from Swiss.
 
@@ -789,14 +791,14 @@ This guide covers the common chart, position, observer, houses, sidereal,
 aspect, and event migration path. It is not a promise that every Swiss symbol
 has a Moira alias. For specialized work, use these current documents:
 
-- [`Python API Reference`](../02_standards/API_REFERENCE.md)
+- [`Python API Reference`](API_REFERENCE.md)
 - [`Service Layer Guide`](SERVICE_LAYER_GUIDE.md)
 - [`REST API Reference`](REST_API_REFERENCE.md)
-- [`Planetary Reduction Pipeline`](../02_standards/PLANETARY_REDUCTION_PIPELINE.md)
-- [`Houses Backend Standard`](../02_standards/HOUSES_BACKEND_STANDARD.md)
-- [`Validation — Astronomy`](../03_validation/VALIDATION_ASTRONOMY.md)
-- [`Beyond Swiss Ephemeris`](../01_doctrines/BEYOND_SWISS_EPHEMERIS.md)
-- [`Why Moira Does Not Compress DExx Files`](../01_doctrines/WHY_MOIRA_DOES_NOT_COMPRESS_DEXX.md)
+- [`Planetary Reduction Pipeline`](PLANETARY_REDUCTION_PIPELINE.md)
+- [`Houses Backend Standard`](HOUSES_BACKEND_STANDARD.md)
+- [`Validation — Astronomy`](VALIDATION_ASTRONOMY.md)
+- [`Beyond Swiss Ephemeris`](BEYOND_SWISS_EPHEMERIS.md)
+- [`Why Moira Does Not Compress DExx Files`](WHY_MOIRA_DOES_NOT_COMPRESS_DEXX.md)
 
 Swiss behavior and flags should be checked against the official
 [Swiss Ephemeris Programmer's Manual](https://www.astro.com/swisseph/swephprg.2.10.pdf)

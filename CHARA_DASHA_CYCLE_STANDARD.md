@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/CHARA_DASHA_CYCLE_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Bounded Chara Dasha cycle standard
 
 Date: 7 October 2026. Status: locally admitted existing Moira formulation;
@@ -15,7 +17,7 @@ reports Aries two years and Taurus twelve years in the second cycle, matching
 their first-cycle durations. It supports a partial repetition witness. The
 local article compilation, PDF pages 13-14, was previously misattributed to
 *Predicting Through Jaimini's Chara Dasa*. The correction and corpus identities
-are in the [research packet](../06_roadmap/VEDIC_CHARA_D60_SOURCE_RESEARCH_2026-10-07.md).
+are in the [research packet](VEDIC_CHARA_D60_SOURCE_RESEARCH_2026-10-07.md).
 Neither that example nor regression tests prove a universal complete repeated
 cycle. Narayana Dasha rules are not imported into this profile.
 
@@ -71,7 +73,7 @@ same canonical metadata class.
 
 ## Evidence and remaining work
 
-The [implementation receipt](../03_validation/VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
+The [implementation receipt](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
 records interval, direction, all retained co-lord branches, published-duration
 scope, hostile-input, export and HTTP checks. These distinguish implementation
 invariants from source authority. Full Rao book/complete-cycle collation,

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/07_audit/MOIRA_COMPETITIVE_ANALYSIS_2026-05-25.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira Computational API: Competitive Analysis & Gap Assessment
 
 > **Point-in-time audit.** This analysis reflects the repository state recorded

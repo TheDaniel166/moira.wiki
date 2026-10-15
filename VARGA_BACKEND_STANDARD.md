@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/VARGA_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira Varga Backend Standard
 
 Version: 1.2
@@ -159,7 +161,7 @@ division. Deity naming still uses the identified Santhanam table.
 
 The classical-derived profile is also complete through the same consumers.
 It shares the proportional coordinates with a different reviewed source
-chain and an explicit Moira derivation receipt. [Its adjudication](../06_roadmap/D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
+chain and an explicit Moira derivation receipt. [Its adjudication](D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
 separates D60 sign authority, general subdivision arithmetic, D12 fractional
 correspondence, Raman's D9 degree notes and the D60 extension. Source-profile
 groups normalize the shared input before evaluating other divisions, including
@@ -250,9 +252,9 @@ through the shared serializer.
 Shodashvarga request schemas admit `harmonic` and `pvr_textbook_linear`; source-only or unknown
 selections receive HTTP 422 before chart derivation. Vimshopaka exposes the
 selected D60 method for groups containing D60 and copies its actual receipt.
-See [REST reference](../02_services/REST_API_REFERENCE.md) and the
-[implementation receipt](../03_validation/VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
-and [full-profile receipt](../03_validation/D60_FULL_POSITION_VALIDATION_2026-10-07.md).
+See [REST reference](REST_API_REFERENCE.md) and the
+[implementation receipt](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
+and [full-profile receipt](D60_FULL_POSITION_VALIDATION_2026-10-07.md).
 
 ## Numerical boundaries — 9 October 2026
 

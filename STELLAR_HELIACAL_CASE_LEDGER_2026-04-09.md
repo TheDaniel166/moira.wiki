@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/STELLAR_HELIACAL_CASE_LEDGER_2026-04-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Stellar Heliacal Case Ledger (2026-04-09)
 
 > **Reconciled 2026-09-28.** The newer planetary oracle matrix covers all five

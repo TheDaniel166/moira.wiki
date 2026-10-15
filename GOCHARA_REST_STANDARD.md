@@ -1,6 +1,8 @@
+<!-- Generated from wiki/02_standards/GOCHARA_REST_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Gochara REST standard
 
-Date: 6 October 2026. Status: implemented source contract; local validation receipts belong to the [Vedic surface ledger](../06_roadmap/VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md). Registered source routes do not imply a released package or deployed service.
+Date: 6 October 2026. Status: implemented source contract; local validation receipts belong to the [Vedic surface ledger](VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md). Registered source routes do not imply a released package or deployed service.
 
 The [Gochara backend standard](GOCHARA_BACKEND_STANDARD.md) owns judgment doctrine. Transport is a bounded, synchronous, read-only view over the same public engine. Supplied-position routes evaluate caller inputs; the [date-derived compositor](GOCHARA_DATE_DERIVED_STANDARD.md) derives reader-bound astronomical inputs from explicit epochs or aware civil instants. The separately admitted [window product](GOCHARA_WINDOWS_STANDARD.md), added 11 October 2026, searches the existing whole-sign doctrine with explicit boundary uncertainty. None blends source schools or turns unadmitted catalogue evidence into executable presets.
 

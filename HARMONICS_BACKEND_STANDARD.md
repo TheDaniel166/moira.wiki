@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/HARMONICS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Harmonics Backend Standard
 
 Version: 0.2

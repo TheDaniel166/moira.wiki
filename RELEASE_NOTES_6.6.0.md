@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/RELEASE_NOTES_6.6.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 6.6.0 - Planet-first Stelliums and Selected-zodiac Houses
 
 Release date: 2026-09-09. Upgrade path: 6.5.0 to 6.6.0.
@@ -43,7 +45,7 @@ accuracy certification. No native C++ algorithm or external catalog changed.
 
 ## Migration
 
-Read [STELLIUM_ANALYSIS_STANDARD.md](../02_standards/STELLIUM_ANALYSIS_STANDARD.md)
+Read [STELLIUM_ANALYSIS_STANDARD.md](STELLIUM_ANALYSIS_STANDARD.md)
 and [COMPATIBILITY_NOTES_6.6.0.md](COMPATIBILITY_NOTES_6.6.0.md). Install
 `moira-astro==6.6.0`; server consumers use `moira-astro[server]==6.6.0`.
 Workspace/website deployment is a separate staged consumer release and is not

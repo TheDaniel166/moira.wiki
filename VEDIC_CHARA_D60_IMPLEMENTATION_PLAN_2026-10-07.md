@@ -1,6 +1,8 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_CHARA_D60_IMPLEMENTATION_PLAN_2026-10-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-001/003 implementation plan: Chara cycles, D60 deities and placement
 
-**Status:** Approved plan, executed at the [sign/cycle implementation checkpoint](../03_validation/VEDIC_CHARA_D60_VALIDATION_2026-10-07.md).
+**Status:** Approved plan, executed at the [sign/cycle implementation checkpoint](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md).
 The subsequent [full-position extension](D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
 records the separately named modern profile; the original plan below is retained.
 **Date:** 7 October 2026.
@@ -63,13 +65,13 @@ Add strict bounded `cycles=1` to the Chara request. Validate complete node pairs
 
 Test default first-cycle numeric parity, both sequence directions, own-sign duration, all co-lord branches including exact ties, complete second-cycle repetition, hostile inputs at both boundaries, metadata/count consistency and epoch precision failure. Keep the Rao published duration witness distinct from a synthetic full-chart test or an exact-date oracle.
 
-**Minimum runtime scope:** [engine](../../moira/jaimini_extended.py), [REST models](../../moira_server/models/vedic_extended.py), [route](../../moira_server/routers/vedic_extended.py); curated exports only for the new admitted metadata type. Focused tests include [Chara unit tests](../../tests/unit/test_jaimini_extended.py), [direct-input HTTP tests](../../tests/server/test_vedic_direct_input_hardening.py) and [export identity tests](../../tests/unit/test_vedic_surface_completeness.py).
+**Minimum runtime scope:** [engine](https://github.com/TheDaniel166/moira/blob/main/moira/jaimini_extended.py), [REST models](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/vedic_extended.py), [route](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/vedic_extended.py); curated exports only for the new admitted metadata type. Focused tests include [Chara unit tests](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_jaimini_extended.py), [direct-input HTTP tests](https://github.com/TheDaniel166/moira/blob/main/tests/server/test_vedic_direct_input_hardening.py) and [export identity tests](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_vedic_surface_completeness.py).
 
 ## 3. Slices B/C — D60 transport and source names
 
 ### B: preserve the canonical field
 
-Add nullable `deity` to [VargaPointResponse](../../moira_server/models/varga.py) and copy `point.deity` in the [shared serializer](../../moira_server/serializers/varga.py). The engine already owns assignment; no server table or reconstruction from divisor/name is needed.
+Add nullable `deity` to [VargaPointResponse](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/varga.py) and copy `point.deity` in the [shared serializer](https://github.com/TheDaniel166/moira/blob/main/moira_server/serializers/varga.py). The engine already owns assignment; no server table or reconstruction from divisor/name is needed.
 
 Verify actual JSON values at all eight placement routes:
 
@@ -86,7 +88,7 @@ Generic divisor 60 and other unenriched points return explicit `null`; named D60
 
 ### C: correct exactly four entries
 
-In [the engine table](../../moira/varga.py), correct the identified one-based ordinals:
+In [the engine table](https://github.com/TheDaniel166/moira/blob/main/moira/varga.py), correct the identified one-based ordinals:
 
 | Ordinal | Old output | Corrected output from the reviewed Santhanam edition |
 | --- | --- | --- |
@@ -97,7 +99,7 @@ In [the engine table](../../moira/varga.py), correct the identified one-based or
 
 Retain other spellings in this slice. Document changes as source corrections, with exact edition/page coordinates and an old-to-new migration table. Do not describe historically different names as supported input aliases: the engine returns names rather than accepting them for calculation. Preserve all sixty ordered positions and repeated names; ordinal identity belongs in fixtures and the correction receipt. An extra public deity-identity API is not needed for this package.
 
-Add independent literal ordinal/name fixtures to [D60 tests](../../tests/unit/test_d60_deities.py), not expectations imported from `SHASHTIAMSHA_DEITIES`. Exercise affected odd/even positions, half-degree and sign boundaries, adjacent representable values and normalization. Transport tests must include corrected values in scalar, nested, batch and chart response families. Distinguish the 720-midpoint structural check from source verification of names.
+Add independent literal ordinal/name fixtures to [D60 tests](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_d60_deities.py), not expectations imported from `SHASHTIAMSHA_DEITIES`. Exercise affected odd/even positions, half-degree and sign boundaries, adjacent representable values and normalization. Transport tests must include corrected values in scalar, nested, batch and chart response families. Distinguish the 720-midpoint structural check from source verification of names.
 
 **Compatibility receipt:** `deity` is an additive JSON field; corrected Python strings are an observable change even though REST previously omitted them. Strict client schemas, string comparisons and saved results may need updating. Source correction does not change D60 numeric placement in slices B/C.
 
@@ -119,7 +121,7 @@ The record must specify:
 
 Preserve the current default and keep `calculate_varga(..., 60)` as generic harmonic arithmetic. Admit the collated source method as an **explicit selection**, with engine-owned method identity preserved in its results. A future default migration would require its own compatibility decision.
 
-Use one D60 method selection/resolver consistently across named placement, sign-only dispatch and strength. Thread it through the relevant [facade helpers](../../moira/_facade_vedic.py), [REST services](../../moira_server/services/varga.py), request models and canonical result provenance. Reject unsupported methods rather than silently substituting harmonic placement. Non-default selection for a named division/group where D60 does not participate must have an explicit applicability contract; it cannot be reported as applied.
+Use one D60 method selection/resolver consistently across named placement, sign-only dispatch and strength. Thread it through the relevant [facade helpers](https://github.com/TheDaniel166/moira/blob/main/moira/_facade_vedic.py), [REST services](https://github.com/TheDaniel166/moira/blob/main/moira_server/services/varga.py), request models and canonical result provenance. Reject unsupported methods rather than silently substituting harmonic placement. Non-default selection for a named division/group where D60 does not participate must have an explicit applicability contract; it cannot be reported as applied.
 
 Two source-gate outcomes are permitted:
 
@@ -130,11 +132,11 @@ A source-attested but incompletely specified method remains visibly unadmitted. 
 
 ### Consumer audit and numerical acceptance
 
-Current [shashtiamsha](../../moira/varga.py) delegates placement to `calculate_varga`. The D60 fallback in `varga_sign_index` separately feeds Vimshopaka. Changing only the wrapper would split named-chart and strength conventions.
+Current [shashtiamsha](https://github.com/TheDaniel166/moira/blob/main/moira/varga.py) delegates placement to `calculate_varga`. The D60 fallback in `varga_sign_index` separately feeds Vimshopaka. Changing only the wrapper would split named-chart and strength conventions.
 
 D60's current Vimshopaka weight is **5.0 in Dashavarga** and **4.0 in Shodashvarga**. An admitted placement change can therefore alter lord, dignity, points and total even when deity lookup is unchanged. Show independently expected D60 sign/lord/dignity/points and resulting totals; keep unrelated division entries and the group weights unchanged. Preserve old default results as compatibility witnesses, not source authority.
 
-Add D60 to dispatcher/placement parity tests, but also use independent source fixtures. Test the Capricorn example, multiple source-derived signs/parities and boundaries, coherent method receipts, unknown/inapplicable methods, and both weighted groups. Include [Vimshopaka REST](../../tests/server/test_server_vedic_phase2_routes.py), whose result vessel differs from the eight placement routes. Vargottama's existing D1/D9 comparison and Jaimini's D9 use are outside the numeric correction.
+Add D60 to dispatcher/placement parity tests, but also use independent source fixtures. Test the Capricorn example, multiple source-derived signs/parities and boundaries, coherent method receipts, unknown/inapplicable methods, and both weighted groups. Include [Vimshopaka REST](https://github.com/TheDaniel166/moira/blob/main/tests/server/test_server_vedic_phase2_routes.py), whose result vessel differs from the eight placement routes. Vargottama's existing D1/D9 comparison and Jaimini's D9 use are outside the numeric correction.
 
 ## 5. Files and owning documentation
 
@@ -142,12 +144,12 @@ Add D60 to dispatcher/placement parity tests, but also use independent source fi
 | --- | --- |
 | Chara | `moira/jaimini_extended.py`; `moira_server/models/vedic_extended.py`; `moira_server/routers/vedic_extended.py`; new metadata exports in `moira/__init__.py`, `moira/facade.py`, `moira/vedic.py`. |
 | D60 names/calculation | `moira/varga.py`; a small dedicated D60 policy/result owner only if slice D needs it; admitted public exports. |
-| D60 placement consumers | `moira/_facade_vedic.py`; Varga REST models/services/serializers and [router](../../moira_server/routers/varga.py) if the source gate requires a sign-only endpoint. |
-| Unit/public tests | Chara, D60 deity, [Varga](../../tests/unit/test_varga.py), [Shodashvarga](../../tests/unit/test_shodashvarga.py), [Vedic facade](../../tests/unit/test_vedic_facade.py), export identity and explicit [public-name admission](../../tests/unit/test_api_surface_adversarial_audit.py) for new curated types. |
-| HTTP tests | [Varga route tests](../../tests/server/test_server_varga_routes.py), selected direct-input Chara tests, Vimshopaka tests and method/provenance coverage. |
-| Standards | New dedicated Chara cycle standard; [Varga standard](../02_standards/VARGA_BACKEND_STANDARD.md); [API reference](../02_standards/API_REFERENCE.md); [REST reference](../02_services/REST_API_REFERENCE.md); linked source/admission/validation receipts and work-register status. |
+| D60 placement consumers | `moira/_facade_vedic.py`; Varga REST models/services/serializers and [router](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/varga.py) if the source gate requires a sign-only endpoint. |
+| Unit/public tests | Chara, D60 deity, [Varga](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_varga.py), [Shodashvarga](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_shodashvarga.py), [Vedic facade](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_vedic_facade.py), export identity and explicit [public-name admission](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_api_surface_adversarial_audit.py) for new curated types. |
+| HTTP tests | [Varga route tests](https://github.com/TheDaniel166/moira/blob/main/tests/server/test_server_varga_routes.py), selected direct-input Chara tests, Vimshopaka tests and method/provenance coverage. |
+| Standards | New dedicated Chara cycle standard; [Varga standard](VARGA_BACKEND_STANDARD.md); [API reference](API_REFERENCE.md); [REST reference](REST_API_REFERENCE.md); linked source/admission/validation receipts and work-register status. |
 
-The existing [Jaimini backend standard](../02_standards/JAIMINI_BACKEND_STANDARD.md) governs Chara Karakas, so do not expand it into a Chara Dasha policy by name association. No admitted native Chara/Varga counterpart was found in the inspected native/dispatch surfaces; a new native implementation is not a dependency of this plan.
+The existing [Jaimini backend standard](JAIMINI_BACKEND_STANDARD.md) governs Chara Karakas, so do not expand it into a Chara Dasha policy by name association. No admitted native Chara/Varga counterpart was found in the inspected native/dispatch surfaces; a new native implementation is not a dependency of this plan.
 
 Before runtime edits, declare the final manifest and protected canonical-result/default/REST/source/validation implications. Preserve unrelated work. Avoid changing test harness policy, known-issue exemptions, snapshots or tolerances to conceal a failure. Verify the project runtime and actual reader prerequisites first.
 
@@ -182,7 +184,7 @@ Only this new plan file is created in this turn. The existing modified work regi
 ## Subsequent implementation receipt
 
 The user subsequently approved this plan. The
-[7 October implementation receipt](../03_validation/VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
+[7 October implementation receipt](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
 records the resulting bounded engine/REST admission and source-only D60
 adjudication. The research/planning checkpoint above remains historical;
 current executable truth belongs to the linked standards and receipt.

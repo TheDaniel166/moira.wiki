@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/MUHURTA_PERSONAL_SEARCH_VALIDATION_2026-10-06.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Personalized Muhurta repair: validation and source-publication receipt
 
 Date: 6 October 2026. Decision: VED-004 and VED-006 are **locally complete for
@@ -6,7 +8,7 @@ authorized Git source publication of this package. Release, deployment, full
 classical authority validation, predictive validity, exact transitions and
 sunrise-owned search remain outside this receipt.
 
-The [owning standard](../02_standards/MUHURTA_PERSONAL_SEARCH_STANDARD.md) defines
+The [owning standard](MUHURTA_PERSONAL_SEARCH_STANDARD.md) defines
 the object, selected policy, evidence, compatibility changes and exclusions.
 
 ## Runtime, scope and files

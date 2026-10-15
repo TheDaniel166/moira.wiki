@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/SIDEREAL_NAKSHATRA_UTILITY_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Sidereal And Nakshatra Utility Backend Standard
 
 Version: 0.2

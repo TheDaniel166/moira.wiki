@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/primary_directions/primary_directions_parallel_family_matrix.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Primary Directions Parallel Family Matrix
 
 ## Purpose

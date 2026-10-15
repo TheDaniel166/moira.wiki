@@ -1,10 +1,12 @@
+<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_SOURCE_LEDGER_2026-07-29.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Physical Heliacal Visibility Source Ledger
 
 Date: 2026-07-31
 Status: core source ledger; Phases 1-6 closed; site-specific moonlight branch
 quarantined
 Doctrine:
-[PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md](../../01_doctrines/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md)
+[PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md](PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md)
 
 > **Supersession notice (2026-08-07):** Jones/Paranal entries below document
 > historical source research only. The experiment has no runtime, public API,

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/SWISS_EPHEMERIS_SYMBOL_TABLE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Swiss Ephemeris Symbol Table
 
 Generated from the exact `pyswisseph` `2.10.3.2` source distribution

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/PANCHANGA_SHUDDHI_VALIDATION_2026-10-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-008 implementation and validation receipt
 
 **Date:** 9 October 2026. **Baseline:** engine `c647363`, generated wiki
@@ -6,8 +8,8 @@ engine/wiki source-publication package. Release and deployment remain separate.
 
 The user approved implementing the named profiles together while preserving
 existing Tara/Chandra behavior. This receipt closes that selected VED-008
-engine/public/REST scope. The [standard](../02_standards/PANCHANGA_SHUDDHI_STANDARD.md)
-and [source packet](../06_roadmap/VEDIC_PANCHANGA_SHUDDHI_SOURCE_RESEARCH_2026-10-08.md)
+engine/public/REST scope. The [standard](PANCHANGA_SHUDDHI_STANDARD.md)
+and [source packet](VEDIC_PANCHANGA_SHUDDHI_SOURCE_RESEARCH_2026-10-08.md)
 own source choices, clock derivations, disagreements and explicit exclusions.
 
 ## Surfaces and evidence classes

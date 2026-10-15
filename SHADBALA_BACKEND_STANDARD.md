@@ -1,8 +1,10 @@
+<!-- Generated from wiki/02_standards/SHADBALA_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Shadbala Backend Standard
 
 **Status:** Current contract, adversarial repairs 9 October 2026
 **Authority:** `moira/shadbala.py`  
-**Source:** Selected Raman 1996 and BPHS Santhanam component rules; see [source and compatibility receipt](../03_validation/VEDIC_ADVERSARIAL_REPAIR_VALIDATION_2026-10-09.md).
+**Source:** Selected Raman 1996 and BPHS Santhanam component rules; see [source and compatibility receipt](VEDIC_ADVERSARIAL_REPAIR_VALIDATION_2026-10-09.md).
 
 ---
 
@@ -323,7 +325,7 @@ ayanamsa and requested/resolved/effective house systems in `policy_receipt`,
 including actual polar fallback. Unknown house systems reject; registered
 names and codes are admitted. That admission checkpoint did not change numerical Bala rules; the subsequent October9 repair above does. See the
 [VED-005 admission standard](VEDIC_REST_ADMISSION_STANDARD.md) and its
-[verification receipt](../03_validation/VEDIC_REST_ADMISSION_VALIDATION_2026-10-08.md).
+[verification receipt](VEDIC_REST_ADMISSION_VALIDATION_2026-10-08.md).
 
 ## Direct-call and REST migration — 9 October 2026
 

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/PHYSICAL_HELIACAL_VISIBILITY_VALIDATION_2026-08-05.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Physical Heliacal-Visibility Validation and Admission
 
 Date: 2026-08-11

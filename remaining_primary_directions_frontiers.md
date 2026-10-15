@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/primary_directions/remaining_primary_directions_frontiers.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Remaining Primary Directions Frontiers
 
 ## Purpose
@@ -127,7 +129,7 @@ Current policy:
 
 The governing research packet now lives in:
 
-- [primary_directions_midpoint_family_matrix.md](./primary_directions_midpoint_family_matrix.md)
+- [primary_directions_midpoint_family_matrix.md](primary_directions_midpoint_family_matrix.md)
 
 
 ### 3. Mundane Aspects as a Family
@@ -230,7 +232,7 @@ Current policy:
 
 The governing research packet now lives in:
 
-- [primary_directions_neo_converse_research.md](./primary_directions_neo_converse_research.md)
+- [primary_directions_neo_converse_research.md](primary_directions_neo_converse_research.md)
 
 
 ### 7. Field Plane

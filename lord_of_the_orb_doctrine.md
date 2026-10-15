@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/lord_of_the_orb/lord_of_the_orb_doctrine.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Lord of the Orb Doctrine
 
 ## Purpose

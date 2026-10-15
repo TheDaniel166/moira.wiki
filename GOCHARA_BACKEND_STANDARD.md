@@ -1,6 +1,8 @@
+<!-- Generated from wiki/02_standards/GOCHARA_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Gochara snapshot backend standard
 
-Architecture, invariant freeze and final public curation: 6 October 2026. Domain: seven-classical-planet, natal-Moon snapshot evaluation under the collated Phaladeepika profile. All twelve constitutional gates are complete for this bounded domain; their receipt appears in the [constitutional ledger](../06_roadmap/GOCHARA_CONSTITUTIONAL_LEDGER.md).
+Architecture, invariant freeze and final public curation: 6 October 2026. Domain: seven-classical-planet, natal-Moon snapshot evaluation under the collated Phaladeepika profile. All twelve constitutional gates are complete for this bounded domain; their receipt appears in the [constitutional ledger](GOCHARA_CONSTITUTIONAL_LEDGER.md).
 
 ## Governing object
 
@@ -29,7 +31,7 @@ The executable profile is `phaladeepika_26_sastri_1950_seven_classical`: Mantres
 | Individual indications | 26.9–23 | 84 original paraphrases with verse/theme fixture anchors |
 | Raw BAV context | 26.41, with explicitly limited engine scope | Own unreduced natal BAV, absolute transit sign, no threshold override |
 
-The core source fixture is `tests/fixtures/gochara_phaladeepika_26.json`, independently collated from the printed pages, not generated from runtime tables. The original [core doctrine](../01_doctrines/GOCHARA_PHASE1_DOCTRINE.md) retains the complete numerical table and initial verification receipt.
+The core source fixture is `tests/fixtures/gochara_phaladeepika_26.json`, independently collated from the printed pages, not generated from runtime tables. The original [core doctrine](GOCHARA_PHASE1_DOCTRINE.md) retains the complete numerical table and initial verification receipt.
 
 The comparative research also inspected *Brihat Samhita* CIV, Sastri/Bhat 1946, in the local library; *Prasna Marga* XXII, [Raman 1992 scan](https://storage.yandexcloud.net/j108/library/j8jiaafw/Panangadu_Nambudhiri_-_Prasna_Marga_%28Part_II%29.pdf); Kapoor's *Phaladeepika* translation; Sastri's *Jataka Parijata* commentary; and Rao's [author-hosted modern text](https://www.vedicastrologer.org/articles/vedic_astro_textbook.pdf). The research report, inventory, scan hashes and inspected page ranges remain in `C:/dev/outputs/gochar-research-2026-10-06/`. Research copies are not distributed with the engine. Transcription leads are labelled as leads, not treated as printed-source admission.
 

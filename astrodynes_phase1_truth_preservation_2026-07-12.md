@@ -1,3 +1,5 @@
+<!-- Generated from wiki/05_research/astrodynes/astrodynes_phase1_truth_preservation_2026-07-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Astrodynes SCP Phase 1 Truth Preservation (2026-07-12)
 
 Status: complete for the bounded natal computational core

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/RELEASE_VALIDATION_6.10.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira 6.10.0 release validation
 
 **Date:** 12 October 2026. **Release scope:** completed engine work through
@@ -146,7 +148,7 @@ Its source fixture SHA-256 remains
 Historical asteroid audit/support bytes and archived manifest hashes remain
 unchanged. Publication does not rewrite them to assert new scientific scope.
 
-The [remaining-work register](../06_roadmap/VEDIC_REMAINING_WORK_REGISTER.md)
+The [remaining-work register](VEDIC_REMAINING_WORK_REGISTER.md)
 retains sixteen selected delivery checkpoints and eight open/bounded packages.
 Special Lagnas and further research can resume after the break; source conflicts,
 unsupported Kalachakra traditions, deeper levels and unevaluated eligibility

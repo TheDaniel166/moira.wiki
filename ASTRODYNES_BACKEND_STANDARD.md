@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/ASTRODYNES_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Astrodynes Backend Standard
 
 Status: constitutional through SCP Phase 12 for the bounded natal engine

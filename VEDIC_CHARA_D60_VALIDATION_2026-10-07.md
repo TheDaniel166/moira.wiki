@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/VEDIC_CHARA_D60_VALIDATION_2026-10-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Chara cycles and D60: implementation validation receipt
 
 This records the earlier sign-only checkpoint. The subsequent
@@ -10,9 +12,9 @@ slice D completes the **sign-only source admission branch**. Source-owned
 continuous D60 placement remains explicitly open. VED-001 is locally complete;
 VED-003 is a bounded admission with that remaining subitem.
 
-The [approved plan](../06_roadmap/VEDIC_CHARA_D60_IMPLEMENTATION_PLAN_2026-10-07.md),
-[Chara standard](../02_standards/CHARA_DASHA_CYCLE_STANDARD.md) and
-[D60 source standard](../02_standards/D60_SOURCE_ADMISSION_STANDARD.md) govern
+The [approved plan](VEDIC_CHARA_D60_IMPLEMENTATION_PLAN_2026-10-07.md),
+[Chara standard](CHARA_DASHA_CYCLE_STANDARD.md) and
+[D60 source standard](D60_SOURCE_ADMISSION_STANDARD.md) govern
 scope, source locators, compatibility and remaining evidence. The user
 authorized implementation, not Git publication, release or deployment.
 

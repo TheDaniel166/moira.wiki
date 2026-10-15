@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/HOUSES_SOVEREIGNTY_REMEDIATION_ROADMAP.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Houses Sovereignty Remediation Roadmap
 
 ## Purpose
@@ -7,7 +9,7 @@ implementation to an absolutely Moira-owned house Pillar in the strictest
 clean-room and anti-lineage sense.
 
 It does not describe current implementation truth. That remains frozen in
-[HOUSES_BACKEND_STANDARD.md](../02_standards/HOUSES_BACKEND_STANDARD.md).
+[HOUSES_BACKEND_STANDARD.md](HOUSES_BACKEND_STANDARD.md).
 
 This document describes:
 

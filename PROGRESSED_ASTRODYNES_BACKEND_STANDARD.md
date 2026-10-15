@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/PROGRESSED_ASTRODYNES_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Progressed Astrodynes Backend Standard
 
 Status: public kernel-free doctrine plus kernel-backed Church of Light chart

@@ -1,3 +1,5 @@
+<!-- Generated from wiki/06_roadmap/VEDIC_GOCHAR_WINDOWS_SOURCE_RESEARCH_2026-10-11.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-017 Gochar windows source research
 
 **Date:** 11 October 2026. **Status:** research complete for the existing

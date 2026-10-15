@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/primary_directions/primary_directions_truth_card_parallels.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Parallels / Contra-Parallels Primary Directions Truth Card
 
 ## Historical Name
@@ -72,7 +74,7 @@
 - `verified narrow admission`
 - broader parallel doctrine still deferred pending explicit method-specific laws
 - the family-level policy and branch classification now live in:
-  - [primary_directions_parallel_family_matrix.md](../../05_research/primary_directions/primary_directions_parallel_family_matrix.md)
+  - [primary_directions_parallel_family_matrix.md](primary_directions_parallel_family_matrix.md)
 
 ## Why They Are Deferred
 

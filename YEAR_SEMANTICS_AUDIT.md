@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/YEAR_SEMANTICS_AUDIT.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Year Semantics Audit
 
 Date: 2026-03-30

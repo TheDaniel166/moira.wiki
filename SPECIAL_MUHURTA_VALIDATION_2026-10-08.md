@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/SPECIAL_MUHURTA_VALIDATION_2026-10-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # VED-007 five-name completion receipt
 
 **Date:** 8 October 2026. **Implementation base:** engine `12ed2a1`, generated
@@ -9,13 +11,13 @@ VED-007 now has all seven named families: the published Abhijit/Brahma
 contract and the new Godhuli, Vijaya, selected Amrita, Ravi Yoga and
 Sarvarthasiddhi products. Completion refers to the source-selected timing
 and combination-presence contracts in the
-[standard](../02_standards/NAMED_MUHURTA_STANDARD.md), not universal
+[standard](NAMED_MUHURTA_STANDARD.md), not universal
 auspiciousness, every historical variant, generic scoring integration or
 activity-specific elections. VED-008–011 remain separate packages.
 
 ## Sources and implementation
 
-The [source packet](../06_roadmap/VEDIC_NAMED_MUHURTA_FIVE_SOURCE_AND_PLAN_2026-10-08.md)
+The [source packet](VEDIC_NAMED_MUHURTA_FIVE_SOURCE_AND_PLAN_2026-10-08.md)
 records inspected primary scan leaves, source disagreements, the digital
 Muhurta Sadhana witness's unidentified print edition, private PDF hashes,
 and the limitations of the local-library search. No scanned text is

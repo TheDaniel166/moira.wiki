@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/PHYSICAL_HELIACAL_VISIBILITY_COMPATIBILITY_NOTES_NEXT.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Physical Heliacal Visibility - Next-Release Compatibility Notes
 
 Status: superseded by `wiki/03_release/COMPATIBILITY_NOTES_6.2.0.md`. Phase 7

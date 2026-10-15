@@ -1,3 +1,5 @@
+<!-- Generated from wiki/01_doctrines/lord_of_the_turn/lord_of_the_turn_doctrine.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Lord of the Turn Doctrine
 
 ## Purpose

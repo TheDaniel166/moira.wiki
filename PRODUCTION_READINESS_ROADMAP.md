@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_release/PRODUCTION_READINESS_ROADMAP.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Production Readiness Roadmap
 
 Status: historical 2.0.0 release-hardening roadmap; completed and superseded

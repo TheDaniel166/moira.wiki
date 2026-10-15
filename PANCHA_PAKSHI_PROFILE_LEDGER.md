@@ -1,3 +1,5 @@
+<!-- Generated from wiki/03_validation/PANCHA_PAKSHI_PROFILE_LEDGER.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Pancha Pakshi Profile Ledger
 
 This ledger records public and research Pancha Pakshi profiles by witness,
@@ -25,33 +27,33 @@ never creates a default canon.
   dependency token:
   `d80d205716eb9f24a2a23949c6df241a1aba251749efa94d3b20fa36be0258f4`
 - Phase 1 admission decision:
-  [`pancha_pakshi_1879_public_admission_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_public_admission_2026_07_20.json)
+  [`pancha_pakshi_1879_public_admission_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_public_admission_2026_07_20.json)
 - Stage 2A additive capability decision:
-  [`pancha_pakshi_1879_local_solar_context_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_local_solar_context_2026_07_20.json)
+  [`pancha_pakshi_1879_local_solar_context_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_local_solar_context_2026_07_20.json)
 - Stage 2A decision SHA-256:
   `de8e40c161a327695702b9b152f89da8e848f32aafb4d0b155176d28381c9fd2`
 - Stage 2B additive capability decision:
-  [`pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json)
+  [`pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json)
 - Stage 2B decision SHA-256:
   `67cd0ac7cae74556dce702deb29708a5e99a4d19c79184444e3a81d903934449`
 - Stage 2C additive capability decision:
-  [`pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json)
+  [`pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json)
 - Stage 2C decision SHA-256:
   `b0698a4163a12dc6049cb30907d6e9dfebad790b35cc3661a41d77df89482976`
 - Stage 2D additive capability decision:
-  [`pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json)
+  [`pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json)
 - Stage 2D decision SHA-256:
   `e31e0664090b9a38bdcd52b660c04998a0412eab223f4a84fe745b9e54d25383`
 - Stage 2E additive capability decision:
-  [`pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json)
+  [`pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json)
 - Stage 2E decision SHA-256:
   `4ddf0a5fa5b680fa83a7bb3052ecbc5d1a9c2f685c466290f22121dd02724d18`
 - Stage 2F source-mapping reading:
-  [`pancha_pakshi_1879_lunar_paksha_mapping_reading_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_lunar_paksha_mapping_reading_2026_07_20.json)
+  [`pancha_pakshi_1879_lunar_paksha_mapping_reading_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_lunar_paksha_mapping_reading_2026_07_20.json)
 - Stage 2F source-mapping evidence SHA-256:
   `9ce3686a90a41af916a370b8d4ec04637f22a1d32f872180c6d8a1b790e25a0e`
 - Stage 2F additive capability decision:
-  [`pancha_pakshi_1879_astronomical_paksha_inference_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_astronomical_paksha_inference_2026_07_20.json)
+  [`pancha_pakshi_1879_astronomical_paksha_inference_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_astronomical_paksha_inference_2026_07_20.json)
 - Stage 2F decision SHA-256:
   `1020b28d5da8d0e823cadd352ea2236c69cbb636660a573eb5d74b8c131bc5d8`
 
@@ -69,7 +71,7 @@ never creates a default canon.
 - Locally verified PDF SHA-256:
   `035eab41f62cf078180c03e99ec9eacf8edf2d2dc6d3dc31b37e6a6dfdb09990`
 - Stage 2G admission decision:
-  [`pancha_pakshi_bogamuni_2024_natal_moon_identity_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_bogamuni_2024_natal_moon_identity_2026_07_20.json)
+  [`pancha_pakshi_bogamuni_2024_natal_moon_identity_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_bogamuni_2024_natal_moon_identity_2026_07_20.json)
 - Stage 2G decision SHA-256:
   `3da998bc78c6c1fc4ec1c71629dc6b3872725ef25f73965474d5e894deec1575`
 
@@ -87,7 +89,7 @@ never creates a default canon.
 - Locally verified PDF SHA-256:
   `035eab41f62cf078180c03e99ec9eacf8edf2d2dc6d3dc31b37e6a6dfdb09990`
 - Stage 2H admission decision:
-  [`pancha_pakshi_bogamuni_2024_padu_bird_mapping_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_bogamuni_2024_padu_bird_mapping_2026_07_20.json)
+  [`pancha_pakshi_bogamuni_2024_padu_bird_mapping_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_bogamuni_2024_padu_bird_mapping_2026_07_20.json)
 - Stage 2H decision SHA-256:
   `9ea7c871643bb8fc68d420223d0090ca91699154c761c67ccaf9201f401906cd`
 
@@ -102,7 +104,7 @@ never creates a default canon.
 - Governing 1879 leaves: Purva day `n16`, Purva night `n21`, Amara day
   `n26`, and Amara night `n31`
 - Stage 2I admission decision:
-  [`pancha_pakshi_1879_first_eat_bird_mapping_2026_07_20.json`](../../tests/fixtures/pancha_pakshi_1879_first_eat_bird_mapping_2026_07_20.json)
+  [`pancha_pakshi_1879_first_eat_bird_mapping_2026_07_20.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_first_eat_bird_mapping_2026_07_20.json)
 - Stage 2I decision SHA-256:
   `83c9bc0a423c09ccc113007625fee4a7d6b9ee1e890827f71595c96c3f826807`
 - Uromarisi 1934 role: all-28-cell separate-publication corroboration at
@@ -113,7 +115,7 @@ never creates a default canon.
 
 - Admission status: `research_only`; no profile or capability admitted
 - Stage 2J research decision:
-  [`pancha_pakshi_uromarisi_vinadi_stage2j_research_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_vinadi_stage2j_research_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_vinadi_stage2j_research_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_vinadi_stage2j_research_2026_07_21.json)
 - Stage 2J decision SHA-256:
   `d04ed0f3716fe605dc5d8172114dc759b30c4e87be968eebc36e35a23d789243`
 - Bound Stage 2I manifest SHA-256, unchanged:
@@ -148,7 +150,7 @@ never creates a default canon.
 - Canonical current manifest SHA-256:
   `584d2b28bd2c7537f8ebb029633ed7bce682ed02ee38bf32402901940887c955`
 - Stage 2K admission decision:
-  [`pancha_pakshi_bogamuni_2024_sookshma_temporal_selector_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_bogamuni_2024_sookshma_temporal_selector_2026_07_21.json)
+  [`pancha_pakshi_bogamuni_2024_sookshma_temporal_selector_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_bogamuni_2024_sookshma_temporal_selector_2026_07_21.json)
 - Stage 2K decision SHA-256:
   `10bcfbd70dda28fd399e5c95b8bfa237b8e48f3b2cb20901fc21e0261a73cf70`
 - Policies: explicit weighted Sookshma and explicit Eka Sookshma equal fifths;
@@ -162,7 +164,7 @@ never creates a default canon.
 
 - Admission status: `research_only`; no profile or capability admitted
 - Stage 2L research decision:
-  [`pancha_pakshi_independent_witness_stage2l_research_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_independent_witness_stage2l_research_2026_07_21.json)
+  [`pancha_pakshi_independent_witness_stage2l_research_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_independent_witness_stage2l_research_2026_07_21.json)
 - Stage 2L decision SHA-256:
   `5534ddde1c0b87fa5fc3332112d02fd1c48c38e0a79f45f4a75a3e3c728a4c34`
 - Bound Stage 2K manifest SHA-256, unchanged:
@@ -188,7 +190,7 @@ never creates a default canon.
 
 - Admission status: `research_only`; no profile or capability admitted
 - Stage 2M research decision:
-  [`pancha_pakshi_ramadevar_candidate_stage2m_research_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_ramadevar_candidate_stage2m_research_2026_07_21.json)
+  [`pancha_pakshi_ramadevar_candidate_stage2m_research_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_ramadevar_candidate_stage2m_research_2026_07_21.json)
 - Stage 2M decision SHA-256:
   `921e604bcd81298aa6eb903acc967e68cfcf6e743c7d1379788ff9996212c6db`
 - Bound Stage 2L decision SHA-256, unchanged:
@@ -214,7 +216,7 @@ never creates a default canon.
 - Admission kind: explicit modern cross-profile composition; no new profile or
   profile capability
 - Stage 2N decision:
-  [`pancha_pakshi_schedule_sookshma_composition_stage2n_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_schedule_sookshma_composition_stage2n_2026_07_21.json)
+  [`pancha_pakshi_schedule_sookshma_composition_stage2n_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_schedule_sookshma_composition_stage2n_2026_07_21.json)
 - Stage 2N decision SHA-256:
   `084190606dc358abce7cc1879aa898a0071bce421b1eda8845b113520a7c36a9`
 - Bound 1879 schedule profile SHA-256, unchanged:
@@ -242,7 +244,7 @@ never creates a default canon.
 - Admission kind: explicit modern routing composition; no new profile or
   profile capability
 - Stage 2O decision:
-  [`pancha_pakshi_civil_time_sookshma_selection_stage2o_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_civil_time_sookshma_selection_stage2o_2026_07_21.json)
+  [`pancha_pakshi_civil_time_sookshma_selection_stage2o_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_civil_time_sookshma_selection_stage2o_2026_07_21.json)
 - Stage 2O decision SHA-256:
   `2ea686e774ba4468c0515f621771b8a142c79f04d89b69839f482e05c37b40df`
 - Bound Stage 2N decision SHA-256:
@@ -269,7 +271,7 @@ never creates a default canon.
 - Admission kind: research-only structural locator recovery; no profile or
   capability
 - Stage 2P decision:
-  [`pancha_pakshi_uromarisi_illness_grid_stage2p_research_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_illness_grid_stage2p_research_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_illness_grid_stage2p_research_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_illness_grid_stage2p_research_2026_07_21.json)
 - Stage 2P decision SHA-256:
   `449efb11b81741e1ac591d6a93033023f67892ac835cbcb178103606eb729dd2`
 - Primary 1934 Uromarisi PDF SHA-256:
@@ -294,7 +296,7 @@ never creates a default canon.
 - Admission kind: research-only five-cell semantic-transcription pilot; no
   profile or capability
 - Stage 2Q decision:
-  [`pancha_pakshi_uromarisi_eat_semantics_stage2q_research_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_eat_semantics_stage2q_research_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_eat_semantics_stage2q_research_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_eat_semantics_stage2q_research_2026_07_21.json)
 - Stage 2Q decision SHA-256:
   `7b4311912ece7f49b30773604c91537ca5fa2a9e02b75baeebfb5bdc2575bcd9`
 - Bound predecessor: exact Stage 2P decision SHA-256
@@ -316,7 +318,7 @@ never creates a default canon.
 - Admission kind: research-only five-cell semantic-transcription extension;
   no profile or capability
 - Stage 2R decision:
-  [`pancha_pakshi_uromarisi_walk_semantics_stage2r_research_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_walk_semantics_stage2r_research_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_walk_semantics_stage2r_research_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_walk_semantics_stage2r_research_2026_07_21.json)
 - Stage 2R decision SHA-256:
   `361a0a334a73623cb0b2c1b0e73489db2c20d3c259e04540a303510113f0e0d6`
 - Bound predecessor: exact Stage 2Q decision SHA-256
@@ -342,7 +344,7 @@ never creates a default canon.
 - Admission kind: research-only five-cell semantic-transcription extension;
   no profile or capability
 - Stage 2S decision:
-  [`pancha_pakshi_uromarisi_rule_semantics_stage2s_research_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_rule_semantics_stage2s_research_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_rule_semantics_stage2s_research_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_rule_semantics_stage2s_research_2026_07_21.json)
 - Stage 2S decision SHA-256:
   `85142480188a00ddec3de6f192a36025f282ca0eefa4643a6f1d74da4cec811d`
 - Bound predecessor: exact Stage 2R decision SHA-256
@@ -366,7 +368,7 @@ never creates a default canon.
 - Admission kind: four-cell semantic-transcription extension plus one blocked
   text-layer identity conflict; no profile or capability
 - Stage 2T decision:
-  [`pancha_pakshi_uromarisi_sleep_semantics_stage2t_research_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_sleep_semantics_stage2t_research_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_sleep_semantics_stage2t_research_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_sleep_semantics_stage2t_research_2026_07_21.json)
 - Stage 2T decision SHA-256:
   `09f7651325cdac058d9816b85b031ef528f514ae91fb8cd9636452b8d7fb302a`
 - Bound predecessors: exact Stage 2S decision SHA-256
@@ -393,7 +395,7 @@ never creates a default canon.
 - Admission kind: five-cell semantic-transcription extension with one blocked
   precursor carried forward; no profile or capability
 - Stage 2U decision:
-  [`pancha_pakshi_uromarisi_die_semantics_stage2u_research_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_die_semantics_stage2u_research_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_die_semantics_stage2u_research_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_die_semantics_stage2u_research_2026_07_21.json)
 - Stage 2U decision SHA-256:
   `4954c13c33aa755bc0e8c6f47b7825d6ddb8346a2b6df39edf804872e81cbf70`
 - Bound predecessors: exact Stage 2T decision SHA-256
@@ -423,7 +425,7 @@ never creates a default canon.
 
 - Admission kind: private research classification; no profile or capability
 - Closure decision:
-  [`pancha_pakshi_uromarisi_phase2_classification_closure_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_phase2_classification_closure_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_phase2_classification_closure_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase2_classification_closure_2026_07_21.json)
 - Closure decision SHA-256:
   `a5cd64696d4c040554f2c235056dfd28477fd0796fc82306f44ae43473d434e2`
 - Bound truth decisions: exact Stage 2Q, 2R, 2S, 2T, and 2U hashes plus the
@@ -450,7 +452,7 @@ never creates a default canon.
 
 - Admission kind: private derived inspectability; no profile or capability
 - Phase 3 decision:
-  [`pancha_pakshi_uromarisi_phase3_inspectability_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_phase3_inspectability_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_phase3_inspectability_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase3_inspectability_2026_07_21.json)
 - Phase 3 decision SHA-256:
   `2fd93585f8d2d439882ee77cdeb28e5509e916cd752357d60caaa003cc9fb2ca`
 - Bound predecessor: exact Phase 2 closure SHA-256
@@ -477,7 +479,7 @@ never creates a default canon.
 
 - Admission kind: private explicit research policy; no profile or capability
 - Phase 4 decision:
-  [`pancha_pakshi_uromarisi_phase4_policy_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_phase4_policy_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_phase4_policy_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase4_policy_2026_07_21.json)
 - Phase 4 decision SHA-256:
   `4a444c91bab9a4949664e6bca4e64ad0ee341b439019db831429e4548bd2c4f9`
 - Bound predecessor: exact Phase 3 SHA-256
@@ -501,7 +503,7 @@ never creates a default canon.
 
 - Admission kind: private typed relation corpus; no profile or capability
 - Phase 5 decision:
-  [`pancha_pakshi_uromarisi_phase5_relations_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_phase5_relations_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_phase5_relations_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase5_relations_2026_07_21.json)
 - Phase 5 decision SHA-256:
   `e8e189f75418cc96bc6930e2e93d2cfcebc849cb4080001ee4b4b07b158908d1`
 - Bound predecessors: exact Phase 4 SHA-256
@@ -525,7 +527,7 @@ never creates a default canon.
 
 - Admission kind: private derived relation views; no profile or capability
 - Phase 6 decision:
-  [`pancha_pakshi_uromarisi_phase6_relation_inspectability_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_phase6_relation_inspectability_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_phase6_relation_inspectability_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase6_relation_inspectability_2026_07_21.json)
 - Phase 6 decision SHA-256:
   `b175bcd1e537fb551cd26b18d6e6caa37f7a574b7e0a96b336d6fbb97eff9b12`
 - Bound predecessor: exact Phase 5 SHA-256
@@ -548,7 +550,7 @@ never creates a default canon.
 - Admission kind: private structural local-condition corpus; no runtime profile
   or capability
 - Phase 7 decision:
-  [`pancha_pakshi_uromarisi_phase7_local_condition_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_phase7_local_condition_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_phase7_local_condition_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase7_local_condition_2026_07_21.json)
 - Phase 7 decision SHA-256:
   `401c90b7d7c15663427e034a527f983054800f948019cf12b404a0086b3203be`
 - Bound predecessor: exact Phase 6 SHA-256
@@ -570,7 +572,7 @@ never creates a default canon.
 
 - Admission kind: private structural aggregate; no runtime profile or capability
 - Phase 8 decision:
-  [`pancha_pakshi_uromarisi_phase8_aggregate_intelligence_2026_07_21.json`](../../tests/fixtures/pancha_pakshi_uromarisi_phase8_aggregate_intelligence_2026_07_21.json)
+  [`pancha_pakshi_uromarisi_phase8_aggregate_intelligence_2026_07_21.json`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_phase8_aggregate_intelligence_2026_07_21.json)
 - Phase 8 decision SHA-256:
   `b193b3ba62d1c5eb57d526777310fa16f29c81fa999e69b813670c680ba2fd13`
 - Bound predecessor: exact Phase 7 SHA-256
@@ -615,7 +617,7 @@ never creates a default canon.
 - Decision SHA-256:
   `697eecaf22cf4e8d42ca9b7044633e6407ca8d5577dd4407180029cfc00055c0`
 - Frozen standard:
-  [`PANCHA_PAKSHI_UROMARISI_BACKEND_STANDARD.md`](../02_standards/PANCHA_PAKSHI_UROMARISI_BACKEND_STANDARD.md)
+  [`PANCHA_PAKSHI_UROMARISI_BACKEND_STANDARD.md`](PANCHA_PAKSHI_UROMARISI_BACKEND_STANDARD.md)
 - Phase 12-eligible product: immutable constitutional status only
 
 ### Constitutional Phase 12 Uromarisi Public API Curation
@@ -632,9 +634,9 @@ never creates a default canon.
   admission process
 
 - Governing standard:
-  [`PANCHA_PAKSHI_RESEARCH_STANDARD.md`](../02_standards/PANCHA_PAKSHI_RESEARCH_STANDARD.md)
+  [`PANCHA_PAKSHI_RESEARCH_STANDARD.md`](PANCHA_PAKSHI_RESEARCH_STANDARD.md)
 - Evidence narrative:
-  [`PANCHA_PAKSHI_ADMISSION_EVIDENCE_2026-07-20.md`](../05_research/PANCHA_PAKSHI_ADMISSION_EVIDENCE_2026-07-20.md)
+  [`PANCHA_PAKSHI_ADMISSION_EVIDENCE_2026-07-20.md`](PANCHA_PAKSHI_ADMISSION_EVIDENCE_2026-07-20.md)
 
 ## Deliberate Nonclaims
 

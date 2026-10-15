@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/ASHTAKAVARGA_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Moira Ashtakavarga Backend Standard
 
 Version: 1.0

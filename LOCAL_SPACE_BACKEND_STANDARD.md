@@ -1,3 +1,5 @@
+<!-- Generated from wiki/02_standards/LOCAL_SPACE_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
+
 # Local Space Backend Standard
 
 Version: 0.1
