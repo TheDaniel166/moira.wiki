@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/D60_CROSS_ENGINE_VALIDATION_2026-10-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # D60 broader computational validation
 
 Date: 7 October 2026. Owner: Moira engine, VED-003. **Outcome: broader
@@ -7,10 +5,10 @@ computational validation of `pvr_textbook_linear` is complete for the declared
 mapping and interfaces.** Classical continuous-degree attribution remains
 unestablished. These are separate acceptance questions.
 
-The [source standard](D60_SOURCE_ADMISSION_STANDARD.md) governs
+The [source standard](../02_standards/D60_SOURCE_ADMISSION_STANDARD.md) governs
 the forward natal-sign sequence, proportional within-part degree, half-open
 endpoints and separate selected-edition deity names. The [earlier receipt](D60_FULL_POSITION_VALIDATION_2026-10-07.md)
-and [literature adjudication](D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
+and [literature adjudication](../06_roadmap/D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
 retain their historical scope. This pass adds executed external software
 corroboration, reproducible numerical evidence and direct interface comparisons.
 

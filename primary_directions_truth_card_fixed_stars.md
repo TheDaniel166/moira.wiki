@@ -1,5 +1,3 @@
-<!-- Generated from wiki/01_doctrines/primary_directions/primary_directions_truth_card_fixed_stars.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Primary Directions Truth Card -- Fixed Stars
 
 ## Current Admitted Surface
@@ -25,9 +23,9 @@ The current fixed-star law is:
 
 So the branch stands on explicit substrate:
 
-- [stars.py](https://github.com/TheDaniel166/moira/blob/main/moira/stars.py)
-- [moira/primary_directions/fixed_stars.py](https://github.com/TheDaniel166/moira/blob/main/moira/primary_directions/fixed_stars.py)
-- [moira/primary_directions/__init__.py](https://github.com/TheDaniel166/moira/blob/main/moira/primary_directions/__init__.py)
+- [stars.py](../../../moira/stars.py)
+- [moira/primary_directions/fixed_stars.py](../../../moira/primary_directions/fixed_stars.py)
+- [moira/primary_directions/__init__.py](../../../moira/primary_directions/__init__.py)
 
 
 ## Current Policy Boundary

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/06_roadmap/D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Classical-derived D60 source adjudication
 
 Date: 7 October 2026. Owner: `moira.varga`, VED-003.
@@ -11,8 +9,8 @@ This reconciliation supersedes the earlier refusal to admit a derived
 classical profile in [the narrower adjudication](D60_EVIDENCE_ADJUDICATION_2026-10-07.md).
 That review could not support a collection-wide absence claim. The modern
 `pvr_textbook_linear` profile retains its separate authorship and locators.
-The [source standard](D60_SOURCE_ADMISSION_STANDARD.md) governs
-the public policy; [validation](D60_CLASSICAL_DERIVED_VALIDATION_2026-10-07.md)
+The [source standard](../02_standards/D60_SOURCE_ADMISSION_STANDARD.md) governs
+the public policy; [validation](../03_validation/D60_CLASSICAL_DERIVED_VALIDATION_2026-10-07.md)
 records the implemented and exercised surfaces.
 
 ## Reviewed sources and authority roles

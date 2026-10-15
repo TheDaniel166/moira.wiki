@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/MUHURTA_PERSONAL_SEARCH_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Personalized Muhurta policy and sampled search
 
 Date: 6 October 2026. Scope: VED-004 and VED-006, with the directly affected
@@ -181,4 +179,4 @@ coverage returns 422 `muhurta_date_outside_coverage`; required resources return
 in the classical-vedic discovery family; OpenAPI exposes the 12 named systems,
 numeric and cap bounds, extra-field rejection and typed result vessels.
 
-See the [local validation receipt](MUHURTA_PERSONAL_SEARCH_VALIDATION_2026-10-06.md).
+See the [local validation receipt](../03_validation/MUHURTA_PERSONAL_SEARCH_VALIDATION_2026-10-06.md).

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/CATEGORICAL_BOUNDARY_LEDGER_2026-05-04.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Categorical Boundary Validation Ledger
 
 ## 1. Audit Context

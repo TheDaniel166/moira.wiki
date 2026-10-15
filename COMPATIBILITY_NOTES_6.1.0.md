@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/COMPATIBILITY_NOTES_6.1.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Compatibility Notes - Moira 6.1.0
 
 ## Upgrade Boundary

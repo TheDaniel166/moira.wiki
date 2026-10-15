@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/gauquelin_cura_source_inventory_2026-07-14.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Gauquelin C.U.R.A. Source Inventory
 
 - **Date:** 2026-07-14

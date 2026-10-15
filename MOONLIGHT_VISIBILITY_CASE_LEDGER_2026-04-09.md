@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/MOONLIGHT_VISIBILITY_CASE_LEDGER_2026-04-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moonlight Visibility Case Ledger (2026-04-09)
 
 > **Archived legacy candidate ledger.** These rows belong to the optional

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/GENERIC_PHENOMENA_SOLAR_CONDITIONS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Generic Phenomena And Solar Conditions Backend Standard
 
 Version: 0.2

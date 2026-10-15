@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/GAUQUELIN_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Gauquelin Backend Standard
 
 Version: 0.2

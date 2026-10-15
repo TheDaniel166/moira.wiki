@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/DELTA_T_HYBRID_MODEL.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira — Delta T Source-Priority and Scenario Policy
 
 **Version:** 3.3

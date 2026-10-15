@@ -1,9 +1,7 @@
-<!-- Generated from wiki/03_validation/YOGA_EXTENSION_VALIDATION_2026-10-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-012 execution and validation receipt
 
 Date: 12 October 2026. Scope: all seven stages of the authorized
-[implementation plan](VEDIC_YOGA_EXTENSION_IMPLEMENTATION_PLAN_2026-10-12.md).
+[implementation plan](../06_roadmap/VEDIC_YOGA_EXTENSION_IMPLEMENTATION_PLAN_2026-10-12.md).
 Selected package is locally complete; no commit, push, tag, release or
 deployment was performed by this implementation run. Version remains 6.9.9.
 Starting engine revision: `5049a525f482dbfc60b5fde5001a39c034627f58`.
@@ -12,7 +10,7 @@ Subsequent publication authorization and refreshed gates are recorded in
 the publication checkpoint below; the earlier implementation record is
 retained as historical evidence.
 
-The delivered [standard](YOGA_EXTENSION_STANDARD.md) governs
+The delivered [standard](../02_standards/YOGA_EXTENSION_STANDARD.md) governs
 the 21 source rule entries, four explicit profiles, Python/facade/REST
 contracts and legacy migration. BPHS 39.35 is discoverable but non-executable.
 
@@ -39,7 +37,7 @@ distinct concepts explicit without introducing unsupported formation states.
 ## Evidence classes and acceptance
 
 **Primary source / selected interpretation:** the
-[research packet](VEDIC_YOGA_EXTENSION_SOURCE_RESEARCH_2026-10-12.md)
+[research packet](../06_roadmap/VEDIC_YOGA_EXTENSION_SOURCE_RESEARCH_2026-10-12.md)
 and `tests/fixtures/yoga_extensions/README.md` identify JP/Sastri 7.14,
 Raman no. 252/Chart 122 and BPHS/Santhanam 41.2–15 and 39.33–39. The JSON
 fixture contains 44 manually derived positive/counterexample cases, with

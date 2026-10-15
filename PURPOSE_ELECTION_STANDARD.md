@@ -1,10 +1,8 @@
-<!-- Generated from wiki/02_doctrine/standards/PURPOSE_ELECTION_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Purpose election standard
 
-Implementation follows the [authorized VED-011 plan](VEDIC_PURPOSE_ELECTION_IMPLEMENTATION_PLAN_2026-10-11.md).
+Implementation follows the [authorized VED-011 plan](../../06_roadmap/VEDIC_PURPOSE_ELECTION_IMPLEMENTATION_PLAN_2026-10-11.md).
 Source files, editions and scan hashes are recorded in the
-[research ledger](VEDIC_PURPOSE_ELECTION_SOURCE_RESEARCH_2026-10-11.md).
+[research ledger](../../06_roadmap/VEDIC_PURPOSE_ELECTION_SOURCE_RESEARCH_2026-10-11.md).
 This standard distinguishes a finite selected interpretation from a claim to
 implement every prescription in an entire book.
 
@@ -336,4 +334,4 @@ typed `additional_tradition_preflight` budget stage; REST preserves the
 
 Business, travel and additional marriage profiles are admitted separately.
 Completed local source/numerical/HTTP validation is recorded in the
-[execution receipt](PURPOSE_ELECTION_VALIDATION_2026-10-11.md).
+[execution receipt](../../03_validation/PURPOSE_ELECTION_VALIDATION_2026-10-11.md).

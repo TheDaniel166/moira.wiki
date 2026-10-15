@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/PLANETARY_REDUCTION_PIPELINE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Planetary Reduction Pipeline
 
 **Engine baseline:** Moira 6.1.0
@@ -166,6 +164,6 @@ Relevant executable surfaces include:
 
 See also:
 
-- [Astronomy validation](VALIDATION_ASTRONOMY.md)
-- [REST API reference](REST_API_REFERENCE.md)
+- [Astronomy validation](../03_validation/VALIDATION_ASTRONOMY.md)
+- [REST API reference](../02_services/REST_API_REFERENCE.md)
 - [Frame-specific positions standard](FRAME_SPECIFIC_POSITIONS_BACKEND_STANDARD.md)

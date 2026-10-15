@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE4_BACKGROUND_COMPOSITION_CHECKPOINT_2026-07-31.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Physical Heliacal Visibility Phase 4 Background-Composition Checkpoint
 
 Date: 2026-07-31

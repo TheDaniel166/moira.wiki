@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_NAMED_SPECTRAL_DIRECT_CHECKPOINT_2026-07-30.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Physical Heliacal Visibility Phase 1 Named-Spectral Direct Checkpoint
 
 Date: 2026-07-30

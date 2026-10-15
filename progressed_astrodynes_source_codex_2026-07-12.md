@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/astrodynes/progressed_astrodynes_source_codex_2026-07-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Progressed Astrodynes Source Codex
 
 Status: P0 primary-source capture for the progressed scalar doctrine

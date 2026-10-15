@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/MUHURTA_LAGNA_VALIDATION_2026-10-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Muhurta Lagna validation receipt - 9 October 2026
 
 **State:** selected VED-010 package complete and included in the authorized
@@ -9,9 +7,9 @@ Baseline engine `571788a1fe705b096d5a69911f30be583c7c45d7` / generated wiki
 That baseline's hosted Release Hardening and Acceptance Matrix passed. The
 results below are local verification of the subsequent VED-010 work.
 
-The [source record](VEDIC_LAGNA_SOURCE_AND_PLAN_2026-10-09.md)
+The [source record](../06_roadmap/VEDIC_LAGNA_SOURCE_AND_PLAN_2026-10-09.md)
 identifies five scan hashes, inspected pages, source variants and declared
-numerical choices. The [standard](MUHURTA_LAGNA_STANDARD.md)
+numerical choices. The [standard](../02_standards/MUHURTA_LAGNA_STANDARD.md)
 defines the admitted public/REST contract and compatibility changes.
 
 ## 1. Implementation and source evidence

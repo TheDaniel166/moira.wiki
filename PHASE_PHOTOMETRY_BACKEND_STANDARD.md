@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/PHASE_PHOTOMETRY_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Phase And Photometry Backend Standard
 
 Version: 0.1

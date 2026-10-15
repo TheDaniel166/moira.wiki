@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/GAUQUELIN_G5_HISTORICAL_VALIDATION_2026-07-20.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Gauquelin g5 Historical-Sector Validation — 2026-07-20
 
 ## Decision

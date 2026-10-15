@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/MARRIAGE_ELECTION_PERFORMANCE_2026-10-10.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-011 marriage performance validation
 
 **Date:** 10 October 2026. **Status:** optimization accepted locally; complete

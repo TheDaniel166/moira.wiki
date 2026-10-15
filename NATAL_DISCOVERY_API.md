@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_services/NATAL_DISCOVERY_API.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Natal discovery evidence packets
 
 Three `POST /v1/natal-discovery/` routes compose existing engine products for the

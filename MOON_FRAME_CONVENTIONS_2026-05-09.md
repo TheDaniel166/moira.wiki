@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/MOON_FRAME_CONVENTIONS_2026-05-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Frame Conventions: Moira vs JPL Horizons
 
 > **Historical research note (2026-05-09).** This is a point-in-time analysis

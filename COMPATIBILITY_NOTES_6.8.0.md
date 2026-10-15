@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/COMPATIBILITY_NOTES_6.8.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Compatibility Notes - Moira 6.8.0
 
 ## Additive small-body orbital classification and nullable open-conic fields

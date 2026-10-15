@@ -1,10 +1,8 @@
-<!-- Generated from wiki/06_roadmap/VEDIC_CHARA_D60_SOURCE_RESEARCH_2026-10-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-001 and VED-003: Chara cycles and D60 source research
 
 **Status:** Research checkpoint and proposed implementation scope; no runtime admission in this pass.
 
-Later checkpoints: [sign/cycle implementation](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
+Later checkpoints: [sign/cycle implementation](../03_validation/VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
 and [wider full-position review](D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md).
 The decisions below retain this earlier research pass's evidence boundary.
 **Date:** 7 October 2026.
@@ -23,9 +21,9 @@ The research does **not** establish a universal Chara algorithm, a fully collate
 
 ### Chara
 
-The [engine](https://github.com/TheDaniel166/moira/blob/main/moira/jaimini_extended.py) already accepts `cycles=1` and repeats the same twelve sign/year/lord results for a second cycle. With the synthetic longitude map from `test_jaimini_extended.py`, one cycle returns 12 periods totaling 84 years; two return 24 totaling 168. This is a runtime witness, not a source chart or independent numerical authority.
+The [engine](../../moira/jaimini_extended.py) already accepts `cycles=1` and repeats the same twelve sign/year/lord results for a second cycle. With the synthetic longitude map from `test_jaimini_extended.py`, one cycle returns 12 periods totaling 84 years; two return 24 totaling 168. This is a runtime witness, not a source chart or independent numerical authority.
 
-The engine currently also accepts `0` and `-1` as empty successful results, accepts boolean cycle values, and permits `3` or arbitrarily large integers. Floats and strings fail incidentally in `range`. The [REST request](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/vedic_extended.py) has no cycle field, so `cycles=2` is rejected as an extra input and the [route](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/vedic_extended.py) computes the default twelve periods. The canonical result/response do not identify selected/computed cycles or the fixed year length.
+The engine currently also accepts `0` and `-1` as empty successful results, accepts boolean cycle values, and permits `3` or arbitrarily large integers. Floats and strings fail incidentally in `range`. The [REST request](../../moira_server/models/vedic_extended.py) has no cycle field, so `cycles=2` is rejected as an extra input and the [route](../../moira_server/routers/vedic_extended.py) computes the default twelve periods. The canonical result/response do not identify selected/computed cycles or the fixed year length.
 
 REST already requires seven classical bodies and strict finite longitude/epoch values. It accepts an empty node map, which silently selects the classical-lord path, and accepts a one-node map at model construction. A one-node map subsequently raises an engine `KeyError`; the generic server handler converts that to HTTP 422. This is a missing explicit preflight contract, **not an observed HTTP 500**. A complete Rahu/Ketu pair succeeds. Engine validation must enforce its own contract rather than depending on REST or a generic exception handler.
 
@@ -33,7 +31,7 @@ The module header still says first cycle only. The result docstring attributes P
 
 ### D60
 
-The [engine's `VargaPoint`](https://github.com/TheDaniel166/moira/blob/main/moira/varga.py) already has nullable `deity`; the named `shashtiamsha` wrapper supplies it. The [REST response model](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/varga.py) and [shared serializer](https://github.com/TheDaniel166/moira/blob/main/moira_server/serializers/varga.py) drop it. ASGI probes confirm the field is absent from named and Shodashvarga JSON.
+The [engine's `VargaPoint`](../../moira/varga.py) already has nullable `deity`; the named `shashtiamsha` wrapper supplies it. The [REST response model](../../moira_server/models/varga.py) and [shared serializer](../../moira_server/serializers/varga.py) drop it. ASGI probes confirm the field is absent from named and Shodashvarga JSON.
 
 Generic `calculate_varga(longitude, 60)` returns `deity=None`. It is a distinct generic calculation contract; the server must not infer a deity merely from divisor 60 or a supplied name. Other divisions also retain `None`.
 
@@ -183,7 +181,7 @@ The private `doc_validation.json` records the counts and XML cross-checks. The w
 ## Subsequent implementation receipt
 
 The user subsequently approved this plan. The
-[7 October implementation receipt](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
+[7 October implementation receipt](../03_validation/VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
 records the resulting bounded engine/REST admission and source-only D60
 adjudication. The research/planning checkpoint above remains historical;
 current executable truth belongs to the linked standards and receipt.

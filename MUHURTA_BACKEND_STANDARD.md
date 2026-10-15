@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/MUHURTA_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Muhurta Backend Standard
 
 Version: 0.2
@@ -44,6 +42,6 @@ activity advice, Western electional judgment and additional traditional rules
 remain unadmitted.
 
 The linked standard owns policy, source limits, typed results, numerical caps,
-compatibility changes and structured errors. The [validation receipt](MUHURTA_PERSONAL_SEARCH_VALIDATION_2026-10-06.md)
+compatibility changes and structured errors. The [validation receipt](../03_validation/MUHURTA_PERSONAL_SEARCH_VALIDATION_2026-10-06.md)
 owns actual verification and its limits. Git publication, release and deployment
 must not be inferred from local implementation.

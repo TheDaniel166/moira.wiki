@@ -1,5 +1,3 @@
-<!-- Generated from wiki/01_doctrines/hellenistic_6_3/zr_revival_display_admission.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Zodiacal Releasing Revival-Display Admission
 
 **Verdict: admit display policy only.**

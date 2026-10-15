@@ -1,5 +1,3 @@
-<!-- Generated from wiki/01_doctrines/timelords/monthly_profection_chronology_doctrine.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Monthly Profection Chronology Doctrine
 
 **Status:** Admitted computational projection

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/01_doctrines/nine_parts/nine_parts_doctrine.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Nine Parts Doctrine
 
 ## Purpose

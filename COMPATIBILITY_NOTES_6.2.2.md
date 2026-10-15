@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/COMPATIBILITY_NOTES_6.2.2.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Compatibility Notes - Moira 6.2.2
 
 ## Upgrade Boundary
@@ -25,7 +23,7 @@ Moira 6.2.2 is API-compatible from 6.2.1, 6.2.0, 6.1.1, and 6.1.0.
 - The **4–7′ residual versus Swiss `SE_MEAN_APOG` remains**. That is
   IERS secular mean versus Swiss ELP hybrid, not a frame error. Do not
   treat Swiss digits as a target. See
-  [Why a Swiss number is not a Moira number](MIGRATING_FROM_SWISS_EPHEMERIS.md#why-a-swiss-number-is-not-a-moira-number).
+  [Why a Swiss number is not a Moira number](../02_services/MIGRATING_FROM_SWISS_EPHEMERIS.md#why-a-swiss-number-is-not-a-moira-number).
 - Regenerate cached Mean Lilith only if bit-level identity with 6.2.1
   Meeus values was frozen.
 

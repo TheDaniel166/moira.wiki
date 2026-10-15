@@ -1,5 +1,3 @@
-<!-- Generated from wiki/07_audit/ASTROLOGY_COVERAGE_FRONTIER_AUDIT_2026-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira Astrology Coverage Frontier Gap Audit (2026-08)
 
 **Document:** `wiki/07_audit/ASTROLOGY_COVERAGE_FRONTIER_AUDIT_2026-08.md`
@@ -444,7 +442,7 @@ edition identity, and lineage differences must be settled first.
 
 > **OUTDATED — this Vedic subsection is historical (6 October 2026).**
 > Current remaining work and engine-versus-REST boundaries are in the
-> [Vedic remaining work register](VEDIC_REMAINING_WORK_REGISTER.md).
+> [Vedic remaining work register](../06_roadmap/VEDIC_REMAINING_WORK_REGISTER.md).
 > In particular, Rao cycle computation and standalone Sayanadi now exist;
 > their integration/evidence gaps must not be described as total absence.
 
@@ -459,7 +457,7 @@ The following are known, recorded deferrals rather than accidental omissions:
 - remaining lineage-specific yoga and avastha expansions.
 
 These historical leads must be reconciled through the
-[Vedic remaining work register](VEDIC_REMAINING_WORK_REGISTER.md)
+[Vedic remaining work register](../06_roadmap/VEDIC_REMAINING_WORK_REGISTER.md)
 before implementation. The older Phase 2 register is superseded, and this
 subsection does not authorize resuming any deferred programme.
 

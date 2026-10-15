@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/SIDEREAL_GENERAL_PRECESSION_RECONCILIATION.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Sidereal general-precession reconciliation
 
 **Date:** 6 October 2026. **Scope:** the PAC 1948 SE solar-ingress residual
@@ -63,7 +61,7 @@ converted from IST to UT by subtracting 5h30m. Tests use timezone-aware IST
 instants and canonical UTC-to-UT1 conversion rather than passing TT to a
 UT1 evaluator.
 
-The [versioned transcription](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pac_1948_solar_ingresses.json)
+The [versioned transcription](../../tests/fixtures/pac_1948_solar_ingresses.json)
 records the publisher, checksum, page, precision, time conversion, event
 semantics and original **60-second acceptance limit**. No threshold was
 relaxed after the failed comparison. The table is printed to minutes and
@@ -108,7 +106,7 @@ can differ within the configured tolerance.
 
 ## Verification and consequences
 
-[Independent scalar checks](https://github.com/TheDaniel166/moira/blob/main/tests/integration/test_erfa_validation.py)
+[Independent scalar checks](../../tests/integration/test_erfa_validation.py)
 compare against installed PyERFA 2.0.1.5 / ERFA 2.0.1 at 16 TT epochs,
 including J2000, the 1956 origin, the June ingress, BCE/modern samples and
 both ends of the ±50-century polynomial interval. All 16 failed before the
@@ -117,11 +115,11 @@ proves the quantity independently of PAC solar timing or a secondary
 astrology engine. ERFA remains a development oracle; the runtime polynomial
 requires no new dependency.
 
-[Lunar-month integration checks](https://github.com/TheDaniel166/moira/blob/main/tests/integration/test_lunar_month.py)
+[Lunar-month integration checks](../../tests/integration/test_lunar_month.py)
 exercise all 13 institutional rows through both existing event paths,
 retaining exact month identities, conjunction comparisons, root-side
 witnesses and explicit unavailable exceptional Purnimanta results.
-[REST checks](https://github.com/TheDaniel166/moira/blob/main/tests/server/test_server_lunar_month.py) verify the
+[REST checks](../../tests/server/test_server_lunar_month.py) verify the
 formerly failing June ingress through the typed HTTP response as well.
 
 Reproduction, with installed resources and the project's Python 3.14.3
@@ -134,7 +132,7 @@ $env:MOIRA_STRICT_KNOWN_ISSUES = "1"
 .\.venv\Scripts\python.exe scripts/reconcile_pac_solar_ingresses.py
 ```
 
-The [offline measurement script](https://github.com/TheDaniel166/moira/blob/main/scripts/reconcile_pac_solar_ingresses.py)
+The [offline measurement script](../../scripts/reconcile_pac_solar_ingresses.py)
 emits the source receipt, resolved installed kernel, policy, UT1 instants,
 complete event brackets and residuals as JSON; it exits unsuccessfully if
 the authority or internal-consistency checks fail. The installed resource

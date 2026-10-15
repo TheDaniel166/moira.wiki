@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/astrodynes/progressed_astrodynes_manual_discrepancies_2026-07-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Progressed Astrodynes Manual Discrepancy Ledger
 
 Status: primary-source publication discrepancies isolated from executable

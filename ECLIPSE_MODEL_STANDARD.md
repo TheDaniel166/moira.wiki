@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/ECLIPSE_MODEL_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 ## Moira Eclipse Model Standard
 
 ### Governing Principle

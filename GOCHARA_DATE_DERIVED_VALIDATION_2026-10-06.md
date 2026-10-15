@@ -1,10 +1,8 @@
-<!-- Generated from wiki/03_validation/GOCHARA_DATE_DERIVED_VALIDATION_2026-10-06.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-017 date-derived Gochar validation receipt
 
 Date: 6 October 2026. Scope: complete reader-bound epoch/civil-instant snapshots,
 optional raw natal BAV provenance and strict REST transport. The
-[owning standard](GOCHARA_DATE_DERIVED_STANDARD.md) defines
+[owning standard](../02_standards/GOCHARA_DATE_DERIVED_STANDARD.md) defines
 policy, derivation, source conventions and remaining forecast boundaries.
 
 ## Runtime and resources

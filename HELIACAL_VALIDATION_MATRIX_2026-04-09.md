@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/HELIACAL_VALIDATION_MATRIX_2026-04-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Heliacal Validation Matrix (2026-04-09)
 
 > **Archived legacy snapshot.** This matrix predates the additive physical

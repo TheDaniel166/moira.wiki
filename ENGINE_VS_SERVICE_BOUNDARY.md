@@ -1,5 +1,3 @@
-<!-- Generated from wiki/00_foundations/ENGINE_VS_SERVICE_BOUNDARY.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Engine vs Service Boundary
 
 Version: 1.0

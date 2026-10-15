@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/PROGRESSIONS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 ## Moira Progressions Backend Standard
 
 ### Governing Principle

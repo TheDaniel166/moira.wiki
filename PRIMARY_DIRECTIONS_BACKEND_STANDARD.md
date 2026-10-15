@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/PRIMARY_DIRECTIONS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 ## Moira Primary Directions Backend Standard
 
 **Constitutional Phase:** 13 - Chronological projection and transport hardening
@@ -336,7 +334,7 @@ The thin root package `moira` does **not** re-export these internals.
 
 The governing invariant register for this subsystem is:
 
-- [primary_directions_invariant_register.md](primary_directions_invariant_register.md)
+- [primary_directions_invariant_register.md](./primary_directions/primary_directions_invariant_register.md)
 
 `SpeculumEntry` invariants:
 
@@ -429,7 +427,7 @@ polar solutions.
 
 The governing validation codex for this subsystem is:
 
-- [primary_directions_validation_codex.md](primary_directions_validation_codex.md)
+- [primary_directions_validation_codex.md](./primary_directions/primary_directions_validation_codex.md)
 
 Minimum verification for the currently admitted recoverable surface should
 include:

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/PRIMARY_DIRECTIONS_EXTERNAL_AUTHORITY_LEDGER_2026-07-19.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Primary Directions External-Authority Ledger
 
 ## 1. Record status

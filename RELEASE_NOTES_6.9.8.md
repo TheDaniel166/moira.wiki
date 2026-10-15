@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_6.9.8.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 6.9.8 - Relationship Charts, Draconic Frames and Classical Sources
 
 Release date: 2026-09-29. Upgrade path: 6.9.0 to 6.9.8.

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/STELLAR_HELIACAL_VALIDATION_SOURCES_2026-04-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Stellar Heliacal Validation Sources (2026-04-09)
 
 Purpose:

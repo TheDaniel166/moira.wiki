@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/PURPOSE_ELECTION_VALIDATION_2026-10-11.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-011 purpose elections: implementation and validation
 
 **Status:** Selected four-area implementation and original local acceptance
@@ -12,9 +10,9 @@ remain separate actions.
 
 **Baseline:** engine `c0c1d739c9cdf52910ff2f64aea6ac0ad88e347f`, generated wiki
 `7ad434a903555679a2393afd7487138bb9d3634c`, version 6.9.9.
-The governing [implementation plan](VEDIC_PURPOSE_ELECTION_IMPLEMENTATION_PLAN_2026-10-11.md),
-[source research](VEDIC_PURPOSE_ELECTION_SOURCE_RESEARCH_2026-10-11.md)
-and [admission standard](PURPOSE_ELECTION_STANDARD.md)
+The governing [implementation plan](../06_roadmap/VEDIC_PURPOSE_ELECTION_IMPLEMENTATION_PLAN_2026-10-11.md),
+[source research](../06_roadmap/VEDIC_PURPOSE_ELECTION_SOURCE_RESEARCH_2026-10-11.md)
+and [admission standard](../02_doctrine/standards/PURPOSE_ELECTION_STANDARD.md)
 define the finite scope. This is evidence for those selected interpretations,
 not all prescriptions of the cited books or predictive efficacy.
 

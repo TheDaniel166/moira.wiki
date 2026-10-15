@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_6.4.1.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 6.4.1 - Natal Grid for Every Mover
 
 **Release date:** 2026-09-02

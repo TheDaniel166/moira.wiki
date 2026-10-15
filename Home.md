@@ -1,5 +1,3 @@
-<!-- Generated from wiki/Home.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Welcome to the MOIRA Wiki
 ## The Digital Akaschic Record of the Light Box Engine
 
@@ -11,37 +9,37 @@ for its doctrines, standards, and mathematical validation.
 ---
 
 ### 🏛️ Foundations & Doctrine
-- **[The Light Box Doctrine](01_LIGHT_BOX_DOCTRINE.md)**: The philosophical and technical commitment to transparency.
-- **[The Constitutional Process](CONSTITUTIONAL_PROCESS.md)**: The Subsystem Constitutional Process methodology.
-- **[Beyond Swiss Ephemeris](BEYOND_SWISS_EPHEMERIS.md)**: The capabilities of the 21st-century astronomical substrate.
-- **[Why Moira Does Not Compress DExx](WHY_MOIRA_DOES_NOT_COMPRESS_DEXX.md)**: How Moira reads published JPL SPK records, how Swiss reads packed `.se1`, and why a second Chebyshev pack is a new file.
+- **[The Light Box Doctrine](01_doctrines/01_LIGHT_BOX_DOCTRINE.md)**: The philosophical and technical commitment to transparency.
+- **[The Constitutional Process](00_foundations/CONSTITUTIONAL_PROCESS.md)**: The Subsystem Constitutional Process methodology.
+- **[Beyond Swiss Ephemeris](01_doctrines/BEYOND_SWISS_EPHEMERIS.md)**: The capabilities of the 21st-century astronomical substrate.
+- **[Why Moira Does Not Compress DExx](01_doctrines/WHY_MOIRA_DOES_NOT_COMPRESS_DEXX.md)**: How Moira reads published JPL SPK records, how Swiss reads packed `.se1`, and why a second Chebyshev pack is a new file.
 
 ---
 
 ### 📜 Backend Standards
 The engine is composed of sovereign, constitutionalized subsystems:
-- **[Planetary Reduction](PLANETARY_REDUCTION_PIPELINE.md)**
-- **[Aspects & Orbs](ASPECT_BACKEND_STANDARD.md)**
-- **[Houses & Cusps](HOUSES_BACKEND_STANDARD.md)**
-- **[Dignities & Sect](DIGNITIES_BACKEND_STANDARD.md)**
-- **[Church of Light Astrodynes](ASTRODYNES_BACKEND_STANDARD.md)**
-- **[Timing & Timelords](TIMELORDS_BACKEND_STANDARD.md)**
-- **[Vimshottari Dasha](DASHA_BACKEND_STANDARD.md)**
-- **[Daily Panchanga](DAILY_PANCHANGA_STANDARD.md)**
-- **[Lunar Months & Festival Policy](LUNAR_MONTH_AND_FESTIVAL_POLICY.md)**
-- **[Date-derived Gochar](GOCHARA_DATE_DERIVED_STANDARD.md)**
-- [Personalized Muhurta policy and sampled search](MUHURTA_PERSONAL_SEARCH_STANDARD.md)
-- [Panchanga Shuddhi source profiles and bounded day](PANCHANGA_SHUDDHI_STANDARD.md)
-- [Muhurta Lagna, Navamsa and strength composition](MUHURTA_LAGNA_STANDARD.md)
-- [Muhurta dosha and scoped Parihara](MUHURTA_DOSHA_STANDARD.md)
-- [Marriage election source composition and numerical contracts](MARRIAGE_ELECTION_STANDARD.md)
-- [Bounded Chara Dasha cycles](CHARA_DASHA_CYCLE_STANDARD.md)
-- [D60 source and positional admission](D60_SOURCE_ADMISSION_STANDARD.md)
-- **[Fixed Star Logic](STARS_BACKEND_STANDARD.md)**
-- **[Service Layer Guide](SERVICE_LAYER_GUIDE.md)**
-- **[Migrating from Swiss Ephemeris](MIGRATING_FROM_SWISS_EPHEMERIS.md)**
-- **[Python API Reference](API_REFERENCE.md)**
-- **[REST API Reference](REST_API_REFERENCE.md)**
+- **[Planetary Reduction](02_standards/PLANETARY_REDUCTION_PIPELINE.md)**
+- **[Aspects & Orbs](02_standards/ASPECT_BACKEND_STANDARD.md)**
+- **[Houses & Cusps](02_standards/HOUSES_BACKEND_STANDARD.md)**
+- **[Dignities & Sect](02_standards/DIGNITIES_BACKEND_STANDARD.md)**
+- **[Church of Light Astrodynes](02_standards/ASTRODYNES_BACKEND_STANDARD.md)**
+- **[Timing & Timelords](02_standards/TIMELORDS_BACKEND_STANDARD.md)**
+- **[Vimshottari Dasha](02_standards/DASHA_BACKEND_STANDARD.md)**
+- **[Daily Panchanga](02_standards/DAILY_PANCHANGA_STANDARD.md)**
+- **[Lunar Months & Festival Policy](02_standards/LUNAR_MONTH_AND_FESTIVAL_POLICY.md)**
+- **[Date-derived Gochar](02_standards/GOCHARA_DATE_DERIVED_STANDARD.md)**
+- [Personalized Muhurta policy and sampled search](02_standards/MUHURTA_PERSONAL_SEARCH_STANDARD.md)
+- [Panchanga Shuddhi source profiles and bounded day](02_standards/PANCHANGA_SHUDDHI_STANDARD.md)
+- [Muhurta Lagna, Navamsa and strength composition](02_standards/MUHURTA_LAGNA_STANDARD.md)
+- [Muhurta dosha and scoped Parihara](02_standards/MUHURTA_DOSHA_STANDARD.md)
+- [Marriage election source composition and numerical contracts](02_standards/MARRIAGE_ELECTION_STANDARD.md)
+- [Bounded Chara Dasha cycles](02_standards/CHARA_DASHA_CYCLE_STANDARD.md)
+- [D60 source and positional admission](02_standards/D60_SOURCE_ADMISSION_STANDARD.md)
+- **[Fixed Star Logic](02_standards/STARS_BACKEND_STANDARD.md)**
+- **[Service Layer Guide](02_services/SERVICE_LAYER_GUIDE.md)**
+- **[Migrating from Swiss Ephemeris](02_services/MIGRATING_FROM_SWISS_EPHEMERIS.md)**
+- **[Python API Reference](02_standards/API_REFERENCE.md)**
+- **[REST API Reference](02_services/REST_API_REFERENCE.md)**
 
 ---
 
@@ -49,34 +47,34 @@ The engine is composed of sovereign, constitutionalized subsystems:
 Each claim uses evidence appropriate to its domain: physical oracles where
 available, named source editions for doctrine tables, and explicit policy or
 invariant tests where no external software can be authoritative.
-- **[Astronomical Validation](VALIDATION_ASTRONOMY.md)**
-- **[Astrological Invariants](VALIDATION_ASTROLOGY.md)**
-- [Panchanga Shuddhi implementation evidence](PANCHANGA_SHUDDHI_VALIDATION_2026-10-09.md)
-- [Muhurta Lagna implementation evidence](MUHURTA_LAGNA_VALIDATION_2026-10-09.md)
-- [Muhurta dosha implementation evidence](MUHURTA_DOSHA_VALIDATION_2026-10-09.md)
-- [Marriage election implementation evidence](MARRIAGE_ELECTION_VALIDATION_2026-10-10.md)
-- [Chara/D60 implementation evidence](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
-- [D60 full-profile research](D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
-- [D60 bounded evidence adjudication](D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
-- [D60 full-profile validation](D60_FULL_POSITION_VALIDATION_2026-10-07.md)
-- [D60 broader computational validation](D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
-- [D60 classical-derived source admission](D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
-- [D60 classical-derived validation](D60_CLASSICAL_DERIVED_VALIDATION_2026-10-07.md)
-- **[Hellenistic Source Validation](HELLENISTIC_SOURCE_VALIDATION_2026-07.md)**
-- **[Generated Hellenistic Capability Matrix](HELLENISTIC_CAPABILITY_MATRIX.generated.md)**
-- **[Generated Hellenistic API Inventory](HELLENISTIC_API_INVENTORY.generated.md)**
-- **[Experimental Validation](VALIDATION_EXPERIMENTAL.md)**
-- **[Killer Validation Index](KILLER_VALIDATION_INDEX.md)**
-- **[Polar House External Reference](POLAR_HOUSE_EXTERNAL_REFERENCE.md)**
-- **[Validation Case: The Rose of Venus (2026–2032)](VALIDATION_CASE_VENUS_STAR.md)**
-- **[Eclipse Canon Comparison](ECLIPSE_CATALOG_COMPARISON.md)**
-- **[Legacy Divergence Report](SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)**
+- **[Astronomical Validation](03_validation/VALIDATION_ASTRONOMY.md)**
+- **[Astrological Invariants](03_validation/VALIDATION_ASTROLOGY.md)**
+- [Panchanga Shuddhi implementation evidence](03_validation/PANCHANGA_SHUDDHI_VALIDATION_2026-10-09.md)
+- [Muhurta Lagna implementation evidence](03_validation/MUHURTA_LAGNA_VALIDATION_2026-10-09.md)
+- [Muhurta dosha implementation evidence](03_validation/MUHURTA_DOSHA_VALIDATION_2026-10-09.md)
+- [Marriage election implementation evidence](03_validation/MARRIAGE_ELECTION_VALIDATION_2026-10-10.md)
+- [Chara/D60 implementation evidence](03_validation/VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
+- [D60 full-profile research](06_roadmap/D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
+- [D60 bounded evidence adjudication](06_roadmap/D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
+- [D60 full-profile validation](03_validation/D60_FULL_POSITION_VALIDATION_2026-10-07.md)
+- [D60 broader computational validation](03_validation/D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
+- [D60 classical-derived source admission](06_roadmap/D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
+- [D60 classical-derived validation](03_validation/D60_CLASSICAL_DERIVED_VALIDATION_2026-10-07.md)
+- **[Hellenistic Source Validation](03_validation/HELLENISTIC_SOURCE_VALIDATION_2026-07.md)**
+- **[Generated Hellenistic Capability Matrix](03_validation/HELLENISTIC_CAPABILITY_MATRIX.generated.md)**
+- **[Generated Hellenistic API Inventory](03_validation/HELLENISTIC_API_INVENTORY.generated.md)**
+- **[Experimental Validation](03_validation/VALIDATION_EXPERIMENTAL.md)**
+- **[Killer Validation Index](03_validation/KILLER_VALIDATION_INDEX.md)**
+- **[Polar House External Reference](03_validation/POLAR_HOUSE_EXTERNAL_REFERENCE.md)**
+- **[Validation Case: The Rose of Venus (2026–2032)](03_standards/VALIDATION_CASE_VENUS_STAR.md)**
+- **[Eclipse Canon Comparison](03_validation/ECLIPSE_CATALOG_COMPARISON.md)**
+- **[Legacy Divergence Report](03_validation/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)**
 
 ---
 
 ### 🗺️ Future & Prophecies
-- **[Moira Roadmap](MOIRA_ROADMAP.md)**: The strategic path toward substrate transcendency.
-- **[Vedic Remaining Work Register](VEDIC_REMAINING_WORK_REGISTER.md)**: Current engine, REST, evidence and enrichment gaps; supersedes the older Vedic work notes.
+- **[Moira Roadmap](06_roadmap/MOIRA_ROADMAP.md)**: The strategic path toward substrate transcendency.
+- **[Vedic Remaining Work Register](06_roadmap/VEDIC_REMAINING_WORK_REGISTER.md)**: Current engine, REST, evidence and enrichment gaps; supersedes the older Vedic work notes.
 
 ---
 

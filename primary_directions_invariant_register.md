@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/primary_directions/primary_directions_invariant_register.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Primary Directions Invariant Register
 
 ## Purpose

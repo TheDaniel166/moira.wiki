@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/DEEP_TIME_ASTROMETRY_LEDGER_2026-05-04.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Sovereign Star Registry — Deep-Time Astrometry Ledger
 
 ## 1. Audit Context

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/PLANETARY_HOURS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Planetary Hours Backend Standard
 
 **Subsystem:** `moira/planetary_hours.py`

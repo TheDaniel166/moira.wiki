@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/PROTECTED_ZONE_REGRESSION_DISCIPLINE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Protected-Zone Regression Discipline
 
 Status: active release-hardening policy

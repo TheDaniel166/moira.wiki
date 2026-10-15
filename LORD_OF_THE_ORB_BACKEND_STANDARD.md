@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/LORD_OF_THE_ORB_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Lord of the Orb Backend Standard
 
 **Subsystem:** `moira/lord_of_the_orb.py`

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/URANIAN_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Uranian Backend Standard
 
 **Subsystem:** `moira/uranian.py`

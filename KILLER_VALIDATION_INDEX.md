@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/KILLER_VALIDATION_INDEX.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Killer Validation Index
 
 Purpose

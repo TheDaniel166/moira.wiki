@@ -1,11 +1,9 @@
-<!-- Generated from wiki/05_research/heliacal_visibility/heliacal_visibility_implementation_roadmap.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Heliacal / Visibility Implementation Roadmap
 
 Status:
 - historical roadmap
 - superseded for current work by
-  [PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md](PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md)
+  [PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md](../../06_roadmap/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md)
 
 Archive note (2026-07-29):
 - this document governed the earlier generalized visibility-policy work

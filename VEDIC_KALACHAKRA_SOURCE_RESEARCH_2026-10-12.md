@@ -1,10 +1,8 @@
-<!-- Generated from wiki/06_roadmap/VEDIC_KALACHAKRA_SOURCE_RESEARCH_2026-10-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-014: Kalachakra Dasha source research
 
 **Date:** 12 October 2026. **Status:** Research complete for the bounded
 comparisons below. The subsequently authorized [implementation plan](VEDIC_KALACHAKRA_IMPLEMENTATION_PLAN_2026-10-12.md)
-settles admission choices; the selected profile is [locally implemented and validated](VEDIC_KALACHAKRA_VALIDATION_2026-10-12.md). This packet retains
+settles admission choices; the selected profile is [locally implemented and validated](../03_validation/VEDIC_KALACHAKRA_VALIDATION_2026-10-12.md). This packet retains
 the original research evidence and its separate validation receipt.
 **Baseline:** engine `8852052f317d7f3841e1e390578e303f438140a8`, Moira 6.9.9,
 project Python 3.14.3. **Owner:** [remaining-work register](VEDIC_REMAINING_WORK_REGISTER.md).
@@ -326,29 +324,29 @@ event predictions or new election restrictions.
 
 ### Existing reusable pieces and unsuitable assumptions
 
-- [dasha_systems.py](https://github.com/TheDaniel166/moira/blob/main/moira/dasha_systems.py) implements Ashtottari/Yogini;
+- [dasha_systems.py](../../moira/dasha_systems.py) implements Ashtottari/Yogini;
   its public system and validation branch admit those two only. Kalachakra is
-  explicitly reserved in the module and [standard](ALTERNATE_DASHAS_BACKEND_STANDARD.md).
+  explicitly reserved in the module and [standard](../02_standards/ALTERNATE_DASHAS_BACKEND_STANDARD.md).
 - `_sequence_from` selects by lord name and `_compute_dashas` fills a fixed
   total-year horizon, potentially adding a final partial occurrence. Those are
   unsuitable as the Kalachakra selection or nine-period coverage contract.
-- [_dasha_intervals.py](https://github.com/TheDaniel166/moira/blob/main/moira/_dasha_intervals.py) partitions a full
+- [_dasha_intervals.py](../../moira/_dasha_intervals.py) partitions a full
   parent and clips children to visible bounds; it also checks representable
   JD subdivisions. Reuse its full/visible interval doctrine and compatible validators. The
   implementation plan refines the arithmetic choice: exact rational source
   partitions are projected from a common origin rather than subdividing rounded
   JD parents. It does not determine doctrine or occurrence identity.
-- [alternate transport](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/alternate_dashas.py) admits
+- [alternate transport](../../moira_server/models/alternate_dashas.py) admits
   only two system names and bounds child lists at eight. Its generic `lord`
   and planet-oriented profile omit Kalachakra row/occurrence/Deha/Jeeva lineage.
   Widening a Literal alone would leave an invalid contract.
-- [sidereal context](https://github.com/TheDaniel166/moira/blob/main/moira_server/services/sidereal_context.py) already
+- [sidereal context](../../moira_server/services/sidereal_context.py) already
   derives requested Moon positions and explicit ayanamsa provenance, including
   UTC-to-UT1 handling. The implementation plan uses an engine-owned, reader-bound Moon adapter
   for both Python and REST, avoiding server imports and distinguishing the
   UTC-derived schedule origin from astronomical UT1/TT. Houses, location and
   fabricated birth times are unnecessary.
-- [VED-013 models](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/jaimini_profiles.py) demonstrate
+- [VED-013 models](../../moira_server/models/jaimini_profiles.py) demonstrate
   strict source-profile discovery, tagged input bases and bounded assessments.
   They are architectural examples, not vessels to relabel as Kalachakra.
 

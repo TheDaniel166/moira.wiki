@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/D60_CLASSICAL_DERIVED_VALIDATION_2026-10-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Classical-derived D60 execution receipt
 
 Date: 7 October 2026. Engine owner: `moira.varga`; VED-003.
@@ -31,7 +29,7 @@ direct classical D60 degree prescription is not claimed.
   their behavior and acknowledge the expanded D60 selector.
 - Standards, API/REST references, the work register, Home and changelog:
   reconcile current admission and historical claims. The new
-  [source adjudication](D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
+  [source adjudication](../06_roadmap/D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
   records the wider search and source identities. The earlier negative
   admission decision is explicitly superseded for the derived category.
 
@@ -40,7 +38,7 @@ subdivision. BPHS Santhanam governs half-degree partitions, destination signs
 and deity ordering. Saravali, Jataka Parijata and Raman's Prasna Marga notes
 support separately scoped arithmetic/correspondence. The extension to D60
 degrees belongs to Moira. The stricter direct-classical-attribution criterion
-is retained in the [source standard](D60_SOURCE_ADMISSION_STANDARD.md).
+is retained in the [source standard](../02_standards/D60_SOURCE_ADMISSION_STANDARD.md).
 
 No Chara arithmetic, deity spelling, ephemeris/frame/ayanamsa default, other
 division sign doctrine, harmonic default or modern PVR source locator is
@@ -75,7 +73,7 @@ degree construction, not published D60 coordinates.
 ## External conditioned mapping corpus
 
 The existing immutable 4,552-case
-[`d60_cross_engine_2026-10-07.json`](https://github.com/TheDaniel166/moira/blob/main/tests/artifacts/oracle/d60_cross_engine_2026-10-07.json)
+[`d60_cross_engine_2026-10-07.json`](../../tests/artifacts/oracle/d60_cross_engine_2026-10-07.json)
 is now exercised against both named full source profiles. Its recorded
 profile identity remains the original modern profile; this does not rewrite
 the evidence's provenance. The new policy shares its declared numeric
@@ -102,7 +100,7 @@ misrepresented as a published full-position API.
 
 Pinned comparator identities, extraction/build scope and the original corpus
 generation are owned by the [broader validation receipt](D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
-and [`scripts/d60_cross_engine_sources.json`](https://github.com/TheDaniel166/moira/blob/main/scripts/d60_cross_engine_sources.json).
+and [`scripts/d60_cross_engine_sources.json`](../../scripts/d60_cross_engine_sources.json).
 The new run verifies those source checksums, corpus identity/order/count,
 exact rational invariants and the new policy, recording hashes of consumed
 input/output files. It consumes the prior comparator outputs, rather than

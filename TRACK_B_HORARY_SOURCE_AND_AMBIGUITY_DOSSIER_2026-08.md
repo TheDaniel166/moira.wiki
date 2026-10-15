@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/horary/TRACK_B_HORARY_SOURCE_AND_AMBIGUITY_DOSSIER_2026-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Track B Horary Source and Ambiguity Dossier
 
 Status: **source-locked; bounded atomic, Python, and REST admission verified in the Track B checkpoint**

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/SWISS_EPHEMERIS_EXTENSIBILITY_ROADMAP.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Swiss Ephemeris Extensibility Roadmap
 
 This document turns the Swiss-to-Moira parity analysis into an extendible
@@ -9,10 +7,10 @@ Last reviewed:
 - 2026-04-04 (Phase 5 / V6-partial complete)
 
 Inputs:
-- [`SWISS_EPHEMERIS_SYMBOL_TABLE.md`](https://github.com/TheDaniel166/moira/blob/main/moira.wiki/SWISS_EPHEMERIS_SYMBOL_TABLE.md)
-- [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](https://github.com/TheDaniel166/moira/blob/main/moira.wiki/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)
+- [`SWISS_EPHEMERIS_SYMBOL_TABLE.md`](../../moira.wiki/SWISS_EPHEMERIS_SYMBOL_TABLE.md)
+- [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](../../moira.wiki/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)
 - historical `REPOSITORY_ASSESSMENT.md` input is not present in the current tracked repo
-- [`CONSTITUTIONAL_PROCESS.md`](CONSTITUTIONAL_PROCESS.md)
+- [`CONSTITUTIONAL_PROCESS.md`](../00_foundations/CONSTITUTIONAL_PROCESS.md)
 
 This is not a parity promise. It is a doctrine for deciding which Swiss
 surfaces should become first-class Moira surfaces, which should wait for a
@@ -41,7 +39,7 @@ This work is worth doing now for four reasons:
 
 ## Current Totals
 
-From [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](https://github.com/TheDaniel166/moira/blob/main/moira.wiki/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md):
+From [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](../../moira.wiki/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md):
 
 - Total `none` rows: `239`
 - `Implement`: `26`
@@ -161,12 +159,12 @@ have natural entry points in the repo.
 
 | Deferred family | Defer kind | constitutional entry point | Reason |
 | --- | --- | --- | --- |
-| generalized heliacal / visibility model | `Implemented.V0–V5` + `Active.V6` | [`moira/heliacal.py`](https://github.com/TheDaniel166/moira/blob/main/moira/heliacal.py), [`moira/stars.py`](https://github.com/TheDaniel166/moira/blob/main/moira/stars.py), [`STARS_BACKEND_STANDARD.md`](STARS_BACKEND_STANDARD.md) | V0–V5 complete: observer-environment policy, generalized event search, Yallop corpus (295/295), public surface widened; V6 partial: K&S 1991 moonlight and stellar catalog batch admitted |
-| model-basis controls (`DeltaT`, precession, nutation, tidal acceleration) | `Defer.Doctrine` | [`julian.py`](https://github.com/TheDaniel166/moira/blob/main/moira/julian.py), [`corrections.py`](https://github.com/TheDaniel166/moira/blob/main/moira/corrections.py), [`DELTA_T_HYBRID_MODEL.md`](DELTA_T_HYBRID_MODEL.md) | these are foundational astronomy policy choices, not Swiss option constants |
-| additional ayanamsa constants / user-defined ayanamsa | `Defer.Doctrine` | [`sidereal.py`](https://github.com/TheDaniel166/moira/blob/main/moira/sidereal.py) | ayanamsa expansion belongs in one coherent sidereal doctrine layer |
-| eclipse / occultation path helpers | `Active.Design` + `Active.Validation` | [`eclipse.py`](https://github.com/TheDaniel166/moira/blob/main/moira/eclipse.py), [`ECLIPSE_MODEL_STANDARD.md`](ECLIPSE_MODEL_STANDARD.md), [`occultations.py`](https://github.com/TheDaniel166/moira/blob/main/moira/occultations.py), [`ANCIENT_OCCULTATION_VALIDATION_PROGRAM.md`](ANCIENT_OCCULTATION_VALIDATION_PROGRAM.md) | modern/future path geometry is active and externally validated; ancient occultations belong to a separate historical-validation program |
-| orbital-elements public layer | `Implemented` | [`moira/orbits.py`](https://github.com/TheDaniel166/moira/blob/main/moira/orbits.py), [`moira/__init__.py`](https://github.com/TheDaniel166/moira/blob/main/moira/__init__.py) | `KeplerianElements`, `DistanceExtremes`, `orbital_elements_at`, `distance_extremes_at` implemented Phase 4; wired into top-level namespace |
-| house dynamics / cusp-speed layer | `Implemented` | [`houses.py`](https://github.com/TheDaniel166/moira/blob/main/moira/houses.py), [`HOUSES_BACKEND_STANDARD.md`](HOUSES_BACKEND_STANDARD.md) | implemented in Moira form as `HouseDynamics`, including both `cusp_speeds_at(...)` and `house_dynamics_from_armc(...)` rather than Swiss-style auxiliary tuples |
+| generalized heliacal / visibility model | `Implemented.V0–V5` + `Active.V6` | [`moira/heliacal.py`](../../moira/heliacal.py), [`moira/stars.py`](../../moira/stars.py), [`STARS_BACKEND_STANDARD.md`](../02_standards/STARS_BACKEND_STANDARD.md) | V0–V5 complete: observer-environment policy, generalized event search, Yallop corpus (295/295), public surface widened; V6 partial: K&S 1991 moonlight and stellar catalog batch admitted |
+| model-basis controls (`DeltaT`, precession, nutation, tidal acceleration) | `Defer.Doctrine` | [`julian.py`](../../moira/julian.py), [`corrections.py`](../../moira/corrections.py), [`DELTA_T_HYBRID_MODEL.md`](../02_standards/DELTA_T_HYBRID_MODEL.md) | these are foundational astronomy policy choices, not Swiss option constants |
+| additional ayanamsa constants / user-defined ayanamsa | `Defer.Doctrine` | [`sidereal.py`](../../moira/sidereal.py) | ayanamsa expansion belongs in one coherent sidereal doctrine layer |
+| eclipse / occultation path helpers | `Active.Design` + `Active.Validation` | [`eclipse.py`](../../moira/eclipse.py), [`ECLIPSE_MODEL_STANDARD.md`](../02_standards/ECLIPSE_MODEL_STANDARD.md), [`occultations.py`](../../moira/occultations.py), [`ANCIENT_OCCULTATION_VALIDATION_PROGRAM.md`](./ANCIENT_OCCULTATION_VALIDATION_PROGRAM.md) | modern/future path geometry is active and externally validated; ancient occultations belong to a separate historical-validation program |
+| orbital-elements public layer | `Implemented` | [`moira/orbits.py`](../../moira/orbits.py), [`moira/__init__.py`](../../moira/__init__.py) | `KeplerianElements`, `DistanceExtremes`, `orbital_elements_at`, `distance_extremes_at` implemented Phase 4; wired into top-level namespace |
+| house dynamics / cusp-speed layer | `Implemented` | [`houses.py`](../../moira/houses.py), [`HOUSES_BACKEND_STANDARD.md`](../02_standards/HOUSES_BACKEND_STANDARD.md) | implemented in Moira form as `HouseDynamics`, including both `cusp_speeds_at(...)` and `house_dynamics_from_armc(...)` rather than Swiss-style auxiliary tuples |
 
 ## Scope Boundary
 
@@ -588,8 +586,8 @@ Examples:
 ## Update Rule
 
 When a symbol or family changes state:
-1. update [`SWISS_EPHEMERIS_SYMBOL_TABLE.md`](https://github.com/TheDaniel166/moira/blob/main/moira.wiki/SWISS_EPHEMERIS_SYMBOL_TABLE.md)
-2. update [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](https://github.com/TheDaniel166/moira/blob/main/moira.wiki/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)
+1. update [`SWISS_EPHEMERIS_SYMBOL_TABLE.md`](../../moira.wiki/SWISS_EPHEMERIS_SYMBOL_TABLE.md)
+2. update [`SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md`](../../moira.wiki/SWISS_EPHEMERIS_NONE_SUPPORT_REPORT.md)
 3. update this roadmap
 4. add or update validation coverage
 5. if the work is a deferred family, update the relevant constitutional entry-point docs

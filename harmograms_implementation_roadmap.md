@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/harmograms/harmograms_implementation_roadmap.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Harmograms Implementation Roadmap
 
 Status: implementation roadmap
@@ -12,7 +10,7 @@ Purpose:
 
 This roadmap assumes the companion research note exists:
 
-- [harmograms_phase0_research.md](harmograms_phase0_research.md)
+- [harmograms_phase0_research.md](./harmograms_phase0_research.md)
 
 ---
 

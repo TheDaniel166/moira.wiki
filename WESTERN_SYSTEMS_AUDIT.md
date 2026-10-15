@@ -1,5 +1,3 @@
-<!-- Generated from wiki/07_audit/WESTERN_SYSTEMS_AUDIT.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Western Systems Audit
 
 > **Point-in-time audit (2026-06), corrected 2026-07-25.** This document is the
@@ -31,13 +29,13 @@
 **Document:** `wiki/07_audit/WESTERN_SYSTEMS_AUDIT.md` (canonical broad Western audit)
 **Created:** 2026-06 (initial draft)
 **Last updated:** 2026-07-25 (Phase-1 Decennials and Hermetic-decan containment correction)
-**Focus:** Broad Western tradition (Hellenistic/Greek + Medieval/Arabic + Renaissance + Modern Western including psychological, Uranian/Hamburg, Cosmobiology, etc.), as explicitly scoped. Separate from Vedic/Jyotish (tabled in prior work; see [TIER2_VEDIC_WORK_TRACKER.md](TIER2_VEDIC_WORK_TRACKER.md)).
+**Focus:** Broad Western tradition (Hellenistic/Greek + Medieval/Arabic + Renaissance + Modern Western including psychological, Uranian/Hamburg, Cosmobiology, etc.), as explicitly scoped. Separate from Vedic/Jyotish (tabled in prior work; see [TIER2_VEDIC_WORK_TRACKER.md](../06_roadmap/TIER2_VEDIC_WORK_TRACKER.md)).
 **Purpose:** Complete, truthful audit of *all* Western systems present in the Moira codebase. Reports current status, constitutional maturity, implementation reality vs. documentation, gaps (Type A = missing core feature; Type B = depth/interpretation/exposure gaps), and scores. "Truthfully" means distinguishing "math exists in Python" from "full constitutional phase, facade/REST exposure, tests, docs, and usable interpretation layer."
 
 **Methodology & Sources (truthful basis):**
 - Direct code inspection (moira/*.py, primary_directions/, facade.py and _facade_*.py, moira_server/, tests/).
 - Existing constitutional artifacts: *_BACKEND_STANDARD.md (e.g. HOUSES, DIGNITIES, TIMELORDS, PRIMARY_DIRECTIONS, PROGRESSIONS, ASPECT, LOTS, SYNASTRY, TRANSITS, STARS), CONSTITUTIONAL_PROCESS.md.
-- Prior audits/roadmaps (cross-referenced, with notes on staleness): [FEATURE_AUDIT_2026.md](FEATURE_AUDIT_2026.md), [WESTERN_HELLENISTIC_GAP_TRACKER.md](WESTERN_HELLENISTIC_GAP_TRACKER.md) (Hellenistic focus), [hellenistic_completion_roadmap.md](hellenistic_completion_roadmap.md) (note: partially outdated per 2026-05/06 code verification), [MOIRA_COMPETITIVE_ANALYSIS_2026-05-25.md](MOIRA_COMPETITIVE_ANALYSIS_2026-05-25.md), individual doctrine/roadmap files in `wiki/` (e.g. primary-directions research and `timelords/decennials_admission_doctrine.md`).
+- Prior audits/roadmaps (cross-referenced, with notes on staleness): [FEATURE_AUDIT_2026.md](FEATURE_AUDIT_2026.md), [WESTERN_HELLENISTIC_GAP_TRACKER.md](../06_roadmap/hellenistic_completion/WESTERN_HELLENISTIC_GAP_TRACKER.md) (Hellenistic focus), [hellenistic_completion_roadmap.md](../06_roadmap/hellenistic_completion/hellenistic_completion_roadmap.md) (note: partially outdated per 2026-05/06 code verification), [MOIRA_COMPETITIVE_ANALYSIS_2026-05-25.md](MOIRA_COMPETITIVE_ANALYSIS_2026-05-25.md), individual doctrine/roadmap files in `wiki/` (e.g. primary-directions research and `timelords/decennials_admission_doctrine.md`).
 - Current correction: the Decennials L1/L2 core is the complete admitted
   contract; deep subdivision and the distinct distributions/delineations
   layer are closed exclusions under TIMELORDS_BACKEND_STANDARD.md.

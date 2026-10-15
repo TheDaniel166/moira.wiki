@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_BROAD_ORACLE_2026-08-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Physical Heliacal Visibility Broad Oracle - 2026-08-09
 
 Status: accepted local Phase 7 engine release gate; no tag, package

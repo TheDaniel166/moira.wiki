@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/VEDIC_REST_ADMISSION_VALIDATION_2026-10-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-005 REST admission and policy validation — 8 October 2026
 
 **Outcome:** locally complete for the selected 30-route admission, reader and
@@ -9,7 +7,7 @@ from engine `main` baseline `cdd83ecaff6daa75012080c50207fed6cdb4467d`,
 version 6.9.9, and generated wiki baseline
 `44ee813066241ff5884406d80b0206251032da5a`.
 
-The [owning standard](VEDIC_REST_ADMISSION_STANDARD.md)
+The [owning standard](../02_standards/VEDIC_REST_ADMISSION_STANDARD.md)
 defines the admitted contract and compatibility changes. Engine registries,
 computation policies and reader ownership govern this repair. No classical
 rule, source table, formula, numerical acceptance budget, native code,

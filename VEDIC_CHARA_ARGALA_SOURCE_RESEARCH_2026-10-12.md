@@ -1,11 +1,9 @@
-<!-- Generated from wiki/06_roadmap/VEDIC_CHARA_ARGALA_SOURCE_RESEARCH_2026-10-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-013: Chara Dasha variants and Argala grading research
 
 **Date:** 12 October 2026. **Status:** Research complete for the comparisons below;
 the original research checkpoint preceded implementation. The selected profiles
-now have an [implementation receipt](VEDIC_CHARA_ARGALA_VALIDATION_2026-10-12.md)
-and [standard](JAIMINI_PROFILE_ASSESSMENT_STANDARD.md).
+now have an [implementation receipt](../03_validation/VEDIC_CHARA_ARGALA_VALIDATION_2026-10-12.md)
+and [standard](../02_standards/JAIMINI_PROFILE_ASSESSMENT_STANDARD.md).
 **Baseline:** engine `f8e9a615f04659c77a03713b302cb7189f4d890c`, version 6.9.9,
 project Python 3.14.3. **Owner:** [VED-013](VEDIC_REMAINING_WORK_REGISTER.md).
 
@@ -82,7 +80,7 @@ coordinates, fingerprints and limited numerical witnesses belong in this packet.
 
 ### 3.1 Existing Rao-compatible Moira profile
 
-The [cycle standard](CHARA_DASHA_CYCLE_STANDARD.md) remains the
+The [cycle standard](../02_standards/CHARA_DASHA_CYCLE_STANDARD.md) remains the
 authority for `moira_kn_rao_existing_v1`. It starts at Lagna, traverses adjacent
 signs according to the ninth sign's footed group, and calculates durations using
 the dasha sign's own footed group. It subtracts one from the inclusive lord count,
@@ -374,9 +372,9 @@ conflicts, rather than promised as an incidental Argala count enhancement.
 ## 5. Current engine and REST findings
 
 Inspected owners:
-[engine](https://github.com/TheDaniel166/moira/blob/main/moira/jaimini_extended.py),
-[request/result models](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/vedic_extended.py),
-[routes](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/vedic_extended.py), and public exports in
+[engine](../../moira/jaimini_extended.py),
+[request/result models](../../moira_server/models/vedic_extended.py),
+[routes](../../moira_server/routers/vedic_extended.py), and public exports in
 `moira/__init__.py`, `moira/facade.py`, `moira/vedic.py`.
 
 | Surface | Current behavior | Consequence for the plan |

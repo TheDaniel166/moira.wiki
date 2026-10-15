@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_5.1.1.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 5.1.1 — DE440 Historical Delta-T Repair
 
 **Release date:** 2026-07-22

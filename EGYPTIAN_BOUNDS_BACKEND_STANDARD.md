@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/EGYPTIAN_BOUNDS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 ## Moira Egyptian Bounds Backend Standard
 
 ### Governing Principle

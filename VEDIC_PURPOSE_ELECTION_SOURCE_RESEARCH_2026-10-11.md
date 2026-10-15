@@ -1,5 +1,3 @@
-<!-- Generated from wiki/06_roadmap/VEDIC_PURPOSE_ELECTION_SOURCE_RESEARCH_2026-10-11.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-011: construction, travel, business and additional marriage research
 
 **Status:** Research and proposed admission decisions, 11 October 2026.

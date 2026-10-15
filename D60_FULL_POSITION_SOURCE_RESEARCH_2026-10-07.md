@@ -1,12 +1,10 @@
-<!-- Generated from wiki/06_roadmap/D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # D60 continuous-position research and admission
 
 Date: 7 October 2026. Owner: Moira engine, VED-003. State: bounded modern
 profile implemented and broadly validated locally; classical degree attribution
 unestablished.
 
-The [completed software validation](D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
+The [completed software validation](../03_validation/D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
 checks 24,432 inputs against pinned PyJHora full-point outputs and compiled
 Maitreya sign/intermediate outputs. Permanent tests compare engine, facade,
 REST and strength projection with externally captured coordinates. This
@@ -21,7 +19,7 @@ and execution checkpoint below are retained with their original scope.
 
 The user authorized pursuing and exceeding the earlier full-position criteria.
 The earlier [Chara/D60 packet](VEDIC_CHARA_D60_SOURCE_RESEARCH_2026-10-07.md)
-and [sign admission](D60_SOURCE_ADMISSION_STANDARD.md) remain
+and [sign admission](../02_standards/D60_SOURCE_ADMISSION_STANDARD.md) remain
 the starting evidence. This extension examines local books and public primary
 author material; no website/Urania changes or source publication are included.
 
@@ -97,7 +95,7 @@ manuscripts or Vedic literature.
 | Demonstrated application of a general law | Equal 0.5-degree D60 partitions, forward sign sequence and proportional 30-degree mapping yield factor 60. This combination is explicitly an inference/profile construction, not a quoted D60-specific continuous verse. |
 | Fraction, endpoints, wrap and parity | Half-open intervals, both parities forward, zodiac normalization and ULP boundary handling specified and tested. Deity reversal is kept separate. |
 | Source fixtures with honest evidence labels | Published sign witness, source arithmetic discrepancy, consistent general-law example and independently derived D60 degrees separated. Published D60 coordinates without D1 inputs remain unpaired evidence. |
-| Independent computational verification | Exact-rational verification and 24,432 pinned-software comparisons cover every segment, boundaries, seeded samples and conditioned planetary inputs. The [broader receipt](D60_CROSS_ENGINE_VALIDATION_2026-10-07.md) scopes full PyJHora outputs and Maitreya sign/intermediate evidence. Existing rational thresholds, snapshots and goldens are retained. |
+| Independent computational verification | Exact-rational verification and 24,432 pinned-software comparisons cover every segment, boundaries, seeded samples and conditioned planetary inputs. The [broader receipt](../03_validation/D60_CROSS_ENGINE_VALIDATION_2026-10-07.md) scopes full PyJHora outputs and Maitreya sign/intermediate evidence. Existing rational thresholds, snapshots and goldens are retained. |
 | Engine/facade/REST/strength integration | Selected method and authority receipts reach all intended consumers; inapplicable/sign-only/unknown methods fail explicitly; harmonic defaults and other division policies retained. |
 
 Named modern computation and broader computational validation are locally
@@ -105,5 +103,5 @@ complete. The historical question and
 qualified published planetary full-D60 oracle remain visible research frontiers.
 The follow-up adjudication completes a finite review with no new classical
 degree admission; its single rounded point witness is explicitly conditional.
-The [execution receipt](D60_FULL_POSITION_VALIDATION_2026-10-07.md)
+The [execution receipt](../03_validation/D60_FULL_POSITION_VALIDATION_2026-10-07.md)
 records tests and limitations; predictive effectiveness is not asserted.

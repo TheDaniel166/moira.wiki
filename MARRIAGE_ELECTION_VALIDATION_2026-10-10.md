@@ -1,10 +1,8 @@
-<!-- Generated from wiki/03_validation/MARRIAGE_ELECTION_VALIDATION_2026-10-10.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-011 marriage election implementation evidence
 
 **Date:** 10 October 2026. **Status:** selected marriage scope accepted locally.
-This receipt accompanies the [selected source standard](MARRIAGE_ELECTION_STANDARD.md)
-and [approved implementation plan](VEDIC_MARRIAGE_ELECTION_IMPLEMENTATION_PLAN_2026-10-10.md).
+This receipt accompanies the [selected source standard](../02_standards/MARRIAGE_ELECTION_STANDARD.md)
+and [approved implementation plan](../06_roadmap/VEDIC_MARRIAGE_ELECTION_IMPLEMENTATION_PLAN_2026-10-10.md).
 Both full HTTP cases and all affected follow-up checks pass. The catalogue
 reports `source_scoped_public`. This does not admit a release or deployment.
 The subsequent [performance receipt](MARRIAGE_ELECTION_PERFORMANCE_2026-10-10.md)
@@ -244,7 +242,7 @@ with the affected tests' successful follow-ups identified above.
 
 At the implementation checkpoint this package was local and uncommitted.
 The user subsequently authorized wiki-first source publication; the
-[register's publication checkpoint](VEDIC_REMAINING_WORK_REGISTER.md#41-ved-011-marriage-source-publication-and-remaining-scope--10-october-2026)
+[register's publication checkpoint](../06_roadmap/VEDIC_REMAINING_WORK_REGISTER.md#41-ved-011-marriage-source-publication-and-remaining-scope--10-october-2026)
 records that authorization and the remaining scope. Release and website/Urania
 adoption are separate. Other VED-011 purpose profiles remain open and are not
 included in this marriage admission.

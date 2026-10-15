@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/paran_performance_validation_2026-07-12.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Paran Performance Validation
 
 Date: 2026-07-12

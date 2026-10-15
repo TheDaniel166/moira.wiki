@@ -1,5 +1,3 @@
-<!-- Generated from wiki/01_doctrines/WHY_MOIRA_DOES_NOT_COMPRESS_DEXX.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Why Moira Does Not Compress DExx Files
 
 **Date:** 2026-08-22
@@ -307,7 +305,7 @@ Swiss personality.
 **An alternative should not owe the replacement surface.** Houses,
 nodes, Lilith, and ΔT in Moira are admitted identities, not `SE_*`
 aliases. See
-[Migrating from Swiss Ephemeris](MIGRATING_FROM_SWISS_EPHEMERIS.md)
+[Migrating from Swiss Ephemeris](../02_services/MIGRATING_FROM_SWISS_EPHEMERIS.md)
 and
 [Beyond Swiss Ephemeris](BEYOND_SWISS_EPHEMERIS.md).
 A packed kernel that existed only to keep `FLG_TRUEPOS` cheap would
@@ -339,9 +337,9 @@ point. The interpolation is already in the kernel.
 
 - [The Light Box Doctrine](01_LIGHT_BOX_DOCTRINE.md)
 - [Beyond Swiss Ephemeris](BEYOND_SWISS_EPHEMERIS.md)
-- [Planetary Reduction Pipeline](PLANETARY_REDUCTION_PIPELINE.md)
-- [Migrating from Swiss Ephemeris](MIGRATING_FROM_SWISS_EPHEMERIS.md)
-- [Astronomy validation](VALIDATION_ASTRONOMY.md)
+- [Planetary Reduction Pipeline](../02_standards/PLANETARY_REDUCTION_PIPELINE.md)
+- [Migrating from Swiss Ephemeris](../02_services/MIGRATING_FROM_SWISS_EPHEMERIS.md)
+- [Astronomy validation](../03_validation/VALIDATION_ASTRONOMY.md)
 
 SPK format: NAIF SPK required reading (Type 2 Chebyshev). Kernel
 identity: JPL DE440/DE441 technical comments. Swiss file layout and

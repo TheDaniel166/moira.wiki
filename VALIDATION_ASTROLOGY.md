@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/VALIDATION_ASTROLOGY.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira Validation Report - Astrology
 
 **Version:** 1.6

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/PANCHA_PAKSHI_UROMARISI_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Pancha Pakshi Uromarisi Backend Standard and Validation Codex
 
 **Status:** Constitutional Phase 11 architecture freeze

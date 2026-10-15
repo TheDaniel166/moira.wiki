@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/PANCHA_PAKSHI_RESEARCH_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Pancha Pakshi Research And Admission Standard
 
 **Subsystem:** `moira/pancha_pakshi.py` with private ingestion in
@@ -1405,7 +1403,7 @@ the schedule or promotes that seed into a whole-day or authority role.
 The frozen blind reading, representative-grid reading, page-image
 adjudication, and machine reconciliation remain historical evidence. Public
 admission does not rewrite their earlier private status. The additive
-[`public admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_public_admission_2026_07_20.json)
+[`public admission decision`](../../tests/fixtures/pancha_pakshi_1879_public_admission_2026_07_20.json)
 links the former and current profile hashes, names the exact public claim and
 nonclaims, binds the evidence records, and records a computational projection
 over 10 identity symbols, 28 schedules, 700 cells, and 20 directed
@@ -1413,7 +1411,7 @@ relationships. Admission and provenance metadata are intentionally excluded
 because the migration changes them.
 
 The additive
-[`Stage 2A admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_local_solar_context_2026_07_20.json)
+[`Stage 2A admission decision`](../../tests/fixtures/pancha_pakshi_1879_local_solar_context_2026_07_20.json)
 binds the unchanged profile hash and the frozen Phase 1 decision, records the
 manifest-only capability transition, and names the modern composition policy,
 assembly doctrine, authority boundary, and public nonclaims. It does not
@@ -1421,7 +1419,7 @@ rewrite the Phase 1 fixture or recast modern astronomical policy as historical
 source evidence.
 
 The chained
-[`Stage 2B admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json)
+[`Stage 2B admission decision`](../../tests/fixtures/pancha_pakshi_1879_fixed_clock_materialization_2026_07_20.json)
 binds the unchanged profile hash, the frozen Stage 2A decision and manifest,
 and the manifest-only addition of `fixed_clock_materialization`. It records the
 exact fixed-clock policy, the 1879 nominal-offset source leaves, the University
@@ -1430,7 +1428,7 @@ and the Stage 2A solar-anchor boundary without claiming that their composition
 is an 1879 rule.
 
 The chained
-[`Stage 2C admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json)
+[`Stage 2C admission decision`](../../tests/fixtures/pancha_pakshi_1879_fixed_clock_current_cell_2026_07_20.json)
 binds the unchanged profile hash, frozen Stage 2B decision and manifest, and
 the manifest-only addition of `fixed_clock_current_cell_selection`. It records
 the exact solar-half-first, half-open TT membership policy and the explicit
@@ -1438,7 +1436,7 @@ unmaterialized-tail result without presenting deterministic selection as an
 external Pancha Pakshi oracle or independent-witness corroboration.
 
 The chained
-[`Stage 2D admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json)
+[`Stage 2D admission decision`](../../tests/fixtures/pancha_pakshi_1879_solar_proportional_materialization_2026_07_20.json)
 binds the unchanged profile hash, frozen Stage 2C decision and manifest, and
 manifest-only addition of `solar_proportional_materialization`. It records the
 exact fraction-over-governing-half TT policy, independent endpoint derivation,
@@ -1446,7 +1444,7 @@ outer closure, and route-specific omission resolution without attributing the
 modern composition to the 1879 witness.
 
 The chained
-[`Stage 2E admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json)
+[`Stage 2E admission decision`](../../tests/fixtures/pancha_pakshi_1879_solar_proportional_current_cell_2026_07_20.json)
 binds the unchanged profile hash, frozen Stage 2D decision and manifest, and
 manifest-only addition of `solar_proportional_current_cell_selection`. It
 records exact solar-half-first, half-open TT membership, selected-only/non-null
@@ -1454,7 +1452,7 @@ semantics, and unchanged Stage 2D omission provenance without presenting the
 selector as source-attested doctrine or external current-cell parity.
 
 The chained
-[`Stage 2F admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_astronomical_paksha_inference_2026_07_20.json)
+[`Stage 2F admission decision`](../../tests/fixtures/pancha_pakshi_1879_astronomical_paksha_inference_2026_07_20.json)
 binds the frozen Stage 2E decision and prior manifest, the source-reading record
 at SHA-256
 `9ce3686a90a41af916a370b8d4ec04637f22a1d32f872180c6d8a1b790e25a0e`,
@@ -1553,7 +1551,7 @@ source-table and structural-contract evidence, not an external condition,
 electional, or forecasting oracle.
 
 The chained
-[`Stage 2I admission decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_1879_first_eat_bird_mapping_2026_07_20.json)
+[`Stage 2I admission decision`](../../tests/fixtures/pancha_pakshi_1879_first_eat_bird_mapping_2026_07_20.json)
 binds the unchanged 1879 profile at SHA-256
 `4fe769b6f13c4a719c9d31446dd3fef413eca5d3ce1f56340aada9f99b0dce64`,
 the frozen Stage 2H decision at SHA-256
@@ -1571,7 +1569,7 @@ recorded only as separate-publication corroboration with unestablished textual
 lineage independence; it supplies no runtime cell or universal-canon proof.
 
 The
-[`Stage 2J research decision`](https://github.com/TheDaniel166/moira/blob/main/tests/fixtures/pancha_pakshi_uromarisi_vinadi_stage2j_research_2026_07_21.json)
+[`Stage 2J research decision`](../../tests/fixtures/pancha_pakshi_uromarisi_vinadi_stage2j_research_2026_07_21.json)
 has canonical SHA-256
 `d04ed0f3716fe605dc5d8172114dc759b30c4e87be968eebc36e35a23d789243`.
 It binds the unchanged Stage 2I manifest and decision, four inspected PDF

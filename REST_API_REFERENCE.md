@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_services/REST_API_REFERENCE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira REST API Reference
 
 Source of truth: `moira_server.app.create_app()` route registry
@@ -15,7 +13,7 @@ it does not imply that the corresponding engine family is complete beyond the
 transport contract documented for that family.
 
 The exact Hellenistic and supporting route/schema subset is regenerated in the
-[Hellenistic API inventory](HELLENISTIC_API_INVENTORY.generated.md).
+[Hellenistic API inventory](../03_validation/HELLENISTIC_API_INVENTORY.generated.md).
 It also asserts that Hermetic geometry, Triacontaeteris, and Decennial L3/L4
 have no registered route.
 
@@ -41,7 +39,7 @@ three bounded BPHS/PVR/Rath Argala assessments share canonical engine results
 with Python/facade consumers. Strict sign/longitude unions retain input precision;
 explicit references, count grades, directed quarters and unresolved comparison
 reasons survive transport. Legacy Argala receives an additive computation receipt
-and direct-input hardening. See the [profile standard](JAIMINI_PROFILE_ASSESSMENT_STANDARD.md)
+and direct-input hardening. See the [profile standard](../02_standards/JAIMINI_PROFILE_ASSESSMENT_STANDARD.md)
 for executable IDs, required nodes, calendar scope and compatibility.
 
 VED-012 adds `GET /v1/yogas/extended/catalogue` and
@@ -53,14 +51,14 @@ defaults to true; false retains formed proofs and all qualifications while
 preserving complete evaluated counts. Typed source/role/frame/branch evidence
 and applied-policy receipts survive transport. Extra inputs, coercible booleans
 and invalid values produce structured 422 validation errors. See the
-[source-defined yoga standard](YOGA_EXTENSION_STANDARD.md).
+[source-defined yoga standard](../02_standards/YOGA_EXTENSION_STANDARD.md).
 Legacy `/v1/yogas/evaluate` now exposes condition/formation states and applied
 policy, retaining indeterminate motion-dependent results when filtered.
 Its finite-angle normalization and doctrine defaults remain unchanged.
 
 VED-008 adds `GET /v1/muhurta/shuddhi/catalogue` and
 `POST /v1/muhurta/shuddhi/direct` / `POST /v1/muhurta/shuddhi/day`.
-The [source-profile standard](PANCHANGA_SHUDDHI_STANDARD.md)
+The [source-profile standard](../02_standards/PANCHANGA_SHUDDHI_STANDARD.md)
 defines source-separated Panchaka, Tara-cycle, Yoga timing and Karana/Bhadra
 findings, strict supplied inputs and bounded reader-owned day cells. Typed
 transport preserves restrictions, exceptions, missing components and numerical
@@ -69,7 +67,7 @@ uncertainty independently; it does not change existing scores/search.
 Gochara supplied-position evaluation, integrated profiles, reader-bound epoch
 and aware-datetime composition, and the cited doctrine catalogue are registered
 under `/v1/gochara`. See the
-[Gochara REST standard](GOCHARA_REST_STANDARD.md) for policies,
+[Gochara REST standard](../02_standards/GOCHARA_REST_STANDARD.md) for policies,
 strict numeric/BAV input rules, clock/frame receipts, resource outcomes,
 partial observation truth and source limitations. Dated forecast windows remain open.
 
@@ -79,7 +77,7 @@ affected numeric fields require finite JSON numbers, and named participant/sign
 domains reject unknown keys. Avastha exposes its optional `vriddha_fraction`
 and returns the selected relationship scheme/fraction. Co-lord Arudha requests
 require both named nodes; eight-karaka Karakamsa requests require Rahu. The
-[closure ledger](VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md)
+[closure ledger](../06_roadmap/VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md)
 records the exact validated scope and remaining admissions.
 
 The 8 October Sayanadi admission adds optional complete context to
@@ -88,8 +86,8 @@ The 8 October Sayanadi admission adds optional complete context to
 `POST /v1/avasthas/from-datetime`. Strict discriminated clocks, source-owned
 name mapping, full arithmetic trace, separate node subjects and explicit
 sunrise/ghati unavailability preserve canonical engine truth. See the
-[Sayanadi standard](SAYANADI_ADMISSION_STANDARD.md) and
-[execution receipt](SAYANADI_VALIDATION_2026-10-08.md).
+[Sayanadi standard](../02_standards/SAYANADI_ADMISSION_STANDARD.md) and
+[execution receipt](../03_validation/SAYANADI_VALIDATION_2026-10-08.md).
 
 The REST implementation is past bootstrap.
 
@@ -595,6 +593,16 @@ a second solver.
 | POST | `/v1/eclipses/solar/path` | `solar_eclipse_path_route` |
 | POST | `/v1/eclipses/solar/footprint` | `solar_eclipse_footprint_route` |
 | POST | `/v1/eclipses/solar/global-circumstances` | `solar_eclipse_global_circumstances_route` |
+
+The four void-of-course responses preserve their legacy window, state, and
+range fields and add typed `computation_truth`. That receipt names the explicit
+traditional or modern body policy, directional Ptolemaic targets,
+exact-perfection rule and residual, tropical sign boundaries, inclusive state
+rule, scan and bisection policy, UT1/TT/TDB clock binding, apparent geocentric
+true-ecliptic frame and corrections, and serving DE/LE identity. A sign with no
+admitted exact aspect reports the sign-entry fallback rather than implying a
+hidden aspect. These fields describe Moira's declared VOC method; they do not
+claim that every astrological tradition uses the same definition.
 | POST | `/v1/eclipses/solar/cartography` | `solar_eclipse_cartography_route` |
 | POST | `/v1/occultations/close-approaches` | `close_approaches_route` |
 | POST | `/v1/occultations/lunar` | `lunar_occultations_route` |
@@ -871,7 +879,7 @@ The result returns policy, input fingerprint, coverage, per-criterion
 evaluation and deduplicated core groups with independent matches. Missing
 houses are not evaluable; malformed houses fail with 422. Associated factors
 never satisfy the count. Legacy `/v1/patterns/*` remains unchanged. See
-[the engine-owned contract](STELLIUM_ANALYSIS_STANDARD.md).
+[the engine-owned contract](../02_standards/STELLIUM_ANALYSIS_STANDARD.md).
 
 ### Existing relationship and pattern operations
 
@@ -1150,12 +1158,12 @@ those relationship-chart routes.
 `system`/`ayanamsa_system`/`solver_tolerance_seconds` policy. It preserves three
 surrounding lunations, solved phase/ingress brackets, month labels and
 Adhika/Kshaya evidence. Exceptional Purnimanta mappings return typed domain
-unavailability. [Source and policy standard](LUNAR_MONTH_AND_FESTIVAL_POLICY.md).
+unavailability. [Source and policy standard](../02_standards/LUNAR_MONTH_AND_FESTIVAL_POLICY.md).
 This is an astronomical month context; festival selection is not yet admitted.
 
 The daily product is a separate local-date contract with sunrise-owned Vara,
 solved angular limb endings and explicit solar unavailability. Its
-[standard](DAILY_PANCHANGA_STANDARD.md) documents policy,
+[standard](../02_standards/DAILY_PANCHANGA_STANDARD.md) documents policy,
 timestamps and a complete request. Existing instant/profile routes retain
 their current conventions.
 
@@ -1527,7 +1535,7 @@ scale, and score direction.
 Later admissions extend this family with personal Tara/Chandra scoring and
 bounded sampled search under `POST /v1/muhurta/personal/score` and
 `POST /v1/muhurta/search`; see the
-[personal/search standard](MUHURTA_PERSONAL_SEARCH_STANDARD.md).
+[personal/search standard](../02_standards/MUHURTA_PERSONAL_SEARCH_STANDARD.md).
 
 VED-007 adds `POST /v1/muhurta/named/direct` and
 `POST /v1/muhurta/named/day`. The first accepts supplied UT1 solar anchors
@@ -1537,7 +1545,7 @@ canonical Abhijit/Brahma intervals, source policies, endpoint bounds,
 separate weekday eligibility and per-window unavailable reasons. Default
 Brahma uses Arunadatta's fixed-ghati reading; proportional-night compatibility
 is explicitly selectable. See the
-[named interval standard](NAMED_MUHURTA_STANDARD.md).
+[named interval standard](../02_standards/NAMED_MUHURTA_STANDARD.md).
 
 Activity-specific guidance, recommendation language, Western doctrine,
 arbitrary predicates/scorers and async jobs remain outside this Muhurta
@@ -1559,7 +1567,7 @@ requested/resolved/effective house system, actual polar fallback and optional
 Hora lord. Unknown house systems reject before computation; supported names
 and codes resolve through the engine registry. The calculation uses its owning
 engine's reader, including when the kernel is automatically discovered.
-See [Vedic REST admission](VEDIC_REST_ADMISSION_STANDARD.md).
+See [Vedic REST admission](../02_standards/VEDIC_REST_ADMISSION_STANDARD.md).
 
 ## Jaimini Routes
 
@@ -1840,7 +1848,7 @@ including relationship-map keys. Valid partial classical maps remain admitted;
 missing entries are not fabricated. Direct ayanamsa labels retain their upstream
 provenance meaning; chart-backed conversion requires a registered system.
 
-The 30-route [Vedic admission contract](VEDIC_REST_ADMISSION_STANDARD.md)
+The 30-route [Vedic admission contract](../02_standards/VEDIC_REST_ADMISSION_STANDARD.md)
 also covers dasha, Sade Sati and `/v1/vedic/chart-profile`. Civil dates reject
 numeric epochs and numeric timestamp strings. The profile exposes evaluated
 component frames, mixed-frame status, applied dasha year basis and supplied
@@ -1912,7 +1920,7 @@ D60 degree or mapped longitude. The source commentary example, Capricorn
 Vimshopaka accepts `d60_method` and returns each planet's actual applied
 method and positional source array. A nondefault selection requires `dashavarga` or `shodashavarga`;
 other groups report null/empty receipts and reject any nondefault selection. See the
-[D60 source standard](D60_SOURCE_ADMISSION_STANDARD.md) for
+[D60 source standard](../02_standards/D60_SOURCE_ADMISSION_STANDARD.md) for
 edition limits, exact name migration values and weighted effects.
 
 ## Bounded Chara Dasha contract
@@ -1927,7 +1935,7 @@ The response adds actual `period_count` and canonical `computation` containing
 `cycle_count`, `lord_mode`, `formulation_id`, `cycle_policy`, `year_basis`,
 `year_days` and `epoch_basis`. One cycle has 12 periods; two have 24 with
 retained first-cycle repetition and continuous endpoints. The server copies
-the engine receipt. The [Chara cycle standard](CHARA_DASHA_CYCLE_STANDARD.md)
+the engine receipt. The [Chara cycle standard](../02_standards/CHARA_DASHA_CYCLE_STANDARD.md)
 limits the source claim to the inspected published witness.
 
 ## Decans And Decanates Routes

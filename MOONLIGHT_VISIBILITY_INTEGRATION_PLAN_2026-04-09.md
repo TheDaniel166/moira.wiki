@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/MOONLIGHT_VISIBILITY_INTEGRATION_PLAN_2026-04-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moonlight Visibility Integration Plan (2026-04-09)
 
 > **Archived legacy K&S plan.** Subsequent tests added live-ephemeris

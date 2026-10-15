@@ -1,5 +1,3 @@
-<!-- Generated from wiki/06_roadmap/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Physical Heliacal Visibility Implementation Plan
 
 Date: 2026-08-07
@@ -151,9 +149,9 @@ the newest implementation.
 
 Phase 0 decisions are governed by:
 
-- [PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md](PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md);
+- [PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md](../../01_doctrines/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_ADMISSION_DOCTRINE.md);
   and
-- [PHYSICAL_HELIACAL_VISIBILITY_SOURCE_LEDGER_2026-07-29.md](PHYSICAL_HELIACAL_VISIBILITY_SOURCE_LEDGER_2026-07-29.md).
+- [PHYSICAL_HELIACAL_VISIBILITY_SOURCE_LEDGER_2026-07-29.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_SOURCE_LEDGER_2026-07-29.md).
 
 ## Source Hierarchy
 
@@ -251,13 +249,13 @@ failure reasons, or provenance.
 | Phase | Gate | Status | Completion receipt |
 |---|---|---|---|
 | 0 | Doctrine, source, licensing, and contract lock | Complete | Closure receipt below |
-| 1 | Reproducible atmospheric reference laboratory | Complete | [Checkpoints 1-6](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ALTITUDE_PRESSURE_INTERPOLATION_CHECKPOINT_2026-07-30.md), [radiance/response checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_RADIANCE_RESPONSE_CHECKPOINT_2026-07-30.md), and [closure receipt](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CLOSURE_2026-07-30.md) |
-| 2 | Python spectral single-epoch truth | Complete | [Closure receipt](PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CLOSURE_2026-07-30.md) |
-| 3 | Physical visibility-event solver | Complete | [Closure receipt](PHYSICAL_HELIACAL_VISIBILITY_PHASE3_CLOSURE_2026-07-30.md) and [restart checkpoint](PHYSICAL_HELIACAL_VISIBILITY_PHASE3_RESTART_CHECKPOINT_2026-07-30.md) |
-| 4 | Background composition, horizon, observer protocol, and research disposition | Complete | [Background](PHYSICAL_HELIACAL_VISIBILITY_PHASE4_BACKGROUND_COMPOSITION_CHECKPOINT_2026-07-31.md), [horizon](PHYSICAL_HELIACAL_VISIBILITY_PHASE4_DIRECTIONAL_HORIZON_CHECKPOINT_2026-07-31.md), [observer](PHYSICAL_HELIACAL_VISIBILITY_PHASE4_OBSERVER_FACTOR_CHECKPOINT_2026-07-31.md), and [quarantine decision](PHYSICAL_HELIACAL_VISIBILITY_JONES_PARANAL_QUARANTINE_2026-08-07.md) |
-| 5 | Public contract parity | Complete | [Closure receipt](PHYSICAL_HELIACAL_VISIBILITY_PHASE5_CLOSURE_2026-08-04.md) |
-| 6 | Optional native strengthening | Complete | [Closure receipt](PHYSICAL_HELIACAL_VISIBILITY_PHASE6_CLOSURE_2026-08-04.md) |
-| 7 | Validation, admission, release, and documentation | Complete locally | [Validation authority](PHYSICAL_HELIACAL_VISIBILITY_VALIDATION_2026-08-05.md) and closure receipt below |
+| 1 | Reproducible atmospheric reference laboratory | Complete | [Checkpoints 1-6](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ALTITUDE_PRESSURE_INTERPOLATION_CHECKPOINT_2026-07-30.md), [radiance/response checkpoint](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_RADIANCE_RESPONSE_CHECKPOINT_2026-07-30.md), and [closure receipt](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CLOSURE_2026-07-30.md) |
+| 2 | Python spectral single-epoch truth | Complete | [Closure receipt](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CLOSURE_2026-07-30.md) |
+| 3 | Physical visibility-event solver | Complete | [Closure receipt](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE3_CLOSURE_2026-07-30.md) and [restart checkpoint](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE3_RESTART_CHECKPOINT_2026-07-30.md) |
+| 4 | Background composition, horizon, observer protocol, and research disposition | Complete | [Background](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE4_BACKGROUND_COMPOSITION_CHECKPOINT_2026-07-31.md), [horizon](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE4_DIRECTIONAL_HORIZON_CHECKPOINT_2026-07-31.md), [observer](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE4_OBSERVER_FACTOR_CHECKPOINT_2026-07-31.md), and [quarantine decision](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_JONES_PARANAL_QUARANTINE_2026-08-07.md) |
+| 5 | Public contract parity | Complete | [Closure receipt](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE5_CLOSURE_2026-08-04.md) |
+| 6 | Optional native strengthening | Complete | [Closure receipt](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE6_CLOSURE_2026-08-04.md) |
+| 7 | Validation, admission, release, and documentation | Complete locally | [Validation authority](../../03_validation/PHYSICAL_HELIACAL_VISIBILITY_VALIDATION_2026-08-05.md) and closure receipt below |
 
 ## Phase 0 - Doctrine, Source, and Contract Lock
 
@@ -538,7 +536,7 @@ external receipts, compact source-owned checkpoint, and current-wheel
 boundary audit.
 
 Evidence:
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CHECKPOINT_2026-07-29.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CHECKPOINT_2026-07-29.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CHECKPOINT_2026-07-29.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CHECKPOINT_2026-07-29.md).
 The exact convergence, geometry, and direct-transmission root-manifest
 SHA-256 values are
 `f5246c0b54b7f1e1cb126a275df5a6c425cf71759d7afcf704dff14d991c2487`,
@@ -577,7 +575,7 @@ complete central-profile binding, independent validator, and compact
 source-owned checkpoint.
 
 Evidence:
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ELEVATED_SITE_CHECKPOINT_2026-07-29.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ELEVATED_SITE_CHECKPOINT_2026-07-29.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ELEVATED_SITE_CHECKPOINT_2026-07-29.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ELEVATED_SITE_CHECKPOINT_2026-07-29.md).
 The root-manifest SHA-256 is
 `823ac54a3a6a52a5ab709bffb80693ffc945f800c6957f9024053c52289557ff`.
 
@@ -619,7 +617,7 @@ artifact binding, an independent validator, and a compact source-owned
 checkpoint.
 
 Evidence:
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_DIRECT_GEOMETRY_CHECKPOINT_2026-07-29.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_DIRECT_GEOMETRY_CHECKPOINT_2026-07-29.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_DIRECT_GEOMETRY_CHECKPOINT_2026-07-29.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_DIRECT_GEOMETRY_CHECKPOINT_2026-07-29.md).
 The external root-manifest SHA-256 is
 `b69b377bd465b4740ef0dacd802c03d9fb6ee9eaf809a41356d60126dd23cd92`.
 
@@ -664,7 +662,7 @@ anchors, a fixed-input repeat, an independent cross-platform validator, and a
 compact source-owned checkpoint.
 
 Evidence:
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_NAMED_SPECTRAL_DIRECT_CHECKPOINT_2026-07-30.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_NAMED_SPECTRAL_DIRECT_CHECKPOINT_2026-07-30.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_NAMED_SPECTRAL_DIRECT_CHECKPOINT_2026-07-30.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_NAMED_SPECTRAL_DIRECT_CHECKPOINT_2026-07-30.md).
 The external root-manifest SHA-256 is
 `b2bac79b30a3458fe17f8446b3da40f61deba1d7320b679724ebd60a65a539e8`.
 
@@ -710,7 +708,7 @@ diagnostics, a delta-M-safe direct-extinction oracle, exact repeat, independent
 cross-platform validator, and compact source-owned checkpoint.
 
 Evidence:
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ENVIRONMENT_CONTRACT_CHECKPOINT_2026-07-30.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ENVIRONMENT_CONTRACT_CHECKPOINT_2026-07-30.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ENVIRONMENT_CONTRACT_CHECKPOINT_2026-07-30.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ENVIRONMENT_CONTRACT_CHECKPOINT_2026-07-30.md).
 The external root-manifest SHA-256 is
 `e79a250b01f00783f272bae409fa323a94b5c7811375760bf536eaa7de6b0580`;
 the generation fingerprint is
@@ -757,7 +755,7 @@ magnitude; a complete source/tool/file receipt; an independent
 cross-platform validator; and four preserved failed-design receipts.
 
 Evidence:
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ALTITUDE_PRESSURE_INTERPOLATION_CHECKPOINT_2026-07-30.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ALTITUDE_PRESSURE_INTERPOLATION_CHECKPOINT_2026-07-30.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ALTITUDE_PRESSURE_INTERPOLATION_CHECKPOINT_2026-07-30.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ALTITUDE_PRESSURE_INTERPOLATION_CHECKPOINT_2026-07-30.md).
 The external root-manifest SHA-256 is
 `2264727cf4d1a74bb747aa51cc44e4ba9e703e09c132ab57eb2c0afef863c727`;
 the generation fingerprint is
@@ -803,7 +801,7 @@ untouched holdout bins; per-cell solver uncertainty; binary32 storage; and
 eight preserved rejected-design receipts.
 
 Evidence:
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_RADIANCE_RESPONSE_CHECKPOINT_2026-07-30.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_RADIANCE_RESPONSE_CHECKPOINT_2026-07-30.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_RADIANCE_RESPONSE_CHECKPOINT_2026-07-30.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_RADIANCE_RESPONSE_CHECKPOINT_2026-07-30.md).
 The external root-manifest SHA-256 is
 `6bb91212d1d54762af8276ea066b4c6d5f4df837d84a46057f57b35924bae12f`;
 the generation fingerprint is
@@ -842,7 +840,7 @@ validation; and a compact closure receipt binding every admitted Phase 1
 checkpoint.
 
 Evidence:
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CLOSURE_2026-07-30.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CLOSURE_2026-07-30.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CLOSURE_2026-07-30.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_CLOSURE_2026-07-30.md).
 The admitted pack root-manifest SHA-256 is
 `49ac2b68ea105a8e055b27e8d4d70f6cbfe9533f971ef5e6000f0bdd95d6771b`;
 the generation fingerprint is
@@ -974,9 +972,9 @@ atmospheric uncertainty are named separately and are not fabricated into an
 aggregate confidence interval.
 
 Detailed evidence is recorded in
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CLOSURE_2026-07-30.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CLOSURE_2026-07-30.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CLOSURE_2026-07-30.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CLOSURE_2026-07-30.md).
 The earlier implementation state remains in
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CHECKPOINT_2026-07-30.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CHECKPOINT_2026-07-30.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CHECKPOINT_2026-07-30.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE2_CHECKPOINT_2026-07-30.md).
 
 ### Phase 2 exit gate
 
@@ -1078,7 +1076,7 @@ engine event differs from those independent one-minute-grid interpolants by
 non-qualifying.
 
 The detailed scope, receipts, commands, limitations, and next boundary are in
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE3_CLOSURE_2026-07-30.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE3_CLOSURE_2026-07-30.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE3_CLOSURE_2026-07-30.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE3_CLOSURE_2026-07-30.md).
 
 ### Phase 3 exit gate
 
@@ -1131,7 +1129,7 @@ quarantined and is not a Phase 7 prerequisite.
 The detailed experiment state is preserved in historical research records and
 the external recovery archive. The governing product boundary and reopening
 rule are recorded in
-[PHYSICAL_HELIACAL_VISIBILITY_JONES_PARANAL_QUARANTINE_2026-08-07.md](PHYSICAL_HELIACAL_VISIBILITY_JONES_PARANAL_QUARANTINE_2026-08-07.md).
+[PHYSICAL_HELIACAL_VISIBILITY_JONES_PARANAL_QUARANTINE_2026-08-07.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_JONES_PARANAL_QUARANTINE_2026-08-07.md).
 
 ### Phase 4 exit gate
 
@@ -1211,7 +1209,7 @@ final physical visibility, Phase 5, and legacy compatibility gate collected
 299 tests: 297 passed and the two exact external-pack goldens skipped because
 their opt-in pack environment variable was not set. The complete evidence,
 scope boundary, and restart point are recorded in
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE5_CLOSURE_2026-08-04.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE5_CLOSURE_2026-08-04.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE5_CLOSURE_2026-08-04.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE5_CLOSURE_2026-08-04.md).
 
 ### Phase 5 exit gate
 
@@ -1257,7 +1255,7 @@ response-weight resolution and bracketed direct-extinction interpolation. The
 benchmark decision, complete-domain Python/native differential, deterministic
 threaded replay, event-result replay, invalid-domain checks, and separated
 tolerances are recorded in
-[PHYSICAL_HELIACAL_VISIBILITY_PHASE6_CLOSURE_2026-08-04.md](PHYSICAL_HELIACAL_VISIBILITY_PHASE6_CLOSURE_2026-08-04.md).
+[PHYSICAL_HELIACAL_VISIBILITY_PHASE6_CLOSURE_2026-08-04.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE6_CLOSURE_2026-08-04.md).
 Python continues to own resource admission, model and policy identity, domains,
 typed failures, event semantics, and result construction.
 
@@ -1306,7 +1304,7 @@ exists on a day that does not own the requested rising/setting phase.
 
 The offline independent replay, immutable-golden governance, and live public
 engine replay all pass. The exact evidence and limitations are recorded in
-[PHYSICAL_HELIACAL_VISIBILITY_BROAD_ORACLE_2026-08-09.md](PHYSICAL_HELIACAL_VISIBILITY_BROAD_ORACLE_2026-08-09.md).
+[PHYSICAL_HELIACAL_VISIBILITY_BROAD_ORACLE_2026-08-09.md](../../05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_BROAD_ORACLE_2026-08-09.md).
 The release artifact validator is rerun against this hardened source snapshot
 and records its local receipt at
 `tests/artifacts/release/physical_visibility_phase7_release_validation_2026-08-09.json`.

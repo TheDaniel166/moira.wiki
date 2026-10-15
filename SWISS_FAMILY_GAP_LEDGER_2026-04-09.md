@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/SWISS_FAMILY_GAP_LEDGER_2026-04-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Swiss Family Gap Ledger (2026-04-09)
 
 Purpose:

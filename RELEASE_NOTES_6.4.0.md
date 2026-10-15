@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_6.4.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 6.4.0 - Natal Aspect Grid and Delta-T Scenario
 
 **Release date:** 2026-09-02

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/06_roadmap/PANCHA_PAKSHI_FREE_ENHANCED_PRODUCT_PLAN.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Pancha Pakshi Free and Enhanced Product Plan
 
 **Status:** Core product shipped; Enhanced workflow expansion and launch

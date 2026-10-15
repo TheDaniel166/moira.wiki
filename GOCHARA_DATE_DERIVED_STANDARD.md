@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/GOCHARA_DATE_DERIVED_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Date-derived Gochar composition — VED-017
 
 Implementation boundary: 6 October 2026. This product derives a complete
@@ -154,7 +152,7 @@ added on 11 October 2026. The two snapshot payloads and their policy meanings
 remain unchanged. The private natal builder is shared so window composition
 derives its fixed natal/BAV context once per request.
 
-The [validation receipt](GOCHARA_DATE_DERIVED_VALIDATION_2026-10-06.md)
+The [validation receipt](../03_validation/GOCHARA_DATE_DERIVED_VALIDATION_2026-10-06.md)
 records the executed source-fixture, clock/oracle, reader-isolation, raw BAV,
 frozen-vessel, REST and installed-DE441 checks. These prove bounded composition
 and transport behavior. They do not certify every named ayanamsa against an

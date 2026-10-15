@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/ALTERNATE_DASHAS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira Alternate Dashas Backend Standard
 
 Version: 1.1
@@ -395,7 +393,7 @@ Julian. REST carries these fields through sequence, current and recursive
 period input/output. Existing clocks and tolerances are unchanged. The corrected
 Einstein fixture independently checks general precession, frame and birth
 progress rather than replacing a scalar from current runtime output alone.
-See [repair validation](VEDIC_ADVERSARIAL_REPAIR_VALIDATION_2026-10-09.md).
+See [repair validation](../03_validation/VEDIC_ADVERSARIAL_REPAIR_VALIDATION_2026-10-09.md).
 
 The second adversarial repair uses the shared full-parent/child intersection
 validator. Known full children must lie within known full parents, and

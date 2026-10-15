@@ -1,5 +1,3 @@
-<!-- Generated from wiki/01_doctrines/timelords/decennials_admission_doctrine.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Decennials Admission Doctrine — Historical Research Record
 
 > **Current contract rule — 2026-07-27.** The admitted Decennials engine is
@@ -101,11 +99,11 @@ It is a new technique within an already constitutionalized predictive family.
 
 Moira already has a constitutional timelords backend in:
 
-- [wiki/02_standards/TIMELORDS_BACKEND_STANDARD.md](TIMELORDS_BACKEND_STANDARD.md)
+- [wiki/02_standards/TIMELORDS_BACKEND_STANDARD.md](../../02_standards/TIMELORDS_BACKEND_STANDARD.md)
 
 and a live implementation center in:
 
-- [moira/timelords.py](https://github.com/TheDaniel166/moira/blob/main/moira/timelords.py)
+- [moira/timelords.py](../../../moira/timelords.py)
 
 The current timelord architecture already admits the following kinds of objects:
 
@@ -197,7 +195,7 @@ yet the implementation contract.
 
 If Decennials proceeds, its natural home is presumptively:
 
-- [moira/timelords.py](https://github.com/TheDaniel166/moira/blob/main/moira/timelords.py)
+- [moira/timelords.py](../../../moira/timelords.py)
 
 not because all timing methods must be forced into one file, but because:
 
@@ -469,9 +467,9 @@ The following statement is not yet admitted:
 
 ## Sources Used For This Admission Verdict
 
-- [wiki/00_foundations/CONSTITUTIONAL_PROCESS.md](CONSTITUTIONAL_PROCESS.md)
-- [wiki/02_standards/TIMELORDS_BACKEND_STANDARD.md](TIMELORDS_BACKEND_STANDARD.md)
-- [wiki/07_audit/FEATURE_AUDIT_2026.md](FEATURE_AUDIT_2026.md)
+- [wiki/00_foundations/CONSTITUTIONAL_PROCESS.md](../../00_foundations/CONSTITUTIONAL_PROCESS.md)
+- [wiki/02_standards/TIMELORDS_BACKEND_STANDARD.md](../../02_standards/TIMELORDS_BACKEND_STANDARD.md)
+- [wiki/07_audit/FEATURE_AUDIT_2026.md](../../07_audit/FEATURE_AUDIT_2026.md)
 - Michael Zellmann-Rohrer, "The Chronokratores in Greek Astrology, in Light of
   a New Papyrus Text":
   https://refubium.fu-berlin.de/bitstream/handle/fub188/40514/The%20Chronokratores%20in%20Greek%20Astrology.pdf?isAllowed=y&save=y&sequence=1
@@ -488,7 +486,7 @@ The following statement is not yet admitted:
 
 ## Additional Research Pass on Aphesis / "Distributions" (Valens-Specific) + Triacontaeteris Re-Confirmation (2026-05-29)
 
-This pass was executed under the [Western/Hellenistic gap analysis](WESTERN_HELLENISTIC_GAP_TRACKER.md) and the governing CONSTITUTIONAL_PROCESS.md as pre- (or post-core-implementation) Phase-1 research work. The goal: recover additional doctrinal truth around the terms "aphesis" and "distributions" (and re-audit Triacontaeteris) strictly from primary source extraction (Valens Anthologies PDF) without speculative reconstruction or training-data recall. Only if sufficient stable, non-ambiguous doctrine is recovered can further layering or admission proceed.
+This pass was executed under the [Western/Hellenistic gap analysis](../../06_roadmap/hellenistic_completion/WESTERN_HELLENISTIC_GAP_TRACKER.md) and the governing CONSTITUTIONAL_PROCESS.md as pre- (or post-core-implementation) Phase-1 research work. The goal: recover additional doctrinal truth around the terms "aphesis" and "distributions" (and re-audit Triacontaeteris) strictly from primary source extraction (Valens Anthologies PDF) without speculative reconstruction or training-data recall. Only if sufficient stable, non-ambiguous doctrine is recovered can further layering or admission proceed.
 
 **Reference to prior work in this file:** The original admission research for this pair (Decennials + Triacontaeteris) already established the pre-Phase-1 framework, source hierarchy (Hephaistio primary for method, Valens for examples), and the deferral of Triacontaeteris on grounds of insufficient canonical engine definition. The present pass supplies targeted extractions from the exact sections titled with the user's query terms.
 
@@ -555,7 +553,7 @@ This pass ensures "enough doctrinal truth to admit said techniques" before any f
 
 **Sources added in this pass:**
 - Direct tool-based extraction (open_page_with_find / browse) from Valens PDF for Bk VI.6.6/6.7 and Bk IV.25 (Griscti edition).
-- Cross-reference to the [WESTERN_HELLENISTIC_GAP_TRACKER.md](WESTERN_HELLENISTIC_GAP_TRACKER.md) research log for the gap-analysis context.
+- Cross-reference to the [WESTERN_HELLENISTIC_GAP_TRACKER.md](../../06_roadmap/hellenistic_completion/WESTERN_HELLENISTIC_GAP_TRACKER.md) research log for the gap-analysis context.
 
 ---
 

@@ -1,15 +1,13 @@
-<!-- Generated from wiki/02_standards/MUHURTA_DOSHA_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Muhurta dosha and Parihara standard
 
 **Date:** 9 October 2026. **Owner:** VED-009, `moira/muhurta_dosha.py`
 and its private dated composer. This contract admits six source-selected
 restrictions and three opt-in exceptions across Python and REST.
 
-The [source record](VEDIC_DOSHA_PARIHARA_SOURCE_AND_PLAN_2026-10-09.md)
+The [source record](../06_roadmap/VEDIC_DOSHA_PARIHARA_SOURCE_AND_PLAN_2026-10-09.md)
 identifies inspected editions, printed/file pages, scan hashes, table
 disagreements and derived interpretations. The
-[validation receipt](MUHURTA_DOSHA_VALIDATION_2026-10-09.md)
+[validation receipt](../03_validation/MUHURTA_DOSHA_VALIDATION_2026-10-09.md)
 separates textual, numerical and transport evidence.
 
 ## 1. Finite source policy

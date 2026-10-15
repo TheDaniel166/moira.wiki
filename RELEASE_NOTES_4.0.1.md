@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_4.0.1.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 4.0.1 — Fixed-Star Paran Product Surface
 
 Moira 4.0.1 turns the existing fixed-star paran capability into a complete,

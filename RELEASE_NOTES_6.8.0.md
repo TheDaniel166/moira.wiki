@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_6.8.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 6.8.0 - SBDB Osculating Asteroid Orbit Classification and Small Body REST Surface
 
 Release date: 2026-09-17. Upgrade path: 6.7.0 to 6.8.0.
@@ -55,7 +53,7 @@ small-body admission across the FastAPI `/v1/orbits/*` REST surface.
 
 ## Migration
 
-- Read [ORBITAL_ELEMENTS_BACKEND_STANDARD.md](ORBITAL_ELEMENTS_BACKEND_STANDARD.md),
-  [REST_API_REFERENCE.md](REST_API_REFERENCE.md),
+- Read [ORBITAL_ELEMENTS_BACKEND_STANDARD.md](../02_standards/ORBITAL_ELEMENTS_BACKEND_STANDARD.md),
+  [REST_API_REFERENCE.md](../02_services/REST_API_REFERENCE.md),
   and [COMPATIBILITY_NOTES_6.8.0.md](COMPATIBILITY_NOTES_6.8.0.md).
 - Install `moira-astro==6.8.0`; server consumers use `moira-astro[server]==6.8.0`.

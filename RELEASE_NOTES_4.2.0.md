@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_4.2.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 4.2.0 — Electional Doctrine and Derived-Chart Analysis
 
 Moira 4.2.0 admits the first bounded Western electional doctrine profile,

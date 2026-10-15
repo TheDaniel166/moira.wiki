@@ -1,10 +1,8 @@
-<!-- Generated from wiki/06_roadmap/GOCHARA_CONSTITUTIONAL_LEDGER.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Gochara constitutional ledger
 
 Date: 6 October 2026. Owner: Python engine in `C:/dev/moira`. Scope: the bounded seven-classical-planet Phaladeepika snapshot core, with a typed policy surface and a separately admitted research catalogue. No website, REST, native port, node implementation or dated forecast is implied.
 
-Governing sequence: [Moira Subsystem Constitutional Process](CONSTITUTIONAL_PROCESS.md). Current standard: [Gochara backend standard](GOCHARA_BACKEND_STANDARD.md).
+Governing sequence: [Moira Subsystem Constitutional Process](../00_foundations/CONSTITUTIONAL_PROCESS.md). Current standard: [Gochara backend standard](../02_standards/GOCHARA_BACKEND_STANDARD.md).
 
 The earlier file called “Phase 1” was an initial core delivery checkpoint, not a claim of constitutional Phase 1 closure. Its early eight-name exports were provisional local work. This ledger maps the real dependency sequence; package curation follows the invariant and architecture freeze.
 
@@ -78,20 +76,20 @@ Future source profiles must carry a complete favorable/indication/relation corpu
 
 ## VED-017 bounded date composition
 
-The subsequent [date-derived standard](GOCHARA_DATE_DERIVED_STANDARD.md)
+The subsequent [date-derived standard](../02_standards/GOCHARA_DATE_DERIVED_STANDARD.md)
 admits complete reader-bound natal/transit inputs and optional raw natal BAV
 composition. It adds eleven curated names and two engine-scope catalogue
 records (32 total, still sixteen topics), with two dated REST routes. The
 original 28-name core and eleven-name policy owner remain unchanged. The
-[new validation receipt](GOCHARA_DATE_DERIVED_VALIDATION_2026-10-06.md)
+[new validation receipt](../03_validation/GOCHARA_DATE_DERIVED_VALIDATION_2026-10-06.md)
 records its separate verification. No new textual school, BAV threshold,
 ingress solver or forecast window follows from this composition admission.
 
 ## VED-017 bounded windows, 11 October 2026
 
 The separately authorized seven-stage package adds the
-[whole-sign window standard](GOCHARA_WINDOWS_STANDARD.md) and
-[validation receipt](GOCHARA_WINDOWS_VALIDATION_2026-10-11.md).
+[whole-sign window standard](../02_standards/GOCHARA_WINDOWS_STANDARD.md) and
+[validation receipt](../03_validation/GOCHARA_WINDOWS_VALIDATION_2026-10-11.md).
 Its governing object is a complete seven-participant partition under the same
 Phaladeepika/Sastri doctrine, with all twelve date-policy ayanamsas, optional
 same-birth raw BAV, interval exclusion evidence and explicit uncertainty bands.

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/primary_directions/primary_directions_midpoint_family_matrix.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Primary Directions Midpoint Family Matrix
 
 ## Purpose

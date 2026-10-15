@@ -1,9 +1,7 @@
-<!-- Generated from wiki/02_standards/DAILY_PANCHANGA_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Daily Panchanga standard — VED-015
 
 **Status:** Implemented and validated locally on 6 October 2026; publication and deployment are separate.
-**Owners:** [daily engine](https://github.com/TheDaniel166/moira/blob/main/moira/daily_panchanga.py), [facade](https://github.com/TheDaniel166/moira/blob/main/moira/_facade_vedic.py), [REST models](https://github.com/TheDaniel166/moira/blob/main/moira_server/models/daily_panchanga.py), [service](https://github.com/TheDaniel166/moira/blob/main/moira_server/services/daily_panchanga.py), [serializer](https://github.com/TheDaniel166/moira/blob/main/moira_server/serializers/daily_panchanga.py), [router](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/panchanga.py).
+**Owners:** [daily engine](../../moira/daily_panchanga.py), [facade](../../moira/_facade_vedic.py), [REST models](../../moira_server/models/daily_panchanga.py), [service](../../moira_server/services/daily_panchanga.py), [serializer](../../moira_server/serializers/daily_panchanga.py), [router](../../moira_server/routers/panchanga.py).
 **Baseline:** engine 6.9.9, parent commit `838756f1916f879c6f0cfe048e11c88a1bcef47c` plus local VED-015 changes.
 
 ## Governing object and source review

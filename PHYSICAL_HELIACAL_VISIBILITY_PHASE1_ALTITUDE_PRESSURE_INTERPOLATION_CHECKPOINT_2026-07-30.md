@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE1_ALTITUDE_PRESSURE_INTERPOLATION_CHECKPOINT_2026-07-30.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Physical Heliacal Visibility Phase 1 Altitude/Pressure Checkpoint
 
 Date: 2026-07-30

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_4.2.1.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 4.2.1 — Relationship REST Completion
 
 Moira 4.2.1 completes the REST promotion of the derived-chart aspect work

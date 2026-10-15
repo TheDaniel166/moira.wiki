@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE3_CLOSURE_2026-07-30.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Physical Heliacal Visibility Phase 3 Closure
 
 Date: 2026-07-30
@@ -9,7 +7,7 @@ Status: Complete at the additive Python direct-module engine boundary
 Baseline commit: `2141a33bebe9898e1164824c06aba28a8408adeb`
 
 Governing roadmap:
-[PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md](PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md)
+[PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md](../../06_roadmap/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md)
 
 ## Outcome
 

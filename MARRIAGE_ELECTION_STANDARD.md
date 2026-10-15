@@ -1,12 +1,10 @@
-<!-- Generated from wiki/02_standards/MARRIAGE_ELECTION_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Marriage election composition standard
 
 **Date:** 10 October 2026. **Status:** selected profile admitted locally.
-The selected scope is defined by the [approved plan](VEDIC_MARRIAGE_ELECTION_IMPLEMENTATION_PLAN_2026-10-10.md)
-and [source research](VEDIC_MARRIAGE_ELECTION_SOURCE_RESEARCH_2026-10-10.md).
+The selected scope is defined by the [approved plan](../06_roadmap/VEDIC_MARRIAGE_ELECTION_IMPLEMENTATION_PLAN_2026-10-10.md)
+and [source research](../06_roadmap/VEDIC_MARRIAGE_ELECTION_SOURCE_RESEARCH_2026-10-10.md).
 The catalogue reports `source_scoped_public`; the
-[executed validation receipt](MARRIAGE_ELECTION_VALIDATION_2026-10-10.md)
+[executed validation receipt](../03_validation/MARRIAGE_ELECTION_VALIDATION_2026-10-10.md)
 records the completed gates and their precise evidence scope. Publication and
 release are separate from local admission.
 
@@ -149,7 +147,7 @@ executable reference. Outward rounding, common-center intersections and
 both admissible recurrence orders are preserved. Its translation unit
 disables contraction/reassociation; Python still owns record/clock selection
 and the entire event certificate. The
-[performance receipt](MARRIAGE_ELECTION_PERFORMANCE_2026-10-10.md)
+[performance receipt](../03_validation/MARRIAGE_ELECTION_PERFORMANCE_2026-10-10.md)
 records exact-state parity, measured speed and full-request validation.
 
 Pure clock, record-argument and frame calculations also use
@@ -157,7 +155,7 @@ Pure clock, record-argument and frame calculations also use
 binary64 keys retain every interval/differential field and the selected mode.
 Request-owned immutable results can be reused without repeating their
 arithmetic; source admission and work accounting remain outside those memos.
-The [reuse receipt](MARRIAGE_ELECTION_REUSE_2026-10-10.md)
+The [reuse receipt](../03_validation/MARRIAGE_ELECTION_REUSE_2026-10-10.md)
 records its separate performance and correctness evidence.
 
 Receipts preserve requested limits, actual counters, achieved root-band

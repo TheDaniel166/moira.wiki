@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/SWISS_HTML_FAMILY_COVERAGE_AUDIT_2026-04-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Swiss HTML Family Coverage Audit (2026-04-09)
 
 Purpose:

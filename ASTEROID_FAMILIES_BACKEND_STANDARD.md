@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/ASTEROID_FAMILIES_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Asteroid Families And Subsets Backend Standard
 
 Version: 0.3

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_PHASE3_CHECKPOINT_2026-07-30.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Physical Heliacal Visibility Phase 3 Checkpoint
 
 Date: 2026-07-30
@@ -7,7 +5,7 @@ Date: 2026-07-30
 Status: Archived implementation checkpoint; superseded by Phase 3 closure
 
 Governing roadmap:
-[PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md](PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md)
+[PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md](../../06_roadmap/heliacal_visibility/PHYSICAL_HELIACAL_VISIBILITY_IMPLEMENTATION_PLAN.md)
 
 Baseline commit: `2141a33bebe9898e1164824c06aba28a8408adeb`
 

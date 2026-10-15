@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/ADVERSARIAL_SINGULARITY_DEFECT_LEDGER.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Adversarial Singularity Defect Ledger
 
 Version: 1.6

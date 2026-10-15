@@ -1,5 +1,3 @@
-<!-- Generated from wiki/01_doctrines/dispositorship/modern_or_dual_rulership_doctrine.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Modern Or Dual Rulership Doctrine
 
 ## Purpose

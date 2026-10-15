@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/NAMED_MUHURTA_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Named Muhurta interval admission
 
 **Date:** 8 October 2026. **Scope:** VED-007's seven named families, with
@@ -13,7 +11,7 @@ owned by `moira.special_muhurta`; their contract follows below.
 numerical endpoint bounds and selected-rule eligibility. It supplies no
 generic score or complete activity judgement. Source identity, inspected
 pages, hashes, competing readings and the local-library search limits are
-in the [source decision](VEDIC_NAMED_MUHURTA_SOURCE_AND_PLAN_2026-10-08.md).
+in the [source decision](../06_roadmap/VEDIC_NAMED_MUHURTA_SOURCE_AND_PLAN_2026-10-08.md).
 
 | Policy | Executing reading and attribution |
 | --- | --- |
@@ -145,10 +143,10 @@ not a promise of bitwise equality with the legacy chained-float predicate.
 This admission does not integrate named windows into generic scoring,
 sampled search, natal overlays or activity guidance. VED-008–011 own their
 other families. The original two-window
-[execution receipt](NAMED_MUHURTA_VALIDATION_2026-10-08.md)
+[execution receipt](../03_validation/NAMED_MUHURTA_VALIDATION_2026-10-08.md)
 retains its exact evidence and publication state; the five-name extension has
-its own [source packet](VEDIC_NAMED_MUHURTA_FIVE_SOURCE_AND_PLAN_2026-10-08.md)
-and [execution receipt](SPECIAL_MUHURTA_VALIDATION_2026-10-08.md).
+its own [source packet](../06_roadmap/VEDIC_NAMED_MUHURTA_FIVE_SOURCE_AND_PLAN_2026-10-08.md)
+and [execution receipt](../03_validation/SPECIAL_MUHURTA_VALIDATION_2026-10-08.md).
 
 ## Five-name extension
 

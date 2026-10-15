@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/BOUNDED_COMPUTATION_REUSE_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Bounded computation reuse
 
 **Status:** private engine infrastructure, first admitted by the VED-011 marriage
@@ -88,5 +86,5 @@ placement and exact output equivalence against the uncached computation. Keep
 that product's independent authority and invariant tests. Regression identity
 demonstrates preservation; it is not a new external astronomical oracle.
 
-See the [marriage reuse validation receipt](MARRIAGE_ELECTION_REUSE_2026-10-10.md)
+See the [marriage reuse validation receipt](../03_validation/MARRIAGE_ELECTION_REUSE_2026-10-10.md)
 for measurements, source fingerprints and the executed acceptance corpus.

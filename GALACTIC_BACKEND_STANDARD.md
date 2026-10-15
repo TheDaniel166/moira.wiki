@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/GALACTIC_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Galactic Backend Standard
 
 Version: 0.2

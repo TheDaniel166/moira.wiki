@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_6.10.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Release Notes - Moira 6.10.0
 
 **Release date:** 12 October 2026.
@@ -68,10 +66,10 @@ selected delivery checkpoints; this release does not claim every tradition.
 
 ## Validation and limits
 
-The [release validation receipt](RELEASE_VALIDATION_6.10.0.md)
+The [release validation receipt](../03_validation/RELEASE_VALIDATION_6.10.0.md)
 records the review, selected tests, resource receipts and publication checks.
 Individual source and real-kernel acceptance receipts remain linked from the
-[Vedic register](VEDIC_REMAINING_WORK_REGISTER.md).
+[Vedic register](../06_roadmap/VEDIC_REMAINING_WORK_REGISTER.md).
 These establish the documented computational scope, not predictive efficacy.
 
 Special Lagnas, additional Gochar corpora/modifiers, deferred Pancha Pakshi

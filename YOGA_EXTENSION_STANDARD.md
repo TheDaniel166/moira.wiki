@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/YOGA_EXTENSION_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Source-defined yoga extensions — VED-012
 
 Status: selected package implemented and validated, 12 October 2026; source
@@ -7,10 +5,10 @@ publication authorized in the validation receipt. Catalogue version:
 `ved012.1`. Package release and deployment remain separate.
 
 Owners: `moira/yoga_extension_policy.py` and `moira/yoga_extensions.py`.
-The [research packet](VEDIC_YOGA_EXTENSION_SOURCE_RESEARCH_2026-10-12.md)
+The [research packet](../06_roadmap/VEDIC_YOGA_EXTENSION_SOURCE_RESEARCH_2026-10-12.md)
 records the inspected editions, scan hashes, pages, classical verses,
 translator commentary and selected interpretations. The
-[validation receipt](YOGA_EXTENSION_VALIDATION_2026-10-12.md)
+[validation receipt](../03_validation/YOGA_EXTENSION_VALIDATION_2026-10-12.md)
 distinguishes source witnesses, geometric tests, regression and transport.
 
 ## Admitted profiles

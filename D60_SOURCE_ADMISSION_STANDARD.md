@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/D60_SOURCE_ADMISSION_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # D60 source, naming and positional admission
 
 Date: 7 October 2026. Status: sign-only, modern composed and classical-derived
@@ -33,7 +31,7 @@ is recorded rather than normalized away.
 support a sign algorithm, not a full positional object. Other fixture signs
 are explicitly derived from that prescription; they are not additional
 published examples. Software outputs provide no missing primary authority.
-The [earlier research packet](VEDIC_CHARA_D60_SOURCE_RESEARCH_2026-10-07.md)
+The [earlier research packet](../06_roadmap/VEDIC_CHARA_D60_SOURCE_RESEARCH_2026-10-07.md)
 retains broader edition and Chara provenance.
 
 ## Explicit computational objects
@@ -111,7 +109,7 @@ of every spelling, deity meaning or interpretive effect.
 D60 weights remain **5.0 in Dashavarga** and **4.0 in Shodashvarga**. Selecting
 the source sign can change its lord, compound dignity, contribution and total.
 Every other division entry, group weight and D1 friendship convention remains
-unchanged. The [validation receipt](VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
+unchanged. The [validation receipt](../03_validation/VEDIC_CHARA_D60_VALIDATION_2026-10-07.md)
 includes an independently calculated Venus example for both groups.
 
 The **direct classical full-degree attribution** question requires an identified passage/edition that
@@ -134,7 +132,7 @@ sequence and half-degree partitions. His *Two Novel Transit Principles*,
 a division. Applying that general rule to these forward-counted equal D60
 partitions is an explicit Moira inference and composed profile. It is not a
 new reading of the Santhanam passage or a claim about current software settings.
-The [research/admission record](D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
+The [research/admission record](../06_roadmap/D60_FULL_POSITION_SOURCE_RESEARCH_2026-10-07.md)
 identifies hashes, author revision notices and an arithmetic error in the article.
 
 For normalized sidereal `L`, natal sign `s=floor(L/30)`, `d=L-30*s`, and
@@ -176,11 +174,11 @@ tuple/JSON array for non-D60 or unknown manual receipts. `d60_sign` can project
 the profile to a sign-only result, whose existing `source_reference` identifies
 the sign source alone. No degree is inferred in that sign-only product.
 
-The [validation receipt](D60_FULL_POSITION_VALIDATION_2026-10-07.md)
+The [validation receipt](../03_validation/D60_FULL_POSITION_VALIDATION_2026-10-07.md)
 separates the textbook's published Sagittarius sign, mathematically derived
 D60 degrees, the article's conflicting D9 coordinate, its consistent D24
 calculation, and unpaired published D60 coordinates. Named modern computation
-and [broader computational validation](D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
+and [broader computational validation](../03_validation/D60_CROSS_ENGINE_VALIDATION_2026-10-07.md)
 are locally complete: 24,432 comparisons against pinned PyJHora full points
 and compiled Maitreya sign/intermediate outputs agree within a predeclared
 floating-point budget. Offline witnesses cover engine/facade/REST/strength.
@@ -197,7 +195,7 @@ This section records the earlier, narrower decision. The wider-library
 reconciliation below supersedes its refusal to admit a classical-derived
 profile; it does not overturn the finding about a direct D60 degree passage.
 
-The [evidence adjudication](D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
+The [evidence adjudication](../06_roadmap/D60_EVIDENCE_ADJUDICATION_2026-10-07.md)
 completes the agreed finite follow-up: Santhanam and Girish Chand Sharma's
 identified BPHS editions/commentaries, named Raman/Rath treatments, additional
 local chart material and public primary author publications. Sharma's 1999
@@ -235,7 +233,7 @@ distinct source-evidence frontiers.
 ## Classical-derived full-position profile
 
 `D60Method.CLASSICAL_DERIVED_LINEAR` (`classical_derived_linear`) is admitted
-as a complete full-position policy. The [source adjudication](D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
+as a complete full-position policy. The [source adjudication](../06_roadmap/D60_CLASSICAL_DERIVED_ADMISSION_2026-10-07.md)
 records editions, pages, hashes, source roles and research coverage. Its chain
 is BPHS Santhanam 6.33 for D60 partitions/signs; Saravali 3.18 for general
 subdivision-coordinate arithmetic; Jataka Parijata III.43 for fractional
@@ -254,7 +252,7 @@ Admission of this derived category requires a reviewed, edition-labelled
 source chain with each passage's actual computational scope, an explicit
 derivation and ambiguity policy, independent arithmetic checks, bounded
 external corroboration, and public receipts that disclose the derivation.
-These requirements are fulfilled by the [execution receipt](D60_CLASSICAL_DERIVED_VALIDATION_2026-10-07.md).
+These requirements are fulfilled by the [execution receipt](../03_validation/D60_CLASSICAL_DERIVED_VALIDATION_2026-10-07.md).
 The stricter direct-text attribution criterion above remains intact.
 
 The profile works through scalar `shashtiamsha`, sign projection, all named

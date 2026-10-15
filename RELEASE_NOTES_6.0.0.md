@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_6.0.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 6.0.0 - Hellenistic Engine Completion
 
 **Release date:** 2026-07-26

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/06_roadmap/VEDIC_GOCHAR_WINDOWS_IMPLEMENTATION_PLAN_2026-10-11.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-017 Gochar windows implementation plan
 
 **Date:** 11 October 2026. **Status:** all seven stages complete locally for
@@ -7,8 +5,8 @@ the bounded modern whole-sign profile. The subsequent authorized source-publicat
 checkpoint is linked in section 9; release and deployment remain separate.
 **Baseline:** Moira 6.9.9, engine `524a8d3caf3470634080fc930479625e0f7f29c9`.
 **Authority:** [source research and diagnostic receipts](VEDIC_GOCHAR_WINDOWS_SOURCE_RESEARCH_2026-10-11.md),
-[dated Gochar standard](GOCHARA_DATE_DERIVED_STANDARD.md),
-[snapshot standard](GOCHARA_BACKEND_STANDARD.md),
+[dated Gochar standard](../02_standards/GOCHARA_DATE_DERIVED_STANDARD.md),
+[snapshot standard](../02_standards/GOCHARA_BACKEND_STANDARD.md),
 and the existing `tests/fixtures/gochara_phaladeepika_26.json`.
 
 This is one delivery package with seven implementation stages. Completion
@@ -16,8 +14,8 @@ requires the engine, facade, REST, validation evidence and documentation
 together. Stages are implementation checkpoints, not separate feature releases.
 
 The original plan and planning receipt below remain a dated record. The
-[implemented standard](GOCHARA_WINDOWS_STANDARD.md),
-[final validation](GOCHARA_WINDOWS_VALIDATION_2026-10-11.md)
+[implemented standard](../02_standards/GOCHARA_WINDOWS_STANDARD.md),
+[final validation](../03_validation/GOCHARA_WINDOWS_VALIDATION_2026-10-11.md)
 and section 8 now govern its completion status and measured limits.
 
 ## 1. Product and admission decisions
@@ -528,7 +526,7 @@ Python 3.14.3 only. No source commit/push, release or deployment occurred.
 ## 9. Authorized source-publication package — 12 October 2026
 
 The user subsequently authorized commit and push. The
-[publication checkpoint](GOCHARA_WINDOWS_VALIDATION_2026-10-11.md#authorized-source-publication-checkpoint--12-october-2026)
+[publication checkpoint](../03_validation/GOCHARA_WINDOWS_VALIDATION_2026-10-11.md#authorized-source-publication-checkpoint--12-october-2026)
 records the upstream fast-forward, unchanged computational/evidence bytes and
 803 fresh passing tests, including all 29 required serving-resource cases.
 Upstream dynamic API guards replace the redundant local fixed-name additions.

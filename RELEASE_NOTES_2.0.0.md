@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_2.0.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Release Notes — Moira 2.0.0
 
 Date: 2026-04-10

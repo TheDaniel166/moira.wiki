@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_services/SERVICE_LAYER_GUIDE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # The Moira Service Layer: Absolute Architectural Manifesto
 
 ## 1. The Sovereignty of the Facade (Orchestration Pattern)
@@ -815,7 +813,7 @@ New product consumers should use `moira.stelliums.analyze_stelliums` or
 independent sign/house/maximum-total-span evidence, non-counting associated
 factors, and explicit missing/unevaluable coverage. Its immutable result is
 not `AspectPattern`; no aspect condition score or invented edge is added.
-See [Stellium Analysis Standard](STELLIUM_ANALYSIS_STANDARD.md).
+See [Stellium Analysis Standard](../02_standards/STELLIUM_ANALYSIS_STANDARD.md).
 
 ### 6.7 Aspect Graph (Network Analysis)
 

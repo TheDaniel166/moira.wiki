@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/mundane/TRACK_B_MUNDANE_SOURCE_AND_CHART_SELECTION_DOSSIER_2026-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Track B Mundane Source and Chart-Selection Dossier
 
 Status: **source-locked; neutral atomic, Python, and REST admission verified in the Track B checkpoint**

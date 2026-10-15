@@ -1,5 +1,3 @@
-<!-- Generated from wiki/01_doctrines/houses/HOUSE_SYSTEM_DIVERGENCE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira House Engine — Divergence from Swiss Ephemeris
 
 *A derivation-and-divergence reference for Moira's house systems, grounded in `moira/houses.py`.*

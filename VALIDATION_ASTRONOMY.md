@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/VALIDATION_ASTRONOMY.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Astronomy Validation: Methods, Results, and Limits
 
 **Version:** 2.0

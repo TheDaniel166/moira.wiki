@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/NATIVE_DAF_READER_ADVERSARIAL_VALIDATION.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Native DAF Reader Adversarial Validation
 
 **Version:** 1.0  
@@ -31,12 +29,12 @@ The forbidden outcome is silent semantic drift in the native reader substrate.
 
 Primary suite:
 
-- [tests/unit/test_adversarial_native_daf_reader.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_adversarial_native_daf_reader.py)
+- [tests/unit/test_adversarial_native_daf_reader.py](../../tests/unit/test_adversarial_native_daf_reader.py)
 
 Related supporting surfaces already present in the repo:
 
-- [tests/unit/test_spk_reader.py](https://github.com/TheDaniel166/moira/blob/main/tests/unit/test_spk_reader.py)
-- [tests/integration/test_small_body_native_reader_killer.py](https://github.com/TheDaniel166/moira/blob/main/tests/integration/test_small_body_native_reader_killer.py)
+- [tests/unit/test_spk_reader.py](../../tests/unit/test_spk_reader.py)
+- [tests/integration/test_small_body_native_reader_killer.py](../../tests/integration/test_small_body_native_reader_killer.py)
 
 The small-body integration suite resolves installed shard manifests through
 `find_all_small_body_manifests()` and consumes each manifest's ordered `shards`
@@ -223,9 +221,9 @@ Those belong to other validation programs.
 
 This document should be read alongside:
 
-- [docs/architecture/MOIRA_NATIVE_BACKEND_ARCHITECTURE.md](https://github.com/TheDaniel166/moira/blob/main/docs/architecture/MOIRA_NATIVE_BACKEND_ARCHITECTURE.md)
-- [docs/architecture/MOIRA_NATIVE_PLANETARY_PATH.md](https://github.com/TheDaniel166/moira/blob/main/docs/architecture/MOIRA_NATIVE_PLANETARY_PATH.md)
-- [docs/architecture/MOIRA_NATIVE_MIGRATION_TRACKER.md](https://github.com/TheDaniel166/moira/blob/main/docs/architecture/MOIRA_NATIVE_MIGRATION_TRACKER.md)
+- [docs/architecture/MOIRA_NATIVE_BACKEND_ARCHITECTURE.md](../../docs/architecture/MOIRA_NATIVE_BACKEND_ARCHITECTURE.md)
+- [docs/architecture/MOIRA_NATIVE_PLANETARY_PATH.md](../../docs/architecture/MOIRA_NATIVE_PLANETARY_PATH.md)
+- [docs/architecture/MOIRA_NATIVE_MIGRATION_TRACKER.md](../../docs/architecture/MOIRA_NATIVE_MIGRATION_TRACKER.md)
 
 Those documents describe ownership, closure state, and migration history.
 This document records the hostile validation proof surface for the reader

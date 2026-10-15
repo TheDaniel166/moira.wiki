@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/NINE_PARTS_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Nine Parts Backend Standard
 
 **Subsystem:** `moira/nine_parts.py`

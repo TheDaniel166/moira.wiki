@@ -1,5 +1,3 @@
-<!-- Generated from wiki/06_roadmap/VEDIC_NAMED_MUHURTA_FIVE_SOURCE_AND_PLAN_2026-10-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-007: admission of the five remaining names
 
 Baseline: engine `12ed2a1`, wiki `424799f`, 8 October 2026. The user authorized
@@ -118,7 +116,7 @@ reader lifecycle. Generic Muhurta scoring/search is a separate product.
 ## Execution outcome
 
 All five source-selected additions are implemented locally. The complete
-[383-test receipt](SPECIAL_MUHURTA_VALIDATION_2026-10-08.md)
+[383-test receipt](../03_validation/SPECIAL_MUHURTA_VALIDATION_2026-10-08.md)
 records source, analytic, real-DE441, transport and regression evidence,
 including uncertainty and lifecycle checks. VED-007 is locally complete for
 its seven named families and is included in the containing authorized

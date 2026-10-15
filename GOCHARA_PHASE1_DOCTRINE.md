@@ -1,8 +1,6 @@
-<!-- Generated from wiki/01_doctrines/GOCHARA_PHASE1_DOCTRINE.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Gochara Phala: Phase 1 engine doctrine
 
-Status: historical initial-core checkpoint, implemented on 6 October 2026. “Phase 1” here named the first delivery slice, not constitutional Phase 1 closure. The current policy, subsystem architecture and stable surface are governed by the [backend standard](GOCHARA_BACKEND_STANDARD.md) and [constitutional ledger](GOCHARA_CONSTITUTIONAL_LEDGER.md). This checkpoint retains the initial default semantics and verification receipt; no release or website delivery is implied.
+Status: historical initial-core checkpoint, implemented on 6 October 2026. “Phase 1” here named the first delivery slice, not constitutional Phase 1 closure. The current policy, subsystem architecture and stable surface are governed by the [backend standard](../02_standards/GOCHARA_BACKEND_STANDARD.md) and [constitutional ledger](../06_roadmap/GOCHARA_CONSTITUTIONAL_LEDGER.md). This checkpoint retains the initial default semantics and verification receipt; no release or website delivery is implied.
 
 ## Governing object and source
 

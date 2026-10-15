@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/DELTA_T_500_YEAR_CHECKPOINTS.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Delta-T 500-Year Checkpoints
 
 Status: verified in the project `.venv`

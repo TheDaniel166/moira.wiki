@@ -1,10 +1,8 @@
-<!-- Generated from wiki/02_standards/MUHURTA_LAGNA_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Muhurta Lagna composition standard
 
 **Date:** 9 October 2026. **Owner:** `moira/muhurta_lagna.py` and
-`moira/muhurta_lagna_dated.py`. [Source decisions and fixtures](VEDIC_LAGNA_SOURCE_AND_PLAN_2026-10-09.md)
-control this finite VED-010 admission; [validation](MUHURTA_LAGNA_VALIDATION_2026-10-09.md)
+`moira/muhurta_lagna_dated.py`. [Source decisions and fixtures](../06_roadmap/VEDIC_LAGNA_SOURCE_AND_PLAN_2026-10-09.md)
+control this finite VED-010 admission; [validation](../03_validation/MUHURTA_LAGNA_VALIDATION_2026-10-09.md)
 records executed checks.
 
 ## 1. Public contract

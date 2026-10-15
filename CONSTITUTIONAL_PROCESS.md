@@ -1,5 +1,3 @@
-<!-- Generated from wiki/00_foundations/CONSTITUTIONAL_PROCESS.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira Subsystem Constitutional Process
 
 ## Governing Principle

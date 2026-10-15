@@ -1,5 +1,3 @@
-<!-- Generated from wiki/06_roadmap/hellenistic_completion/HELLENISTIC_6_3_0_ADMISSION_PROGRAM.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Hellenistic 6.3.0 Admission Program
 
 **Status:** complete (docs/version identity)
@@ -23,14 +21,14 @@ doctrine packets live under `wiki/01_doctrines/hellenistic_6_3/`.
 
 | Packet | Verdict |
 |---|---|
-| [Twelfth-parts](twelfth_parts_admission.md) | Admit natal 2°30′ / 12× projection |
-| [Exaltation and Basis](exaltation_basis_admission.md) | Admit as supporting lots, not profile partition |
-| [ZR revival display](zr_revival_display_admission.md) | Admit default L2, 3-grade projection, optional L3/L4 display |
-| [Sect authority](sect_authority_admission.md) | Horizon frame is Hellenistic authority |
-| [Assemble condition](assemble_condition_admission.md) | Admit testimony + adherence; ray only if packet stays geometric |
-| [Circumambulations](circumambulations_admission.md) | Admit as named aphesis, not PD |
-| [Transmissions](transmissions_admission.md) | Admit from→to graph only |
-| [Offices](offices_admission.md) | Admit only a fail-closed predominator hunt; never Bonatti hyleg |
+| [Twelfth-parts](../../01_doctrines/hellenistic_6_3/twelfth_parts_admission.md) | Admit natal 2°30′ / 12× projection |
+| [Exaltation and Basis](../../01_doctrines/hellenistic_6_3/exaltation_basis_admission.md) | Admit as supporting lots, not profile partition |
+| [ZR revival display](../../01_doctrines/hellenistic_6_3/zr_revival_display_admission.md) | Admit default L2, 3-grade projection, optional L3/L4 display |
+| [Sect authority](../../01_doctrines/hellenistic_6_3/sect_authority_admission.md) | Horizon frame is Hellenistic authority |
+| [Assemble condition](../../01_doctrines/hellenistic_6_3/assemble_condition_admission.md) | Admit testimony + adherence; ray only if packet stays geometric |
+| [Circumambulations](../../01_doctrines/hellenistic_6_3/circumambulations_admission.md) | Admit as named aphesis, not PD |
+| [Transmissions](../../01_doctrines/hellenistic_6_3/transmissions_admission.md) | Admit from→to graph only |
+| [Offices](../../01_doctrines/hellenistic_6_3/offices_admission.md) | Admit only a fail-closed predominator hunt; never Bonatti hyleg |
 
 ## Stay closed
 

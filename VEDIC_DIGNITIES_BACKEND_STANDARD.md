@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/VEDIC_DIGNITIES_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira Vedic Dignities Backend Standard
 
 Version: 1.0

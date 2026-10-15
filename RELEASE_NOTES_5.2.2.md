@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_5.2.2.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 5.2.2 - Lunar Node Frame Corrections And Asteroid Family Catalog Refresh
 
 **Release date:** 2026-07-25

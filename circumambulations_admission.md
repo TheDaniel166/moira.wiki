@@ -1,5 +1,3 @@
-<!-- Generated from wiki/01_doctrines/hellenistic_6_3/circumambulations_admission.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Circumambulations Admission
 
 **Verdict: admit as a named Hellenistic aphesis, REST-only in 6.3.0.**

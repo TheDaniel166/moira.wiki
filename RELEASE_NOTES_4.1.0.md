@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_4.1.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 4.1.0 — Astrodynes and Native Heliacal Parity
 
 Moira 4.1.0 adds a complete public Church of Light astrodynes system and

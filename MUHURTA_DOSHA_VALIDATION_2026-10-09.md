@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/MUHURTA_DOSHA_VALIDATION_2026-10-09.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # VED-009 implementation and validation receipt
 
 **Date:** 9 October 2026. **Baseline:** engine `c33dca1`, generated wiki
@@ -7,8 +5,8 @@
 containing authorized engine/wiki source-publication package. This receipt covers the selected six-detector/three-exception
 package. Release, deployment and website adoption remain separate.
 
-The [source packet](VEDIC_DOSHA_PARIHARA_SOURCE_AND_PLAN_2026-10-09.md)
-and [admission standard](MUHURTA_DOSHA_STANDARD.md) own the
+The [source packet](../06_roadmap/VEDIC_DOSHA_PARIHARA_SOURCE_AND_PLAN_2026-10-09.md)
+and [admission standard](../02_standards/MUHURTA_DOSHA_STANDARD.md) own the
 finite scope, exact profiles, inspected editions and explicit exclusions.
 
 ## 1. Evidence and implemented surfaces

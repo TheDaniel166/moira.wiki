@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/OPERATIONAL_HARDENING_COMPLETION_2026-04-10.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Operational Hardening Completion
 
 Date: 2026-04-10

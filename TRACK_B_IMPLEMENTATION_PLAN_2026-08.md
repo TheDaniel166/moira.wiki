@@ -1,5 +1,3 @@
-<!-- Generated from wiki/06_roadmap/western_track_b/TRACK_B_IMPLEMENTATION_PLAN_2026-08.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Track B Western Horary and Mundane Implementation Plan
 
 Status: **complete at the Track B admission checkpoint; not released or deployed**

@@ -1,5 +1,3 @@
-<!-- Generated from wiki/05_research/astrodynes/astrodynes_worked_examples_capture_2026-07-06.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Astrodynes Worked-Example Capture (2026-07-06)
 
 Status: validation-oracle capture from the primary manual body

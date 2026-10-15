@@ -1,5 +1,3 @@
-<!-- Generated from wiki/07_audit/NUMPY_REMOVAL_AUDIT_2026-05-10.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira NumPy Removal Audit Report
 
 > **Point-in-time audit (2026-05-10).** Current dependency authority is

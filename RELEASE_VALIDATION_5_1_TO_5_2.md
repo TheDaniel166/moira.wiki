@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_validation/RELEASE_VALIDATION_5_1_TO_5_2.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 5.1-5.2 Release Validation Ledger
 
 **Engine baseline:** 5.2.3
@@ -55,10 +53,10 @@ A position-capable asteroid does not imply family membership.
 
 ## Primary release records
 
-- [5.1.0](RELEASE_NOTES_5.1.0.md)
-- [5.1.1](RELEASE_NOTES_5.1.1.md)
-- [5.1.2](RELEASE_NOTES_5.1.2.md)
-- [5.2.0](RELEASE_NOTES_5.2.0.md)
-- [5.2.1](RELEASE_NOTES_5.2.1.md)
-- [5.2.2](RELEASE_NOTES_5.2.2.md)
-- [5.2.3](RELEASE_NOTES_5.2.3.md)
+- [5.1.0](../03_release/RELEASE_NOTES_5.1.0.md)
+- [5.1.1](../03_release/RELEASE_NOTES_5.1.1.md)
+- [5.1.2](../03_release/RELEASE_NOTES_5.1.2.md)
+- [5.2.0](../03_release/RELEASE_NOTES_5.2.0.md)
+- [5.2.1](../03_release/RELEASE_NOTES_5.2.1.md)
+- [5.2.2](../03_release/RELEASE_NOTES_5.2.2.md)
+- [5.2.3](../03_release/RELEASE_NOTES_5.2.3.md)

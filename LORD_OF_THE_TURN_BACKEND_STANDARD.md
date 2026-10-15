@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/LORD_OF_THE_TURN_BACKEND_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Lord of the Turn Backend Standard
 
 **Subsystem:** `moira/lord_of_the_turn.py`

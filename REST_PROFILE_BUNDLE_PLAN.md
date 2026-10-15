@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_services/REST_PROFILE_BUNDLE_PLAN.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # REST Profile Bundle Plan
 
 Date opened: 2026-06-23

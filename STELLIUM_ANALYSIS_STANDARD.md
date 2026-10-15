@@ -1,5 +1,3 @@
-<!-- Generated from wiki/02_standards/STELLIUM_ANALYSIS_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Planet-first stellium analysis
 
 Contract: `moira.stellium.v1`. Owner: `moira/stelliums.py`.

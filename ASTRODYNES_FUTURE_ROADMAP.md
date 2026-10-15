@@ -1,5 +1,3 @@
-<!-- Generated from wiki/06_roadmap/ASTRODYNES_FUTURE_ROADMAP.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Astrodynes Future Roadmap
 
 Status: active execution roadmap after completion of the bounded natal

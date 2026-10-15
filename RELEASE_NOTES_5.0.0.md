@@ -1,5 +1,3 @@
-<!-- Generated from wiki/03_release/RELEASE_NOTES_5.0.0.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Moira 5.0.0 — Astronomical Truth, Explicit Doctrine, and Public Proof
 
 **Release date:** 2026-07-19
@@ -1047,13 +1045,13 @@ data, or validation is still required.
 
 ## Further reading
 
-- [Changelog](https://github.com/TheDaniel166/moira/blob/main/CHANGELOG.md)
-- [Eclipse model standard](ECLIPSE_MODEL_STANDARD.md)
-- [Eclipse oracle ledger](ECLIPSE_ORACLE_LEDGER_2026-05-04.md)
-- [Primary directions backend standard](PRIMARY_DIRECTIONS_BACKEND_STANDARD.md)
-- [Primary directions external-authority ledger](PRIMARY_DIRECTIONS_EXTERNAL_AUTHORITY_LEDGER_2026-07-19.md)
-- [Harmonics backend standard](HARMONICS_BACKEND_STANDARD.md)
-- [Harmonic transit forecast standard](HARMONIC_TRANSIT_FORECAST_STANDARD.md)
-- [Delta T hybrid model](DELTA_T_HYBRID_MODEL.md)
-- [Western electional implementation plan](https://github.com/TheDaniel166/moira/blob/main/docs/architecture/P13-U1_WESTERN_ELECTIONAL_ISSUES_01_16_IMPLEMENTATION_PLAN.md)
-- [Python-governed/native-strengthened architecture](https://github.com/TheDaniel166/moira/blob/main/docs/architecture/MOIRA_PYTHON_GOVERNED_NATIVE_STRENGTHENING.md)
+- [Changelog](../../CHANGELOG.md)
+- [Eclipse model standard](../02_standards/ECLIPSE_MODEL_STANDARD.md)
+- [Eclipse oracle ledger](../03_validation/ECLIPSE_ORACLE_LEDGER_2026-05-04.md)
+- [Primary directions backend standard](../02_standards/PRIMARY_DIRECTIONS_BACKEND_STANDARD.md)
+- [Primary directions external-authority ledger](../03_validation/PRIMARY_DIRECTIONS_EXTERNAL_AUTHORITY_LEDGER_2026-07-19.md)
+- [Harmonics backend standard](../02_standards/HARMONICS_BACKEND_STANDARD.md)
+- [Harmonic transit forecast standard](../02_standards/HARMONIC_TRANSIT_FORECAST_STANDARD.md)
+- [Delta T hybrid model](../02_standards/DELTA_T_HYBRID_MODEL.md)
+- [Western electional implementation plan](../../docs/architecture/P13-U1_WESTERN_ELECTIONAL_ISSUES_01_16_IMPLEMENTATION_PLAN.md)
+- [Python-governed/native-strengthened architecture](../../docs/architecture/MOIRA_PYTHON_GOVERNED_NATIVE_STRENGTHENING.md)

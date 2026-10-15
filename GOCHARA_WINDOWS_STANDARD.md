@@ -1,10 +1,8 @@
-<!-- Generated from wiki/02_standards/GOCHARA_WINDOWS_STANDARD.md by scripts/sync_git_wiki.py. Do not edit directly. -->
-
 # Bounded Gochar windows standard
 
 Date: 11 October 2026. Owner: `moira/gochara_windows.py`. The implementation
 and its acceptance evidence are recorded in the
-[validation receipt](GOCHARA_WINDOWS_VALIDATION_2026-10-11.md).
+[validation receipt](../03_validation/GOCHARA_WINDOWS_VALIDATION_2026-10-11.md).
 This is the window extension of VED-017, alongside the existing
 [dated snapshot](GOCHARA_DATE_DERIVED_STANDARD.md) and
 [snapshot doctrine](GOCHARA_BACKEND_STANDARD.md).
@@ -33,7 +31,7 @@ transit sign. No threshold, score, probability or strength override is added.
 VED-018/019 remain separate: alternative source tables, nodes, other reference
 points, counter-Vedha, thirds/halves activation, Murthi, dasha/dignity modifiers,
 nakshatra/chakra techniques and remedies are not selected by this product.
-The [research checkpoint](VEDIC_GOCHAR_WINDOWS_SOURCE_RESEARCH_2026-10-11.md)
+The [research checkpoint](../06_roadmap/VEDIC_GOCHAR_WINDOWS_SOURCE_RESEARCH_2026-10-11.md)
 preserves their source differences and locators.
 
 ## Engine and REST
