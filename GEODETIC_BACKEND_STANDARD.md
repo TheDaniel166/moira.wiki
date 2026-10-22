@@ -9,7 +9,7 @@ Scope: `moira.geodetic`
 
 This standard records the backend truth exposed by the four bounded P10-03
 Geodetic routes. The expanded Python-only analysis surface is specified in
-[Geodetic Analysis Standard](GEODETIC_ANALYSIS_STANDARD). That expansion
+[Geodetic Analysis Standard](GEODETIC_ANALYSIS_STANDARD.md). That expansion
 does not widen REST admission or add map-rendering/projection products.
 
 It is downstream of:
