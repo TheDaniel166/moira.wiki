@@ -2,8 +2,8 @@
 
 # Harmonics Backend Standard
 
-Version: 0.2
-Date: 2026-07-19
+Version: 0.3
+Date: 2026-10-25
 Status: admitted backend standard
 
 ## Scope
@@ -80,6 +80,42 @@ positive floor at the exact birth instant. It is not an adapter for arbitrary
 fractional harmonic requests.
 
 ## Harmonic-Orb Doctrine
+
+The [Complete Aspect Catalog](ASPECT_CATALOG.md) provides the full 22-preset
+table and every standard/optional longitude member with exact fractions,
+registered aliases, and its separate longitude-orb default.
+
+The preset catalog contains 22 named integer harmonics. Alongside the existing
+H1, H2, H3, H4, H5, H7, H8, H9, H11, and H12 entries it includes:
+
+| Harmonic | Preset name | Primitive angle |
+|---|---|---|
+| 6 | Sextile | 60° |
+| 10 | Decile | 36° |
+| 14 | Semiseptile | 360/14° |
+| 15 | Quindecile | 24° |
+| 16 | Hexadecile | 22.5° |
+| 18 | Seminovile | 20° |
+| 20 | Vigintile | 18° |
+| 24 | Untion | 15° |
+| 13 | H13 1/13 | 360/13° |
+| 32 | H32 1/32 | 11.25° |
+| 36 | H36 1/36 | 10° |
+| 40 | H40 1/40 | 9° |
+
+The last four entries also identify optional longitude-aspect sets. Presets
+describe harmonic projections; they do not enable those sets automatically.
+See `ASPECT_BACKEND_STANDARD.md` for exact member fractions, alias conventions,
+the `optional_sets` selector, and `GET /v1/aspects/optional-sets`. Optional
+longitude targets use explicit `12/H` degree default orbs; this does not alter
+the harmonic-chart policy or its caller-configurable projected reference orb.
+
+Tao is 11/24 of a turn (165°), so it is not the name of the primitive H24
+division. Existing preset labels, including Octile and Semi-sextile, remain
+compatible. New descriptions are geometric rather than interpretive. The
+catalog and computed REST preset names use the same entries; computed payloads
+continue to omit the editorial description. Canonical longitude aliases are
+owned by `moira.aspect_registry`, as described in the Aspect Backend Standard.
 
 `HarmonicOrbPolicy` is the immutable, provenance-bearing conjunction-orb
 policy. The admitted scaling mode is
