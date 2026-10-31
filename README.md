@@ -50,6 +50,67 @@ It reuses the collated fixtures as independent tests and preserves v1.
 The earlier source-decision and fixture-admission statements remain historical
 checkpoints; their records are not rewritten as a broader judgement admission.
 
+## P3 Moon and considerations decisions: 2026-10-23
+
+The [P3 decisions and fixture contract](LILLY_P3_MOON_CONSIDERATIONS_DECISIONS_2026-10-23.md)
+specifies two explicit VOC candidates, lunar sequence/coverage boundaries,
+contextual cautions and source qualifications. The
+[P3 photograph collation](LILLY_P3_SOURCE_COLLATION_2026-10-23.md) records the
+22 checked images. This is a test-only admission packet; it preserves v1 and
+P2 runtime behavior and does not implement a new Moon/judgement API.
+
+## P3 runtime implementation: 2026-10-24
+
+The [P3 runtime contract](LILLY_P3_RUNTIME_2026-10-24.md) documents the additive
+lunar trace, explicit VOC candidates, numerical coverage, source-qualified
+considerations, binding checks and independent geometric regressions. It
+preserves v1/P2 and the historical source-packet admission records. Full
+perfection-route chronology remains P4.
+
+## P4 perfection routes and chronology decisions: 2026-10-30
+
+The [P4 decisions](LILLY_P4_PERFECTION_DECISIONS_2026-10-30.md) specify the
+perfection routes (aspect-specific direct perfection, two translation
+readings, collection, reception without aspect, the rejected dwelling rule),
+the blocking events and their distinct effects, envelope chronology, coverage,
+continuation, and named heaviness readings. The
+[P4 photograph collation](LILLY_P4_SOURCE_COLLATION_2026-10-30.md) records 16
+checked images and two witness variants on p.111. Its test-only fixture
+bundle (149 fixtures in 15 families, six of them Lilly's printed examples) and
+[read-only validator](https://github.com/TheDaniel166/moira/blob/main/wiki/05_research/horary/lilly_core_2026/validate_p4_packet.py) pin down every named reading
+without selecting one.
+
+## P4 runtime implementation: 2026-10-30
+
+The [P4 runtime contract](LILLY_P4_RUNTIME_2026-10-30.md) documents the additive
+route and blocker evaluators, the seven-planet contact/station/ingress trace,
+the derivation of every route for one principal pair under five explicitly
+selected readings, continuation across windows, and the fixture and DE441
+validation. v1, P2 and P3 behavior is unchanged; no verdict is produced.
+
+## P4 readings checked against Book II: 2026-10-30
+
+The [Book II collation](LILLY_P4_BOOK_II_COLLATION_2026-10-30.md) reads 181
+pages of Book II doctrine and cases C02, C05-C10, C13-C20 and C26-C30 for how
+Lilly applies each P4 mechanism. Book II uses structural translation,
+interposition from either side, frustration of aspects, a fixed sense of
+heaviness and a collector that receives the principals; it also treats
+dwelling as a route. Proposed runtime changes are listed there; none is made.
+They were applied the same day as further named readings (nine in all), with
+`LILLY_BOOK_II_PRACTICE` as an explicit selection; see the Book II section of
+the [P4 runtime contract](LILLY_P4_RUNTIME_2026-10-30.md).
+
+## Ambiguity register review: 2026-10-31
+
+The [register](RULES_AND_AMBIGUITIES.md#current-state-after-p2-p4-2026-10-31)
+now records each ambiguity's state after P2-P4 (9 `resolved`, 5 `resolved_by_named_readings`, 1 `source_handling_resolved`, 6 `partly_resolved`, 4 `open`) beside the unchanged
+2026-10-22 record. Still open: historical clock and calendar conversion, a
+house-method contract, symbolic timing and historical reconstruction (A01,
+A02, A23, A24); partly open: shared planetary lords, printing state, reception
+against refranation, the next-applied co-quesited, split-conjunction house
+class and good-house topics, and the full fortitude table (A03, A04, A09, A15,
+A16, A25).
+
 ## Decision at this checkpoint
 
 The original 1647 photographed pages govern. OCR and modern editorial material

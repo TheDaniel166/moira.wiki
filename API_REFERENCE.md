@@ -3,7 +3,7 @@
 # Moira API Reference
 
 **Document revision:** 2.3.1
-**Engine baseline:** 6.10.2
+**Engine baseline:** 6.11.1
 **Last verified:** 2026-10-17
 **Coverage:** 13 200 BC → 17 191 AD (JPL DE441)
 **Import surface:** `import moira` provides the curated stable root, while `from moira.facade import ...` exposes the complete admitted facade surface.
@@ -309,6 +309,10 @@ owning modules instead of being dumped into the curated tiers.
 | Owning module | Curated root/facade symbols |
 |---|---|
 | `moira.horary` | `HoraryQuestionTimeBasis`, `HorarySourceCalendar`, `HoraryEvidenceProfile`, `LILLY_1647_HORARY_V1`, `horary_evidence_at` |
+| `moira.horary_reception` | `LillyEvidenceState`, `LillyDignityBasis`, `LillyOrbState`, `LillyMechanism`, `LillyEvidencePolicy`, `LILLY_1647_CONDITION_RECEPTION`, `LillySnapshotContext`, `LillyPlanetPosition`, `LillyDignityEvidence`, `LillyConditionSnapshot`, `LillyDirectedReception`, `LillyMutualReception`, `LillyReceptionNetwork`, `LillyReceptionRequirement`, `LillyMechanismReceptionPrerequisites`, `LillyOrbEvidence`, `lilly_position_from_longitude`, `lilly_condition_snapshot`, `lilly_reception_evidence`, `lilly_translation_reception`, `lilly_collection_reception`, `lilly_orb_evidence`, `adapt_generic_lilly_reception` |
+| `moira.horary_moon` | `LillyP3State`, `LillyVOCDefinition`, `LillyCoverageState`, `LillyTimeInterval`, `LillyMoonCoverage`, `LillyMoonProvenance`, `LillyMoonContact`, `LillyMoonIngress`, `LillyApplicationEpisode`, `LillyMoonTrace`, `LillyVOCResult`, `LillyMoonContactGroup`, `LillyMoonSequence`, `LillyMoonSearchPolicy`, `LillyMoonScanReceipt`, `lilly_void_of_course`, `lilly_moon_sequence`, `trace_lilly_moon`, `lilly_moon_at` |
+| `moira.horary_considerations` | `LillyFigureKind`, `LillySolarBand`, `LillyQualitativeKind`, `LillyQualitativeEvidence`, `LillyConsiderationEvidence`, `LillySolarEvidence`, `LillyLunarOrientation`, `LillyVOCQualification`, `LillyQuestionBinding`, `LillyHourAssertion`, `LillyHourAgreement`, `lilly_early_ascendant`, `lilly_late_ascendant`, `lilly_late_moon`, `lilly_via_combusta`, `lilly_saturn_considerations`, `lilly_artist_warning`, `lilly_seventh_lord_warning`, `lilly_solar_proximity`, `lilly_first_ruler_combust`, `lilly_lunar_orientation`, `lilly_voc_qualification`, `lilly_testimony_balance`, `lilly_hour_agreement`, `adapt_horary_planetary_hour` |
+| `moira.horary_perfection_routes` | `LillyRouteState`, `LillyRouteKind`, `LillyBlockerKind`, `LillyTranslationReading`, `LillyProhibitionReading`, `LillyMalevolentReading`, `LillyBeholdingReading`, `LillyHeavinessReading`, `LillyRefranationReading`, `LillyFrustrationReading`, `LillyCollectionReading`, `LillyDwellingReading`, `LILLY_BOOK_II_PRACTICE`, `LillyConditionEpoch`, `LillyHouseClass`, `LillyRouteCondition`, `LillyRouteRecord`, `LillyBlockerRecord`, `LillyRouteSummary`, `LillyPerfectionSearchPolicy`, `LillyPerfectionTrace`, `LillyPerfectionReadings`, `LillyRouteConditions`, `LillyPrincipalRelation`, `LillyPerfectionRoutes`, `lilly_condition`, `trace_lilly_perfection`, `lilly_merge_perfection_traces`, `lilly_perfection_routes`, `lilly_perfection_routes_at` |
 | `moira.mundane` | `MundaneEvaluationStatus`, `MundaneEventType`, `MundaneEventChartProfile`, `MundaneProfileProvenance`, `compose_mundane_event_chart_profile`, `eclipse_receipt_from_event`, `jupiter_saturn_sequence_from_series` |
 
 These Track B names have identical object identity through `moira`,
@@ -648,6 +652,10 @@ message.
 | `nakshatras(chart, ayanamsa_system=Ayanamsa.LAHIRI)` | `dict[str, NakshatraPosition]` | Nakshatra for each planet |
 | `planetary_hours(dt, latitude, longitude)` | `PlanetaryHoursDay` | Day and night planetary hour rulers |
 | `horary_evidence_at(question, *, house_policy, perfection_jd_end=None)` | `HoraryEvidenceProfile` | Reader-bound Lilly 1647 evidence composition with explicit question, house, and optional bounded perfection-search inputs; no judgement or inferred topic |
+| `lilly_reception_at(jd_ut, *, is_day_chart, epoch=None)` | `LillyReceptionNetwork` | Lilly P2 condition snapshots of the seven planets at the question and every directed and mutual reception; unknown sect leaves triplicity unresolved; no score |
+| `lilly_moon_trace_at(jd_ut, *, is_day_chart, policy=None, epoch=None)` | `LillyMoonTrace` | Reader-bound Lilly P3 lunar trace: contacts, application episodes, ingresses and separate coverage receipts |
+| `lilly_void_of_course_at(jd_ut, *, definition, is_day_chart, policy=None, epoch=None)` | `LillyVOCResult` | Lilly P3 void of course under an explicitly chosen definition; no default |
+| `lilly_perfection_routes_at(jd_ut, querent, quesited, *, is_day_chart, readings, conditions=None, policy=None, epoch=None)` | `LillyPerfectionRoutes` | Reader-bound Lilly P4 route and blocker records for one principal pair over a bounded seven-planet trace; all five readings required, unsupplied conditions unknown, no verdict |
 
 ### Timing techniques
 
@@ -783,6 +791,12 @@ motion semantics.
 | `uranian(dt)` | `dict[str, UranianPosition]` | Positions of the current nine Uranian/Hamburg School and Transpluto hypothetical bodies |
 | `geodetic(chart, zodiac="tropical", ayanamsa_system=None)` | `GeodeticChart` | Geodetic chart frame derived from planetary longitudes |
 | `geodetic_planet_equivalents(chart, bodies=None, zodiac="tropical", ayanamsa_system=None)` | `dict[str, float]` | Geodetic longitude equivalents for selected bodies |
+| `geodetic_houses(location, dt, system, *, zodiac="tropical", ayanamsa_system=None, house_policy=None, sun_longitude=None)` | `GeodeticHouseChart` | Twelve-house Geodetic figure for a `GeodeticLocation`, obliquity at `dt` |
+| `geodetic_overlay(natal_dt, location, system, *, aspect_policy, bodies=None, angles=..., include_cusps=False, zodiac=..., ayanamsa_system=None, house_policy=None, sun_longitude=None, error_policy="raise")` | `GeodeticNatalOverlay` | Natal bodies placed in and aspected to a place's Geodetic figure on the natal epoch; static contacts |
+| `geodetic_compare(natal_dt, locations, system, *, aspect_policy, bodies=None, ..., error_policy="raise", order_by="input", place_error_policy=None)` | `GeodeticLocationComparison` | One natal snapshot across `GeodeticNamedLocation`s; `minimum_contact_orb` ordering is geometric, not a score; `place_error_policy` (default: `error_policy`) isolates failing places |
+| `geodetic_loci(natal_dt, *, bodies=None, angles=..., curve_policy=None, zodiac=..., ayanamsa_system=None, error_policy="raise")` | `GeodeticLociResult` | Geographic curves where natal degrees fall on MC/IC/ASC/DSC (ecliptic latitude zero, not physical horizon tracks) |
+| `geodetic_transits(location, reference_dt, mover, start_dt, end_dt, *, aspects, policy, angles=..., zodiac=..., ayanamsa_system=None)` | `GeodeticTimingResult` | Mover contacts with a place's Geodetic angles frozen at `reference_dt`; event epochs are JD UT1 |
+| `geodetic_uncertainty(chart, uncertainty, *, policy)` | `GeodeticNonlinearityResult` | Nonlinear input-uncertainty diagnostic with first-order sensitivity; sampled, not an error bound |
 | `synodic_phase(body1, body2, dt)` | `dict[str, float \| str]` | Synodic separation, cycle fraction, and phase label for two bodies |
 | `galactic_houses(dt, latitude, longitude)` | `GalacticHouseCusps` | Galactic Porphyry house cusps for a time and observer location; `cusps_gal` gives native galactic membership, `cusps_ecl` provides ecliptic interoperability |
 

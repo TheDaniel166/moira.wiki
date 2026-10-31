@@ -23,10 +23,10 @@ have no registered route.
 
 <!-- BEGIN GENERATED REST SURFACE SUMMARY -->
 - Application: `Moira Server` `0.1.0`
-- Registered OpenAPI paths: 546
-- Registered OpenAPI operations: 546 (GET 51, POST 495)
+- Registered OpenAPI paths: 561
+- Registered OpenAPI operations: 561 (GET 51, POST 510)
 - Operational/meta paths: 4
-- Versioned `/v1` paths: 542
+- Versioned `/v1` paths: 557
 - OpenAPI path, when enabled by server configuration: `/openapi.json`
 - Interactive docs, when enabled by server configuration: `/docs` and `/redoc`
 - Generation source: `moira_server.app.create_app().openapi()` via `scripts/sync_rest_api_reference.py`
@@ -257,6 +257,9 @@ Not yet broadly exposed as REST families:
 | Route | Request model | Response model | Tags | Discovery family |
 |---|---|---|---|---|
 | `POST /v1/horary/evidence-profile` | `HoraryEvidenceProfileRequest` | `HoraryEvidenceProfileResponse` | `horary` | `classical-vedic` |
+| `POST /v1/horary/perfection-routes` | `LillyPerfectionRoutesRequest` | `LillyPerfectionRoutesResponse` | `horary` | `classical-vedic` |
+| `POST /v1/horary/lilly-reception` | `LillyReceptionRequest` | `LillyReceptionResponse` | `horary` | `classical-vedic` |
+| `POST /v1/horary/lilly-moon` | `LillyMoonRequest` | `LillyMoonResponse` | `horary` | `classical-vedic` |
 | `POST /v1/mundane/event-chart-profile` | `MundaneEventChartProfileRequest` | `MundaneEventChartProfileResponse` | `mundane` | `predictive` |
 
 ## Route Families
@@ -1582,6 +1585,23 @@ J2000 reference values. `/v1/sidereal/ayanamsa` exposes one date-specific
 ayanamsa value for an admitted named system and mode. `/v1/sidereal/convert`
 converts one longitude between tropical and sidereal frames.
 
+Every registry entry carries a `doctrine` record: what the system holds
+fixed, its layer (`modern_convention`, `verse`, `commentary`,
+`reconstruction`), and for star anchors the textual values and the
+identification certainty. Instead of `ayanamsa_system`, the ayanamsa,
+conversion and Nakshatra requests accept `ayanamsa_doctrine`:
+
+```json
+{"family": "grahalaghava", "year_convention": "current", "stepping": "annual"}
+{"family": "polar_star", "source": "surya_siddhanta", "nakshatra": "chitra", "star_product": "astrometric"}
+{"family": "surya_siddhanta_libration", "cycles_per_mahayuga": 600}
+{"family": "suryadeva_trepidation"}
+```
+
+Giving both fields is `422`. A polar star with `star_product: "apparent"`
+needs the server's planetary kernel (`503 kernel_not_ready` without it).
+Gochara, Muhurta and Kalachakra routes accept named systems only.
+
 `/v1/nakshatra/position` and `/v1/nakshatra/bulk` expose mechanical placement
 into Moira's current 27-equal-Nakshatra taxonomy. Responses preserve
 Nakshatra name, 0-based index, 1-based number, lord, pada, degrees elapsed,
@@ -1589,8 +1609,8 @@ degrees remaining, and sidereal longitude.
 
 This admission does not expose Panchanga judgement, Muhurta classification,
 Dasha balance, chart-backed Moon derivation, chart-backed sidereal houses,
-Varga projection, Manazil, Abhijit Nakshatra, user-defined ayanamsa REST
-payloads, mutable global sidereal mode, interpretation text, recommendations,
+Varga projection, Manazil, Abhijit Nakshatra, user-defined (J2000
+reference value) ayanamsa REST payloads, mutable global sidereal mode, interpretation text, recommendations,
 dense tables, async sweeps, or kernel path mutation.
 
 ### Muhurta REST Admission Boundary
@@ -1752,6 +1772,78 @@ paths, finite considerations, optional perfection, provenance, and explicit
 exclusions. The request cannot supply internal evidence receipts or an
 arbitrary doctrine bag. The route does not infer a topic and returns no yes/no
 answer, outcome, timing prose, score, confidence, advice, or recommendation.
+
+## Lilly Reception And Moon Routes
+
+| Method | Path | Handler | Discovery family |
+|---|---|---|---|
+| POST | `/v1/horary/lilly-reception` | `horary_lilly_reception_route` | `classical-vedic` |
+| POST | `/v1/horary/lilly-moon` | `horary_lilly_moon_route` | `classical-vedic` |
+
+`/v1/horary/lilly-reception` takes a question epoch (`jd_ut`, UT1), the chart
+sect (`true`, `false` or `null`) and an optional `epoch_label`. It returns the
+Lilly P2 condition snapshot of each of the seven planets (every positive
+dignity with its state, possible rulers, missing inputs and Lilly's printed
+points; detriment, fall, peregrine) and every directed and mutual reception
+(same and mixed bases). An unknown sect leaves triplicity unresolved. The
+response has `score: null` and `verdict: null`.
+
+`/v1/horary/lilly-moon` additionally requires `voc_definition`
+(`exact_before_ingress_candidate` or `application_in_remaining_sign_candidate`;
+there is no default) and an optional `search` window of at most 8 days each
+side (default 4). It returns the full P3 lunar trace (contacts, application
+episodes with their verification, ingresses, the three coverage receipts,
+prior-separation evidence and kernel provenance), the lunar sequence with no
+automatic role assignment, and the void-of-course result under the chosen
+definition with its connection, boundary and excluded evidence.
+
+Both delegate once to the facade (`Moira.lilly_reception_at`,
+`Moira.lilly_moon_trace_at`). Invalid input is `422`; a missing kernel is
+`503 kernel_not_ready`.
+
+## Lilly Perfection Routes Route
+
+| Method | Path | Handler | Discovery family |
+|---|---|---|---|
+| POST | `/v1/horary/perfection-routes` | `horary_perfection_routes_route` | `classical-vedic` |
+
+The request names a question epoch (`jd_ut`, UT1), the querent's and quesited's
+significators (two distinct classical planets), the chart sect (`true`,
+`false` or `null`), and the readings: either `readings` with **all nine
+readings**, none of which has a default, or `readings_preset:
+"lilly_book_ii_practice"` (exactly one of the two). The readings are
+`translation` (`p111_structural`, `p126_full` or `book_ii_practice`),
+`prohibition` (`interposition_to_either` or `successive_to_both`),
+`malevolent` (`malefic_planet`, `hard_aspect` or
+`malefic_or_evil_lord_hard_aspect`), `beholding` (`sign_aversion`,
+`no_current_aspect` or `not_required`), `heaviness` (`traditional_order`,
+`instantaneous_speed` or `superior_inferior`), `refranation`
+(`applying_principal` or `either_principal`), `frustration`
+(`conjunction_only` or `conjunction_or_aspect`), `collection`
+(`p126_principals_receive_collector` or `book_ii_practice`) and `dwelling`
+(`p126_rejected_except_lunar` or `book_ii_route`). The preset is the Book II
+selection (`LILLY_BOOK_II_PRACTICE`) and is echoed in
+`transport_provenance.readings_preset`. Optional `conditions` supply what the
+trace cannot decide (house class; good, proper and friendly houses;
+well-dignity; dignity in the degrees; the opposition's Moon condition; the
+dwelling placement). Each is `present`, `absent` or `not_evaluable` at a named
+epoch, and a known state must cite `evidence_ids`. For the Book II readings,
+`planet_house_classes` maps planets to `angular`, `succedent` or `cadent`, and
+`evil_house_lords` and `impedited_planets` list planets (`null` means
+unknown). Omitted conditions stay unknown. Optional `search` bounds the window (`past_days`, `future_days`, each
+at most 90; default 30) and an optional `epoch_label` names the question.
+
+The service delegates once to `Moira.lilly_perfection_routes_at`. The response
+returns every route (direct, every translator and collector, mutual
+reception, dwelling) and every blocker record with their states, legs, stated
+effects, conditions and source references; the principals' relation at the
+query; the earliest-completing route IDs; and the full trace (contacts,
+stations, ingresses, motions, coverage, kernel provenance and search policy).
+`verdict` is always `null`. An unknown field, a missing reading, a known
+condition without evidence, equal principals, or both or neither of
+`readings` and `readings_preset` is `422`; a missing planetary
+kernel is `503 kernel_not_ready`. Governing record:
+`wiki/05_research/horary/lilly_core_2026/LILLY_P4_RUNTIME_2026-10-30.md`.
 
 ## Neutral Mundane Event-Chart Profile Route
 
@@ -2075,7 +2167,9 @@ Track A adds two bounded routes:
 - `/v1/astrocartography/fixed-stars` resolves each requested star through the
   sovereign star registry, rejects duplicate canonical identities, and returns
   true-of-date RA/Dec, MC/IC/ASC/DSC lines, zenith/nadir points, and complete
-  source/frame receipts.
+  source/frame receipts. Star positions are the apparent place (as the
+  planets' lines are), read from the server engine's own kernel; without one
+  the route returns `503 kernel_not_ready`.
 - `/v1/astrocartography/dynamic/transits` accepts only strictly increasing,
   explicit transit epochs and returns exact snapshots plus adjacent meridian
   or matched-latitude curve displacement receipts.
@@ -2140,7 +2234,7 @@ barycenter is exposed without a declared mass model.
 
 ## Progressions, Timelords, Dasha, Varshaphal, And Primary Directions
 
-### Exact primary-direction time keys (6.10.2)
+### Exact primary-direction time keys (6.11.0)
 
 `POST /v1/primary-directions/time-keys` converts already solved arcs without
 repeating their geometry search. Send an aware natal `dt` and `items` containing
@@ -2515,6 +2609,79 @@ reduced from UTC to UT1 before astronomical computation.
 | GET | `/v1/website/chart-wheel/presets` | `chart_wheel_presets_route` |
 | POST | `/v1/website/chart-wheel/validate` | `chart_wheel_validate_route` |
 | POST | `/v1/website/chart-wheel/packet` | `chart_wheel_packet_route` |
+
+### Fixed-Star Position Contract
+
+`/v1/stars/position` and `/v1/stars/bulk` take an optional `product`:
+
+| `product` | Position | Kernel |
+|---|---|---|
+| `apparent` (default) | as seen from Earth's centre: annual parallax, light deflection by the Sun, Jupiter and Saturn, annual aberration | the server engine's own planetary kernel |
+| `astrometric` | the catalog direction moved to the date, from the solar-system barycentre | none |
+| `geometric` | where the star physically is: the astrometric direction one light-travel time later | none |
+
+All products are true ecliptic and equinox of date, computed at the request's
+UTC instant converted to TT.
+
+- Any other `product` value is rejected with HTTP `422`.
+- An `apparent` request on a server engine without a planetary kernel fails
+  with HTTP `503` (`kernel_not_ready`). The server never falls back to an
+  ambient or global reader; the other two products still answer.
+- A bulk request applies one `product` to every star and echoes it as
+  `product`. `skip_missing` skips only names the catalog cannot resolve; any
+  other failure fails the request.
+
+Each star's `provenance` records:
+
+- `position_product`: the product returned;
+- `observer_mode`: `geocentric` for `apparent`, otherwise `barycentric`;
+- `true_position`: a legacy flag, `true` only for `geometric`;
+- `motion_model`: `binary_orbit` for Sirius, Rigil Kentaurus and Toliman,
+  which are placed on their published orbits about their system's centre of
+  mass, and `straight_line` for every other star; and
+- `stage_sequence`: the pipeline stages run, which include
+  `annual_parallax`, `light_deflection` and `annual_aberration` only for
+  `apparent`, and `light_time_advance` only for `geometric`.
+
+The allowed values and the default are the engine's
+(`moira.stars.POSITION_PRODUCTS`, `DEFAULT_STAR_PRODUCT`); a server test
+holds them equal. The governing record is
+[the fixed-stars backend standard](FIXED_STARS_BACKEND_STANDARD.md).
+
+### Rise/Set Phenomena Horizon Contract
+
+`POST /v1/rise-set/phenomena` returns `rise`, `set`, `transit` and
+`anti_transit` for one body in the day `[jd_start, jd_start + 1)` at the
+observer `lat`/`lon` (east-positive). Each is `{jd_ut, datetime_utc}`, both in
+UT, or `null` when the event does not occur in that window (a circumpolar or
+never-rising body has `null` rise and set); no instant is substituted. The
+response does not echo the body, observer, threshold or policy, so they are
+documented here:
+
+- The horizon threshold is the explicit `altitude` when given; otherwise
+  `policy.horizon_altitude`; otherwise the policy's disc and refraction
+  doctrine; with no policy at all it is -0.8333 degrees for the Sun and Moon
+  and -0.5667 degrees for every other body.
+- Refraction (0.5667 degrees) and mean semidiameters (Sun 0.2667, Moon
+  0.2725 degrees) are folded into that fixed threshold. Altitudes are
+  geometric: no pressure, temperature, per-date semidiameter or lunar parallax
+  term enters. `fixed_disc_size` is accepted and currently changes nothing.
+- Planets use topocentric altitude; fixed stars use the `star_product` below.
+  Transits are the upper and lower meridian crossings.
+
+An unknown body, coordinates out of range, a non-finite `jd_start` or
+`altitude`, an invalid policy value or an extra field is `422`.
+
+### Fixed-Star Event Product Contract
+
+The rise/set policy (`policy.star_product` on `/v1/rise-set/phenomena`),
+`/v1/rise-set/transit`, every `/v1/parans/*` request and
+`/v1/website/parans/packet` take an optional `star_product`: `astrometric`
+(default; served without a planetary kernel) or `apparent` (needs the server
+engine's own kernel; `503 kernel_not_ready` without it). Any other value is
+`422`. Planets are always apparent. Star-anchored ayanamsas take their anchor
+product from the system name: the `(apparent)` systems anchor on the apparent
+star.
 
 ### Chart-Wheel Packet Truth
 
@@ -3661,10 +3828,22 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/gauquelin/chart/sectors` | gauquelin | `gauquelin_chart_sectors_route_v1_gauquelin_chart_sectors_post` |
 | `POST` | `/v1/gauquelin/sector` | gauquelin | `gauquelin_sector_route_v1_gauquelin_sector_post` |
 | `POST` | `/v1/gauquelin/sectors` | gauquelin | `gauquelin_sectors_route_v1_gauquelin_sectors_post` |
+| `POST` | `/v1/geodetic/chart/compare` | geodetic | `geodetic_chart_compare_route_v1_geodetic_chart_compare_post` |
 | `POST` | `/v1/geodetic/chart/equivalents` | geodetic | `geodetic_chart_equivalents_route_v1_geodetic_chart_equivalents_post` |
+| `POST` | `/v1/geodetic/chart/houses` | geodetic | `geodetic_chart_houses_route_v1_geodetic_chart_houses_post` |
 | `POST` | `/v1/geodetic/chart/location-chart` | geodetic | `geodetic_chart_location_chart_route_v1_geodetic_chart_location_chart_post` |
+| `POST` | `/v1/geodetic/chart/loci` | geodetic | `geodetic_chart_loci_route_v1_geodetic_chart_loci_post` |
+| `POST` | `/v1/geodetic/chart/overlay` | geodetic | `geodetic_chart_overlay_route_v1_geodetic_chart_overlay_post` |
+| `POST` | `/v1/geodetic/chart/transits` | geodetic | `geodetic_chart_transits_route_v1_geodetic_chart_transits_post` |
+| `POST` | `/v1/geodetic/compare` | geodetic | `geodetic_compare_route_v1_geodetic_compare_post` |
 | `POST` | `/v1/geodetic/equivalents` | geodetic | `geodetic_equivalents_route_v1_geodetic_equivalents_post` |
+| `POST` | `/v1/geodetic/geometry` | geodetic | `geodetic_geometry_route_v1_geodetic_geometry_post` |
+| `POST` | `/v1/geodetic/houses` | geodetic | `geodetic_houses_route_v1_geodetic_houses_post` |
 | `POST` | `/v1/geodetic/location-chart` | geodetic | `geodetic_location_chart_route_v1_geodetic_location_chart_post` |
+| `POST` | `/v1/geodetic/loci` | geodetic | `geodetic_loci_route_v1_geodetic_loci_post` |
+| `POST` | `/v1/geodetic/overlay` | geodetic | `geodetic_overlay_route_v1_geodetic_overlay_post` |
+| `POST` | `/v1/geodetic/sensitivity` | geodetic | `geodetic_sensitivity_route_v1_geodetic_sensitivity_post` |
+| `POST` | `/v1/geodetic/uncertainty` | geodetic | `geodetic_uncertainty_route_v1_geodetic_uncertainty_post` |
 | `GET` | `/v1/gochara/doctrine-options` | gochara | `doctrine_route_v1_gochara_doctrine_options_get` |
 | `POST` | `/v1/gochara/evaluate` | gochara | `evaluate_route_v1_gochara_evaluate_post` |
 | `POST` | `/v1/gochara/from-datetimes` | gochara | `datetimes_route_v1_gochara_from_datetimes_post` |
@@ -3699,6 +3878,9 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/hellenistic/transmissions` | hellenistic-systems | `transmissions_route_v1_hellenistic_transmissions_post` |
 | `POST` | `/v1/hellenistic/twelfth-parts` | hellenistic-atoms | `twelfth_parts_route_v1_hellenistic_twelfth_parts_post` |
 | `POST` | `/v1/horary/evidence-profile` | horary | `horary_evidence_profile` |
+| `POST` | `/v1/horary/lilly-moon` | horary | `horary_lilly_moon` |
+| `POST` | `/v1/horary/lilly-reception` | horary | `horary_lilly_reception` |
+| `POST` | `/v1/horary/perfection-routes` | horary | `horary_perfection_routes` |
 | `POST` | `/v1/houses` | chart | `houses_route_v1_houses_post` |
 | `POST` | `/v1/houses/dynamics` | chart | `house_dynamics_route_v1_houses_dynamics_post` |
 | `POST` | `/v1/houses/dynamics/analytical` | chart | `analytical_house_dynamics_route_v1_houses_dynamics_analytical_post` |

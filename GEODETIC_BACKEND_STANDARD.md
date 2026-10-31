@@ -2,8 +2,8 @@
 
 # Geodetic Backend Standard
 
-Version: 0.6
-Date: 2026-10-22
+Version: 0.7
+Date: 2026-10-28
 Status: Active contract for the admitted Phase 10 REST subset
 Scope: `moira.geodetic`
 
@@ -316,5 +316,56 @@ service admission, serializers and route counts are unchanged by the Python
 analysis expansion. See `moira_server/routers/geodetic.py` and the Phase 10
 ledger for the bounded transport contract.
 
-Do not admit rendered map, projection, geographic search, relocation synthesis,
-or primitive-helper-only routes as part of first P10-03 transport.
+A second, kernel-free step (2026-10-28) admits four direct analysis routes.
+Every input is caller-supplied; they never consult the engine or an ephemeris,
+and each calls exactly one owning function:
+
+| Route | Owner | Notes |
+| --- | --- | --- |
+| `POST /v1/geodetic/houses` | `geodetic_analysis.geodetic_house_chart` | Explicit `system`; an absent `policy` means `HousePolicy.strict()` (the owner's default, not the chart routes' fallback); solar systems need `sun_longitude` |
+| `POST /v1/geodetic/geometry` | `geodetic.geodetic_geometry` | Admits latitude to ±90 so `polar_refusal` is reportable; no zodiac |
+| `POST /v1/geodetic/sensitivity` | `geodetic.geodetic_chart_sensitivity` | `first_order_local_not_a_bound` |
+| `POST /v1/geodetic/uncertainty` | `geodetic_uncertainty.diagnose_geodetic_uncertainty` | `max_evaluations` ≤ 4096 (the engine default); sampled maxima are not bounds |
+
+The direct lane law, the polar admission limit (except geometry) and the Earth
+obliquity envelope are shared with `/location-chart`. Route output equals the
+owning call exactly (`tests/server/test_server_geodetic_analysis_routes.py`).
+
+A third step, P10-03b (`docs/architecture/P10-03B_GEODETIC_ANALYSIS_TRANSPORT_DESIGN.md`),
+admits seven analysis routes:
+- chart-backed: `/chart/houses`, `/chart/overlay`, `/chart/compare` and `/chart/loci`;
+- direct (supplied tropical longitudes in a declared frame): `/overlay`, `/compare` and `/loci`.
+
+That record carries the bounds:
+- at most 12 bodies;
+- 1 to 24 places, with unique IDs;
+- a loci latitude step of 0.5° to 10° and at most 20,000 evaluations.
+
+Failure policy:
+- compare isolates each failing place by default;
+- body failures are collected only on request, and are then visible.
+
+Parity is tested in `tests/server/test_server_geodetic_analysis_products_routes.py`.
+
+The admitted products are analytic. These remain unadmitted: rendered maps,
+projections, GeoJSON or grid variants, geographic search and place scoring,
+relocated natal chart synthesis, and primitive MC-only or ASC-only routes.
+
+A fourth step, P10-03c (`docs/architecture/P10-03C_GEODETIC_TIMING_TRANSPORT_DESIGN.md`),
+admits `POST /v1/geodetic/chart/transits`, which wraps `find_geodetic_transits`
+through `Moira.geodetic_transits`.
+
+**What the route does:**
+- Freezes the place's angles at `reference_dt` (a frozen tropical anchor) and
+  searches one mover.
+- Bounds: span at most 366 days; `step_days` from 0.25 to 5 (default 0.5,
+  echoed); 1 to 8 unique aspects with orbs at most 10°; the owner's budget
+  defaults as ceilings; `maximum_light_time_days` at most 2.
+- Caches by validated request.
+- Returns epochs as JD UT1 with a UTC rendering.
+
+**Behaviour:**
+- An exhausted budget is HTTP 200 with `complete: false`.
+- Admission depended on the orb-window repair in `moira._fixed_aspect_search`:
+  windows narrower than the scan step were previously lost.
+- Tests: `tests/server/test_server_geodetic_timing_route.py`.
