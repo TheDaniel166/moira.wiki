@@ -437,12 +437,37 @@ quintile/biquintile 2. Generic templates use the complete
 [aspect catalog's defaults](ASPECT_CATALOG.md), including `12/H` degrees for
 the optional primitive harmonic targets. These are Moira orb policies.
 
+Detection limits have a default and two adjustments, as regular aspects do.
+Named detectors default to the per-pattern limits in `_DETECTOR_ORBS`; every
+other layout defaults to the aspect catalog. The most specific setting wins:
+
+1. `pattern_orbs`, keyed by pattern name, sets one exact limit for every aspect
+   in that pattern, and a Stellium's spread.
+2. `orbs`, keyed by aspect name or catalog angle, sets an exact limit for that
+   aspect in every pattern. As with regular aspects, passing it ignores
+   `orb_factor`, and aspects not named keep their plain defaults.
+3. `orb_factor` scales every default.
+
+The aspect search widens to match, while supplied `aspects` are used as given.
+Each result records the limits it used in `detection_truth.applied_orbs`.
+`pattern_default_orbs()` and `GET /v1/patterns/default-orbs` publish the defaults.
+Coherence grades are unaffected: a link admitted past its fixed reference orb
+grades Marginal.
+
 `harmonic_pattern_templates(H, shapes=("triangle",))` generates all distinct
 triangle layouts on that grid. `shapes` may additionally select
 `"opposition_rectangle"` and `"polygon"`. Rectangles require two oppositions
 and the complementary `alpha` / `180-alpha` pairs; unavailable complementary
 targets are excluded. The regular polygon requires every diagonal as well as
 the perimeter. Reducible layouts use their primitive grid name.
+
+A generated layout is named `<Family> <Shape> <steps>`, for example
+`Novile Triangle 1-2-3`, `Seminovile Rectangle 1-8` or `Septile Polygon`. The
+family is the catalog aspect that is `1/H` of the circle, and steps count the
+sides on that harmonic's grid. H13, H32, H36 and H40 have no such aspect and
+keep their number. A layout with the exact geometry of a registered pattern
+takes that pattern's name and apex. `GeometricPatternTemplate.aliases` retains
+the numbered forms, such as `H9 Triangle 1-2-3` and `Rectangle 1/18`.
 
 `HARMONIC_PATTERN_PRESETS` contains H3, H4, H5, H6, H7, H8, H9, H10, H11,
 H12, H13, H14, H15, H16, H18, H20, H24, H32, H36 and H40. Passing a key in
@@ -451,8 +476,9 @@ geometry is collapsed by exact cyclic-gap identity modulo rotation/reflection.
 Custom names must not override a registered name or alias. Explicit templates
 and preset geometry are independent of `include`, which selects named detectors.
 Use `include=[]` to request geometry alone. A deliberately requested geometric
-template can describe the same shape as a named detector; the two remain
-separately identified by name and source.
+template can describe the same shape as a named detector; a custom template
+remains separately identified by its own name and source, while a preset layout
+of that shape reports under the registered name and deduplicates with it.
 
 H13, H32, H36 and H40 require the matching `optional_sets` entry. Selecting a
 set makes its registered named constructions available; generic harmonic
