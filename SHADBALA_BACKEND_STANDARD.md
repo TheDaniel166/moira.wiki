@@ -15,7 +15,9 @@
 The Shadbala subsystem is an astronomical-truth-first computation of the six
 sources of planetary strength (*bala*) used in classical Vedic astrology.
 
-Source attribution is component-specific. Selected Saptavargaja, Kala and war rules have independently transcribed arithmetic witnesses. Retained thresholds, ingress-based Abda/Masa, osculating Chesta and sign-based Drig are identified separately; neither named Saptavargaja scale claims an entire textbook worked chart.
+The default calculation attributes its sources by component. The opt-in
+`raman_graha_bhava_balas_1996` profile has a separate whole-chart
+worked-input replay and a labeled reader-backed projection.
 
 ### 2. Layer Structure
 
@@ -60,7 +62,7 @@ The following core computations are admitted and constitutionally frozen:
 | Function | Sub-component | Raman Ch. |
 |---|---|---|
 | `sthana_bala` | Positional Strength (5 sub-components) | Ch. 2–3 |
-| `dig_bala` | Directional Strength | Ch. 3 |
+| `dig_bala` | Directional Strength | Ch. 4, §§43–45 |
 | `kala_bala` | Temporal Strength (6 sub-components) | Ch. 4 |
 | `chesta_bala` | Motional Strength | Ch. 6 (non-luminaries), Ch. 10 §§136–137 (luminaries) |
 | Naisargika Bala | Natural/Fixed Strength (constant) | Ch. 5 |
@@ -71,6 +73,14 @@ The following core computations are admitted and constitutionally frozen:
 | `bhava_bala` | Bhava Bala grand total (all 12 houses) | Part II |
 
 ### 4. Computational Policies
+
+#### Dig Bala
+
+Śrīpati uses the angular bhāva madhyas (house centers) as the directional
+reference points. Strength equals the shorter ecliptic arc between the
+planet and the point opposite its strong direction, divided by three.
+House geometry without explicit centers uses the supplied cusps, with equal
+houses from the Ascendant as the fallback. [Raman, *Graha and Bhava Balas*, Chapter IV](https://astrojyotish.info/pdf/graha-bhava-balas.pdf#page=35).
 
 #### Chesta Bala
 
@@ -129,17 +139,88 @@ is canonical for final totals, chart/network/Bhava/full and Lagna consumers.
 
 #### Drig Bala
 
-Sign-based Vedic aspect doctrine (not degree-based):
-- 4th/8th aspects of Mars score ½ weight; 7th aspect scores full weight.
-- Saturn's 3rd/10th aspects score ½ weight; 7th scores full weight.
-- Jupiter's 5th/9th aspects score ½ weight; 7th scores full weight.
-- All other planet–planet aspects (7th house opposition) score full weight.
+The default uses sign distances. Opposition has full weight. The special
+Mars 4th/8th, Saturn 3rd/10th, and Jupiter 5th/9th aspects have three-quarter
+weight. Other 5th/9th aspects have half weight, other 3rd/10th aspects have
+quarter weight, and remaining distances contribute zero.
+
+The Raman profile uses the directed degree arc in §§113–115. Planetary
+Drik takes a quarter of the signed sum. Bhava Drishti takes the entire
+positive Mercury and Jupiter contributions and a quarter of the other
+signed contributions. [Chapters VIII–IX](https://astrojyotish.info/pdf/graha-bhava-balas.pdf#page=87)
 
 #### Kala Bala — Abda and Masa
 
 Located by bisection on the Sun's actual apparent sidereal longitude from the
 kernel (`moira.planets.planet_at`), pinning the Sankranti JD to 1-second
 precision.  Not from mean-motion approximation.
+
+#### Chart Hora
+
+`ShadbalaPolicy.hora_mode="sunrise"` derives the Hora when the caller omits
+a lord. The default `"explicit"` uses the supplied lord when available.
+The named Raman calculation derives Hora when omitted. An explicit lord
+must agree with any supplied context. The applied context reports
+`omitted`, `supplied`, or `derived`.
+
+For derivation, count fixed hours from the preceding sunrise to the chart
+instant in UT1. An exact hourly join belongs to the new Hora. The local
+weekday of the opening sunrise seeds the sequence running until the next
+sunrise. Supply `hora_timezone` for civil dating. The longitude-based local
+mean clock is the default date basis. The legacy Kala Vara award remains
+on its separate civil-UTC basis. The ninth Hora on Wednesday gives the
+Moon 60 Sha in Example 31. [Raman §§68–70 and Example 31](https://astrojyotish.info/pdf/graha-bhava-balas.pdf#page=58)
+
+#### Raman full-strength profile
+
+Select `calculation_profile="raman_graha_bhava_balas_1996"` and provide the
+Śrīpati centers. The profile uses Raman Saptavargaja, the Kranti declination
+convention, Ahargaṇa for year/month/day lords, the signed degree-based
+aspects, and the 5-rupa solar minimum in §122. The two luminaries contribute
+zero Chesta to the six-strength total and carry a separate Chapter X
+Chesta operand for Phala.
+
+Supplied runs take `RamanStrengthInputs` with the integer Ahargaṇa, tropical
+Sun longitude, and five raw motion rows in planet/mean/true/śīghrocca order.
+Supply the seven Kranti values and their frame in the `ShadbalaContext`.
+The dated `reader_osculating_projection` uses the chart's kernel and
+sidereal frame, §73's 15° Kranti interpolation, a Gregorian day count from
+the §63 epoch to the local date of the owning sunrise, and the reader's
+osculating quantities for the motion operands. The motion midpoint places
+mean and true on the same turn at the zodiac seam. Dated Mercury nature
+uses Moira's same-sign association convention. The working chart retains
+the current solar-event and apparent-time conventions and Moira's
+simultaneous war ledger for ties and multiple pairs.
+[Ahargaṇa](https://astrojyotish.info/pdf/graha-bhava-balas.pdf#page=50) ·
+[Kranti](https://astrojyotish.info/pdf/graha-bhava-balas.pdf#page=60) ·
+[Motion](https://astrojyotish.info/pdf/graha-bhava-balas.pdf#page=83) ·
+[Solar minimum](https://astrojyotish.info/pdf/graha-bhava-balas.pdf#page=95)
+
+The printed-input tests cover all 42 directed planetary arcs, 42 component
+scores, and the twelve house scores. Mercury's printed 537.02 Sha converts
+to 8.95 rupas. In Example 59 the second madhya prints as 311°10′. Its Jupiter
+arc and the quadrant trisection both give 331°10′, consistent with the
+Jupiter lord in Example 58. The dated integration uses the serving DE441
+reader and compares the seven dig scores, twelve centers, and chart
+results through Python and all six REST operations. [Examples 56–59](https://astrojyotish.info/pdf/graha-bhava-balas.pdf#page=94)
+
+The 16 October 1918 replay uses 08:55:56 UT1, 13° N and 77°35′ E, true
+Raman ayanāṃśa, and the local DE441 reader. Both runs rank house 8 first
+and house 3 last and agree on all twelve house lords. The dated Dig scores
+are within 0.024 Sha of the full-precision printed-input replay. The largest
+planet total difference is Mercury's 0.0293 rupa, chiefly from replacing
+the historical motion operands with the osculating projection in Chesta
+(2.2950 versus 0.5289 Sha).
+
+| Planet | Recalculated printed inputs, rupas | DE441 projection, rupas |
+|---|---:|---:|
+| Sun | 7.0834 | 7.0823 |
+| Moon | 6.4967 | 6.4966 |
+| Mars | 4.9723 | 4.9834 |
+| Mercury | 8.9489 | 8.9196 |
+| Jupiter | 7.2292 | 7.2161 |
+| Venus | 6.2698 | 6.2720 |
+| Saturn | 6.4857 | 6.4730 |
 
 #### Bhava Bala (Raman Part II)
 
@@ -154,15 +235,13 @@ Three components per house, summed to `total_shashtiamsas`:
   60 Sha there, −10 Sha per house of shortest circular distance, 0 opposite.
   Half-sign splits: Sagittarius 1st half nara / 2nd half chatushpada;
   Capricorn 1st half chatushpada / 2nd half jalachara.
-- **Bhava Drishti Bala** — the bhava madhya is the aspected point, all seven
-  classical planets aspecting, using the same sign-based aspect doctrine as
-  Drig Bala (shared core: `_sign_aspect_drig_sha`).
+- **Bhava Drishti Bala** uses the madhya as the aspected point for all
+  seven classical planets, with weighting from the selected calculation
+  profile.
 
-Bhava madhya policy (explicit): the chart's house cusps are taken as the
-madhya reference points, mirroring the module-wide house doctrine used by
-`dig_bala`; equal houses from the Ascendant are the fallback when cusps are
-unavailable.  Houses are ranked 1–12 by total strength (ties broken by lower
-house number).
+Bhava Bala uses explicit house centers when available, then the chart's
+cusps, then equal houses from the Ascendant.
+Houses are ranked 1–12 by total strength (ties broken by lower house number).
 
 No required/threshold marker exists for houses: the tradition defines
 required Rupas for planets only, so Bhava Bala is reported as raw strength
@@ -176,8 +255,9 @@ stored — from the vessel's own displayed components:
 - `ishta_phala`  = √(Uchcha Bala × Chesta Bala)
 - `kashta_phala` = √((60 − Uchcha) × (60 − Chesta))
 
-Both on the 0–60 Shashtiamsa scale.  Policy: the *displayed* Chesta Bala is
-used; war adjustments leave the displayed Chesta unchanged.
+Both are on the 0–60 Shashtiamsa scale. Use the separate Chapter X operand
+when the Raman profile supplies it. Other cases use the displayed Chesta
+contribution. War adjustments affect Kala Bala.
 
 #### Graha Yuddha transfer disclosure
 
@@ -305,7 +385,11 @@ The following are verified by the test suite (`tests/unit/test_shadbala.py`,
 - `drig_bala`: Jupiter/Saturn 7th-sign opposition, Mars special aspects, no-aspect → 0.
 - `kala_bala`: local solar time, continuous phase/nature, actual thirds, declination rules and explicit AMVH inputs.
 - `sthana_bala`: sub-component sum equals total.
-- `dig_bala`: float in [0, 60]; at strong cusp → maximum.
+- `dig_bala`: float in [0, 60], with the maximum at the strong direction.
+  All seven arcs in Raman’s Example 14 are covered by `test_shadbala_source_repairs.py`.
+  The test follows the printed operands and §45. Mercury’s 63°05′ gives
+  21.0278 Sha and Jupiter’s 34°26′ gives 11.4778 Sha. Example 15 prints
+  21.09 and 11.50, respectively. [Raman, Examples 14–15](https://astrojyotish.info/pdf/graha-bhava-balas.pdf#page=37).
 - `shadbala` integration: 7 planets present; total_rupas = total_shashtiamsas / 60; is_sufficient correct; invalid tithi raises.
 - Vessel invariants: all vessels frozen, slots=True.
 - `__all__` surface: all exported names importable.

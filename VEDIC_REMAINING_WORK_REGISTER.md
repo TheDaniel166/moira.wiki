@@ -3,8 +3,8 @@
 # Vedic remaining work register
 
 **Status:** Active documentation register; implementation requires a separately authorized work package.
-**Last reconciled:** 12 October 2026.
-**Baseline:** engine `main`, version 6.9.9. Sections 36–38 retain the source-published adversarial repair checkpoint; sections 39–44 record the selected MC marriage delivery and both published performance passes. Section 45 preserves the four-area research checkpoint. Sections 46–47 record the selected housing/Vastu, commerce, travel and VV/KP marriage implementation and source publication. Section 48 records VED-017's bounded Gochar windows and final local engine/facade/REST acceptance. Section 51 closes the selected 21-entry VED-012 yoga package across engine/facade/REST. Section 54 closes VED-013's selected three Chara recipes and three Argala assessments locally. Section 59 closes VED-014's named Santhanam/BPHS Kalachakra profile locally; section 61 records the subsequent Rao 2000 extension and profile isolation on the 6.10.1 working tree. Sixteen of 24 stable feature packages have reached their selected delivery checkpoints; eight remain open/bounded. Release and deployment remain separate.
+**Last reconciled:** 27 November 2026.
+**Baseline:** engine `main`, version 6.9.9. Sections 36–38 retain the source-published adversarial repair checkpoint; sections 39–44 record the selected MC marriage delivery and both published performance passes. Section 45 preserves the four-area research checkpoint. Sections 46–47 record the selected housing/Vastu, commerce, travel and VV/KP marriage implementation and source publication. Section 48 records VED-017's bounded Gochar windows and final local engine/facade/REST acceptance. Section 51 closes the selected 21-entry VED-012 yoga package across engine/facade/REST. Section 54 closes VED-013's selected three Chara recipes and three Argala assessments locally. Section 59 closes VED-014's named Santhanam/BPHS Kalachakra profile locally; section 61 records the subsequent Rao 2000 extension and profile isolation on the 6.10.1 working tree. Seventeen of 24 stable feature packages have reached their selected delivery checkpoints. Seven remain open or bounded. Release and deployment remain separate.
 **Scope:** Moira engine, curated Python surfaces, REST contracts, source evidence and validation. Website and Urania adoption are separate product work.
 
 This is the current index of remaining Vedic work. It supersedes the Vedic backlog claims in the [original completion roadmap](vedic_jyotish_completion.md), [Phase 2 gap register](vedic_jyotish_phase2_gaps.md), [paused Tier 2 tracker](TIER2_VEDIC_WORK_TRACKER.md), the Vedic entries in the [frontiers register](ENGINE_FRONTIERS_AND_POLISH_REGISTER.md), and section 6.2 of the [August coverage audit](ASTROLOGY_COVERAGE_FRONTIER_AUDIT_2026-08.md). Those records remain historical evidence, including their source leads and earlier pauses.
@@ -33,9 +33,9 @@ below preserve their distinct admission and remaining-work boundaries.
 
 `P1` closes gaps in existing products; `P2` deepens existing families or provides the next foundational composition; `P3` is a larger separately scoped programme. These are sequencing suggestions, not effort estimates, dates or an instruction to resume paused work. No item must mechanically pass twelve identical phases: use the constitutional gates that apply to its actual object.
 
-There are **24 stable numbered work packages** below: **8 remain open/bounded,
+There are **24 stable numbered work packages** below: **7 remain open/bounded,
 including bounded VED-023**.
-**VED-001/002/003/004/005/006/007/008/009/010/011/012/013/014/015/017 reached their selected feature-delivery checkpoints**;
+**VED-001/002/003/004/005/006/007/008/009/010/011/012/013/014/015/016/017 reached their selected feature-delivery checkpoints**;
 VED-001/002/003/004/005/006/007/008/009/010/011/015 are in the earlier engine/wiki source-publication history; VED-017's authorized publication package is recorded in section 49. The separate repair acceptance in sections 36–37 closes all sixteen adversarial findings, including VED-010's optional Shadbala composition failure; it does not change these feature-delivery counts. VED-017's bounded modern window closure adds one locally complete package in section 48.
 Several contain source-separated subquestions
 rather than a promise to implement every tradition. Five optional candidates
@@ -78,7 +78,7 @@ contract. VED-010 Lagna-strength composition is locally complete for its named p
 | VED-013 | Locally complete for three Rangacharya Chara recipes, separate optional calendar projection and BPHS/PVR/Rath Argala assessments. Existing Chara and valid legacy Argala arithmetic are preserved; direct-input and lineage/receipt repairs are complete. Full BPHS/PVR Chara, Narayana, Yogada and general Argala strength retain explicit admission gates. | [Source packet](VEDIC_CHARA_ARGALA_SOURCE_RESEARCH_2026-10-12.md), [standard](JAIMINI_PROFILE_ASSESSMENT_STANDARD.md), [executed seven-stage plan](VEDIC_CHARA_ARGALA_IMPLEMENTATION_PLAN_2026-10-12.md) and [validation receipt](VEDIC_CHARA_ARGALA_VALIDATION_2026-10-12.md): 951 passing selected tests after three adversarial repairs, independent printed tables and boundary arithmetic, all public/HTTP surfaces and bounded cost. Source conflicts remain visible. See sections 54–57. | `LOCAL_COMPLETE` for the selected six profiles; original engine/wiki publication in section 55; validated repair publication in section 57; release/deployment separate |
 | VED-014 | Locally complete for `bphs_santhanam_longitude_row_cycle_v1` and `rao_2000_longitude_continuous_v1`: exact source arithmetic, profile-owned continuation/ADs/Deha-Jeeva/gati, explicit calendar clocks, reader-bound Moon composition, bounded active lookup and equally capable Python/facade/REST. Other traditions, deeper levels and eligibility evaluation remain separate capabilities. | [Source research](VEDIC_KALACHAKRA_SOURCE_RESEARCH_2026-10-12.md), [original seven-stage plan](VEDIC_KALACHAKRA_IMPLEMENTATION_PLAN_2026-10-12.md), [backend standard](KALACHAKRA_DASHA_STANDARD.md), [API](KALACHAKRA_DASHA_API.md) and [validation receipt](VEDIC_KALACHAKRA_VALIDATION_2026-10-12.md): latest Markati repair 1,099 feature tests and 16 adversarial probes passed, seven real DE441 resource uses, independent context evidence and 648 unchanged Santhanam transport cases. See sections 61-63. | `LOCAL_COMPLETE` for both selected profiles; authorized Markati source-publication package in section 63; release/deployment separate |
 | VED-015 | Completed local daily contract: local date/zone/location, sunrise-owned Vara, retained sunrise/sunset crossings, solved angular limb endings, repeated/skipped sunrise evidence, half-open coverage, and unavailable solar states. | [Daily engine](https://github.com/TheDaniel166/moira/blob/main/moira/daily_panchanga.py), curated root/facade/Vedic exports and `POST /v1/panchanga/day`; [source/policy/validation standard](DAILY_PANCHANGA_STANDARD.md). Three named sunrise conventions and existing ayanamsa choices are explicit. Lunar months/festivals remain separate scope. | `LOCAL_COMPLETE`; engine/wiki source published, release/deployment separate |
-| VED-016 | Source and admit special Lagnas as distinct products, beginning with selected Bhava/Hora/Ghati Lagna traditions. Define sunrise/elapsed-time ownership, units, sidereal frame and lineage differences; provide typed results and transport provenance. | No first-class Bhava/Hora/Ghati Lagna implementation was found in the inspected engine/server tree. Ordinary chart Lagna, vargas and Pancha Pakshi clock inputs do not supply these definitions. | `SOURCE_RESEARCH`, P3 |
+| VED-016 | Locally complete for Bhava, Hora and Ghati Lagna in BPHS 5.2–8 (Santhanam), with direct arithmetic and a reader-bound birth calculation. | The [source standard](SPECIAL_LAGNAS_PUSHKARA_STANDARD.md) records the published examples, corrected Rao Bhava witness, sunrise and time-scale policy, and Python/REST contract. See section 65. | `LOCAL_COMPLETE` |
 
 ## 5. Gochar enrichment beyond the admitted snapshot
 
@@ -94,7 +94,7 @@ VED-018 and VED-019 are evidence programmes. Source-attested, disputed, research
 
 | ID | Work still required | Current evidence and boundary | Status / priority |
 | --- | --- | --- | --- |
-| VED-020 | Preserve the remaining Pancha Pakshi source-admission queue: alternate solar/Padu/Sookshma doctrines, Bharana/Adhikara identities, vinadi routing, unresolved outcome cells, cross-witness composition, condition/scoring and electional search. Resolve each blocked identity/edition layer independently before runtime or REST promotion. | The [current research standard, deferred products](PANCHA_PAKSHI_RESEARCH_STANDARD.md#10-deferred-products) is the owning detailed queue. Stage 2J and the later research pilots are not blanket public outcome admission. Existing schedules, clocks, natal/Padu/EAT identity and other admitted capabilities must not be reclassified as absent. | `SOURCE_RESEARCH`, P3; retain the owning stage boundaries |
+| VED-020 | Research Sarasvati Mahal civil-time materialization and routing, alternate solar and Padu doctrines, additional Sookshma lineages, Bharana and other authority traditions, vinadi routing, unresolved outcome cells, cross-witness composition, condition and scoring, and electional search. | Sarasvati Mahal has four [Sookshma timing policies](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-sookshma-timing) and the edition-specific [Adhikāra lookup](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-adhikāra-bird) plus [Sookshma bird assignment](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-sookshma-bird-assignment) and the [nominal schedule](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-nominal-schedule) joined to the selector by the [schedule-to-Sookshma operation](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-schedule-to-sookshma-composition) in Python and REST. The [deferred products](PANCHA_PAKSHI_RESEARCH_STANDARD.md#10-deferred-products) remain the detailed research queue. | `SOURCE_RESEARCH`, P3, with bounded Sarasvati Mahal admissions |
 | VED-021 | Strengthen independently traceable worked-case coverage for the specific extensions being admitted. Record source editions/pages, inputs, expected component results, boundary/missing-data cases and explicit tolerances. Use JHora/Kala differences to locate lineage disagreements rather than treating software agreement as classical authority or predictive accuracy. | Existing Vedic unit/server tests and standards already exist; the paused tracker saying validation is "None" is stale. The [surface receipt](VEDIC_SURFACE_REST_COMPLETENESS_2026-10-06.md) records 397 focused passes and separate 193/72 regression runs for their actual scope; [VED-005](VEDIC_REST_ADMISSION_VALIDATION_2026-10-08.md) adds 175 distinct admission/lifecycle/transport passes. [VED-002](SAYANADI_VALIDATION_2026-10-08.md) closes its selected source example, component/name/body/boundary and real-reader/HTTP coverage. These are not a validation study of every future rule. | `EVIDENCE_REVIEW`, P1 per selected package; VED-002 and all-seven-family VED-007 follow-through locally complete |
 | VED-022 | Reconcile remaining source headers and technical contract prose, then publish generated documentation when source publication is authorized. Require engine/public/REST closure receipts for future completion notices. | VED-001 already reconciled the [Jaimini](https://github.com/TheDaniel166/moira/blob/main/moira/jaimini_extended.py) header to one/two-cycle support and named source limits. Muhurta policy/helper/personal-score/search prose is reconciled by VED-004/006; the initial June design is explicitly historical. VED-005 reconciles the selected family's REST standards/reference and generated pages. VED-002 reconciles Sayanadi calculation, chart/birth admission, legacy prose provenance and standards/reference/receipt. Generated `moira.wiki` is updated only through `scripts/sync_git_wiki.py`; source push and runtime release remain separate. | `OPEN_INTEGRATION`, P1 documentation work in each affected package; VED-002 and all-seven-family VED-007 follow-through locally complete |
 
@@ -102,10 +102,14 @@ VED-018 and VED-019 are evidence programmes. Source-attested, disputed, research
 
 | ID | Work still required | Current evidence and admission gate | Status / priority |
 | --- | --- | --- | --- |
-| VED-023 | Source and implement exceptional Purnimanta month/fortnight mapping and Kshaya-year regional relabeling. Regional solar dates and era years require their own explicit profiles. | [Lunar-month engine](https://github.com/TheDaniel166/moira/blob/main/moira/lunar_month.py), `Moira.lunar_month_at`, curated exports and `POST /v1/panchanga/lunar-month` implement bounded Amanta/ordinary-Purnimanta context with solved conjunctions/ingresses, Adhika/Kshaya evidence, uncertainty brackets and explicit unsupported states. [Source/policy/validation record](LUNAR_MONTH_AND_FESTIVAL_POLICY.md). The PAC solar-ingress residual is [reconciled](SIDEREAL_GENERAL_PRECESSION_RECONCILIATION.md): corrected IAU 2006 general precession; all 13 published ingresses pass the original 60-second gate. | `BOUNDED_ADMISSION`, P2; exceptional source rules remain open |
-| VED-024 | Admit finite festival/fasting rule catalogues by identified lineage: exact ritual windows, viddha, repeated/skipped tithi selection, intercalation eligibility, precedence and parana. Expose catalogue admission states and bounded typed evaluation through REST together. | [Research and policy surface](LUNAR_MONTH_AND_FESTIVAL_POLICY.md) records institutional calendars, local corpus limits, explicit policy axes and test requirements. PAC dates do not constitute a complete executable rule specification; no universal festival catalogue is admitted. | `SOURCE_RESEARCH`, P2; research packet decision `defer_for_source_completion` |
+| VED-023 | Source and implement exceptional Purnimanta month/fortnight mapping and Kshaya-year regional relabeling. Regional solar dates and era years require their own profiles. | [Lunar-month engine](https://github.com/TheDaniel166/moira/blob/main/moira/lunar_month.py), `Moira.lunar_month_at` and `POST /v1/panchanga/lunar-month` offer the structural default and four opt-in mappings: Sewell–Dikshit Gauna, Leow Eastern and North Western, and Dharmasindhu paired names. [Source and verification record](LUNAR_MONTH_AND_FESTIVAL_POLICY.md#5-exceptional-purnimanta-and-regional-kshaya-naming) records the worked cases, coverage and uncertainty. | `BOUNDED_ADMISSION`, P2; named month mappings implemented locally. Regional solar dates, era years and tithi-half ritual assignment remain open. |
+| VED-024 | [Deferred Hindu religious calendar refinement TODO](#ved-024-refinement-todo). | The [Mahāśivarātri profile](https://github.com/TheDaniel166/moira/blob/main/moira/observances.py) implements the ordinary Amanta Māgha date, selected-morning vow and conditional next-morning pāraṇa. The paired-Māgha date branch admits the verified recurring annual case in Python and REST. [Sources and worked cases](LUNAR_MONTH_AND_FESTIVAL_POLICY.md#ved-024-first-source-packet--mahāśivarātri) | `BOUNDED_ADMISSION`; remaining work deferred. |
 
 ## 7. Optional expansion candidates
+
+The [November OpenJyotish gap scan](#64-openjyotish-gap-scan---26-november-2026)
+records additional source-research candidates and maps overlapping findings to
+the existing entries here and to VED-013/016.
 
 These are not promoted to required engine work by this reconciliation. Select a finite scope and evaluate sources before adding them to sections 2–6.
 
@@ -124,6 +128,7 @@ The user authorized lunar-month and festival investigation after VED-015. VED-02
 | Existing product | Correct remaining boundary |
 | --- | --- |
 | Seventeen Varga divisions, Vedic dignities, Shadbala including Bhava Bala, BAV/SAV and reductions, Vimshottari/Ashtottari/Yogini | Existing families; do not reconstruct the pre-Phase-1 backlog. Deepening must name a specific rule or defect. |
+| Santhanam BPHS sign placement and classical Shodashavarga | The [chapter 6 profile](VARGA_BACKEND_STANDARD.md#14-santhanam-bphs-sign-placement) covers the classical sixteen, including D1 and D3, and the unequal D30 bands. The classical sign bundle takes a supplied sidereal longitude. The [Vimshopaka profile](VARGA_BACKEND_STANDARD.md#15-santhanam-bphs-vimshopaka) covers all four groups, D1 relationship evidence, and Santhanam's raw-score grades. Chart-derived Lagna remains follow-on work. Applying the grades in dasha judgment alongside rising and setting needs a source-backed composition rule and worked example. |
 | Yoga core, extended Jaimini, upagrahas, four chart-evaluated avastha systems plus optional Sayanadi | Existing engine and REST families. Selected yoga/Jaimini enrichment remains above; Sayanadi's bounded admission is closed locally. |
 | Tara/Chandra Bala, personal Muhurta, Vimshopaka/Vargottama, Kakshya/Shodhya Pinda, Sade Sati | Existing calculations and REST. Their old "missing" notices are superseded. |
 | Rao Chara second cycle | VED-001 locally closes strict cycle selection and canonical engine/REST receipts; complete-cycle and co-lord authority remains bounded in the owning standard. |
@@ -136,7 +141,11 @@ The user authorized lunar-month and festival investigation after VED-015. VED-02
 
 ## 9. Suggested package order and definition of done
 
-**Latest completed selection: VED-013 - source-defined Chara and Argala profiles.**
+**Current delivery.** Section 65 records local acceptance of VED-016 and
+both Pushkara techniques. The remaining OpenJyotish candidates are scoped
+in the [implementation plan](VEDIC_OPENJYOTISH_GAP_IMPLEMENTATION_PLAN_2026-11-27.md).
+
+**VED-013 checkpoint: source-defined Chara and Argala profiles.**
 All stages of the [seven-stage plan](VEDIC_CHARA_ARGALA_IMPLEMENTATION_PLAN_2026-10-12.md)
 have a [local execution receipt](VEDIC_CHARA_ARGALA_VALIDATION_2026-10-12.md).
 Three Chara recipes, three bounded Argala assessments, legacy admission/receipt
@@ -157,7 +166,7 @@ completed/source-published checkpoints. Release/deployment remain separate.
 
 1. **Close existing product omissions:** VED-001/002/003/005 and their scoped VED-021/022 follow-through are complete and source-published. This first item's selected implementation scope is closed. Operational REST budgets remain a separate scope decision.
 2. **Muhurta composition:** VED-004/006 are complete for the bounded sampled/JD-weekday profile. VED-007 is locally complete for all seven named families, including exact Sun/Moon transitions and sunrise-owned named-day composition. VED-008 is locally complete for the named source assessments and bounded day cells. VED-009 is locally complete for its six detectors and three source-scoped exceptions. VED-010 is source-published for its selected Lagna/Navamsa components; its optional Shadbala composition and subsequent admission defects have passed combined repair acceptance. **VED-011's selected marriage and four-area purpose package are complete locally**; further traditions/purposes and integration into generic scoring/search remain separate scope decisions.
-3. **Daily foundation:** VED-015 is locally complete. Selected special Lagnas remain a separate selection. Kalachakra's named Santhanam/BPHS profile is locally complete under section 59. Its remaining traditions, deeper periods, gati taxonomy and eligibility rules retain explicit non-admission.
+3. **Daily foundation:** VED-015 is locally complete. VED-016 is locally complete for the three selected Special Lagnas. Kalachakra's named Santhanam/BPHS profile is locally complete under section 59. Its remaining traditions, deeper periods, gati taxonomy and eligibility rules retain explicit non-admission.
 4. **Deepen source-specific families:** VED-012's [selected 21-entry package](VEDIC_YOGA_EXTENSION_IMPLEMENTATION_PLAN_2026-10-12.md) and VED-013's [selected six-profile package](VEDIC_CHARA_ARGALA_IMPLEMENTATION_PLAN_2026-10-12.md) are locally complete. Full BPHS/PVR Chara, Narayana, Yogada and general Argala strength remain source-specific selections, with concrete gates in VED-013 discovery and section 54. Gochar VED-018/019 retain their research scopes. VED-017's bounded windows are locally complete. Pancha Pakshi retains its owning stage-by-stage queue.
 
 Every admitted package must state the governing object, edition/lineage and ambiguity policy; input and output ownership; evaluated/omitted/unavailable distinctions; public export identity; explicit bounded request and typed response contracts; reader/resource lifecycle; direct-engine/HTTP parity; hostile and boundary inputs; source-owned fixtures; documentation and completion receipt. New output fields must preserve canonical engine truth rather than rebuilding it in the server. Numerical authority, transport fidelity and predictive claims are different validation questions.
@@ -1538,3 +1547,336 @@ installation. The scoped validation and remote-verification receipt is retained
 under `C:/dev/outputs/ved014-markati-publish-2026-10-26/`. This is engine source
 publication; it does not tag or publish a package release, mirror the wiki,
 regenerate release inventories, or deploy the website/service.
+
+## 64. OpenJyotish gap scan - 26 November 2026
+
+**Status** Discovery recorded. Candidate scope and primary-source verification
+are pending.
+
+The comparison used source inspection of [OpenJyotish at 6615bb54](https://github.com/velteyn/OpenJyotish/tree/6615bb54c054bc9d9e6eb28e731ea339dc062b76)
+and Moira at `fd4e155a3c03d4db90d3817700155eb7266344a7`. The external
+project identifies candidate techniques and possible comparison cases. Moira
+derives calculations from the governing primary texts and verifies them against
+worked examples and independently derived cases. Numerical parity was outside
+the scope of this scan.
+
+| Finding | Where it belongs and what needs research |
+| --- | --- |
+| Bhava, Hora and Ghati Lagna | VED-016. Start with the three sunrise-based points. Establish the sunrise convention, the applicable sunrise for a pre-sunrise birth, the sidereal solar seed and the elapsed-time units. Reuse the [sunrise-owned engine](https://github.com/TheDaniel166/moira/blob/main/moira/daily_panchanga.py) where its policy matches. |
+| Tithi Pravesha | New candidate for an annual chart at the return of the natal Sun-Moon elongation under a named lunation rule. [Rao's 2014 paper](https://www.vedicastrologer.org/articles/pp_tp.pdf) supplies worked tropical and sidereal cases. In example 1 the two rules select August 22 and September 20, 1992. The August case falls outside OpenJyotish's 15-day search on either side of the birthday. Establish year ownership and repeated or missing lunation handling for the selected profile. |
+| Pushkara Navamsa, Pushkara Bhaga, 64th Navamsa and 22nd Drekkana | New Varga research candidates. Start with the two Pushkara techniques. Collate the governing tables, degree intervals, and worked examples. For the numbered divisions, establish the reference point and counting convention for each source. The [Varga engine](https://github.com/TheDaniel166/moira/blob/main/moira/varga.py) supplies the existing D-9 and D-3 geometry. |
+| Tri-, Chatus- and Pancha-sphuta | Bounded research under C-02 (Prashna). Collate the defining passages in the selected Prasna Marga edition, retain the dependency between the three results and identify the [Gulika policy](https://github.com/TheDaniel166/moira/blob/main/moira/upagrahas.py) used by the profile. Number-based Prashna modes have their own inputs and source decisions. |
+| Choghadiya | New Muhurta candidate. Verify a named lineage for the weekday order and the eight daylight and eight night slots. Use the solved local sunrise, sunset and next sunrise that belong to the selected policy. See the [Named Muhurta standard](NAMED_MUHURTA_STANDARD.md) for the existing scope. |
+| Narayana Dasha | VED-013 follow-through. The [Rath source packet](VEDIC_CHARA_ARGALA_SOURCE_RESEARCH_2026-10-12.md#36-rath-narayana-researched-separately-named) already identifies worked tables and separate decisions for sign strength, sequence, duration and the complementary cycle. |
+| Monthly Tajika chart | C-04. Scope the monthly chart first and establish the governing timing rule. OpenJyotish uses fixed fractions of a mean year. Check the selected text for the relation between the monthly moment and the annual return. Moira already has annual [Varshaphal](https://github.com/TheDaniel166/moira/blob/main/moira/varshaphal.py), Mudda, Tasira and Sahams. |
+| Kuta matching and KP astrology | C-01 and C-03. Compare Ashtakoota and Porutham as separately named traditions. For a first KP scope, collate the sign/star/sub/sub-sub chain for planets and cusps before adding significators or period judgments. |
+
+The reviewed overlap includes all 32 Nabhasa yogas with precedence, Sripati
+bhava geometry, and the Ashtama and Kantaka Shani indicators. For research
+sequencing, Special Lagnas is the clearest existing package and the Pushkara
+pair is the first newly identified Varga candidate.
+
+## 65. Special Lagnas and Pushkara local delivery - 27 November 2026
+
+VED-016 now exposes the three Santhanam/BPHS 5.2–8 Special Lagnas through
+direct arithmetic and reader-bound birth calculations. The birth result
+records the chosen solar anchor and can report an unavailable sunrise. The
+[source standard](SPECIAL_LAGNAS_PUSHKARA_STANDARD.md) records
+the Santhanam and Rao witnesses and derives the correction to Rao's printed
+Bhava example.
+
+The Pushkara assessments use Vishnusarma's Navamsa ordinals and expose two
+explicit Bhaga tables from Vidyamadhaviyam and Jataka Parijata. The ordinal
+degree interval is a declared Moira convention. The numbered 64th Navamsa
+and 22nd Drekkana remain research candidates from the gap scan.
+
+The two features are available across the curated Python and facade exports
+and four additive typed REST routes. Local acceptance recorded 298 focused
+unit and server passes and 15 real-ephemeris daily Panchanga integration passes,
+with zero skips. New tests cover source arithmetic, the 108 Navamsa divisions,
+both Bhaga tables, sunrise ownership, DST, polar unavailability and DE441
+direct/HTTP parity. Source publication and deployment are separate.
+
+## 66. Numbered divisions, Prashna sphutas, and Choghadiya local delivery - 27 November 2026
+
+The second engine wave implements the inclusive 64th Navamsa from the Moon
+and 22nd Drekkana from Lagna, the Tri-, Chatus- and Pancha-sphuta chain in
+Raman's Prasna Marga edition, and both Sirohi Choghadiya schedules. Six
+additive REST routes cover supplied and chart- or date-derived inputs.
+The [source standard](VEDIC_DIVISIONS_PRASHNA_CHOGHADIYA_STANDARD.md)
+records the editions, the count and clock variants, and the published cases
+used for regression testing. This checkpoint covers engine source and local
+verification.
+
+## 67. Annual Tithi Pravesha, monthly Tājika, and Rath Narayana local delivery - 27 November 2026
+
+The Wave 3 branch implements the annual Rao conjunction-sign profiles,
+the Hāyanaratna monthly ephemeris projection, and the Rath D1 period
+profile with explicit strength evidence. The [source and verification
+record](VEDIC_WAVE_3_PRIMARY_SOURCE_CHECKPOINT.md) preserves the printed
+examples, reconstructed returns, and unresolved strength decisions.
+The focused engine and REST regression passed 208 tests with zero skips.
+Wave 2 was pushed at
+[`63f9311`](https://github.com/TheDaniel166/moira/commit/63f9311c201d125e700575549f8bca45d0facd6a).
+
+Wave 3 was pushed at
+[`9e74335`](https://github.com/TheDaniel166/moira/commit/9e743359e19a386068ba346b4bd3b5f6048ec550).
+
+## 68. Kuta matching and KP planetary and cusp chains - 27 November 2026
+
+Wave 4 covers the initial C-01 and C-03 engine scope. Charak Ashtakoota
+returns eight scored factors and Iyer Porutham returns ten qualitative
+factors with source ambiguities marked explicitly. The KP profile returns
+sign, star, sub and sub-sub chains for supplied longitudes or a reader-bound
+Placidus chart. See the [primary-source checkpoint](VEDIC_WAVE_4_PRIMARY_SOURCE_CHECKPOINT.md)
+for published examples, ambiguity decisions, and the five engine REST routes.
+
+## 69. KP house significators — 27 November 2026
+
+The C-03 continuation implements four direct significator ranks for all
+twelve houses. Supplied longitudes and reader-bound Placidus charts use
+the same ranking and evidence. The [source checkpoint](VEDIC_KP_SIGNIFICATORS_PRIMARY_SOURCE_CHECKPOINT.md)
+records the reproduced Reader III and Bhatt examples, exact cusp ownership,
+and scope of the two REST operations. Conjunction and aspect links, node
+representation, ruling planets, and period interpretation remain separately
+tracked extensions.
+
+KP house significators were pushed at
+[`cfbe722`](https://github.com/TheDaniel166/moira/commit/cfbe722f99bd5a6f43e96f2c9225e9b80901aaef).
+
+## 70. KP ruling planets — 27 November 2026
+
+The C-03 continuation implements the five direct ruling roles and the
+optional Reader VI sign-agent rule. The dated operation resolves the
+local sunrise weekday and retains available evidence if the sunrise or
+Ascendant is unavailable. The [primary-source checkpoint](VEDIC_KP_RULING_PLANETS_PRIMARY_SOURCE_CHECKPOINT.md)
+records the printed examples, the historical Ascendant discrepancy and
+the Python and REST contracts. Period judgments remain a separate scope.
+
+KP ruling planets were pushed at
+[`d803c72`](https://github.com/TheDaniel166/moira/commit/d803c72464e56c49e971c66575a5fa564f03d1e1).
+
+## 71. KP period interpretation — 27 November 2026
+
+The C-03 continuation adds direct natal KP period evidence for education,
+marriage, and service through Sookshma. It returns the star and sub house
+links for each lord and preserves the existing Vimshottari timing and
+year-basis contract. The [primary-source checkpoint](VEDIC_KP_PERIOD_INTERPRETATION_PRIMARY_SOURCE_CHECKPOINT.md)
+records the reproduced examples, mixed evidence decisions, and Python
+and REST contracts.
+
+## 72. VED-024 implementation plan
+
+27 November 2026
+
+### Scope and milestones
+
+Finish the first finite engine catalogue with one complete, versioned
+Mahāśivarātri observance and fasting profile. The first milestone evaluates
+the date for ordinary Māgha. The completion milestone evaluates eligibility,
+fasting and pāraṇa under the same named profile. Each additional observance
+has its own source packet and admission decision.
+
+Start with the *Dharmasindhu* rule as transcribed from the 1888 Nirṇaya
+Sāgara edition. Select the later equal-coverage reading reported in that
+text for the first profile. Use the earlier Hemādri/Kaustubha reading as an
+independent fixture expectation for a competing rule. The *Nirṇayasindhu*
+pradoṣa and arddharātra rules have their own admission. [Primary sources and worked cases](LUNAR_MONTH_AND_FESTIVAL_POLICY.md#ved-024-first-source-packet--mahāśivarātri)
+
+### 1. Freeze the date rule and its evidence
+
+- Record the chosen text spans and a decision table for each pair of
+  candidate nights. Use Amanta Māgha Krishna Caturdaśī. Record Purnimanta
+  Phālguna as the corresponding ordinary name. Before coding, verify the
+  candidate pair when the tithi straddles both windows, reaches only one,
+  or lies between them. The night belongs to the sunrise day containing
+  its sunset, including when Niśītha falls after civil midnight.
+- Independently work the decisions for one covered night, full versus
+  partial in both orders, both full, both partial, and neither. Define
+  zero-duration contact, exact endpoints and uncertain overlaps. Use the
+  two-night comparisons from 2018, the 2025 New York neither-night example,
+  the repeated and skipped sunrise witnesses, and the 2026/27 ordinary
+  comparisons already in the packet.
+- Write the fixture expectations before implementation. Use published
+  places and dates as date comparisons and independent arithmetic as
+  evidence for interval coverage and reasons.
+
+### 2. Build the ordinary date evaluator
+
+- Place the evaluator in `moira/observances.py` with a pure interval
+  decision function.
+  Compute Niśītha from solved sunset and the following sunrise in UT1 as
+  `[S + 7(R−S)/15, S + 8(R−S)/15)`. Resolve the entire Caturdaśī interval
+  at 336° and 348° elongation. Compose the needed adjacent sunrise days,
+  carrying both candidate nights even when one is outside the requested
+  local date. Derive the search span from the rule and document its bound.
+- Reuse the reader-bound day and month paths in
+  [daily Panchanga](https://github.com/TheDaniel166/moira/blob/main/moira/daily_panchanga.py),
+  [lunar month](https://github.com/TheDaniel166/moira/blob/main/moira/lunar_month.py) and the
+  [Vedic facade](https://github.com/TheDaniel166/moira/blob/main/moira/_facade_vedic.py). The daily result clips
+  coverage to the sunrise day and exposes an entered-side tithi ending.
+  Capture the actual start and end brackets from the shared solver and
+  retain solar crossing bounds wherever they affect the decision.
+  Overlapping uncertainty that can change the outcome yields
+  `ambiguous`. A missing sunrise or sunset needed by the rule yields
+  `unavailable`. Check the existing Panchanga contracts if sharing
+  requires a change to their computation paths.
+- Return the month identity and policy, any omitted or paired identities,
+  tithi bounds, both ritual windows, coverage, rejection reasons, the
+  applied rule and the selected sunrise-owned date. Retain UT1 for
+  comparisons and use the existing converters for UTC and local display.
+  Ordinary date selection can advance once step 1 passes. Catalogue
+  admission will track date selection and fasting readiness independently.
+
+### 3. Complete intercalation and pāraṇa
+
+Start this research alongside the ordinary date implementation. Integrate
+each branch after the source and its worked cases agree.
+
+- **Intercalation.** Establish which occurrence qualifies when Amanta
+  Māgha is ordinary, intercalated, omitted or paired.
+  In the 1983 case, work the same tithi through VED-023's structural,
+  relabeled and dual-month evidence and record the source decision.
+  The 11 February Prasanthi Nilayam recording establishes its observance
+  date. A primary rule must establish when to use the omission, a relabeling
+  or a paired identity for future cases. Until then evaluate a known
+  out-of-scope branch as `unsupported_rule`. Use
+  `excluded_by_profile` for a documented exclusion.
+  [1983 observance](https://saicast.org/1983/19830211Purna.html)
+- **Fasting and pāraṇa.** Establish the fast's start and its relationship
+  to the selected sunrise day from the vrata passage. Determine the
+  scope of the end-of-tithi and within-tithi rules in the selected
+  Pāraṇanirṇaya. Verify the anchor for the
+  three-yāma discussion and the treatment of equality where that branch
+  applies. Establish what signals that the daily rites can fit, and
+  what makes Darśa observance applicable. Where the rule depends on the
+  practitioner's circumstances, make them typed inputs and document the
+  missing-input result. Reproduce the boundary ending, valid in-tithi
+  window, insufficient time and Darśa cases, with next-day solar and tithi
+  evidence. [Dharmasindhu, Pāraṇanirṇaya](https://whm.cdsharma.in/dharma-nirnay?g=ds&p=20&t=path)
+
+### 4. Expose and verify the catalogue
+
+- Add a reader-bound Python evaluator and strict response and request
+  models in `moira_server/models/observances.py`. Wire them through the
+  [Panchanga router](https://github.com/TheDaniel166/moira/blob/main/moira_server/routers/panchanga.py). Use
+  `GET /v1/panchanga/observances/catalogue` and
+  `POST /v1/panchanga/observances/evaluate` as the planned route pair.
+  The evaluator takes a rule ID, local date, timezone and location, plus
+  any typed inputs required by the admitted fasting rule. Use the
+  [Śuddhi catalogue](https://github.com/TheDaniel166/moira/blob/main/moira/panchanga_shuddhi.py) as the precedent for
+  finite, source-bearing entries and explicit admission state.
+- Expose separate date and pāraṇa results with evidence. Distinguish
+  `selected`, `not_applicable`, `ambiguous`, `unavailable`,
+  `excluded_by_profile` and `unsupported_rule`. Validate unknown rule
+  IDs and malformed inputs at the request boundary. Check Python/REST
+  parity, OpenAPI and catalogue state, including known profiles whose
+  requested branch is pending source admission.
+- Add pure decision tests in `tests/unit/test_observances.py`, DE441
+  fixture replay in `tests/integration/test_observances.py`, and HTTP
+  contract tests in `tests/server/test_server_observances.py`. Run them
+  in the project `.venv` with downloads disabled and strict known-issue
+  checking. Run the adjacent Daily Panchanga and lunar-month tests when
+  sharing solver evidence. Include local-date rollover, DST, an exact
+  window edge, ambiguous brackets, and absent solar events. Record
+  provenance, tolerances, and all remaining admission limits in the
+  [owning standard](LUNAR_MONTH_AND_FESTIVAL_POLICY.md).
+
+Mark the ordinary-date milestone complete after its evidence and contract
+tests pass. Mark VED-024 complete when the same named profile has verified
+answers for its supported intercalation cases and fasting and pāraṇa
+branches, including sourced exclusions, and the catalogue and evaluator
+are both validated. A missing rule that can change the date or pāraṇa
+keeps that milestone open.
+
+The ordinary-date milestone is implemented locally. The same profile
+implements the author's conditional pāraṇa decision when Caturdaśī
+spans the sunrise after the selected night. The selected-morning vow
+is implemented, including later tithi onset. The API takes the
+practitioner's readiness and Darśa applicability for pāraṇa and
+returns both candidate half-tithi bounds when Māgha is paired. The
+recurring annual date is admitted when those bounds both put the
+sole fully covered Niśītha in Māgha.
+[Implementation and worked results](LUNAR_MONTH_AND_FESTIVAL_POLICY.md#implemented-contract)
+
+### VED-024 refinement TODO
+
+The current profile has bounded admission. Revisit these items if Hindu
+religious calendar work returns to scope.
+
+- [ ] Resolve pāraṇa when Caturdaśī ends before the following sunrise.
+  Verify the ordering of the fast break, vigil and dawn rites against the
+  New York, Kolkata and Jerusalem cases. Where the three-yāma rule applies,
+  verify its anchor and exact boundary.
+- [ ] Refine paired-Māgha eligibility when the midpoint calculations
+  disagree, a window crosses the midpoint or both nights contend. Verify
+  the paired-year vow and pāraṇa rules for first undertakings and
+  established annual observances.
+- [ ] Harden validation and timing evidence. Replay neighboring requested
+  dates, check a Kṣaya year with a different omitted month, and make the
+  relation between the tithi ending, Niśītha and sunrise explicit in Python
+  and REST results.
+
+## 73. Prashna and submonthly Tājika source follow-through - 30 November 2026
+
+This research extends C-02, C-03, and C-04 after the four engine waves.
+The candidates below describe source evidence and proposed engine scope.
+
+### Prāṇa, Deha, and Mṛtyu sphutas
+
+*Prasna Marga*, B. V. Raman, part I, second edition (1991), V.19, printed
+p. 163, uses `5 × Lagna + Gulika`, `8 × Moon + Gulika`, and
+`7 × Gulika + Sun`, respectively, reduced to `[0°, 360°)`. The printed
+example is the same chart as V.17–18. In arcminutes, Lagna is 2,589,
+Moon 1,109, Gulika 3,866, and Sun 18,072. The sums are 16,811, 12,738,
+and 45,134 arcminutes. Reduction gives **280°11′**, **212°18′**, and
+**32°14′**, which reproduce all three printed results.
+[Raman, verse 19 and worked table](https://storage.yandexcloud.net/j108/library/touvip7g/Panangadu_Nambudhiri_-_Prasna_Marga_%28Part_I%29.pdf#page=192)
+
+The existing `prasna_marga_raman_1991` profile now returns all three
+longitudes in its supplied and dated Python and REST operations. It uses
+the same Māndi clock for Gulika and sidereal-frame receipts. The fixtures
+verify the printed values, exact 360° seams, and dated Python/HTTP parity.
+The time-of-query Prāṇa recipe in V.20–22 and the navāṃśa-derived points in
+the notes on p. 249 are independently sourced variants.
+[Raman, alternate Prāṇa](https://storage.yandexcloud.net/j108/library/touvip7g/Panangadu_Nambudhiri_-_Prasna_Marga_%28Part_I%29.pdf#page=193)
+[Raman, navāṃśa-derived points](https://storage.yandexcloud.net/j108/library/touvip7g/Panangadu_Nambudhiri_-_Prasna_Marga_%28Part_I%29.pdf#page=278)
+
+### Number-based Prashna
+
+- **KP 249.** Reader VI, pp. 89–97, numbers the Vimshottari subs in zodiac
+  order, with six further cuts at 30°, 90°, 150°, 210°, 270°, and 330°
+  where the sign lord changes within a sub. An exact arcsecond derivation
+  yields 249 cells and agrees with Moira's KP chains at the inspected
+  boundaries. Printed rows 22/23 split the same Sun-star, Rahu-sub interval
+  at Aries/Taurus. The printed examples give **48 → Gemini 8°40′**
+  (Mercury/Rahu/Jupiter), **108 → Virgo 3°00′** (Mercury/Sun/Saturn), and
+  **127 → Libra 2°40′** (Venus/Mars/Venus). The selected cusp is the cell's
+  beginning. The 1970 first-edition table has now been collated in full.
+  The lookup covers all 249 rows, with the printed
+  example and two print corrections recorded in the
+  [source checkpoint](VEDIC_WAVE_4_PRIMARY_SOURCE_CHECKPOINT.md#kp-249-horary-number-to-cusp-lookup).
+  [Reader VI, sign split](https://storage.yandexcloud.net/j108/library/3sf9ydin/K.S._Krishnamurti_-_Horary_Astrology_Krishnamurti_Padhdhati_Advanced_Stellar_System.pdf#page=60)
+  [Reader VI, Virgo and Libra rows](https://storage.yandexcloud.net/j108/library/3sf9ydin/K.S._Krishnamurti_-_Horary_Astrology_Krishnamurti_Padhdhati_Advanced_Stellar_System.pdf#page=61)
+
+### Tājika below the month
+
+- **Rao's sixty-hour charts.** §27.4 of *Vedic Astrology: An Integrated
+  Approach* divides a 30° solar month into twelve period openings 2°30′ apart.
+  The implemented `rao_sixty_hour_sidereal_ephemeris` profile reuses the
+  existing sidereal annual and monthly anchors. Period 1 inherits the month
+  opening. Period 12 opens at +27°30′, and +30° opens the next month.
+  The profile's default projection uses Lahiri and the engine's apparent
+  geocentric Sun. Arc advances determine the elapsed hours.
+  [Python API](API_REFERENCE.md#raos-sixty-hour-tājika)
+  · [REST API](REST_API_REFERENCE.md#raos-sixty-hour-tājika)
+- **Rao's worked example.** For month 2, Pisces 23°50′25″ advances to
+  Pisces 26°20′25″. The printed starts are 7 April 2000 10:38:06 IST and
+  9 April 2000 23:40:51 IST, an elapsed **61 h 02 min 45 s**. An independent
+  DE441/Lahiri bisection using Rao's natal inputs gives 7 April 10:37:16.94
+  IST and 9 April 23:40:05.82 IST. The second crossing is 45.18 s earlier
+  than print, and the model interval is 3.88 s longer. A separate solve
+  using the literal printed absolute longitude for period 2 gives
+  9 April 23:49:14.02 IST.
+  [Rao's worked example, §27.4, p. 372](https://www.vedicastrologer.org/articles/vedic_astro_textbook.pdf#page=384)
+  · [Engine and HTTP regression](https://github.com/TheDaniel166/moira/blob/main/tests/server/test_server_vedic_returns.py)

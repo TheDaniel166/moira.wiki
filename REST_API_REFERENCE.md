@@ -23,16 +23,112 @@ have no registered route.
 
 <!-- BEGIN GENERATED REST SURFACE SUMMARY -->
 - Application: `Moira Server` `0.1.0`
-- Registered OpenAPI paths: 576
-- Registered OpenAPI operations: 576 (GET 52, POST 524)
+- Registered OpenAPI paths: 670
+- Registered OpenAPI operations: 670 (GET 62, POST 608)
 - Operational/meta paths: 4
-- Versioned `/v1` paths: 572
+- Versioned `/v1` paths: 666
 - OpenAPI path, when enabled by server configuration: `/openapi.json`
 - Interactive docs, when enabled by server configuration: `/docs` and `/redoc`
 - Generation source: `moira_server.app.create_app().openapi()` via `scripts/sync_rest_api_reference.py`
 <!-- END GENERATED REST SURFACE SUMMARY -->
 
 ## Present Expansion State
+
+### Capability parity routes
+
+| Method and route | Contract |
+|---|---|
+| `POST /v1/chart/sidereal` | A timezone-aware chart instant, selected bodies and optional nodes, and a named or typed ayanamsa. Returns tropical and sidereal longitudes with the applied offset and computation truth. |
+| `POST /v1/houses/armc` | Static cusps and angles from supplied ARMC, true obliquity, and latitude. Accepts fallback policy, zodiac offset, solar inputs, and optional boundary geometry. |
+| `POST /v1/houses`, `POST /v1/houses/reduction` | Dated cusps and angles with optional solar longitude, solar declination, and zodiac offset. [Dated house anchors](#dated-house-anchors) |
+| `POST /v1/patterns/from-longitudes` | Caller-supplied ecliptic longitudes with the existing pattern policy. Limited to 16 supplied points and 500,000 candidate template assignments. |
+| `POST /v1/midpoints/tree`, `POST /v1/midpoints/activations` | Supplied natal longitudes and a focus or activating point. Supports 360°, 90°, 45°, and 22.5° dials. |
+| `GET /v1/small-bodies/identity` | Exact named or family-qualified asteroid/comet identity. A shared name returns HTTP 409 with typed alternatives. The dedicated asteroid identity route also provides the published JPL SBDB orbit class when available. |
+| `POST /v1/stars/search` | At explicit TT, search by ecliptic longitude and orb or by the inclusive visible-magnitude threshold. Separate result limit and pre-limit match count. |
+| `POST /v1/time/convert`, `POST /v1/time/delta-t` | Explicit civil/UTC JD conversion with [astronomical calendar input](#astronomical-calendar-input), UTC to UT1 or TT, and TT to or from UT1 and TDB. ΔT returns the active UT1 estimate, a decimal-year component breakdown, or the model's decimal-year distribution. |
+| `POST /v1/time/sidereal` | Mean or apparent sidereal time for Greenwich or a supplied local longitude, with explicit UT1 and TT Julian days. [Request and provenance](#sidereal-time) |
+| `POST /v1/coordinates/transform` | Ecliptic and equatorial rotations at a supplied obliquity, and a geometric horizontal inverse at a supplied sidereal meridian. [Supplied-coordinate transforms](#supplied-coordinate-transforms) |
+| `POST /v1/positions/time-series` | Sample one body's geocentric ecliptic state at up to 512 UT1 Julian days. Preserves caller order and repeats. |
+| `POST /v1/rise-set/availability` | A 24-hour geometric horizon classification with extrema and the sampled or analytic method. |
+| `POST /v1/nodes/lunar/next-crossing` | Next true-ecliptic lunar latitude crossing in the selected ascending or descending direction. The Western electional lunar-direction route also returns adjacent and nearest crossings. |
+| `POST /v1/lunar-phases/prenatal-syzygy` | Prior New or Full Moon at a supplied UT1 epoch. The natal discovery lunar-context route provides the chart-backed composition. |
+| `POST /v1/phenomena/heliocentric-events` | Bounded Sun-centered next conjunction, conjunction range, or fixed-longitude crossing. Valid searches without a solved event return `no_event`. |
+| `POST /v1/returns/series` | Full, half, and lifetime longitude-crossing series for the Sun, Moon, and supported planets. Uses station subdivisions and a start-exclusive, end-inclusive UT1 range. The natal, target, and evaluated event longitudes remain distinct. |
+| `POST /v1/planetary-moons/events` | Nominal finite-disk windows or the next event in a bounded TT interval, using the same kernels and reception geometry as the snapshot. |
+
+The capability map records the owning Python callable, the reviewed request variants, and each route's test witness. [Machine-readable capability map](https://github.com/TheDaniel166/moira/blob/main/docs/architecture/rest-capability-map.json) · [Planetary moon setup and examples](https://github.com/TheDaniel166/moira/blob/main/docs/PLANETARY_MOONS.md)
+
+#### Astronomical calendar input
+
+`POST /v1/time/convert` accepts `calendar` when `source_scale` is
+`civil_utc` and `target_scale` is `UTC`.
+
+```json
+{
+  "source_scale": "civil_utc",
+  "target_scale": "UTC",
+  "calendar": {"year": 0, "month": 2, "day": 29, "hour": 12}
+}
+```
+
+The calendar is proleptic Gregorian throughout and uses astronomical year
+numbering. Year `0` is 1 BCE, and year `-1` is 2 BCE. The structured input
+admits integer years from −100,000 to 100,000 inclusive. Supply integer
+`year`, `month`, and `day`. The UTC clock fields `hour`, `minute`,
+`second`, and `microsecond` default to zero. Seconds range from 0 to 59.
+Invalid dates or a calendar supplied together with `dt` or `jd` return 422.
+
+The example returns `jd: 1721119.0` with model `UTC_coded_civil_JD`. For the
+inverse, send that `jd` with `source_scale: "UTC"` and
+`target_scale: "civil_utc"` to receive `calendar_utc`. Round-trip clock
+precision follows binary64 Julian-day spacing. The offset-aware `dt`
+variant accepts an ISO datetime for the same forward conversion.
+
+#### Sidereal time
+
+`POST /v1/time/sidereal` is kernel-free. Supply `jd_ut1` and `jd_tt` as
+numeric Julian days for the same instant. Choose `mode` as `mean` or
+`apparent` and `reference` as `greenwich` or `local`. The Greenwich
+request uses longitude zero. The local request requires
+`longitude_deg_east` in the inclusive range −180° to 180°.
+
+The response echoes the request and returns `sidereal_time_deg` in
+`[0, 360)`. The `provenance` contains both supplied epochs, the evaluated
+longitude, Greenwich mean sidereal time, and the equation of the equinoxes.
+The mean reduction uses IAU 2006 Earth rotation from UT1 and equinox
+precession from TT. Apparent mode adds the engine's TT-based equation of the
+equinoxes, including IAU 2000A nutation and its existing complementary-term
+approximation. Mean mode reports an equation of the equinoxes of zero.
+
+#### Supplied-coordinate transforms
+
+`POST /v1/coordinates/transform` evaluates one direction from caller-supplied
+angles in degrees. Select the request with the `transform` field.
+
+| Transform | Input fields |
+|---|---|
+| `ecliptic_to_equatorial` | `ecliptic_longitude_deg`, `ecliptic_latitude_deg`, `obliquity_deg` |
+| `equatorial_to_ecliptic` | `right_ascension_deg`, `declination_deg`, `obliquity_deg` |
+| `horizontal_to_equatorial` | `azimuth_deg`, `altitude_deg`, `local_sidereal_time_deg`, `observer_latitude_deg` |
+
+The ecliptic/equatorial variants rotate about the caller's common equinox
+at the same epoch. Supply obliquity in `[0, 180]` degrees. The horizontal
+variant uses geometric altitude, azimuth measured clockwise from north,
+north-positive geographic latitude, and the supplied LST. At an exact
+geographic pole, LST fixes the reference meridian for azimuth.
+
+Latitude, declination, and altitude range from −90° to 90°. Circular angles
+are normalized to `[0, 360)`. The response carries the transform, frame
+identities, and both sets of coordinates. The horizontal response also
+carries west-positive hour angle in `[0, 360)` when defined.
+
+An undefined ecliptic longitude or right ascension is `null` at its pole.
+At a celestial pole, the horizontal inverse also returns `null` for hour
+angle. A unit-vector projection at or below `1e-14` is treated as polar.
+Source longitude or right ascension may be omitted at source latitude
+or declination ±90°. At altitude ±90°, the inverse accepts omitted or
+`null` azimuth and reports it as `null` regardless of the supplied value.
+Omitting these angles elsewhere returns HTTP 422.
 
 Seven [source-qualified hypothetical routes](HYPOTHETICAL_MODELS.md)
 are available under `/v1/hypothetical`: catalog, supplied and geometric
@@ -300,8 +396,12 @@ exact paths, methods, and tags in this checkout, see the
 |---|---|---|
 | POST | `/v1/chart` | `chart_route` |
 | POST | `/v1/chart/reduction` | `chart_reduction_route` |
+| POST | `/v1/chart/relocated` | `natal_relocation_route` |
 | POST | `/v1/houses` | `houses_route` |
 | POST | `/v1/houses/reduction` | `houses_reduction_route` |
+| POST | `/v1/houses/armc` | `houses_from_armc_route` |
+| POST | `/v1/houses/compare` | `house_comparison_route` |
+| POST | `/v1/houses/placements/compare` | `house_placement_comparison_route` |
 | POST | `/v1/houses/dynamics` | `house_dynamics_route` |
 | POST | `/v1/houses/dynamics/armc` | `house_dynamics_from_armc_route` |
 | POST | `/v1/houses/dynamics/analytical` | `analytical_house_dynamics_route` |
@@ -317,6 +417,85 @@ exact paths, methods, and tags in this checkout, see the
 | POST | `/v1/pipeline/chart` | `pipeline_chart_route` |
 | POST | `/v1/pipeline/positions/planet` | `pipeline_planet_position_route` |
 | POST | `/v1/pipeline/positions/sky` | `pipeline_sky_position_route` |
+
+### Dated House Anchors
+
+`POST /v1/houses` and `POST /v1/houses/reduction` accept the same optional
+degree-valued inputs as `POST /v1/houses/armc`. The dated routes derive
+apparent ARMC and true obliquity from the supplied instant and location.
+
+| Field | Engine use |
+|---|---|
+| `sun_longitude` | Geocentric tropical ecliptic longitude of the Sun for Sunshine and Solar Sign. |
+| `sun_declination` | Apparent geocentric solar declination of date for Makransky Sunshine. |
+| `ayanamsa_offset` | Offset subtracted from tropical longitude labels. Whole Sign and Solar Sign sectors are selected in the resulting zodiac, including a Whole Sign polar fallback. |
+
+Values must be finite JSON numbers. Omission or `null` lets the dated
+engine resolve any required solar input through the serving ephemeris.
+The applied zodiac offset defaults to zero. ARMC and equatorial boundary
+vectors retain their physical frame. With `include_boundary_geometry`,
+the result reports the offset as `boundary_geometry.zodiac_offset_deg`.
+Both dated routes use the same calculation and fallback policy.
+
+### Natal Chart Relocation
+
+`POST /v1/chart/relocated` accepts one natal `dt` as an ISO 8601 datetime with
+an explicit UTC offset. Supply `source_latitude`, `source_longitude`,
+`relocated_latitude`, and `relocated_longitude` in degrees, north and east
+positive. `source_house_system` defaults to Placidus. When
+`relocated_house_system` is omitted or null, the destination uses the source's
+requested system. Both sites use the same optional `house_policy`, with each
+figure reporting its own effective system and fallback. `bodies` can select
+up to 16 supported bodies. Omission uses the engine's standard planet set.
+The true and mean lunar nodes and apogees are always included.
+
+The server builds `source_chart` once with its serving ephemeris reader.
+`relocated_chart` carries identical `jd_ut` (UT1), `jd_tt` (TT), apparent
+geocentric planet positions, and node records. It recalculates houses and
+angles for the destination at that same instant. The day/night field follows
+the engine's local chart context, which defaults to day when the Sun is absent.
+`relocation_truth` records the UTC instant, the engine entry points, and the
+verified epoch and celestial snapshot agreement.
+
+### Static House Comparison
+
+`POST /v1/houses/compare` evaluates `left_system` and `right_system` with one
+apparent `armc`, true `obliquity`, and north-positive geographic `latitude`,
+all in degrees. Both figures use the same optional policy, tropical solar
+longitude, apparent solar declination, zodiac offset, and boundary geometry
+selection as `/v1/houses/armc`. The comparison requires no ephemeris reader.
+
+`left` and `right` contain both house figures with their requested and
+effective system, fallback reason, and applied policy. `cusp_deltas` contains
+12 circular differences in house order, right minus left in `(-180, 180]`
+degrees. The `systems_agree` flag compares effective systems. A fallback can
+therefore give equal cusps while `fallback_differs` is true. `families_differ`
+reports the engine's classification comparison. If either figure is refused
+by its policy or lacks a required solar input, the comparison returns 422
+with the side identified.
+
+### Static House Placement Comparison
+
+`POST /v1/houses/placements/compare` takes the shared geometry, system pair
+and policy of `/v1/houses/compare` plus a `points` object with 1 to 128
+caller-named ecliptic longitudes. Names are nonempty trimmed strings of up to
+128 characters. Supply finite numeric degrees in the returned cusp zodiac.
+With an `ayanamsa_offset`, supply point longitudes already in that zodiac.
+The solar input for computing a Solar Sign figure remains tropical.
+
+The response returns the `left` and `right` house figures once, the
+`zodiac_offset_deg` used to label their cusps, and a `placements` object keyed
+by the submitted point names. Each point includes the longitude normalized into
+`[0, 360)` and uses 0° when wraparound rounds to 360°. Each side reports the
+house number, opening cusp longitude, and
+`exact_on_cusp` on each side. `all_agree` compares the assigned house
+numbers. `angularity_agrees` compares the engine's angular, succedent, or
+cadent categories.
+
+House membership uses half-open intervals. A shared cusp between a zero-width
+house and a house with positive width belongs to the latter when its interval
+opens there, as in compressed Pullen SD. Fallback decisions are retained in
+each figure. A refused figure returns 422 with the side identified.
 
 ### House Dynamics And Polar Admissibility Contracts
 
@@ -373,7 +552,27 @@ single interpretive synthesis.
 | Method | Path | Handler |
 |---|---|---|
 | POST | `/v1/western/chart-profile` | `western_chart_profile_route` |
+| POST | `/v1/western/annual-revolution` | `abu_mashar_annual_revolution_route` |
 | POST | `/v1/vedic/chart-profile` | `vedic_chart_profile_route` |
+
+### Abu Mashar Annual Revolution
+
+`POST /v1/western/annual-revolution` accepts `birth_jd_ut1`, a positive
+integer `ordinal`, and the birthplace's `latitude` and `longitude` in
+degrees north and east. Ordinal 1 begins year 2 of life. Both epochs must
+fall from noon at Alexandria on 1 Thoth, 1 Nabonassar
+(JD 1448637.9044675925) through the end of proleptic Gregorian year 9999.
+
+The `abu_mashar_almagest_v1` receipt supplies the Almagest mean-Sun
+clock and the seven classical geocentric tropical longitudes in both
+charts. The reconstruction uses the birthplace and Alcabitius cusps
+for both charts. The response includes the profected sign, placements
+of its domicile lord in both charts, the return Ascendant's ruler and
+its overlay in the natal houses. When a chart has no unique Alcabitius
+solution, the chart reports the reason and returns its planet longitudes
+with null house placements and angles. Related testimony fields have
+null values when required angles or houses are unavailable.
+[Source and verification](WESTERN_TRACK_C_IMPLEMENTATION_PLAN_2026-11-28.md#almagest-table-model-and-verification)
 
 ### Website Planet Pipeline Reduction Contract
 
@@ -444,11 +643,31 @@ Admitted products:
 - `/v1/positions/frame/heliocentric`: Sun-centered true-of-date ecliptic
   positions for admitted planets except Sun and Moon
 - `/v1/positions/frame/planetocentric`: true-of-date ecliptic positions from a
-  named observer body center, with observer-target identity rejected
+  named observer's ephemeris center, with observer-target identity rejected
 - `/v1/positions/frame/ssb`: geometric Solar System Barycenter positions,
   including the Sun where requested
 - `/v1/positions/frame/received-light`: Earth received-light positions for
   admitted physical planets, with nonphysical points rejected
+
+#### Planetocentric Reduction Receipt
+
+`POST /v1/positions/frame/planetocentric` includes a `reduction` on
+each `positions` entry:
+
+- `center_body` and `target_body` are the named endpoints.
+  `center_naif_id` and `target_naif_id` identify the actual SPK endpoints.
+  The corresponding kind fields distinguish body centers from planetary
+  system barycenters. For example, the Mars endpoint in DE441 is NAIF 4.
+- `time_binding` gives the UT1, TT and TDB Julian days used in the
+  geometric reduction, the effective Delta-T and its source, the
+  retargeting correction, and the TDB–TT offset. The Delta-T kernel identity
+  is populated when the time policy uses that identity to bind a historical
+  tidal basis. The top-level `time` retains the civil request conversion.
+- `rate_sampling` records one TDB state epoch per body. The instantaneous
+  longitude rate includes a centered rotation derivative sampled at the
+  recorded TT epochs, currently ±0.001 day around the frame epoch.
+- `frame` identifies barycentric ICRF input states and the true ecliptic
+  and equinox of date, with the precession, nutation, and correction policy.
 
 ## Transits, Returns, Batch, And Visibility
 
@@ -463,6 +682,7 @@ Admitted products:
 | POST | `/v1/returns/lunar` | `lunar_return_route` |
 | POST | `/v1/returns/planet` | `planet_return_route` |
 | POST | `/v1/returns/relocated` | `relocated_return_route` |
+| POST | `/v1/rectification/evidence` | `rectification_evidence_route` |
 | POST | `/v1/lunar-phases` | `lunar_phase_route` |
 | POST | `/v1/batch/charts` | `batch_charts_route` |
 | POST | `/v1/batch/charts/reduction` | `batch_charts_reduction_route` |
@@ -480,6 +700,25 @@ Admitted products:
 | POST | `/v1/visibility/point-source-threshold` | `point_source_visibility_threshold_route` |
 | POST | `/v1/visibility/tonight` | `visibility_tonight_route` |
 | POST | `/v1/visibility/twilight-sky-brightness` | `twilight_sky_brightness_route` |
+
+`POST /v1/returns/solar` uses the first tropical solar crossing in the
+requested Gregorian UT1 year. The year begins at January 1 00:00 UT1
+and excludes the start of the following year. A year without a crossing
+returns HTTP 422. The search receipt is from the same solution as the
+returned epoch and preserves the effective solver tolerance and bracket.
+
+`POST /v1/rectification/evidence` accepts `birth_start`, `birth_end`,
+`latitude`, `longitude`, `step_seconds`, and up to 16 `observations`.
+The birth interval can span up to 24 hours and yields at most 241 sampled
+instants, including its endpoints. Each observation supplies `id`,
+`source`, `promittor`, `precision`, `start`, and, for windows, `end`.
+Send date-times with explicit UTC offsets. An `exact` observation has only
+a start. `day`, `month`, `year`, and `interval` preserve the reported
+precision and compare against the explicit half-open window. The Lilly MC
+sinister-trine policy uses the supplied classical planet and one tropical
+year per degree of right ascension. The response includes the compared
+instants, timing residuals in seconds, unavailable rows, and zero-based
+indices for ties and changes between adjacent samples.
 
 The chart, transit, return, event, and progression batch endpoints accept
 up to 128 items per request. The Varga named/Shodashvarga batches and
@@ -500,7 +739,8 @@ manifest pin is read from
 `MOIRA_SERVER_PHYSICAL_VISIBILITY_DATA_PACK_MANIFEST_SHA256`. If the directory
 is not configured, only the physical routes return the standard HTTP 503
 `server_not_configured` envelope. The legacy assessment, tonight, and
-`/v1/heliacal/visibility-event` contracts are unchanged.
+`/v1/heliacal/visibility-event` contracts remain the ordinary visibility
+interface. See the [explicit bounded criteria](#bounded-astronomical-searches).
 
 `POST /v1/returns/relocated` selects a solar, lunar, or admitted planetary
 return kind, delegates to the canonical return solver, and casts the same exact
@@ -687,6 +927,34 @@ claim that every astrological tradition uses the same definition.
 | POST | `/v1/parans/field/contours` | `paran_field_contours_route` |
 | POST | `/v1/parans/field/paths` | `paran_field_paths_route` |
 | POST | `/v1/parans/field/structure` | `paran_field_structure_route` |
+| POST | `/v1/eclipses/natal-contacts` | `natal_eclipse_contacts_route` |
+| POST | `/v1/eclipses/snapshot` | `eclipse_snapshot_route` |
+| POST | `/v1/void-of-course/multi-body` | `multi_body_void_route` |
+| POST | `/v1/heliacal/stellar-catalogue` | `stellar_visibility_catalogue_route` |
+| POST | `/v1/phenomena/great-conjunctions` | `great_conjunctions_route` |
+| POST | `/v1/phenomena/geocentric-conjunctions` | `geocentric_conjunctions_route` |
+| GET | `/v1/phenomena/planetary-ages` | `planetary_age_profile_route` |
+
+`GET /v1/phenomena/planetary-ages` returns the kernel-free, seven-period
+catalogue from [*Tetrabiblos* IV.10](https://penelope.uchicago.edu/Thayer/e/roman/texts/ptolemy/tetrabiblos/4c*.html).
+Supply `age_years` as a finite nonnegative number to select `current`.
+Each period starts inclusively and ends exclusively. Saturn starts at
+68 and has a null end. `editorial_label` is Moira's summary of the stage.
+
+#### Bounded astronomical searches
+
+All Julian day inputs in this table use UT1.
+
+| Operation | Request and outcome |
+|---|---|
+| `POST /v1/eclipses/natal-contacts` | Send `jd_start_ut1`, `jd_end_ut1`, and up to 64 named `natal_longitudes_deg` in the tropical ecliptic frame. Use at most 3,660 days, an inclusive `orb_deg` from 0 to 180, and a `limit` from 1 to 1,024. Solar matches use the Sun, and lunar matches test the Moon before the opposite Sun. Maxima at both endpoints qualify. Results are chronological, then sorted by point name. The native scan needs 35 days of ephemeris padding on each end. The response distinguishes a completed empty scan, an unresolved phase, and unavailable scan coverage. |
+| `POST /v1/eclipses/snapshot` | Send `jd_ut1` for one instant. The response carries the solar, lunar, or no-eclipse status, true-of-date geocentric longitudes and geometry, angular radii, shadow radii, and the native clock binding. |
+| `POST /v1/void-of-course/multi-body` | Send a positive interval of up to 32 days, unique classical `bodies` from Sun through Saturn including the Moon, and `aspect_set` of `traditional` or `modern`. Both use major aspects. The modern set adds the outer planets as aspect targets. Rows stay in request order and retain complete unclipped windows that overlap the range. A failed mover carries its own status. |
+| `POST /v1/heliacal/visibility-event` | Omit `criterion` for the existing generic response. Choose `named_star_setting` with `heliacal_setting`, `named_star_dawn_last` with `last_morning_visibility`, or `yallop_lunar_crescent` with Moon `evening_first` or `morning_last`. The explicit result distinguishes an event, a bounded miss, an unavailable observation, and an unresolved scan. Use 1–400 search days and exact sovereign names for fixed stars. |
+| `POST /v1/heliacal/stellar-catalogue` | Send up to 12 exact, unique `names`, a stellar `criterion`, observer coordinates, and 1–400 `search_window_days`. `max_magnitude` filters the catalogue and `max_star_days` limits reserved work. Each name receives its own result, including latitude and magnitude rejection, resource or coverage unavailability, and work-limit status. |
+| `POST /v1/phenomena/great-conjunctions` | Send a positive interval of up to 100 Julian years for the Jupiter–Saturn roots. Both endpoints are included and require three days of source padding. Empty intervals return an empty root array. Set `include_zodiac` to request a parallel sign and element projection. |
+| `POST /v1/phenomena/geocentric-conjunctions` | Send `body1`, `body2`, `jd_start_ut1`, and `jd_end_ut1` for a positive interval of up to 32 days. Choose two distinct bodies from the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto. The 1900–2100 clock/frame domain and the serving Type 2 kernel must cover the interval and its boundary witnesses. Each root carries its represented UT1 epoch, the first body's apparent tropical longitude, a crossing bracket, signed endpoint offsets, and the relative rate interval for `body1 − body2`. Represented roots at either endpoint qualify. Source hashes and measured work accompany the receipt. `complete` with empty roots is a proved empty window. `unresolved` retains unproved intervals alongside any proved roots. Coverage and work-budget failures return separate 422 categories. |
+| `POST /v1/parans/search` and `POST /v1/parans/natal` | Opt into `policy_selectors.allowed_body_pairs` or `policy_selectors.allowed_axis_families`. Pairs are unordered and must name distinct requested bodies. Axis families are `horizon-horizon`, `horizon-meridian`, and `meridian-meridian`. Selectors intersect the preset and leave the physical crossing inventory intact. |
 
 Solar-eclipse footprint/cartography, every occultation route, and Sade Sati
 window searches use a process-local 64-entry response LRU. A key includes the
@@ -1179,6 +1447,27 @@ Responses use the existing `AspectData` transport shape and expose actual
 separation, target angle, orb, applied orb ceiling, classification, direction,
 and sign degrees.
 
+Set `include_strength: true` to include a `strength` receipt on each event.
+`exactness` is 1 at the target angle and 0 at the applied orb boundary.
+`remaining_orb_margin_deg` is the applied orb ceiling minus the measured
+orb, in degrees. If the applied orb rounds to zero, the exact contact has
+a zero margin and `exactness` is null. Omitting the flag or setting it to
+false omits `strength`. The receipt uses the admitted events and their
+existing motion fields.
+
+Set `include_graph_profile: true` to return `aspect_graph` and
+`harmonic_profile` alongside those same events. The graph reports each
+included point's degree and aspect-name counts, its connected component,
+all highest-degree hubs, and the isolated points. `edge_event_indices`
+and each node's `incident_event_indices` are zero-based positions in
+`events`. Distinct aspects on the same pair each count toward degree.
+The harmonic profile reports family counts, totals, proportions, and ties
+for the most frequent family for the whole chart and each body with an
+admitted aspect. If there are no contacts, every included point is an
+isolated component, the chart total is zero, and `by_body` is empty. The
+graph profile uses the same tier, orb factor, optional sets, and node
+selection as the event list. It can be combined with `include_strength`.
+
 These are caller-supplied positions, not a reconstructed birth moment.
 No ephemeris reduction, speed, retrograde state, applying/separating state,
 stationary state, house frame, score, or interpretation is fabricated. The
@@ -1291,17 +1580,55 @@ strict types rather than implicit boolean/string coercion.
 ## Panchanga Routes
 
 `POST /v1/panchanga/lunar-month` accepts strict finite `jd_ut1` and named
-`system`/`ayanamsa_system`/`solver_tolerance_seconds` policy. It preserves three
-surrounding lunations, solved phase/ingress brackets, month labels and
-Adhika/Kshaya evidence. Exceptional Purnimanta mappings return typed domain
-unavailability. [Source and policy standard](LUNAR_MONTH_AND_FESTIVAL_POLICY.md).
-This is an astronomical month context; festival selection is not yet admitted.
+`system`/`ayanamsa_system`/`solver_tolerance_seconds` policy, plus optional
+`naming_profile`. It preserves three surrounding lunations, solved phase
+and ingress brackets and Adhika/Kshaya evidence. Select
+`sewell_dikshit_gauna` with `system: "purnimanta"` for the split Adhika
+and Nija mapping. Amanta profiles `leow_eastern`, `leow_northwestern`
+and `dharmasindhu_dual` also carry the structural Kshaya group under
+`regional_lunations`. The dual result identifies the second name in
+`paired_month_name`. The default `structural` leaves exceptional
+Purnimanta contexts explicitly unavailable.
+[Source and policy standard](LUNAR_MONTH_AND_FESTIVAL_POLICY.md).
 
 The daily product is a separate local-date contract with sunrise-owned Vara,
 solved angular limb endings and explicit solar unavailability. Its
 [standard](DAILY_PANCHANGA_STANDARD.md) documents policy,
 timestamps and a complete request. Existing instant/profile routes retain
 their current conventions.
+
+`GET /v1/panchanga/observances/catalogue` returns the finite list of
+named festival rules with separate date and fasting admission.
+`POST /v1/panchanga/observances/evaluate` takes `rule_id`, `local_date`
+as YYYY-MM-DD, `timezone`, `latitude` and `longitude`. The admitted
+`mahashivaratri_dharmasindhu_later_v1` profile uses the later ordinary
+Māgha reading. Its `date_result` retains the local sunrise-owned
+`selected_date` when known, month and Caturdaśī evidence, and both
+candidate Niśītha windows. A queried neighboring date can have
+`status: "not_applicable"` and carry the known selected date.
+
+The `vow` field reports the selected morning after daily rites. It
+includes the sunrise bracket and the physical tithi's relation to
+sunrise, including when Caturdaśī begins later. When the regional
+month evidence pairs Māgha with another month,
+`date_result.paired_magha` returns the elapsed-time midpoint and the
+342° elongation crossing. The catalogue identifies separate
+`paired_magha_date_admission` for a recurring annual observance
+whose sole fully covered Niśītha lies in the Māgha half under both
+calculations. The later Adhika companion of an omitted Māgha is
+excluded under this paired naming. Paired-year vow and pāraṇa timing
+remain unsupported.
+
+The optional `fasting_context` takes `darsha_shraddha_applies` as a
+boolean and `ready_for_parana_jd_ut1` as the finite readiness instant in
+UT1 on the local date of the following sunrise. When Caturdaśī spans that
+sunrise, an admitted `parana` may return mode `within_tithi` with
+an interval or `at_tithi_end` with the retained ending bracket.
+An applicable Darśa obligation needs only the boolean for the
+end-of-tithi directive. An omitted context yields `unavailable` for
+the ordinary eligible geometry. Exceptional month and unresolved ritual
+branches can return `unsupported_rule`.
+[Source policy and worked requests](LUNAR_MONTH_AND_FESTIVAL_POLICY.md#implemented-contract).
 
 | Method | Path | Handler |
 |---|---|---|
@@ -1311,7 +1638,10 @@ their current conventions.
 | POST | `/v1/panchanga/chart/profile` | `panchanga_chart_profile_route` |
 | POST | `/v1/panchanga/day` | `panchanga_day_route` |
 | POST | `/v1/panchanga/lunar-month` | `panchanga_lunar_month_route` |
+| GET | `/v1/panchanga/observances/catalogue` | `panchanga_observance_catalogue_route` |
+| POST | `/v1/panchanga/observances/evaluate` | `panchanga_observance_evaluate_route` |
 | GET | `/v1/sidereal/ayanamsa-systems` | `sidereal_ayanamsa_systems_route` |
+| GET | `/v1/sidereal/galactic-ayanamsa-presets` | `galactic_ayanamsa_presets_route` |
 | POST | `/v1/sidereal/ayanamsa` | `sidereal_ayanamsa_route` |
 | POST | `/v1/sidereal/convert` | `sidereal_convert_route` |
 | POST | `/v1/nakshatra/position` | `nakshatra_position_route` |
@@ -1332,9 +1662,13 @@ their current conventions.
 | POST | `/v1/pancha-pakshi/identity/natal-moon` | `pancha_pakshi_natal_moon_identity_route` |
 | POST | `/v1/pancha-pakshi/mappings/nakshatra-bird` | `pancha_pakshi_nakshatra_bird_mapping_route` |
 | POST | `/v1/pancha-pakshi/roles/padu` | `pancha_pakshi_padu_bird_mapping_route` |
+| POST | `/v1/pancha-pakshi/roles/adhikara` | `pancha_pakshi_adhikara_bird_mapping_route` |
 | POST | `/v1/pancha-pakshi/schedule/nominal` | `pancha_pakshi_nominal_schedule_route` |
+| POST | `/v1/pancha-pakshi/schedule/sarasvati-nominal` | `pancha_pakshi_sarasvati_nominal_schedule_route` |
 | POST | `/v1/pancha-pakshi/schedule/first-eat-bird` | `pancha_pakshi_first_eat_bird_mapping_route` |
 | POST | `/v1/pancha-pakshi/sookshma/select` | `pancha_pakshi_sookshma_temporal_selection_route` |
+| POST | `/v1/pancha-pakshi/sookshma/bird-select` | `pancha_pakshi_sookshma_bird_selection_route` |
+| POST | `/v1/pancha-pakshi/sookshma/sarasvati-schedule-select` | `pancha_pakshi_sarasvati_schedule_sookshma_selection_route` |
 | POST | `/v1/pancha-pakshi/sookshma/schedule-select` | `pancha_pakshi_schedule_sookshma_temporal_selection_route` |
 | POST | `/v1/pancha-pakshi/sookshma/civil-time-select` | `pancha_pakshi_civil_time_sookshma_selection_route` |
 | POST | `/v1/pancha-pakshi/context/astronomical-paksha` | `pancha_pakshi_astronomical_paksha_route` |
@@ -1374,6 +1708,14 @@ local-solar, fixed-clock, and solar-proportional policies. They do not admit
 Padu, natal identity, condition, scoring, or forecasting semantics. Schedule
 inputs remain explicit source labels: `purva` or `amara`, `day` or `night`, and
 weekday.
+
+`POST /v1/pancha-pakshi/schedule/sarasvati-nominal` accepts
+`profile_id="sarasvati_mahal_thanjavur_2014_nominal_schedule"`,
+`profile_paksha`, `half`, and `weekday`. Its `samams` array returns
+five one-based indices with integer, half-open nāḻigai offsets relative
+to the start of the nominal half and an `activities_by_bird` mapping of five
+concurrent activities per samam. The response includes the Adhikāra bird,
+source locators, and edition provenance. [Source and worked cases](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-nominal-schedule)
 
 The additive Stage 2F request contains only `profile_id`, aware `dt`, and the
 required literal
@@ -1477,12 +1819,21 @@ schedule. Its bird is only that generator's first-samam EAT seed, not an
 ambient whole-day eating bird, Padu, an authority/Adhikara/Bharana bird,
 current activity, condition, score, electional judgment, or forecast.
 
-The Stage 2K selector route requires
-`profile_id="bogamuni_chennai_2024_sookshma_temporal_selector"`, one explicit
+The Adhikāra lookup takes
+`profile_id="sarasvati_mahal_thanjavur_2014_adhikara_bird_mapping"`,
+`profile_paksha` (`purva` or `amara`), `half` (`day` or `night`),
+and a weekday from `sunday` through `saturday`. Each field is required.
+The response echoes the inputs and returns `bird`, two source locators,
+and edition provenance. The source assigns the role to the bird that
+eats in the first samam of the selected half.
+[Edition rule and cases](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-adhikāra-bird)
+
+The direct selector route requires a `profile_id`, one explicit
 `policy_id`, one `parent_activity`, and an exact reduced
-`elapsed_nazhigai={numerator, denominator}` in `[0, 6)`. The only policy IDs
-are `bogamuni_2024_weighted_sookshma_samam_v1` and
-`bogamuni_2024_eka_sookshma_equal_fifths_v1`; neither is a default. The
+`elapsed_nazhigai={numerator, denominator}` in `[0, 6)`.
+The profile `bogamuni_chennai_2024_sookshma_temporal_selector` offers
+`bogamuni_2024_weighted_sookshma_samam_v1` and
+`bogamuni_2024_eka_sookshma_equal_fifths_v1`. The
 weighted response rotates the exact activity-duration vector from the parent
 activity. The equal-fifths response contains five exact ordinal cells with
 `activity=null`, because no subactivity assignment is attested. The response
@@ -1490,7 +1841,35 @@ echoes the selected policy, all five exact half-open intervals, the unique
 selected ordinal and interval, two source locators, and provenance. The strict
 request rejects floating-point offsets, unreduced fractions, datetime,
 location, schedule, Uromarisi outcome, condition, score, electional, and
-forecast fields. No human-language reviewer is required.
+forecast fields. The profile
+`sarasvati_mahal_thanjavur_2014_sookshma_temporal_selector` uses
+one of the four explicit edition policies with IDs
+`sarasvati_mahal_2014_<regime>_sookshma_v1`, where `<regime>` is
+`waxing_day`, `waxing_night`, `waning_day`, or `waning_night`.
+Each policy rotates its own activity order and weights from the parent.
+The Sarasvati Mahal policies are available through this direct selector.
+[Edition rules and worked examples](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-sookshma-timing)
+
+The bird selector takes
+`profile_id="sarasvati_mahal_thanjavur_2014_sookshma_bird_selector"`,
+one of the four Sarasvati Mahal `policy_id` values, `subject_bird`,
+`parent_activity`, and the same exact reduced `elapsed_nazhigai` in `[0, 6)`.
+The response pairs `birds_by_ordinal` with the five intervals in `timing`
+and returns `selected_bird` for the selected ordinal. The assignment and
+timing each carry their own locators and provenance.
+[Edition rule and worked examples](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-sookshma-bird-assignment)
+
+`POST /v1/pancha-pakshi/sookshma/sarasvati-schedule-select` requires
+`schedule_profile_id="sarasvati_mahal_thanjavur_2014_nominal_schedule"`,
+`selector_profile_id="sarasvati_mahal_thanjavur_2014_sookshma_bird_selector"`,
+`profile_paksha`, `half`, `weekday`, `samam_index` from 1 to 5,
+`subject_bird`, and reduced `elapsed_nazhigai={numerator, denominator}`
+in `[0, 6)` from that samam's start. The schedule supplies
+`parent_activity`, and paksha and half determine the selector policy.
+The result carries `schedule`, `samam_index`, `sookshma_selection`,
+and `composition_policy_id`. The nested selection gives the subject,
+selected bird, five timing intervals, selected activity, and provenance.
+[Edition rule and worked examples](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-schedule-to-sookshma-composition)
 
 The additive local-solar context request contains `profile_id`, aware `dt`,
 `latitude`, `longitude`, caller-supplied `paksha`, and the required literal
@@ -1624,14 +2003,17 @@ The admitted P-GAP-05 utility surface is the bounded synchronous
 `/v1/sidereal/*` and `/v1/nakshatra/*` route family:
 
 - `GET /v1/sidereal/ayanamsa-systems`
+- `GET /v1/sidereal/galactic-ayanamsa-presets`
 - `POST /v1/sidereal/ayanamsa`
 - `POST /v1/sidereal/convert`
 - `POST /v1/nakshatra/position`
 - `POST /v1/nakshatra/bulk`
 
 `/v1/sidereal/ayanamsa-systems` exposes the built-in ayanamsa registry and
-J2000 reference values. `/v1/sidereal/ayanamsa` exposes one date-specific
-ayanamsa value for an admitted named system and mode. `/v1/sidereal/convert`
+J2000 reference values. The Galactic presets route lists all eight Galactic
+selections with their anchors, source links, and supported modes.
+`/v1/sidereal/ayanamsa` exposes one date-specific ayanamsa value for an
+admitted named system or doctrinal selection. `/v1/sidereal/convert`
 converts one longitude between tropical and sidereal frames.
 
 Every registry entry carries a `doctrine` record: what the system holds
@@ -1645,11 +2027,20 @@ conversion and Nakshatra requests accept `ayanamsa_doctrine`:
 {"family": "polar_star", "source": "surya_siddhanta", "nakshatra": "chitra", "star_product": "astrometric"}
 {"family": "surya_siddhanta_libration", "cycles_per_mahayuga": 600}
 {"family": "suryadeva_trepidation"}
+{"family": "galactic_anchor", "preset": "equator_allwise_2024"}
+{"family": "user_defined", "reference_value_j2000": 30.017793882, "drift_per_century": 0.0}
 ```
 
 Giving both fields is `422`. A polar star with `star_product: "apparent"`
 needs the server's planetary kernel (`503 kernel_not_ready` without it).
+Galactic selections use the public `jd_ut` input and report the TT epoch,
+projection, and anchor authority in computation truth. The supported domain
+is ±50 Julian centuries from J2000 in TT. Scalar ayanamsa and conversion
+accept both `mean` and `true`; the Nakshatra routes use their existing
+`true` mode. [Galactic anchor conventions](AYANAMSA_DOCTRINE_STANDARD.md#25-galactic-anchors)
 Gochara, Muhurta and Kalachakra routes accept named systems only.
+Custom and Galactic selections also work on `/v1/chart/sidereal`, with the
+chart's normalized UTC time and UT1 and TT reduction epochs in the result.
 
 `/v1/nakshatra/position` and `/v1/nakshatra/bulk` expose mechanical placement
 into Moira's current 27-equal-Nakshatra taxonomy. Responses preserve
@@ -1658,8 +2049,7 @@ degrees remaining, and sidereal longitude.
 
 This admission does not expose Panchanga judgement, Muhurta classification,
 Dasha balance, chart-backed Moon derivation, chart-backed sidereal houses,
-Varga projection, Manazil, Abhijit Nakshatra, user-defined (J2000
-reference value) ayanamsa REST payloads, mutable global sidereal mode, interpretation text, recommendations,
+Varga projection, Manazil, Abhijit Nakshatra, mutable global sidereal mode, interpretation text, recommendations,
 dense tables, async sweeps, or kernel path mutation.
 
 ### Muhurta REST Admission Boundary
@@ -1690,6 +2080,19 @@ bounded sampled search under `POST /v1/muhurta/personal/score` and
 `POST /v1/muhurta/search`; see the
 [personal/search standard](MUHURTA_PERSONAL_SEARCH_STANDARD.md).
 
+`POST /v1/muhurta/precomputed/score` takes `jd_ut1`, `jd_tt`,
+`sun_tropical_longitude`, `moon_tropical_longitude`, and an optional
+`janma_moon_sidereal_lon`. UT1 governs the weekday and TT governs the
+ayanamsa. If supplied, `delta_t_seconds` must agree with the JD pair to
+their representation precision. The receipt includes the effective policy,
+Panchanga, raw score, and any applied Tara and Chandra results.
+
+Set `include_samples: true` on `POST /v1/muhurta/search` to return clock,
+longitude, ayanamsa, and raw score evidence for every evaluated sample in
+chronological order. This includes samples outside qualifying windows and
+uses the engine's existing limit of 4,096 samples. The default response
+returns the ranked window summary.
+
 VED-007 adds `POST /v1/muhurta/named/direct` and
 `POST /v1/muhurta/named/day`. The first accepts supplied UT1 solar anchors
 and an explicit Monday=0 weekday. The second derives reader-bound solar
@@ -1714,13 +2117,30 @@ admission. The separate Ramesey v1 route is a different product.
 | POST | `/v1/shadbala/chart/condition` | `shadbala_chart_condition_route` |
 | POST | `/v1/shadbala/chart/bhava` | `bhava_bala_chart_route` |
 | POST | `/v1/shadbala/chart/full` | `shadbala_full_route` |
+| POST | `/v1/shadbala/raman/from-inputs` | `raman_shadbala_from_inputs_route` |
 
-All six routes include `policy_receipt`: requested/applied ayanamsa,
-requested/resolved/effective house system, actual polar fallback and optional
-Hora lord. Unknown house systems reject before computation; supported names
-and codes resolve through the engine registry. The calculation uses its owning
-engine's reader, including when the kernel is automatically discovered.
-See [Vedic REST admission](VEDIC_REST_ADMISSION_STANDARD.md).
+The six chart-backed routes include the applied ayanamsa, resolved and effective house
+system, calculation profile, and Hora status in `policy_receipt`.
+Use `policy.hora_mode="sunrise"` for automatic Hora in the default
+calculation, with an optional `policy.hora_timezone` specifying the IANA
+zone. The receipt shows the applied lord and the derivation evidence.
+
+Use `policy.calculation_profile="raman_graha_bhava_balas_1996"` for the
+reader-backed Raman projection. It defaults to Śrīpati houses and derives
+Hora when omitted. The chart result carries the Ahargaṇa, local date,
+motion inputs, and input basis. Its two luminaries carry
+`phala_chesta_bala` separately from the contribution to the total.
+
+For the worked-input replay, POST to `/v1/shadbala/raman/from-inputs` with
+the seven sidereal longitudes and Kranti declinations, twelve tropical
+Śrīpati centers in house order, UT1 solar anchors, apparent day fraction,
+Mercury nature, and the raw Ahargaṇa and five motion rows in `raman_inputs`.
+Supply a Hora lord or a local sunrise date basis through `hora_timezone` or
+`observer_longitude`. The endpoint returns the full chart, profile,
+network, and twelve house strengths, with `raman_input_basis="supplied"`.
+It evaluates the supplied values directly without an ephemeris reader.
+[Shadbala standard](SHADBALA_BACKEND_STANDARD.md) ·
+[Vedic REST admission](VEDIC_REST_ADMISSION_STANDARD.md)
 
 ## Jaimini Routes
 
@@ -1762,6 +2182,35 @@ The REST dignity policy does not admit
 `include_timelord_distributions`. Valens distribution scoring is a closed
 exclusion from the public contract; supplying that former option is a `422
 validation_error`, not an inert no-op or pending feature.
+
+### Supplied-position dispositorship
+
+| Method | Path | Result |
+|---|---|---|
+| POST | `/v1/dignities/dispositorship/compare` | Named policies, their chains and terminals, and shared and combined final dispositors. |
+| POST | `/v1/dignities/dispositorship/subsystem` | Chain results, per-subject conditions, chart totals, and the directed condition graph. |
+| POST | `/v1/dignities/dispositorship/network` | The effective policy, directed edges, per-node conditions, isolates, and most-connected subjects. |
+
+Send an ordered `positions` array with `name` and `longitude_deg` for up to
+ten distinct canonical planets from Sun through Pluto. Longitudes are finite
+degrees in `[0, 360)` in the caller's zodiac. An empty array returns empty
+results. These routes use the supplied positions directly and require no
+ephemeris or birth time.
+
+The admitted doctrine is `classic_7` with `traditional_domicile`. The
+optional `policy` object supports `unsupported_subjects` of `ignore` (the
+default), `segregate`, or `reject`, and `use_dignity_order` (default `true`).
+`ignore` retains an out-of-scope chain and condition, `segregate` lists the
+planet in `unsupported_subjects` without a chain, and `reject` returns 422.
+Comparison takes one to eight `profiles`, each with a unique `name` and an
+optional `policy`. Chains and their per-subject conditions can follow the
+input order. Chart conditions and graph nodes use dignity order.
+
+A missing selected ruler remains an unresolved chain, with the ruler
+retained in the final link. Final dispositors are self-domiciled and kept
+distinct from cycles. Graph edges represent direct relations between selected
+in-scope planets, carrying `reciprocal` or `unilateral` mode. See the
+[dispositorship backend standard](DISPOSITORSHIP_BACKEND_STANDARD.md).
 
 ## Unified Hellenistic Profile Route
 
@@ -2092,11 +2541,28 @@ inactive inputs in `policy_receipt`; omitted sections remain omitted.
 | POST | `/v1/ashtakavarga/chart/sign-profile` | `ashtakavarga_chart_sign_profile_route` |
 | POST | `/v1/ashtakavarga/chart/transit-strength` | `ashtakavarga_chart_transit_strength_route` |
 
+## Special Lagna Routes
+
+| Method | Path | Handler |
+|---|---|---|
+| POST | `/v1/special-lagnas/from-sunrise` | `special_lagnas_route` |
+| POST | `/v1/special-lagnas/birth` | `special_lagnas_birth_route` |
+
+Supply a sidereal solar seed and elapsed seconds for the direct route. The
+birth route binds the engine reader to the offset-aware birth instant,
+coordinates, local timezone and selected sunrise definition. It returns the
+examined sunrise instants, selected anchor, computed longitudes or a named
+unavailable state. See the [source and clock standard](SPECIAL_LAGNAS_PUSHKARA_STANDARD.md).
+
 ## Varga Routes
 
 | Method | Path | Handler |
 |---|---|---|
 | POST | `/v1/varga/d60/sign` | `d60_sign_route` |
+| POST | `/v1/varga/sign` | `varga_sign_route` |
+| POST | `/v1/varga/shodashvarga/classical` | `classical_shodashavarga_route` |
+| POST | `/v1/varga/pushkara` | `varga_pushkara_route` |
+| POST | `/v1/varga/chart/pushkara` | `varga_chart_pushkara_route` |
 | POST | `/v1/varga/vimshopaka` | `vimshopaka_route` |
 | POST | `/v1/varga/generic` | `varga_generic_route` |
 | POST | `/v1/varga/named` | `varga_named_route` |
@@ -2106,6 +2572,66 @@ inactive inputs in `policy_receipt`; omitted sections remain omitted.
 | POST | `/v1/varga/chart/named` | `varga_chart_named_route` |
 | POST | `/v1/varga/chart/shodashvarga` | `varga_chart_shodashvarga_route` |
 | POST | `/v1/varga/chart/shodashvarga/batch` | `varga_chart_shodashvarga_batch_route` |
+
+`POST /v1/varga/sign` accepts `sidereal_longitude`, the required
+`profile="bphs_santhanam"`, and a classical `division`.
+`POST /v1/varga/shodashvarga/classical` accepts `sidereal_longitude`
+and the same required profile. It returns sixteen `placements` in
+the chapter 6 order, starting with D1, D2, D3 and D4. Each row carries the
+sign, source reference, and sign basis. D30 supplies its planetary lord.
+Both operations use supplied sidereal longitudes and return sign-only
+placements. [Rules and worked examples](VARGA_BACKEND_STANDARD.md#14-santhanam-bphs-sign-placement)
+
+Pushkara takes an explicit `bhaga_profile` of `jataka_parijata_sastri` or
+`vidyamadhaviyam_1923`. The direct request supplies a finite sidereal
+longitude. The chart request supplies `body`, an offset-aware `dt`, and
+optional sidereal chart settings. Both return the Navamsa ordinal and match,
+the applied Bhaga interval and match, and the respective source references.
+The chart response also returns the body and existing chart provenance.
+See the [Pushkara standard](SPECIAL_LAGNAS_PUSHKARA_STANDARD.md#pushkara).
+
+The numbered divisions use the `jataka_parijata_inclusive` profile. The
+direct route takes sidereal Moon and Lagna longitudes. The chart route
+requires observer coordinates for Lagna, uses a geocentric Moon and returns
+sidereal chart provenance. Both return the seed and target zodiac cells, their arc bounds and their projected
+signs and lords.
+
+Prashna's direct route takes five sidereal longitudes in `[0, 360)`. The
+chart route takes a zoned question instant and location and requires an
+explicit `rahu_mode` of `mean` or `true`. Both routes return `tri`, `chatus`,
+`pancha`, `prana`, `deha`, and `mrityu` when the inputs are available. The
+dated response nests the six sphutas and their operands under `result`
+and carries the Māndi-based Gulika anchor when available.
+
+`POST /v1/kp/horary/cusp` takes a JSON object with an integer `number`
+from 1 through 249. The response identifies
+`krishnamurti_reader_vi_1970_249` and returns the first sidereal cusp in
+degrees from Aries, exact `start_ticks` and `end_ticks` in thirds of an
+arcsecond, and the sign, star and sub rulers. The lower bound of the
+half-open interval is the cusp.
+[Source collation and worked example](VEDIC_WAVE_4_PRIMARY_SOURCE_CHECKPOINT.md#kp-249-horary-number-to-cusp-lookup)
+
+Choghadiya's direct route takes the sunrise weekday (Monday=0) and three
+ordered UT1 solar anchors. The dated route resolves those anchors for the
+local date, place and horizon policy and gives the 17 boundary instants in
+order. The night retains the sunrise weekday through midnight. Missing or
+ambiguous anchors produce a named unavailable schedule.
+
+See the [numbered divisions, Prashna and Choghadiya source standard](VEDIC_DIVISIONS_PRASHNA_CHOGHADIYA_STANDARD.md).
+
+The Wave 3 returns expose `POST /v1/tithi-pravesha/chart` and
+`POST /v1/varshaphal/monthly/chart`. Tithi Pravesha requires a named Rao
+profile and an explicit timezone for the Gregorian year. It returns all
+eligible phase crossings and supplies a chart when a unique result is
+available. Monthly Tajika accepts months 1–12 and retains the sidereal
+Varshaphal anchors and the selected solar target.
+
+Rath Narayana Dasha exposes `GET /v1/jaimini/extended/narayana-dasha/profile`
+and the corresponding `POST` sequence and active operations. The sequence
+accepts natal D1 placements and optional explicit strength resolutions.
+With a birth UT1 and named year basis, it projects source-year durations
+as half-open UT1 intervals. See the
+[Wave 3 source and verification record](VEDIC_WAVE_3_PRIMARY_SOURCE_CHECKPOINT.md).
 
 Every `VargaPointResponse` includes canonical nullable `deity`, applied
 `d60_method`, `d60_source_references` and `d60_degree_attribution`. Named D60 supplies its corrected deity string; generic divisor
@@ -2142,7 +2668,22 @@ contains normalized input longitude, sign index/name/symbol, applied method,
 D60 degree or mapped longitude. The source commentary example, Capricorn
 13 degrees 25 minutes, yields Pisces; the harmonic method yields Gemini.
 
-Vimshopaka accepts `d60_method` and returns each planet's actual applied
+`POST /v1/varga/vimshopaka` takes all seven classical planets' sidereal
+longitudes and an optional `placement_profile="bphs_santhanam"`. The profile
+applies the Santhanam signs to every division in `shadvarga`, `saptavarga`,
+`dashavarga`, or `shodashavarga` (the default group). The response includes
+the selected `placement_profile`, `scoring_source_references` for each
+planet, and a `placement_source_reference` for each division. An entry in
+another planet's sign includes `d1_lord_relationship`, with the directed
+natural and temporary relationship to its lord. The planet's
+`commentary_grade` contains `matching_grades`, `percent_of_maximum`, and
+the commentary source. Both grades are returned at shared endpoints.
+The applied D60 method is `bphs_santhanam_sign` for `dashavarga` and `shodashavarga`.
+Send either `placement_profile` or `d60_method`. Supplying both yields
+HTTP 422.
+[Vimshopaka source rules and worked examples](VARGA_BACKEND_STANDARD.md#15-santhanam-bphs-vimshopaka)
+
+Without a placement profile, Vimshopaka accepts `d60_method` and returns each planet's actual applied
 method and positional source array. A nondefault selection requires `dashavarga` or `shodashavarga`;
 other groups report null/empty receipts and reject any nondefault selection. See the
 [D60 source standard](D60_SOURCE_ADMISSION_STANDARD.md) for
@@ -2186,6 +2727,16 @@ limits the source claim to the inspected published witness.
 | POST | `/v1/astrocartography/chart/subjects/subplanetary` | `astrocartography_subject_chart_subplanetary_route` |
 | POST | `/v1/astrocartography/fixed-stars` | `fixed_star_astrocartography_route` |
 | POST | `/v1/astrocartography/dynamic/transits` | `dynamic_astrocartography_route` |
+| POST | `/v1/astrocartography/parans/birth-moment` | `birth_moment_parans` |
+| POST | `/v1/astrocartography/zenith-nadir` | `zenith_nadir` |
+| POST | `/v1/astrocartography/prime-vertical` | `prime_vertical` |
+| POST | `/v1/astrocartography/nearest-point` | `nearest_point` |
+| POST | `/v1/astrocartography/relocated-angle-arrivals` | `relocated_arrivals` |
+| POST | `/v1/astrocartography/aspect-lines` | `aspect_lines` |
+| POST | `/v1/astrocartography/midpoint-lines` | `midpoint_lines` |
+| POST | `/v1/astrocartography/relationships/synastry` | `synastry_map` |
+| POST | `/v1/astrocartography/relationships/davison` | `davison_map` |
+| POST | `/v1/astrocartography/relationships/composite` | `composite_map` |
 
 Body-class truth:
 
@@ -2243,13 +2794,65 @@ Track A adds two bounded routes:
   source/frame receipts. Star positions are the apparent place (as the
   planets' lines are), read from the server engine's own kernel; without one
   the route returns `503 kernel_not_ready`.
-- `/v1/astrocartography/dynamic/transits` accepts only strictly increasing,
-  explicit transit epochs and returns exact snapshots plus adjacent meridian
-  or matched-latitude curve displacement receipts.
+- `/v1/astrocartography/dynamic/transits` accepts 1–32 strictly increasing
+  transit epochs in `epochs_jd_ut` (JD UT1) for 1–4 bodies. Supply
+  `observer_latitude` and `observer_longitude` for the event frame. To fix
+  the frame at a natal instant, supply `natal_jd_ut1` and omit observer
+  options. The natal response includes both the event clocks and the fixed
+  natal clocks, plus the same adjacent line-displacement receipts.
 
 Neither route ranks stars or places. Catalog sweeps, interpolation,
 progressed/directed cyclocartography, destination scores, travel advice, and
 interpretation remain excluded.
+
+Birth-moment parans, zenith/nadir, and prime vertical accept a map of
+`directions` keyed by body name. Each direction has `right_ascension_deg`
+and `declination_deg` in the equatorial frame matching `gast_deg`. The
+paran request also carries `jd_ut1` and optionally `horizon_altitude_deg`.
+`lunar_model` is `fixed_direction` by default. The `finite_distance` model
+requires a `Moon` direction and uses the server's ephemeris for the lunar
+horizon. The response carries contacts, diagnostics and `coverage_complete`.
+
+Nearest-point queries take a `line` with `body`, `angle`, RA, declination
+and GAST, and a `site` given as `[latitude, east_longitude]` in degrees.
+An optional `sphere_radius_km` scales the angular distance. Relocated arrivals
+take a body, a fixed `anchor_jd_ut1`, a geographic site, and a UT1 interval.
+The response includes the frozen axes, events, coverage gaps, and source evidence.
+
+Aspect and midpoint requests use a discriminated `source.kind`. Aspect
+sources are `zodiacal` with ecliptic longitude and obliquity,
+`placidian_mundane` with RA and declination, or `epoch` with `body`,
+`jd_ut1`, and `geometry`. Direct sources also supply `gast_deg`.
+Midpoint sources are `positions` with tropical longitudes, GAST, and
+obliquity, or `epoch` with `jd_ut1`. Pass `pairs` to select midpoint axes.
+Each route can evaluate up to 32 `latitudes` per locus and can return sampled
+runs and gaps using `sampling`. Sampling admits up to 65,536 requested
+latitude evaluations across the returned loci.
+
+Relationship maps return MC, IC, ASC, and DSC. Synastry accepts `first` and
+`second` with timezone-aware `dt`, birthplace `latitude` and `longitude`,
+and optional `bodies`. Each selection may include planets or supported,
+loaded small bodies. Each physical identity may appear once per layer.
+The response keeps each layer's UT1, TT, and site. All chart-backed
+relationship maps require birth times that can be converted to UTC.
+
+Davison accepts a nested `chart` with both births, a construction method,
+and optional house settings. `reference_place` requires both reference
+coordinates. Select map bodies at the request root. The mapped observer
+is the method's resolved site.
+
+Composite accepts a nested `chart` with the `midpoint` or `reference_place`
+method, or a `supplied` object with tropical `planets`, optional `nodes`,
+and reference `jd_mean`. House settings apply to `reference_place`.
+For calculated inputs, set `include_nodes` on each birth as needed. A
+topocentric input requires both `observer_lat` and `observer_lon`, with
+optional `observer_elev_m`. Both composite sources require a `frame` with
+`greenwich_sidereal_deg` and `obliquity_deg`. The response includes the
+frame, available construction truth, selected tropical longitudes, and
+lines. Calculated composites also return `natal_sources` in input order,
+with UTC epochs, observer settings, and each selected body's actual
+`body_origins` (`geocentric` or `topocentric`). The supplied source can run
+without an ephemeris and returns `null` for `natal_sources`.
 
 ## Local Space Routes
 
@@ -2257,6 +2860,14 @@ interpretation remain excluded.
 |---|---|---|
 | POST | `/v1/local-space/positions` | `local_space_positions_route` |
 | POST | `/v1/local-space/chart/positions` | `local_space_chart_positions_route` |
+| POST | `/v1/local-space/destination-alignment` | `destination_alignment` |
+| POST | `/v1/local-space/angular-crossings` | `angular_crossings` |
+
+Alignment takes `origin`, `destination`, and `planetary_azimuth_deg`.
+Crossings take `origin`, `planetary_azimuth_deg`, the same fixed-direction
+`line` as nearest-point, and optionally `path` (`forward`, `reverse`, or
+`both`). Coordinates are `[latitude, east_longitude]` in degrees. Both
+routes accept an optional polar reference meridian and sphere radius.
 
 ## Geodetic Routes
 
@@ -2278,11 +2889,31 @@ interpretation remain excluded.
 | POST | `/v1/geodetic/loci` | `geodetic_loci_route` |
 | POST | `/v1/geodetic/chart/loci` | `geodetic_chart_loci_route` |
 | POST | `/v1/geodetic/chart/transits` | `geodetic_chart_transits_route` |
+| POST | `/v1/geodetic/aspect-lines` | `geodetic_aspect_lines` |
+| POST | `/v1/geodetic/midpoint-lines` | `geodetic_midpoint_lines` |
+| POST | `/v1/geodetic/birth-time-loci` | `geodetic_birth_time` |
 
 Comparison isolates per-place failures. Loci return analytic geographic
 curves with forward-angle residuals and exclusion reasons. Transit timing
 uses bounded chart-backed searches with authoritative UT1 epochs and UTC
 renderings.
+
+The fixed-epoch aspect and midpoint routes take either a `positions` source
+with supplied tropical longitudes and a declared `source_frame`, or an
+`epoch` source with `jd_ut1` and selected `bodies`. Both also take fixed
+`obliquity` and optional `latitudes` for point evaluation. Midpoint `pairs`
+accept the snapshot's input names or canonical body IDs, such as `Ceres`
+or `asteroid:Ceres`. Returned axes use canonical identities. Each pair
+must contain two distinct bodies, and each unordered pair can appear once.
+
+Birth-time loci accept `kind` equal to `body`, `aspect`, or `midpoint`,
+a closed UT1 interval of at most 31 days, and fixed `obliquity`. Select
+`body` for the first two kinds or `pair` for midpoint axes. Optional
+`queries` return site membership in order. Aspect queries name a
+`signed_aspect_deg`. Midpoint queries may name the `axis`, `near`, `far`,
+or `unoriented` endpoint. The response distinguishes attained ranges, outer
+enclosures, and gaps. The exact derived witness degrees are rational strings,
+such as `"3/2"`. [Engine bounds and evidence](API_REFERENCE.md#geodetic-aspect-and-midpoint-birth-time-bounds)
 
 ## Galactic Coordinates Routes
 
@@ -2306,6 +2937,23 @@ semantic class, source frame and epoch, coordinate and semantic authorities,
 citations, registry version, and transport-stage receipt. No Local Group
 barycenter is exposed without a declared mass model.
 
+### Galactic Chart Nodes
+
+`POST /v1/galactic/chart/positions` accepts one optional `node_mode`.
+Use `"true"` for `True Node`, `"mean"` for `Mean Node`, or `"both"` to
+append them in that order. Omitted or `null` returns the planet positions.
+The existing `bodies` field selects planets or supported small bodies
+independently of the node mode. Selected nodes are appended to
+`positions` and `provenance.returned_bodies`.
+
+Each node is a geocentric lunar ascending point with ecliptic latitude
+zero, even when an observer is supplied for the Moon. The true node uses
+the serving ephemeris. The IERS mean node includes nutation in longitude
+to express it in the true equinox of date. Both use the chart's TT and
+true obliquity for the same true-ecliptic-of-date to Galactic rotation as
+the planet positions. The reduction stage list identifies each selected
+node calculation.
+
 ## Galactic Houses Routes
 
 | Method | Path | Handler |
@@ -2323,6 +2971,24 @@ barycenter is exposed without a declared mass model.
 | POST | `/v1/gauquelin/chart/sectors` | `gauquelin_chart_sectors_route` |
 
 ## Progressions, Timelords, Dasha, Varshaphal, And Primary Directions
+
+### Vimshottari period starts
+
+Vimshottari `sequence` and `current` include `start_utc` on each period and
+nested subperiod. Pass this ISO 8601 value as `dt` to `/v1/chart`. It is
+converted from the returned `start_jd` in UT1, including birth clipping
+where applicable. `full_start_jd` can precede birth. Pre-1972 conversions
+follow the engine's historical time convention, including the atomic-era
+handoff. For leap seconds or dates outside years 1–9999, `start_utc` is
+`null` because the chart request uses a civil `datetime`. The existing
+`start_date` and `end_date` are calendar renderings of the UT1 boundaries.
+
+`POST /v1/dasha/vimshottari/sequence/by-nakshatra-time` accepts the same
+`natal` and `levels` request as `sequence`. It uses the elapsed time between
+the Moon's sidereal nakshatra ingress and egress to compute the birth
+balance. The response includes both crossings in JD UT1 and nests the
+standard sequence, including `start_utc` on its periods. The other
+Vimshottari operations retain their lunar-arc balance.
 
 ### Exact primary-direction time keys (6.11.0)
 
@@ -2405,6 +3071,14 @@ direction.
 | POST | `/v1/profections/monthly` | `monthly_profection_route` |
 | POST | `/v1/profections/schedule` | `profection_schedule_route` |
 
+The progression profile and network routes, including their `/reduction`
+variants, accept `arc_items` and `time_key_items` alongside secondary
+`items` and `house_frame_items`. Each new list accepts up to 16 individual
+route requests with explicit `method` and optional `converse`. The same
+progression dispatcher and condition reducers govern individual and
+aggregate results. Network requests require distinct engine technique
+names. Reduction receipts retain the technique and direction for each item.
+
 `/v1/profections/schedule` requires timezone-aware natal and current
 datetimes. It computes completed age at the natal civil anniversary in the
 natal timezone, rejects pre-birth instants, and requires
@@ -2463,6 +3137,7 @@ is omitted its raw status is `not_evaluable` and raw peak truth is `null`,
 while the legacy `is_peak_period` compatibility field remains `false`.
 
 | POST | `/v1/dasha/vimshottari/sequence` | `dasha_sequence_route` |
+| POST | `/v1/dasha/vimshottari/sequence/by-nakshatra-time` | `dasha_nakshatra_time_sequence_route` |
 | POST | `/v1/dasha/vimshottari/balance` | `dasha_balance_route` |
 | POST | `/v1/dasha/vimshottari/current` | `dasha_current_route` |
 | POST | `/v1/dasha/vimshottari/profile` | `dasha_profile_route` |
@@ -2477,6 +3152,7 @@ while the legacy `is_peak_period` compatibility field remains `false`.
 | POST | `/v1/dasha/alternate/yogini/chart/profile` | `yogini_chart_profile_route` |
 | POST | `/v1/dasha/alternate/period-profile` | `alternate_period_profile_route` |
 | POST | `/v1/varshaphal/chart` | `varshaphal_chart_route` |
+| POST | `/v1/varshaphal/sixty-hour/chart` | `sixty_hour_tajika_chart_route` |
 | POST | `/v1/varshaphal/judgement/profile` | `varshaphal_judgement_profile_route` |
 | POST | `/v1/varshaphal/judgement/year` | `varshaphal_year_judgement_route` |
 | POST | `/v1/varshaphal/summary` | `varshaphal_year_summary_route` |
@@ -2493,12 +3169,37 @@ while the legacy `is_peak_period` compatibility field remains `false`.
 | POST | `/v1/primary-directions/profile/reduction` | `primary_directions_profile_reduction_route` |
 | POST | `/v1/primary-directions/network` | `primary_directions_network_route` |
 | POST | `/v1/primary-directions/network/reduction` | `primary_directions_network_reduction_route` |
+| POST | `/v1/primary-directions/timeline` | `primary_directions_timeline_route` |
+
+### Rao's sixty-hour Tājika
+
+`POST /v1/varshaphal/sixty-hour/chart` takes `birth_jd_ut1`, a Gregorian
+`return_year`, integer `month` and `period` values from 1 through 12, and
+`latitude` and `longitude`. Optional settings are `timezone` (UTC),
+`ayanamsa_system` (Lahiri), and `house_system` (Placidus). The Gregorian
+year selects the opening annual return. The closing anchor is the next
+sidereal solar return, which can have the same Gregorian year or skip
+the following one.
+
+The response identifies `rao_sixty_hour_sidereal_ephemeris` and returns
+the annual and monthly UT1 bounds, sidereal solar target, local and UTC
+time, and chart. The crossing is null when month 1, period 1 inherits the
+annual return. Every other opening has a solar crossing receipt.
+[Rao's rule and worked example](VEDIC_REMAINING_WORK_REGISTER.md#tājika-below-the-month)
 
 ### Primary-directions transport contract
 
-The eight paths above are stable. The compact and reduction variants share the
-same engine computation; reduction responses add resolved preset/policy, key,
-search-mode, requested observer, and effective house-system truth.
+The compact and reduction variants share the same engine computation.
+Reduction responses add resolved preset/policy, key, search-mode, requested
+observer, and effective house-system truth.
+
+The timeline derives chronology and distributor periods from engine-searched
+arcs. It accepts advanced targets and contexts supported by the chosen policy.
+The deprecated compatibility fields accept `null` for `submitted_arcs` and
+`false` for both `include_relations` and `include_condition`. Submitting an
+arc list, including an empty list, or enabling either expansion returns 422.
+Use `/v1/primary-directions/profile` for expansion of relations or condition
+evidence and `/v1/primary-directions/relations` for submitted-arc relations.
 
 Policy resolution is enum-backed. Canonical preset names are preferred;
 recognized historical aliases remain adapters and the reduction truth preserves
@@ -2584,9 +3285,9 @@ separately from the compatibility perfection-kind `relation_kind` field.
 from the numeric compatibility rate retained on a non-solar submitted arc;
 only the former can support solar-key conversion.
 
-For every `/v1/varshaphal/*` request, the timezone offset supplied on
-`natal_dt` owns the doctrinal civil birth date and therefore the birth year
-used by Muntha and Mudda progression. The offset is not transport-only
+For Varshaphal requests with `natal_dt`, its timezone offset
+owns the doctrinal civil birth date and therefore the birth year used by
+Muntha and Mudda progression. The offset is not transport-only
 metadata: two representations of the same instant may lawfully name different
 local civil birth dates. The natal, query, and focus instants are independently
 reduced from UTC to UT1 before astronomical computation.
@@ -2597,6 +3298,7 @@ reduced from UTC to UT1 before astronomical computation.
 |---|---|---|
 | POST | `/v1/stars/position` | `star_position` |
 | POST | `/v1/stars/bulk` | `stars_bulk` |
+| POST | `/v1/stars/conditions` | `star_conditions_route` |
 | GET | `/v1/stars/list` | `list_stars` |
 | GET | `/v1/stars/variable/list` | `list_variable_stars_route` |
 | GET | `/v1/stars/variable/{name}` | `variable_star_catalog_route` |
@@ -2608,8 +3310,10 @@ reduced from UTC to UT1 before astronomical computation.
 | GET | `/v1/stars/multiple/{name}` | `multiple_star_catalog_route` |
 | POST | `/v1/stars/multiple/state` | `multiple_star_state_route` |
 | POST | `/v1/asteroids/position` | `asteroid_position` |
+| GET | `/v1/asteroids/identity` | `asteroid_identity_route` |
 | POST | `/v1/asteroids/bulk` | `asteroids_bulk` |
 | GET | `/v1/asteroids/list` | `list_asteroids` |
+| GET | `/v1/asteroids/classes` | `asteroid_classes_route` |
 | GET | `/v1/asteroids/subsets` | `asteroid_subsets` |
 | GET | `/v1/asteroids/subsets/{subset}/list` | `asteroid_subset_list` |
 | POST | `/v1/asteroids/subsets/{subset}/positions` | `asteroid_subset_positions` |
@@ -2633,6 +3337,7 @@ reduced from UTC to UT1 before astronomical computation.
 | POST | `/v1/orbits/class` | `orbit_class_route` |
 | POST | `/v1/orbits/class/batch` | `orbit_class_batch_route` |
 | POST | `/v1/phenomena/planet` | `planet_phenomena_route` |
+| POST | `/v1/phenomena/orbital-period-ratio` | `orbital_period_ratio_route` |
 | POST | `/v1/phenomena/orbital-events` | `orbital_phenomena_events_route` |
 | POST | `/v1/phenomena/proximity` | `proximity_events_route` |
 | POST | `/v1/solar-condition/instant` | `solar_condition_instant_route` |
@@ -2712,6 +3417,14 @@ reduced from UTC to UT1 before astronomical computation.
 
 All products are true ecliptic and equinox of date, computed at the request's
 UTC instant converted to TT.
+
+`POST /v1/stars/conditions` takes one to 32 `stars` at a timezone-aware
+`dt`, with a shared `product`. It returns the sovereign position receipts,
+condition profile, and relation network over those same resolved stars.
+Queries must resolve to distinct catalogue identities. The default
+`skip_missing` reports lookup misses separately, and `skip_missing: false`
+rejects the request on a miss. The apparent product uses the serving
+planetary kernel.
 
 - Any other `product` value is rejected with HTTP `422`.
 - An `apparent` request on a server engine without a planetary kernel fails
@@ -2883,6 +3596,8 @@ The admitted asteroid REST surface is the bounded synchronous
 - `POST /v1/asteroids/position`
 - `POST /v1/asteroids/bulk`
 - `GET /v1/asteroids/list`
+- `GET /v1/asteroids/identity`
+- `GET /v1/asteroids/classes`
 
 Position and bulk responses include geocentric tropical ecliptic longitude,
 latitude, distance, speed, retrograde state, zodiac sign fields, and explicit
@@ -2890,6 +3605,19 @@ provenance. The provenance records the requested datetime, normalized UTC
 datetime, UT Julian Day, requested and returned asteroid identity, returned
 NAIF ID, kernel source, known-catalog truth, loaded-kernel availability, NAIF
 convention, frame, and transport stage sequence.
+
+Use `GET /v1/asteroids/identity?body=2006%20QH181` or `?body=50361603` for
+exact catalog lookup. The response identifies the canonical name, NAIF ID,
+provisional designation, and loaded-kernel availability. A provisional object
+has `mpc_number: null` and the convention
+`explicit_jpl_spk_id_for_provisional_designation`. A numbered object reports
+its MPC number and `small_body_naif_id_2000000_plus_catalog_number`. Identity
+lookup works for catalog entries whose trajectories are absent from the
+loaded reader. A catalog miss returns HTTP 404.
+
+Position and bulk requests accept a designation or a full NAIF ID as a JSON
+integer or decimal string. Their provenance reports the ID convention for
+the returned object.
 
 The route family distinguishes a known asteroid identity in `ASTEROID_NAIF`
 from a body actually covered by the loaded small-body reader. `is_sovereign` is
@@ -2902,6 +3630,30 @@ positions, asteroid photometry, rendered maps, kernel manifest management, or
 full small-body migration proof. Explicit selected-asteroid Astrocartography is
 admitted under `/v1/astrocartography/chart/subjects/*`; catalog-wide asteroid
 Astrocartography sweeps remain deferred.
+
+#### Published asteroid classes
+
+`GET /v1/asteroids/classes` pages Moira's bundled JPL SBDB-derived
+orbit-class registry. For example, use
+`GET /v1/asteroids/classes?class_code=TNO&limit=100` to browse
+trans-Neptunian objects. Omit `class_code` to page across all classes.
+`offset` is zero-based and defaults to zero. `limit` defaults to 100
+and accepts 1–500.
+
+The route sorts matching records by ascending NAIF ID before slicing the page.
+`total_available` counts all matching catalog records before pagination.
+Pass the returned `next_offset` with the same `class_code` and `limit`
+to continue. A null `next_offset` marks the final page. Valid codes with no
+records and offsets at or past the end return an empty page. Unrecognized codes
+and invalid page bounds return HTTP 422. An unavailable bundled registry returns
+HTTP 503.
+
+Each row includes the published class code and title, canonical identity,
+numbered or provisional ID fields, and `loaded_kernel_available`. Kernel
+coverage affects that flag alone. The source is the bundled registry,
+including its published main-belt assignments and provisional records.
+Epoch-specific osculating classification is available at
+`POST /v1/orbits/class`.
 
 ### Asteroid Subset And Family REST Admission Boundary
 
@@ -3042,39 +3794,52 @@ The admitted P-GAP-03 and Stage 6 orbital REST surface is the bounded synchronou
 - `POST /v1/orbits/class`
 - `POST /v1/orbits/class/batch`
 
-`/v1/orbits/elements` exposes one epoch's heliocentric fixed-J2000-ecliptic
-osculating elements for an admitted major planet, asteroid, or comet. The request `jd_ut` is UT1;
-the state is evaluated at the bound TDB epoch and `epoch_jd` is TT. The time
-block returns all three numerical epochs, Delta T, TDB-minus-TT, source-owned
-Delta-T policy, and the pinned NAIF `naif0012` conversion receipt.
+#### Strict orbit variants
 
-The response preserves the existing element field names and adds path-free,
-allowlisted provenance for the JPL Horizons gravity policy, exact frame
-construction, every routed SPK source leg and closed coverage interval, and
-the conic singularity thresholds. For parabolic and hyperbolic trajectories ($e \ge 1.0$),
-the open-conic fields `semi_major_axis_au`, `aphelion_distance_au`, `orbital_period_days`,
-`mean_anomaly_deg`, and `mean_motion_deg_per_day` are nullable and return `None`.
-It identifies the strict engine entrypoint as `osculating_elements`, even though transport
-fixes the policy to `center=SUN` and `frame=J2000_ECLIPTIC`.
+Both routes require `body` and a UT1 Julian day, `jd_ut`. The optional
+`center` defaults to `SUN` for admitted planets and small bodies. Request
+`body: "Moon"` with `center: "EARTH"` for a geocentric lunar result. The
+engine owns body and center admission and SPK coverage.
 
-`/v1/orbits/distance-extremes` exposes the next heliocentric perihelion and
-aphelion events after `jd_ut` on the live heliocentric distance curve for planets
-and admitted small bodies. The response records that the events are semantic extrema,
-not a forced chronological pair and not merely algebra from one epoch's osculating ellipse.
-It adapts the versioned `apsidal_passages` engine with `center=SUN` and
-`direction=NEXT`. Its legacy `perihelion_jd` and `aphelion_jd` fields are TT;
-the request is UT1 and all sampled states and roots are TDB. If a passage outcome is not
-`FOUND` (e.g. open conics lacking an apocenter, or outside coverage window), an
-`OrbitalPassageUnavailableError` is mapped cleanly to HTTP 422 (`orbital_event_availability`).
+`POST /v1/orbits/elements` accepts `frame` values `J2000_ECLIPTIC` (default),
+`MEAN_ECLIPTIC_OF_DATE`, and `TRUE_ECLIPTIC_OF_DATE`. The actual frame model,
+router branch, and applicable TT interval are in `provenance.frame_construction`.
+The engine returns HTTP 422 with `frame_outside_model_range` for an unsupported
+frame epoch. The state is evaluated at TDB and `elements.epoch_jd` is TT.
 
-The distance-extremes `time` block returns `jd_ut`, `epoch_tt`, `epoch_tdb`,
-Delta T, TDB-minus-TT, and the same source-owned Delta-T/pinned-NAIF conversion
-receipt as the elements route. Its allowlisted provenance contains both typed
-passage outcomes and the search algorithm, gravity policy, fixed route-plan
-identity, exact route entries and source legs, per-segment evaluation counts,
-seam-continuity measurements, search interval, fixed numerical policy, and
-total evaluation count. Local paths and arbitrary exception text are never
-serialized.
+Sun-centered elements use `arg_perihelion_deg`, `perihelion_distance_au`, and
+`aphelion_distance_au`. Earth-centered elements use `arg_perigee_deg`,
+`perigee_distance_au`, and `apogee_distance_au`. Undefined values are JSON
+`null`. The provenance reports the conic `shape`, the engine's canonical
+`undefined` fields and reasons, and the singularity thresholds. It also
+reports the JPL Horizons gravity policy, routed SPK source legs, and coverage.
+
+`POST /v1/orbits/distance-extremes` finds the nearest minimum and maximum
+distance from the selected center in the requested direction. `direction` is
+`NEXT` by default and also accepts `PREVIOUS`. The search starts at the bound
+TDB epoch inclusively. `max_days` is an optional positive finite number of TDB
+days. With no explicit bound, an elliptic search uses 1.5 osculating periods
+and other searches use the verified route coverage. All searches respect
+verified coverage and the engine's evaluation budget.
+
+The default Sun/next search without an explicit bound retains HTTP 422
+(`passage_unavailable`) when either event is unavailable. A completed search
+with `max_days`, `PREVIOUS`, or `EARTH` returns HTTP 200 with independent
+`FOUND`, `NOT_IN_WINDOW`, or `BEYOND_COVERAGE` outcomes in
+`provenance.pericenter` and `provenance.apocenter`. The convenience dates
+(`perihelion_jd` and `aphelion_jd`, or `perigee_jd` and `apogee_jd`) are
+TT Julian days. Their accompanying distances are in AU. A missing passage
+has `null` for both values.
+
+Both routes return numerical UT1, TT, and TDB epochs in `time`, with
+Delta T, TDB-minus-TT, and the engine's Delta-T and NAIF conversion receipts.
+Passage outcomes carry all three event times when found. The passage search
+receipt includes the actual searched TDB interval, window source, route
+schedule, source legs, seam checks, evaluation budget and count. The receipts
+are path-free. Numerical probes may extend outside the requested event
+window to check its boundary.
+
+#### Orbit classification
 
 `POST /v1/orbits/class` and `POST /v1/orbits/class/batch` compute heliocentric
 osculating small-body orbit classifications according to official JPL Small-Body
@@ -3090,18 +3855,13 @@ The batch variant `POST /v1/orbits/class/batch` accepts up to 128 targets evalua
 the same epoch, provides bounded error isolation per item with path redaction, and echoes
 the batch request parameters.
 
-This admission does not expose the strict Python API's Moon or EMB heliocentric orbital queries;
-selectable centers/reference planes; circular/equatorial undefined fields;
-mean element tables; Uranian mean elements; visual-binary Campbell elements;
-apparent or light-time-corrected element products; dense ephemeris tables; or
-kernel-path mutation. Those require a separately versioned transport design.
-
 ### Generic Phenomena And Solar Conditions REST Admission Boundary
 
 The admitted P-GAP-04 REST surface is the bounded synchronous generic
 phenomena and solar-condition surface:
 
 - `POST /v1/phenomena/planet`
+- `POST /v1/phenomena/orbital-period-ratio`
 - `POST /v1/phenomena/orbital-events`
 - `POST /v1/phenomena/proximity`
 - `POST /v1/solar-condition/instant`
@@ -3110,6 +3870,28 @@ phenomena and solar-condition surface:
 `/v1/phenomena/planet` exposes one instant's physical/photometric state for
 an admitted body: phase angle, illuminated fraction, elongation, angular
 diameter, and apparent magnitude.
+
+#### Nominal orbital-period ratios
+
+`POST /v1/phenomena/orbital-period-ratio` takes an ordered body pair.
+
+```json
+{"body1": "Jupiter", "body2": "Saturn"}
+```
+
+The response gives both mean sidereal periods in Earth days from
+`period_source: "Body.SIDEREAL_PERIODS"`. The dimensionless
+`mean_period_ratio` divides the period of `body1` by that of `body2`,
+as recorded in `ratio_direction`. `synodic_interval_days` is the
+reciprocal of the absolute difference between the two mean orbital
+frequencies. Reversing the pair inverts the ratio and preserves the interval.
+
+The bundled table covers Mercury through Neptune and Pluto. Pairs with
+missing or identical periods return HTTP 422. This kernel-free calculation
+uses fixed table values at every request. Actual conjunction epochs depend on
+the ephemeris, and physical orbital resonance requires dynamical evidence.
+
+#### Bounded events and solar conditions
 
 `/v1/phenomena/orbital-events` exposes a bounded event search over admitted
 event kinds: greatest eastern/western elongation for Mercury and Venus, and
@@ -3277,6 +4059,31 @@ phase angle and does not require a kernel. Synodic phase, elongation,
 phase-angle, angular-diameter, and apparent-magnitude routes are direct
 one-epoch products over engine-supported bodies and preserve product-specific
 basis and kernel requirement truth in provenance.
+
+#### Eight-phase synodic cycle
+
+`POST /v1/phase/synodic` takes an ordered pair of bodies and a UT1 Julian day.
+The default `phase_model: "four_phase"` preserves the existing
+`conjunction`, `waxing`, `opposition`, and `waning` labels.
+To request the eight-phase cycle, send:
+
+```json
+{"body1": "Sun", "body2": "Moon", "jd_ut": 2451545.0, "phase_model": "eight_phase"}
+```
+
+The eight-phase result returns `body1_longitude_deg` and
+`body2_longitude_deg` from the apparent geocentric ecliptic reduction.
+`angle` is the forward difference from the first longitude to the second
+in degrees, normalized to `[0, 360)`. `is_waxing` is true only when the
+angle is strictly between 0° and 180°.
+
+The eight `state` values are, in cycle order, `new`, `waxing_crescent`,
+`first_quarter`, `waxing_gibbous`, `full`, `waning_gibbous`,
+`last_quarter`, and `waning_crescent`. Each state spans a 45° sector
+centered on the corresponding multiple of 45°. A boundary belongs to the
+sector beginning there. `new` wraps through 0° and covers
+`[337.5°, 360°)` and `[0°, 22.5°)`. Set `include_state: false` to omit
+the label while keeping the geometry and waxing flag in the eight-phase result.
 
 Angular diameter is admitted only for the engine radius-table support set:
 Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto.
@@ -3827,15 +4634,18 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/aspects/motion-witness` | relationship | `aspect_motion_witness_route_v1_aspects_motion_witness_post` |
 | `GET` | `/v1/aspects/optional-sets` | relationship | `optional_aspect_sets_route_v1_aspects_optional_sets_get` |
 | `POST` | `/v1/asteroids/bulk` | asteroids (fast small-body) | `asteroids_bulk_v1_asteroids_bulk_post` |
+| `GET` | `/v1/asteroids/classes` | asteroids (fast small-body) | `asteroid_classes_route_v1_asteroids_classes_get` |
 | `GET` | `/v1/asteroids/families/by-number/{number}` | asteroids (fast small-body) | `asteroid_family_by_number_v1_asteroids_families_by_number__number__get` |
 | `POST` | `/v1/asteroids/families/chart` | asteroids (fast small-body) | `asteroid_families_in_chart_v1_asteroids_families_chart_post` |
 | `POST` | `/v1/asteroids/families/chart/resonance-network` | asteroids (fast small-body) | `asteroid_family_resonance_network_v1_asteroids_families_chart_resonance_network_post` |
 | `GET` | `/v1/asteroids/families/{family_name}/members` | asteroids (fast small-body) | `asteroid_family_members_v1_asteroids_families__family_name__members_get` |
+| `GET` | `/v1/asteroids/identity` | asteroids (fast small-body) | `asteroid_identity_route_v1_asteroids_identity_get` |
 | `GET` | `/v1/asteroids/list` | asteroids (fast small-body) | `list_asteroids_v1_asteroids_list_get` |
 | `POST` | `/v1/asteroids/position` | asteroids (fast small-body) | `asteroid_position_v1_asteroids_position_post` |
 | `GET` | `/v1/asteroids/subsets` | asteroids (fast small-body) | `asteroid_subsets_v1_asteroids_subsets_get` |
 | `GET` | `/v1/asteroids/subsets/{subset}/list` | asteroids (fast small-body) | `asteroid_subset_list_v1_asteroids_subsets__subset__list_get` |
 | `POST` | `/v1/asteroids/subsets/{subset}/positions` | asteroids (fast small-body) | `asteroid_subset_positions_v1_asteroids_subsets__subset__positions_post` |
+| `POST` | `/v1/astrocartography/aspect-lines` | astrocartography | `aspect_lines_v1_astrocartography_aspect_lines_post` |
 | `POST` | `/v1/astrocartography/chart/lines` | astrocartography | `astrocartography_chart_lines_route_v1_astrocartography_chart_lines_post` |
 | `POST` | `/v1/astrocartography/chart/subjects/lines` | astrocartography | `astrocartography_subject_chart_lines_route_v1_astrocartography_chart_subjects_lines_post` |
 | `POST` | `/v1/astrocartography/chart/subjects/subplanetary` | astrocartography | `astrocartography_subject_chart_subplanetary_route_v1_astrocartography_chart_subjects_subplanetary_post` |
@@ -3843,7 +4653,16 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/astrocartography/dynamic/transits` | astrocartography | `dynamic_astrocartography_route_v1_astrocartography_dynamic_transits_post` |
 | `POST` | `/v1/astrocartography/fixed-stars` | astrocartography | `fixed_star_astrocartography_route_v1_astrocartography_fixed_stars_post` |
 | `POST` | `/v1/astrocartography/lines` | astrocartography | `astrocartography_lines_route_v1_astrocartography_lines_post` |
+| `POST` | `/v1/astrocartography/midpoint-lines` | astrocartography | `midpoint_lines_v1_astrocartography_midpoint_lines_post` |
+| `POST` | `/v1/astrocartography/nearest-point` | astrocartography | `nearest_point_v1_astrocartography_nearest_point_post` |
+| `POST` | `/v1/astrocartography/parans/birth-moment` | astrocartography | `birth_moment_parans_v1_astrocartography_parans_birth_moment_post` |
+| `POST` | `/v1/astrocartography/prime-vertical` | astrocartography | `prime_vertical_v1_astrocartography_prime_vertical_post` |
+| `POST` | `/v1/astrocartography/relationships/composite` | astrocartography | `composite_map_v1_astrocartography_relationships_composite_post` |
+| `POST` | `/v1/astrocartography/relationships/davison` | astrocartography | `davison_map_v1_astrocartography_relationships_davison_post` |
+| `POST` | `/v1/astrocartography/relationships/synastry` | astrocartography | `synastry_map_v1_astrocartography_relationships_synastry_post` |
+| `POST` | `/v1/astrocartography/relocated-angle-arrivals` | astrocartography | `relocated_arrivals_v1_astrocartography_relocated_angle_arrivals_post` |
 | `POST` | `/v1/astrocartography/subplanetary` | astrocartography | `astrocartography_subplanetary_route_v1_astrocartography_subplanetary_post` |
+| `POST` | `/v1/astrocartography/zenith-nadir` | astrocartography | `zenith_nadir_v1_astrocartography_zenith_nadir_post` |
 | `POST` | `/v1/astrodynes/chart` | astrodynes | `astrodynes_chart_route_v1_astrodynes_chart_post` |
 | `GET` | `/v1/astrodynes/doctrine` | astrodynes | `astrodynes_doctrine_route_v1_astrodynes_doctrine_get` |
 | `POST` | `/v1/astrodynes/geometry` | astrodynes | `astrodynes_geometry_route_v1_astrodynes_geometry_post` |
@@ -3874,11 +4693,14 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/chart` | chart | `chart_route_v1_chart_post` |
 | `POST` | `/v1/chart-shape/classify` | relationship | `chart_shape_route_v1_chart_shape_classify_post` |
 | `POST` | `/v1/chart/reduction` | chart | `chart_reduction_route_v1_chart_reduction_post` |
+| `POST` | `/v1/chart/relocated` | chart | `natal_relocation_route_v1_chart_relocated_post` |
+| `POST` | `/v1/chart/sidereal` | sidereal | `sidereal_chart_route_v1_chart_sidereal_post` |
 | `POST` | `/v1/comets/bulk` | comets (fast small-body) | `comets_bulk_v1_comets_bulk_post` |
 | `GET` | `/v1/comets/list` | comets (fast small-body) | `list_comets_v1_comets_list_get` |
 | `POST` | `/v1/comets/position` | comets (fast small-body) | `comet_position_v1_comets_position_post` |
 | `POST` | `/v1/composite/chart` | relationship | `composite_chart_route_v1_composite_chart_post` |
 | `POST` | `/v1/composite/transits` | relationship | `composite_transits_route_v1_composite_transits_post` |
+| `POST` | `/v1/coordinates/transform` | coordinates | `coordinate_transform_route_v1_coordinates_transform_post` |
 | `POST` | `/v1/dasha/alternate/ashtottari/chart/profile` | alternate-dashas | `ashtottari_chart_profile_route_v1_dasha_alternate_ashtottari_chart_profile_post` |
 | `POST` | `/v1/dasha/alternate/ashtottari/chart/sequence` | alternate-dashas | `ashtottari_chart_sequence_route_v1_dasha_alternate_ashtottari_chart_sequence_post` |
 | `POST` | `/v1/dasha/alternate/ashtottari/profile` | alternate-dashas | `ashtottari_profile_route_v1_dasha_alternate_ashtottari_profile_post` |
@@ -3898,6 +4720,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/dasha/vimshottari/lord-pair` | dasha | `dasha_lord_pair_route_v1_dasha_vimshottari_lord_pair_post` |
 | `POST` | `/v1/dasha/vimshottari/profile` | dasha | `dasha_profile_route_v1_dasha_vimshottari_profile_post` |
 | `POST` | `/v1/dasha/vimshottari/sequence` | dasha | `dasha_sequence_route_v1_dasha_vimshottari_sequence_post` |
+| `POST` | `/v1/dasha/vimshottari/sequence/by-nakshatra-time` | dasha | `dasha_nakshatra_time_sequence_route_v1_dasha_vimshottari_sequence_by_nakshatra_time_post` |
 | `POST` | `/v1/davison/chart` | relationship | `davison_chart_route_v1_davison_chart_post` |
 | `POST` | `/v1/davison/transits` | relationship | `davison_transits_route_v1_davison_transits_post` |
 | `POST` | `/v1/decanates/chaldean-face` | decanates | `chaldean_face_route_v1_decanates_chaldean_face_post` |
@@ -3921,6 +4744,9 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/dignities/chart/network` | dignities | `dignities_chart_network_route_v1_dignities_chart_network_post` |
 | `POST` | `/v1/dignities/chart/profile` | dignities | `dignities_chart_profile_route_v1_dignities_chart_profile_post` |
 | `POST` | `/v1/dignities/chart/receptions` | dignities | `dignities_chart_receptions_route_v1_dignities_chart_receptions_post` |
+| `POST` | `/v1/dignities/dispositorship/compare` | dignities | `dispositorship_compare_route_v1_dignities_dispositorship_compare_post` |
+| `POST` | `/v1/dignities/dispositorship/network` | dignities | `dispositorship_network_route_v1_dignities_dispositorship_network_post` |
+| `POST` | `/v1/dignities/dispositorship/subsystem` | dignities | `dispositorship_subsystem_route_v1_dignities_dispositorship_subsystem_post` |
 | `POST` | `/v1/draconic/chart` | draconic | `draconic_chart_route_v1_draconic_chart_post` |
 | `POST` | `/v1/draconic/longitude` | draconic | `draconic_longitude_route_v1_draconic_longitude_post` |
 | `POST` | `/v1/draconic/positions` | draconic | `draconic_positions_route_v1_draconic_positions_post` |
@@ -3931,6 +4757,8 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/eclipses/lunar/previous` | phenomena | `previous_lunar_eclipse_route_v1_eclipses_lunar_previous_post` |
 | `POST` | `/v1/eclipses/lunar/shadow-candidate` | eclipse diagnostics | `lunar_shadow_candidate_route_v1_eclipses_lunar_shadow_candidate_post` |
 | `POST` | `/v1/eclipses/lunar/visibility` | phenomena | `lunar_eclipse_visibility_route_v1_eclipses_lunar_visibility_post` |
+| `POST` | `/v1/eclipses/natal-contacts` | phenomena | `natal_eclipse_contacts_route_v1_eclipses_natal_contacts_post` |
+| `POST` | `/v1/eclipses/snapshot` | phenomena | `eclipse_snapshot_route_v1_eclipses_snapshot_post` |
 | `POST` | `/v1/eclipses/solar/bounded-evidence` | eclipse diagnostics | `solar_bounded_evidence_route_v1_eclipses_solar_bounded_evidence_post` |
 | `POST` | `/v1/eclipses/solar/cartography` | phenomena | `solar_eclipse_cartography_route_v1_eclipses_solar_cartography_post` |
 | `POST` | `/v1/eclipses/solar/central-cap-diagnostic` | eclipse diagnostics | `clipped_central_boundary_route_v1_eclipses_solar_central_cap_diagnostic_post` |
@@ -3984,6 +4812,8 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/gauquelin/chart/sectors` | gauquelin | `gauquelin_chart_sectors_route_v1_gauquelin_chart_sectors_post` |
 | `POST` | `/v1/gauquelin/sector` | gauquelin | `gauquelin_sector_route_v1_gauquelin_sector_post` |
 | `POST` | `/v1/gauquelin/sectors` | gauquelin | `gauquelin_sectors_route_v1_gauquelin_sectors_post` |
+| `POST` | `/v1/geodetic/aspect-lines` | geodetic | `geodetic_aspect_lines_v1_geodetic_aspect_lines_post` |
+| `POST` | `/v1/geodetic/birth-time-loci` | geodetic | `geodetic_birth_time_v1_geodetic_birth_time_loci_post` |
 | `POST` | `/v1/geodetic/chart/compare` | geodetic | `geodetic_chart_compare_route_v1_geodetic_chart_compare_post` |
 | `POST` | `/v1/geodetic/chart/equivalents` | geodetic | `geodetic_chart_equivalents_route_v1_geodetic_chart_equivalents_post` |
 | `POST` | `/v1/geodetic/chart/houses` | geodetic | `geodetic_chart_houses_route_v1_geodetic_chart_houses_post` |
@@ -3997,6 +4827,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/geodetic/houses` | geodetic | `geodetic_houses_route_v1_geodetic_houses_post` |
 | `POST` | `/v1/geodetic/location-chart` | geodetic | `geodetic_location_chart_route_v1_geodetic_location_chart_post` |
 | `POST` | `/v1/geodetic/loci` | geodetic | `geodetic_loci_route_v1_geodetic_loci_post` |
+| `POST` | `/v1/geodetic/midpoint-lines` | geodetic | `geodetic_midpoint_lines_v1_geodetic_midpoint_lines_post` |
 | `POST` | `/v1/geodetic/overlay` | geodetic | `geodetic_overlay_route_v1_geodetic_overlay_post` |
 | `POST` | `/v1/geodetic/sensitivity` | geodetic | `geodetic_sensitivity_route_v1_geodetic_sensitivity_post` |
 | `POST` | `/v1/geodetic/uncertainty` | geodetic | `geodetic_uncertainty_route_v1_geodetic_uncertainty_post` |
@@ -4026,6 +4857,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/harmonics/transit-forecast` | harmonics | `harmonic_transit_forecast_route_v1_harmonics_transit_forecast_post` |
 | `POST` | `/v1/heliacal/phasis` | phenomena | `heliacal_phasis_route_v1_heliacal_phasis_post` |
 | `POST` | `/v1/heliacal/planet` | phenomena | `planet_heliacal_event_route_v1_heliacal_planet_post` |
+| `POST` | `/v1/heliacal/stellar-catalogue` | phenomena | `stellar_visibility_catalogue_route_v1_heliacal_stellar_catalogue_post` |
 | `POST` | `/v1/heliacal/visibility-event` | phenomena | `general_visibility_event_route_v1_heliacal_visibility_event_post` |
 | `POST` | `/v1/hellenistic/chart-profile` | hellenistic-profile | `hellenistic_chart_profile_route_v1_hellenistic_chart_profile_post` |
 | `POST` | `/v1/hellenistic/circumambulations` | hellenistic-systems | `circumambulations_route_v1_hellenistic_circumambulations_post` |
@@ -4038,9 +4870,12 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/horary/lilly-reception` | horary | `horary_lilly_reception` |
 | `POST` | `/v1/horary/perfection-routes` | horary | `horary_perfection_routes` |
 | `POST` | `/v1/houses` | chart | `houses_route_v1_houses_post` |
+| `POST` | `/v1/houses/armc` | chart | `houses_from_armc_route_v1_houses_armc_post` |
+| `POST` | `/v1/houses/compare` | chart | `house_comparison_route_v1_houses_compare_post` |
 | `POST` | `/v1/houses/dynamics` | chart | `house_dynamics_route_v1_houses_dynamics_post` |
 | `POST` | `/v1/houses/dynamics/analytical` | chart | `analytical_house_dynamics_route_v1_houses_dynamics_analytical_post` |
 | `POST` | `/v1/houses/dynamics/armc` | chart | `house_dynamics_from_armc_route_v1_houses_dynamics_armc_post` |
+| `POST` | `/v1/houses/placements/compare` | chart | `house_placement_comparison_route_v1_houses_placements_compare_post` |
 | `POST` | `/v1/houses/polar-admissibility` | chart | `houses_polar_admissibility_route_v1_houses_polar_admissibility_post` |
 | `POST` | `/v1/houses/reduction` | chart | `houses_reduction_route_v1_houses_reduction_post` |
 | `POST` | `/v1/huber/age-point` | huber | `huber_age_point_route_v1_huber_age_point_post` |
@@ -4068,12 +4903,29 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/jaimini/extended/chara-dasha` | jaimini | `chara_dasha_route_v1_jaimini_extended_chara_dasha_post` |
 | `POST` | `/v1/jaimini/extended/chara-dasha/profile` | jaimini | `chara_profile_route_v1_jaimini_extended_chara_dasha_profile_post` |
 | `POST` | `/v1/jaimini/extended/karakamsa` | jaimini | `karakamsa_route_v1_jaimini_extended_karakamsa_post` |
+| `POST` | `/v1/jaimini/extended/narayana-dasha/active` | jaimini | `narayana_active_route_v1_jaimini_extended_narayana_dasha_active_post` |
+| `GET` | `/v1/jaimini/extended/narayana-dasha/profile` | jaimini | `narayana_profile_route_v1_jaimini_extended_narayana_dasha_profile_get` |
+| `POST` | `/v1/jaimini/extended/narayana-dasha/sequence` | jaimini | `narayana_sequence_route_v1_jaimini_extended_narayana_dasha_sequence_post` |
 | `GET` | `/v1/jaimini/extended/profiles` | jaimini | `jaimini_profiles_route_v1_jaimini_extended_profiles_get` |
 | `POST` | `/v1/jaimini/karakas` | jaimini | `jaimini_karakas_route_v1_jaimini_karakas_post` |
 | `POST` | `/v1/jaimini/karakas/condition` | jaimini | `jaimini_karakas_condition_route_v1_jaimini_karakas_condition_post` |
 | `POST` | `/v1/jaimini/karakas/pair` | jaimini | `jaimini_karakas_pair_route_v1_jaimini_karakas_pair_post` |
 | `POST` | `/v1/jaimini/karakas/profile` | jaimini | `jaimini_karakas_profile_route_v1_jaimini_karakas_profile_post` |
+| `POST` | `/v1/kp/chart` | kp | `kp_chart_route_v1_kp_chart_post` |
+| `POST` | `/v1/kp/chart/period-interpretation` | kp | `kp_chart_period_interpretation_route_v1_kp_chart_period_interpretation_post` |
+| `POST` | `/v1/kp/chart/ruling-planets` | kp | `kp_chart_ruling_planets_route_v1_kp_chart_ruling_planets_post` |
+| `POST` | `/v1/kp/chart/significators` | kp | `kp_chart_significators_route_v1_kp_chart_significators_post` |
+| `POST` | `/v1/kp/horary/cusp` | kp | `kp_horary_cusp_route_v1_kp_horary_cusp_post` |
+| `POST` | `/v1/kp/longitude` | kp | `kp_longitude_route_v1_kp_longitude_post` |
+| `POST` | `/v1/kp/period-interpretation` | kp | `kp_period_interpretation_route_v1_kp_period_interpretation_post` |
+| `GET` | `/v1/kp/profiles` | kp | `kp_profiles_route_v1_kp_profiles_get` |
+| `POST` | `/v1/kp/ruling-planets` | kp | `kp_ruling_planets_route_v1_kp_ruling_planets_post` |
+| `POST` | `/v1/kp/significators` | kp | `kp_significators_route_v1_kp_significators_post` |
+| `POST` | `/v1/kuta/match` | kuta | `kuta_match_route_v1_kuta_match_post` |
+| `GET` | `/v1/kuta/profiles` | kuta | `kuta_profiles_route_v1_kuta_profiles_get` |
+| `POST` | `/v1/local-space/angular-crossings` | local-space | `angular_crossings_v1_local_space_angular_crossings_post` |
 | `POST` | `/v1/local-space/chart/positions` | local-space | `local_space_chart_positions_route_v1_local_space_chart_positions_post` |
+| `POST` | `/v1/local-space/destination-alignment` | local-space | `destination_alignment_v1_local_space_destination_alignment_post` |
 | `POST` | `/v1/local-space/positions` | local-space | `local_space_positions_route_v1_local_space_positions_post` |
 | `GET` | `/v1/locations/search` | website-locations | `location_search_route_v1_locations_search_get` |
 | `POST` | `/v1/locations/timezone/validate` | website-locations | `timezone_validate_route_v1_locations_timezone_validate_post` |
@@ -4088,15 +4940,18 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/lots/chart/network` | lots | `lots_chart_network_route_v1_lots_chart_network_post` |
 | `POST` | `/v1/lots/chart/profile` | lots | `lots_chart_profile_route_v1_lots_chart_profile_post` |
 | `POST` | `/v1/lunar-phases` | predictive | `lunar_phase_route_v1_lunar_phases_post` |
+| `POST` | `/v1/lunar-phases/prenatal-syzygy` | predictive | `prenatal_syzygy_route_v1_lunar_phases_prenatal_syzygy_post` |
 | `POST` | `/v1/manazil/bulk` | manazil | `manazil_bulk_route_v1_manazil_bulk_post` |
 | `GET` | `/v1/manazil/catalog` | manazil | `manazil_catalog_route_v1_manazil_catalog_get` |
 | `POST` | `/v1/manazil/position` | manazil | `manazil_position_route_v1_manazil_position_post` |
 | `GET` | `/v1/manazil/traditions/{tradition}/mansions/{mansion_index}` | manazil | `manazil_tradition_lookup_route_v1_manazil_traditions__tradition__mansions__mansion_index__get` |
 | `GET` | `/v1/meta/routes` | meta | `route_catalog_v1_meta_routes_get` |
+| `POST` | `/v1/midpoints/activations` | relationship | `midpoint_activations_route_v1_midpoints_activations_post` |
 | `POST` | `/v1/midpoints/calculate` | relationship | `midpoints_route_v1_midpoints_calculate_post` |
 | `POST` | `/v1/midpoints/clusters` | relationship | `midpoint_clusters_route_v1_midpoints_clusters_post` |
 | `POST` | `/v1/midpoints/pictures` | relationship | `midpoint_pictures_route_v1_midpoints_pictures_post` |
 | `POST` | `/v1/midpoints/to-point` | relationship | `midpoints_to_point_route_v1_midpoints_to_point_post` |
+| `POST` | `/v1/midpoints/tree` | relationship | `midpoint_tree_route_v1_midpoints_tree_post` |
 | `POST` | `/v1/midpoints/weighting` | relationship | `midpoint_weighting_route_v1_midpoints_weighting_post` |
 | `GET` | `/v1/muhurta/business/catalogue` | muhurta | `business_catalogue_route_v1_muhurta_business_catalogue_get` |
 | `POST` | `/v1/muhurta/business/compare` | muhurta | `business_compare_route_v1_muhurta_business_compare_post` |
@@ -4105,6 +4960,8 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/muhurta/business/windows` | muhurta | `business_windows_route_v1_muhurta_business_windows_post` |
 | `POST` | `/v1/muhurta/chart/classification` | muhurta | `muhurta_chart_classification_route_v1_muhurta_chart_classification_post` |
 | `POST` | `/v1/muhurta/chart/score` | muhurta | `muhurta_chart_score_route_v1_muhurta_chart_score_post` |
+| `POST` | `/v1/muhurta/choghadiya/day` | muhurta | `choghadiya_day_route_v1_muhurta_choghadiya_day_post` |
+| `POST` | `/v1/muhurta/choghadiya/from-solar-times` | muhurta | `choghadiya_solar_route_v1_muhurta_choghadiya_from_solar_times_post` |
 | `POST` | `/v1/muhurta/direct/classification` | muhurta | `muhurta_direct_classification_route_v1_muhurta_direct_classification_post` |
 | `POST` | `/v1/muhurta/direct/score` | muhurta | `muhurta_direct_score_route_v1_muhurta_direct_score_post` |
 | `GET` | `/v1/muhurta/doshas/catalogue` | muhurta | `dosha_catalogue_route_v1_muhurta_doshas_catalogue_get` |
@@ -4120,6 +4977,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/muhurta/named/day` | muhurta | `named_muhurta_day_route_v1_muhurta_named_day_post` |
 | `POST` | `/v1/muhurta/named/direct` | muhurta | `named_muhurta_direct_route_v1_muhurta_named_direct_post` |
 | `POST` | `/v1/muhurta/personal/score` | muhurta | `muhurta_personal_score_route_v1_muhurta_personal_score_post` |
+| `POST` | `/v1/muhurta/precomputed/score` | muhurta | `muhurta_precomputed_score_route_v1_muhurta_precomputed_score_post` |
 | `POST` | `/v1/muhurta/search` | muhurta | `muhurta_search_route_v1_muhurta_search_post` |
 | `GET` | `/v1/muhurta/shuddhi/catalogue` | muhurta | `shuddhi_catalogue_route_v1_muhurta_shuddhi_catalogue_get` |
 | `POST` | `/v1/muhurta/shuddhi/day` | muhurta | `shuddhi_day_route_v1_muhurta_shuddhi_day_post` |
@@ -4144,6 +5002,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/nine-parts/abu-mashar` | nine-parts | `abu_mashar_nine_parts_route_v1_nine_parts_abu_mashar_post` |
 | `GET` | `/v1/nodes/catalog` | nodes | `node_catalog_route_v1_nodes_catalog_get` |
 | `POST` | `/v1/nodes/geometric` | nodes | `geometric_node_route_v1_nodes_geometric_post` |
+| `POST` | `/v1/nodes/lunar/next-crossing` | nodes | `lunar_node_crossing_route_v1_nodes_lunar_next_crossing_post` |
 | `POST` | `/v1/nodes/planetary/mean` | nodes | `mean_planetary_node_route_v1_nodes_planetary_mean_post` |
 | `POST` | `/v1/nodes/planetary/mean/bulk` | nodes | `mean_planetary_nodes_bulk_route_v1_nodes_planetary_mean_bulk_post` |
 | `POST` | `/v1/occultations/all-lunar` | phenomena | `all_lunar_occultations_route_v1_occultations_all_lunar_post` |
@@ -4172,14 +5031,18 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `GET` | `/v1/pancha-pakshi/profiles` | pancha-pakshi | `pancha_pakshi_profiles_route_v1_pancha_pakshi_profiles_get` |
 | `GET` | `/v1/pancha-pakshi/profiles/{profile_id}` | pancha-pakshi | `pancha_pakshi_profile_route_v1_pancha_pakshi_profiles__profile_id__get` |
 | `POST` | `/v1/pancha-pakshi/relationships/directed` | pancha-pakshi | `pancha_pakshi_directed_relationship_route_v1_pancha_pakshi_relationships_directed_post` |
+| `POST` | `/v1/pancha-pakshi/roles/adhikara` | pancha-pakshi | `pancha_pakshi_adhikara_bird_mapping_route_v1_pancha_pakshi_roles_adhikara_post` |
 | `POST` | `/v1/pancha-pakshi/roles/padu` | pancha-pakshi | `pancha_pakshi_padu_bird_mapping_route_v1_pancha_pakshi_roles_padu_post` |
 | `POST` | `/v1/pancha-pakshi/schedule/first-eat-bird` | pancha-pakshi | `pancha_pakshi_first_eat_bird_mapping_route_v1_pancha_pakshi_schedule_first_eat_bird_post` |
 | `POST` | `/v1/pancha-pakshi/schedule/fixed-clock` | pancha-pakshi | `pancha_pakshi_fixed_clock_materialization_route_v1_pancha_pakshi_schedule_fixed_clock_post` |
 | `POST` | `/v1/pancha-pakshi/schedule/fixed-clock/current-cell` | pancha-pakshi | `pancha_pakshi_fixed_clock_current_cell_route_v1_pancha_pakshi_schedule_fixed_clock_current_cell_post` |
 | `POST` | `/v1/pancha-pakshi/schedule/nominal` | pancha-pakshi | `pancha_pakshi_nominal_schedule_route_v1_pancha_pakshi_schedule_nominal_post` |
+| `POST` | `/v1/pancha-pakshi/schedule/sarasvati-nominal` | pancha-pakshi | `pancha_pakshi_sarasvati_nominal_schedule_route_v1_pancha_pakshi_schedule_sarasvati_nominal_post` |
 | `POST` | `/v1/pancha-pakshi/schedule/solar-proportional` | pancha-pakshi | `pancha_pakshi_solar_proportional_materialization_route_v1_pancha_pakshi_schedule_solar_proportional_post` |
 | `POST` | `/v1/pancha-pakshi/schedule/solar-proportional/current-cell` | pancha-pakshi | `pancha_pakshi_solar_proportional_current_cell_route_v1_pancha_pakshi_schedule_solar_proportional_current_cell_post` |
+| `POST` | `/v1/pancha-pakshi/sookshma/bird-select` | pancha-pakshi | `pancha_pakshi_sookshma_bird_selection_route_v1_pancha_pakshi_sookshma_bird_select_post` |
 | `POST` | `/v1/pancha-pakshi/sookshma/civil-time-select` | pancha-pakshi | `pancha_pakshi_civil_time_sookshma_selection_route_v1_pancha_pakshi_sookshma_civil_time_select_post` |
+| `POST` | `/v1/pancha-pakshi/sookshma/sarasvati-schedule-select` | pancha-pakshi | `pancha_pakshi_sarasvati_schedule_sookshma_selection_route_v1_pancha_pakshi_sookshma_sarasvati_schedule_select_post` |
 | `POST` | `/v1/pancha-pakshi/sookshma/schedule-select` | pancha-pakshi | `pancha_pakshi_schedule_sookshma_temporal_selection_route_v1_pancha_pakshi_sookshma_schedule_select_post` |
 | `POST` | `/v1/pancha-pakshi/sookshma/select` | pancha-pakshi | `pancha_pakshi_sookshma_temporal_selection_route_v1_pancha_pakshi_sookshma_select_post` |
 | `POST` | `/v1/panchanga/chart` | panchanga | `panchanga_chart_route_v1_panchanga_chart_post` |
@@ -4188,6 +5051,8 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/panchanga/instant` | panchanga | `panchanga_instant_route_v1_panchanga_instant_post` |
 | `POST` | `/v1/panchanga/instant/profile` | panchanga | `panchanga_instant_profile_route_v1_panchanga_instant_profile_post` |
 | `POST` | `/v1/panchanga/lunar-month` | panchanga | `panchanga_lunar_month_route_v1_panchanga_lunar_month_post` |
+| `GET` | `/v1/panchanga/observances/catalogue` | panchanga | `panchanga_observance_catalogue_route_v1_panchanga_observances_catalogue_get` |
+| `POST` | `/v1/panchanga/observances/evaluate` | panchanga | `panchanga_observance_evaluate_route_v1_panchanga_observances_evaluate_post` |
 | `POST` | `/v1/parans/field/analysis` | phenomena | `paran_field_analysis_route_v1_parans_field_analysis_post` |
 | `POST` | `/v1/parans/field/contours` | phenomena | `paran_field_contours_route_v1_parans_field_contours_post` |
 | `POST` | `/v1/parans/field/paths` | phenomena | `paran_field_paths_route_v1_parans_field_paths_post` |
@@ -4202,6 +5067,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/patterns/coherence` | relationship | `pattern_coherence_route_v1_patterns_coherence_post` |
 | `GET` | `/v1/patterns/default-orbs` | relationship | `pattern_default_orbs_route_v1_patterns_default_orbs_get` |
 | `POST` | `/v1/patterns/find` | relationship | `patterns_route_v1_patterns_find_post` |
+| `POST` | `/v1/patterns/from-longitudes` | relationship | `supplied_patterns_route_v1_patterns_from_longitudes_post` |
 | `POST` | `/v1/patterns/network` | relationship | `pattern_network_route_v1_patterns_network_post` |
 | `POST` | `/v1/phase/angle` | phase | `phase_angle_route_v1_phase_angle_post` |
 | `POST` | `/v1/phase/angular-diameter` | phase | `angular_diameter_route_v1_phase_angular_diameter_post` |
@@ -4210,14 +5076,22 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/phase/illuminated-fraction` | phase | `illuminated_fraction_route_v1_phase_illuminated_fraction_post` |
 | `POST` | `/v1/phase/lunar-orientation` | phase | `lunar_orientation_route_v1_phase_lunar_orientation_post` |
 | `POST` | `/v1/phase/synodic` | phase | `synodic_phase_route_v1_phase_synodic_post` |
+| `POST` | `/v1/phenomena/geocentric-conjunctions` | phenomena | `geocentric_conjunctions_route_v1_phenomena_geocentric_conjunctions_post` |
+| `POST` | `/v1/phenomena/great-conjunctions` | phenomena | `great_conjunctions_route_v1_phenomena_great_conjunctions_post` |
+| `POST` | `/v1/phenomena/heliocentric-events` | generic-phenomena | `heliocentric_events_route_v1_phenomena_heliocentric_events_post` |
 | `POST` | `/v1/phenomena/orbital-events` | generic-phenomena | `orbital_phenomena_events_route_v1_phenomena_orbital_events_post` |
+| `POST` | `/v1/phenomena/orbital-period-ratio` | generic-phenomena | `orbital_period_ratio_route_v1_phenomena_orbital_period_ratio_post` |
 | `POST` | `/v1/phenomena/planet` | generic-phenomena | `planet_phenomena_route_v1_phenomena_planet_post` |
+| `GET` | `/v1/phenomena/planetary-ages` | phenomena | `planetary_age_profile_route_v1_phenomena_planetary_ages_get` |
 | `POST` | `/v1/phenomena/proximity` | generic-phenomena | `proximity_events_route_v1_phenomena_proximity_post` |
 | `POST` | `/v1/pipeline/chart` | website-pipeline | `pipeline_chart_route_v1_pipeline_chart_post` |
 | `POST` | `/v1/pipeline/positions/planet` | website-pipeline | `pipeline_planet_position_route_v1_pipeline_positions_planet_post` |
 | `POST` | `/v1/pipeline/positions/sky` | website-pipeline | `pipeline_sky_position_route_v1_pipeline_positions_sky_post` |
 | `POST` | `/v1/planetary-hours/hour-at` | planetary-hours | `planetary_hours_hour_at_route_v1_planetary_hours_hour_at_post` |
 | `POST` | `/v1/planetary-hours/schedule` | planetary-hours | `planetary_hours_schedule_route_v1_planetary_hours_schedule_post` |
+| `GET` | `/v1/planetary-moons/coverage` | planetary-moons | `planetary_moons_coverage_route_v1_planetary_moons_coverage_get` |
+| `POST` | `/v1/planetary-moons/events` | planetary-moons | `planetary_moon_events_route_v1_planetary_moons_events_post` |
+| `POST` | `/v1/planetary-moons/snapshot` | planetary-moons | `planetary_moons_snapshot_route_v1_planetary_moons_snapshot_post` |
 | `POST` | `/v1/positions/frame/heliocentric` | positions-frame | `frame_heliocentric_route_v1_positions_frame_heliocentric_post` |
 | `POST` | `/v1/positions/frame/planetocentric` | positions-frame | `frame_planetocentric_route_v1_positions_frame_planetocentric_post` |
 | `POST` | `/v1/positions/frame/received-light` | positions-frame | `frame_received_light_route_v1_positions_frame_received_light_post` |
@@ -4226,6 +5100,9 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/positions/planet/reduction` | positions | `planet_position_reduction_route_v1_positions_planet_reduction_post` |
 | `POST` | `/v1/positions/sky` | positions | `sky_position_route_v1_positions_sky_post` |
 | `POST` | `/v1/positions/sky/reduction` | positions | `sky_position_reduction_route_v1_positions_sky_reduction_post` |
+| `POST` | `/v1/positions/time-series` | positions | `planet_time_series_route_v1_positions_time_series_post` |
+| `POST` | `/v1/prashna/chart/sphutas` | prashna | `prashna_chart_sphutas_route_v1_prashna_chart_sphutas_post` |
+| `POST` | `/v1/prashna/sphutas` | prashna | `prashna_sphutas_route_v1_prashna_sphutas_post` |
 | `POST` | `/v1/primary-directions/arcs` | primary-directions | `primary_directions_arcs_route_v1_primary_directions_arcs_post` |
 | `POST` | `/v1/primary-directions/arcs/reduction` | primary-directions | `primary_directions_arcs_reduction_route_v1_primary_directions_arcs_reduction_post` |
 | `POST` | `/v1/primary-directions/network` | primary-directions | `primary_directions_network_route_v1_primary_directions_network_post` |
@@ -4256,10 +5133,13 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/progressions/secondary/reduction` | progressions | `secondary_progression_reduction_route_v1_progressions_secondary_reduction_post` |
 | `POST` | `/v1/progressions/time-key` | progressions | `time_key_progression_route_v1_progressions_time_key_post` |
 | `POST` | `/v1/progressions/time-key/reduction` | progressions | `time_key_progression_reduction_route_v1_progressions_time_key_reduction_post` |
+| `POST` | `/v1/rectification/evidence` | predictive | `rectification_evidence_route_v1_rectification_evidence_post` |
 | `POST` | `/v1/returns/lunar` | predictive | `lunar_return_route_v1_returns_lunar_post` |
 | `POST` | `/v1/returns/planet` | predictive | `planet_return_route_v1_returns_planet_post` |
 | `POST` | `/v1/returns/relocated` | predictive, astrocartography | `relocated_return_route_v1_returns_relocated_post` |
+| `POST` | `/v1/returns/series` | predictive | `return_series_route_v1_returns_series_post` |
 | `POST` | `/v1/returns/solar` | predictive | `solar_return_route_v1_returns_solar_post` |
+| `POST` | `/v1/rise-set/availability` | phenomena | `horizon_availability_route_v1_rise_set_availability_post` |
 | `POST` | `/v1/rise-set/phenomena` | phenomena | `rise_set_phenomena_route_v1_rise_set_phenomena_post` |
 | `POST` | `/v1/rise-set/transit` | phenomena | `rise_set_transit_route_v1_rise_set_transit_post` |
 | `POST` | `/v1/rise-set/twilight` | phenomena | `twilight_times_route_v1_rise_set_twilight_post` |
@@ -4271,21 +5151,28 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/shadbala/chart/full` | shadbala | `shadbala_full_route_v1_shadbala_chart_full_post` |
 | `POST` | `/v1/shadbala/chart/network` | shadbala | `shadbala_chart_network_route_v1_shadbala_chart_network_post` |
 | `POST` | `/v1/shadbala/chart/profile` | shadbala | `shadbala_chart_profile_route_v1_shadbala_chart_profile_post` |
+| `POST` | `/v1/shadbala/raman/from-inputs` | shadbala | `raman_shadbala_from_inputs_route_v1_shadbala_raman_from_inputs_post` |
 | `POST` | `/v1/sidereal/ayanamsa` | sidereal | `sidereal_ayanamsa_route_v1_sidereal_ayanamsa_post` |
 | `GET` | `/v1/sidereal/ayanamsa-systems` | sidereal | `sidereal_ayanamsa_systems_route_v1_sidereal_ayanamsa_systems_get` |
 | `POST` | `/v1/sidereal/convert` | sidereal | `sidereal_convert_route_v1_sidereal_convert_post` |
+| `GET` | `/v1/sidereal/galactic-ayanamsa-presets` | sidereal | `galactic_ayanamsa_presets_route_v1_sidereal_galactic_ayanamsa_presets_get` |
+| `GET` | `/v1/small-bodies/identity` | small-body-identity | `small_body_identity_route_v1_small_bodies_identity_get` |
 | `POST` | `/v1/solar-condition/events` | generic-phenomena | `solar_condition_events_route_v1_solar_condition_events_post` |
 | `POST` | `/v1/solar-condition/instant` | generic-phenomena | `solar_condition_instant_route_v1_solar_condition_instant_post` |
 | `POST` | `/v1/sothic/drift-rate` | sothic | `drift_rate_route_v1_sothic_drift_rate_post` |
 | `POST` | `/v1/sothic/egyptian-date` | sothic | `egyptian_date_route_v1_sothic_egyptian_date_post` |
 | `POST` | `/v1/sothic/predict-epoch` | sothic | `predict_epoch_route_v1_sothic_predict_epoch_post` |
 | `POST` | `/v1/sothic/rising` | sothic | `rising_route_v1_sothic_rising_post` |
+| `POST` | `/v1/special-lagnas/birth` | special-lagnas | `special_lagnas_birth_route_v1_special_lagnas_birth_post` |
+| `POST` | `/v1/special-lagnas/from-sunrise` | special-lagnas | `special_lagnas_route_v1_special_lagnas_from_sunrise_post` |
 | `POST` | `/v1/stars/bulk` | stars (fixed stars) | `stars_bulk_v1_stars_bulk_post` |
+| `POST` | `/v1/stars/conditions` | stars (fixed stars) | `star_conditions_route_v1_stars_conditions_post` |
 | `GET` | `/v1/stars/list` | stars (fixed stars) | `list_stars_v1_stars_list_get` |
 | `GET` | `/v1/stars/multiple/list` | stars (fixed stars) | `list_multiple_stars_route_v1_stars_multiple_list_get` |
 | `POST` | `/v1/stars/multiple/state` | stars (fixed stars) | `multiple_star_state_route_v1_stars_multiple_state_post` |
 | `GET` | `/v1/stars/multiple/{name}` | stars (fixed stars) | `multiple_star_catalog_route_v1_stars_multiple__name__get` |
 | `POST` | `/v1/stars/position` | stars (fixed stars) | `star_position_v1_stars_position_post` |
+| `POST` | `/v1/stars/search` | stars (fixed stars) | `star_search_route_v1_stars_search_post` |
 | `POST` | `/v1/stars/variable/catalog-profile` | stars (fixed stars) | `variable_star_catalog_profile_route_v1_stars_variable_catalog_profile_post` |
 | `GET` | `/v1/stars/variable/list` | stars (fixed stars) | `list_variable_stars_route_v1_stars_variable_list_get` |
 | `POST` | `/v1/stars/variable/pair` | stars (fixed stars) | `variable_star_pair_route_v1_stars_variable_pair_post` |
@@ -4301,6 +5188,9 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/synastry/contacts` | relationship | `synastry_contacts_route_v1_synastry_contacts_post` |
 | `POST` | `/v1/synastry/overlay` | relationship | `synastry_directional_overlay_route_v1_synastry_overlay_post` |
 | `POST` | `/v1/synastry/overlays` | relationship | `synastry_overlays_route_v1_synastry_overlays_post` |
+| `POST` | `/v1/time/convert` | time | `time_conversion_route_v1_time_convert_post` |
+| `POST` | `/v1/time/delta-t` | time | `delta_t_route_v1_time_delta_t_post` |
+| `POST` | `/v1/time/sidereal` | time | `sidereal_time_route_v1_time_sidereal_post` |
 | `POST` | `/v1/timelords/decennials/active-pair` | timelords | `decennials_active_pair_route_v1_timelords_decennials_active_pair_post` |
 | `POST` | `/v1/timelords/decennials/active-path` | timelords | `decennials_active_path_route_v1_timelords_decennials_active_path_post` |
 | `POST` | `/v1/timelords/decennials/current` | timelords | `decennials_current_route_v1_timelords_decennials_current_post` |
@@ -4317,6 +5207,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/timelords/zodiacal-releasing/level-pair` | timelords | `zr_level_pair_route_v1_timelords_zodiacal_releasing_level_pair_post` |
 | `POST` | `/v1/timelords/zodiacal-releasing/profile` | timelords | `zr_profile_route_v1_timelords_zodiacal_releasing_profile_post` |
 | `POST` | `/v1/timelords/zodiacal-releasing/sequence` | timelords | `zr_sequence_route_v1_timelords_zodiacal_releasing_sequence_post` |
+| `POST` | `/v1/tithi-pravesha/chart` | tithi-pravesha | `tithi_pravesha_chart_route_v1_tithi_pravesha_chart_post` |
 | `POST` | `/v1/transits/ingresses` | predictive | `ingress_search_route_v1_transits_ingresses_post` |
 | `POST` | `/v1/transits/natal-aspects` | predictive | `natal_aspect_search_route_v1_transits_natal_aspects_post` |
 | `POST` | `/v1/transits/next-ingress` | predictive | `next_ingress_route_v1_transits_next_ingress_post` |
@@ -4329,21 +5220,29 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/uranian/bulk` | uranian | `uranian_bulk_route_v1_uranian_bulk_post` |
 | `GET` | `/v1/uranian/catalog` | uranian | `uranian_catalog_route_v1_uranian_catalog_get` |
 | `POST` | `/v1/uranian/position` | uranian | `uranian_position_route_v1_uranian_position_post` |
+| `POST` | `/v1/varga/chart/khara-divisions` | varga | `khara_chart_divisions_route_v1_varga_chart_khara_divisions_post` |
 | `POST` | `/v1/varga/chart/named` | varga | `varga_chart_named_route_v1_varga_chart_named_post` |
+| `POST` | `/v1/varga/chart/pushkara` | varga | `varga_chart_pushkara_route_v1_varga_chart_pushkara_post` |
 | `POST` | `/v1/varga/chart/shodashvarga` | varga | `varga_chart_shodashvarga_route_v1_varga_chart_shodashvarga_post` |
 | `POST` | `/v1/varga/chart/shodashvarga/batch` | varga | `varga_chart_shodashvarga_batch_route_v1_varga_chart_shodashvarga_batch_post` |
 | `POST` | `/v1/varga/d60/sign` | varga | `d60_sign_route_v1_varga_d60_sign_post` |
 | `POST` | `/v1/varga/generic` | varga | `varga_generic_route_v1_varga_generic_post` |
+| `POST` | `/v1/varga/khara-divisions` | varga | `khara_divisions_route_v1_varga_khara_divisions_post` |
 | `POST` | `/v1/varga/named` | varga | `varga_named_route_v1_varga_named_post` |
 | `POST` | `/v1/varga/named/batch` | varga | `varga_named_batch_route_v1_varga_named_batch_post` |
+| `POST` | `/v1/varga/pushkara` | varga | `varga_pushkara_route_v1_varga_pushkara_post` |
 | `POST` | `/v1/varga/shodashvarga` | varga | `varga_shodashvarga_route_v1_varga_shodashvarga_post` |
 | `POST` | `/v1/varga/shodashvarga/batch` | varga | `varga_shodashvarga_batch_route_v1_varga_shodashvarga_batch_post` |
+| `POST` | `/v1/varga/shodashvarga/classical` | varga | `classical_shodashavarga_route_v1_varga_shodashvarga_classical_post` |
+| `POST` | `/v1/varga/sign` | varga | `varga_sign_route_v1_varga_sign_post` |
 | `POST` | `/v1/varga/vimshopaka` | varga | `vimshopaka_route_v1_varga_vimshopaka_post` |
 | `POST` | `/v1/varshaphal/chart` | varshaphal | `varshaphal_chart_route_v1_varshaphal_chart_post` |
 | `POST` | `/v1/varshaphal/judgement/profile` | varshaphal | `varshaphal_judgement_profile_route_v1_varshaphal_judgement_profile_post` |
 | `POST` | `/v1/varshaphal/judgement/year` | varshaphal | `varshaphal_year_judgement_route_v1_varshaphal_judgement_year_post` |
+| `POST` | `/v1/varshaphal/monthly/chart` | varshaphal | `monthly_tajika_chart_route_v1_varshaphal_monthly_chart_post` |
 | `POST` | `/v1/varshaphal/mudda/active` | varshaphal | `varshaphal_mudda_active_route_v1_varshaphal_mudda_active_post` |
 | `POST` | `/v1/varshaphal/mudda/judgement` | varshaphal | `varshaphal_mudda_judgement_route_v1_varshaphal_mudda_judgement_post` |
+| `POST` | `/v1/varshaphal/sixty-hour/chart` | varshaphal | `sixty_hour_tajika_chart_route_v1_varshaphal_sixty_hour_chart_post` |
 | `POST` | `/v1/varshaphal/summary` | varshaphal | `varshaphal_year_summary_route_v1_varshaphal_summary_post` |
 | `POST` | `/v1/varshaphal/tasira/active` | varshaphal | `varshaphal_tasira_active_route_v1_varshaphal_tasira_active_post` |
 | `POST` | `/v1/varshaphal/topics` | varshaphal | `varshaphal_topics_route_v1_varshaphal_topics_post` |
@@ -4364,6 +5263,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `POST` | `/v1/visibility/tonight` | visibility | `visibility_tonight_route_v1_visibility_tonight_post` |
 | `POST` | `/v1/visibility/twilight-sky-brightness` | visibility | `twilight_sky_brightness_route_v1_visibility_twilight_sky_brightness_post` |
 | `POST` | `/v1/void-of-course/is-active` | phenomena | `void_of_course_state_route_v1_void_of_course_is_active_post` |
+| `POST` | `/v1/void-of-course/multi-body` | phenomena | `multi_body_void_route_v1_void_of_course_multi_body_post` |
 | `POST` | `/v1/void-of-course/next` | phenomena | `next_void_of_course_route_v1_void_of_course_next_post` |
 | `POST` | `/v1/void-of-course/range` | phenomena | `void_of_course_range_route_v1_void_of_course_range_post` |
 | `POST` | `/v1/void-of-course/window` | phenomena | `void_of_course_window_route_v1_void_of_course_window_post` |
@@ -4371,6 +5271,7 @@ This exact-path inventory is generated from the current FastAPI OpenAPI registry
 | `GET` | `/v1/website/chart-wheel/presets` | website-chart-wheel | `chart_wheel_presets_route_v1_website_chart_wheel_presets_get` |
 | `POST` | `/v1/website/chart-wheel/validate` | website-chart-wheel | `chart_wheel_validate_route_v1_website_chart_wheel_validate_post` |
 | `POST` | `/v1/website/parans/packet` | website-parans | `paran_packet_route_v1_website_parans_packet_post` |
+| `POST` | `/v1/western/annual-revolution` | western-profile | `abu_mashar_annual_revolution_route_v1_western_annual_revolution_post` |
 | `POST` | `/v1/western/chart-profile` | western-profile | `western_chart_profile_route_v1_western_chart_profile_post` |
 | `POST` | `/v1/yogas/evaluate` | yogas | `yogas_evaluate_route_v1_yogas_evaluate_post` |
 | `GET` | `/v1/yogas/extended/catalogue` | yogas | `yoga_extensions_catalogue_route_v1_yogas_extended_catalogue_get` |

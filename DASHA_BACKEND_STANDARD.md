@@ -21,11 +21,11 @@ the sequence is determined by the natal Moon's nakshatra (lunar mansion) and the
 fraction of that nakshatra already elapsed at birth, which produces a partial first
 Mahadasha (major period).
 
-The authoritative engine is `vimshottari(moon_tropical_lon, natal_jd)`. It accepts
+The lunar-arc engine is `vimshottari(moon_tropical_lon, natal_jd)`. It accepts
 the Moon's tropical longitude, a Julian Day number, and an optional `levels`
-parameter controlling how many recursive levels of sub-periods are computed. It
-returns a flat list of `DashaPeriod` records covering the full 120-year sequence
-from birth at all requested levels.
+parameter controlling how many recursive levels of sub-periods are computed.
+It returns one rotation of nine `DashaPeriod` records, with the first period
+clipped at birth and its full interval retained for sub-period calculation.
 
 **Dasha lords and their year allocations (`VIMSHOTTARI_YEARS`):**
 
@@ -52,17 +52,61 @@ The sequence repeats cyclically. Total = 120 years.
 | 3 | Pratyantardasha (sub-sub) |
 | 4 | Sookshma |
 | 5 | Prana |
+| 6 | Deha |
 
 Sub-period durations at each level are proportional to the lord's share of the
 parent period. Level 1 periods sum to the lord's full `VIMSHOTTARI_YEARS` allocation
 (adjusted for the birth nakshatra fraction in the first Mahadasha). At each deeper
 level, the sub-lord's proportion of the parent is its `VIMSHOTTARI_YEARS` divided by
-120, applied to the parent's duration.
+120, applied to the full parent duration before intersecting with visible time.
+Deha follows P. V. R. Narasimha Rao, [*Vedic Astrology: An Integrated Approach*](https://www.vedicastrologer.org/articles/vedic_astro_textbook.pdf#page=221)
+(2000), §16.1 for the name and §16.3 for the recurring subdivision. The first
+Deha belongs to the Prana lord, and the others follow the usual lord order.
+
+Pass `levels=6` to either Python sequence function to materialize all visible
+Deha periods. For a point-in-time query, `current_dasha(..., levels=6)` expands
+only the immediate children of each active parent. The active Prana's `.sub`
+contains its visible Deha periods, with the birth period clipped if applicable.
+The REST current route accepts the same opt-in depth and reports the active
+period as `deha`. REST whole-sequence requests are bounded at level 5. The
+sequence defaults to level 2 and the current query defaults to level 5.
 
 **Year basis:** Two year-basis doctrines exist for converting Julian Day durations
 to calendar years. The `year_basis` field on `DashaPeriod` identifies which was used.
 This is a doctrinal flag preserved from the engine; both doctrines use the same
 proportional structure.
+
+**Birth balance by time in the nakshatra.** Call
+`Moira.vimshottari_dasha_by_nakshatra_time(natal_dt, levels=2)` with an aware
+birth datetime, or `moira.dasha.vimshottari_by_nakshatra_time(natal_jd_ut1)` for
+the JD UT1 entry point. Both accept an ayanāṃśa and a year basis. The module
+function can borrow an explicit planetary reader.
+
+REST exposes the same method at
+`POST /v1/dasha/vimshottari/sequence/by-nakshatra-time`. It accepts the
+ordinary `DashaSequenceRequest` and returns the ingress and egress in JD
+UT1 alongside the sequence. The existing sequence and active-period
+operations use the lunar-arc balance. [REST dasha reference](REST_API_REFERENCE.md#vimshottari-period-starts)
+
+BPHS 46.16, in G. S. Kapoor’s translation and worked example (Ranjan, vol. II,
+printed p. 508), applies the ratio of elapsed time to the full duration of the
+Moon’s passage to the birth lord’s term. For the printed Mṛgaśiras example,
+58 ghaṭīs 15 palas gives **3,495 palas** and 59 ghaṭīs 31 palas gives **3,571
+palas**. Multiplying the elapsed count by Mars’s seven years gives **24,465**.
+The printed intermediate values 3,415 and 24,435 are inconsistent with those
+inputs. The balance is `7 × (1 − 3495/3571)` years, which reproduces the printed
+**1 month, 23 days, 37 ghaṭīs, 55 palas** at the example’s 360-day scale, rounded
+to the nearest pala. [Verse and printed calculation](https://elibraryofyoga.com/server/api/core/bitstreams/c4881ae4-af7a-4952-8194-71e42f2c7a5e/content#page=18)
+
+The dated method samples the apparent geocentric Moon and applies the selected
+true-mode ayanāṃśa at each epoch. It solves the birth mansion’s entry and exit
+from the same sector classifier used at birth. Each crossing belongs to the
+entered sector at the first representable JD in that sector. A birth at
+ingress has the lord’s full allocation remaining. Both crossing JDs are
+included in `VimshottariNakshatraTimeResult`. The first period carries the
+elapsed time fraction, and the selected year basis projects the balance to
+dates on the existing Vimshottari period tree. Missing ephemeris coverage and
+unresolved crossings surface as errors.
 
 **Lord types (`DashaLordType`):**
 
@@ -180,6 +224,7 @@ used loosely.
 | **Pratyantardasha** | A `DashaPeriod` with `level=3` |
 | **Sookshma** | A `DashaPeriod` with `level=4` |
 | **Prana** | A `DashaPeriod` with `level=5` |
+| **Deha** | A `DashaPeriod` with `level=6`, one subdivision of a Prana period |
 | **level** | The 1-based integer depth of a `DashaPeriod`; 1 is the outermost |
 | **lord** | The planet assigned to a `DashaPeriod`; drawn from the nine Vimshottari lords |
 | **lord type** | The `DashaLordType` classification of a lord: LUMINARY, INNER, OUTER, or NODE |
@@ -220,7 +265,8 @@ specific period's lord is a node. One is a chain-level property; the other is a
 period-level property.
 
 **`DashaActiveLine` and `DashaLordPair`**
-A `DashaActiveLine` is the full active period chain up to five levels deep. A
+A `DashaActiveLine` is the active period chain up to six levels deep. Its
+`is_complete` flag indicates that the five levels through Prana are present. A
 `DashaLordPair` is the network projection of that chain down to only the Mahadasha
 and Antardasha lords. One is the full structural record; the other is a two-node
 network edge.
@@ -259,7 +305,7 @@ a duration and must not be used in arithmetic. Duration in years is stored in
 - Each subsequent level field is `None` unless the preceding level is also non-`None`
   (no gaps: `pratyantardasha` cannot be set if `antardasha` is `None`)
 - All present periods are in strict level order: Mahadasha contains Antardasha
-  contains Pratyantardasha contains Sookshma contains Prana (±1e-6 tolerance)
+  contains Pratyantardasha contains Sookshma contains Prana contains Deha (±1e-6 tolerance)
 - Temporal containment is enforced in `__post_init__`: each child's `start_jd` ≥
   parent's `start_jd` − 1e-6, and child's `end_jd` ≤ parent's `end_jd` + 1e-6
 

@@ -3,7 +3,7 @@
 # Moira API Reference
 
 **Document revision:** 2.3.1
-**Engine baseline:** 6.15.0
+**Engine baseline:** 7.0.0
 **Last verified:** 2026-10-17
 **Coverage:** 13 200 BC → 17 191 AD (JPL DE441)
 **Import surface:** `import moira` provides the curated stable root, while `from moira.facade import ...` exposes the complete admitted facade surface.
@@ -299,8 +299,11 @@ They are not `moira.predictive` exports.
 | Owning module | Admitted symbols |
 |---|---|
 | `moira.relationship_forecasting` | `RelationshipChartKind`, `RelationshipTargetKind`, `RelationshipChartIdentity`, `RelationshipTransitTarget`, `RelationshipChartTargetSet`, `RelationshipTransitEvent`, `RelationshipTransitSearchTruth`, `RelationshipTransitSearchResult`, `relationship_chart_targets`, `find_relationship_transits`, `find_composite_transits`, `find_davison_transits` |
-| `moira.astrocartography` | `FixedStarAstrocartographySubject`, `FixedStarAstrocartographyTruth`, `FixedStarAstrocartographyResult`, `fixed_star_equatorial_subject`, `fixed_star_astrocartography`, `fixed_star_astrocartography_from_chart` |
-| `moira.locational_forecasting` | `ReturnKind`, `ReturnSearchPolicyTruth`, `ReturnMomentTruth`, `ReturnRelocationTruth`, `RelocatedReturnChart`, `DynamicAstrocartographyMode`, `DynamicAstrocartographyPosition`, `DynamicAstrocartographySnapshotTruth`, `DynamicAstrocartographySnapshot`, `AstrocartographyCurvePointShift`, `DynamicAstrocartographyLineTransition`, `DynamicAstrocartographySeriesTruth`, `DynamicAstrocartographySeries`, `relocated_solar_return`, `relocated_lunar_return`, `relocated_planetary_return`, `transiting_astrocartography` |
+| `moira.relationship_astrocartography` | `RelationshipAstrocartographyLayer`, `SynastryAstrocartographyResult`, `DavisonAstrocartographyResult`, `CompositeAstrocartographyFrame`, `CompositeAstrocartographyResult`, `synastry_astrocartography`, `davison_astrocartography`, `composite_astrocartography` |
+| `moira.astrocartography` | `FixedStarAstrocartographySubject`, `FixedStarAstrocartographyTruth`, `FixedStarAstrocartographyResult`, `fixed_star_equatorial_subject`, `fixed_star_astrocartography`, `fixed_star_astrocartography_from_chart`, `ZenithNadirPoint`, `PrimeVerticalRun`, `PrimeVerticalLocus`, `zenith_nadir_points`, `prime_vertical_loci` |
+| `moira.locational_forecasting` | `ReturnKind`, `ReturnSearchPolicyTruth`, `ReturnMomentTruth`, `ReturnRelocationTruth`, `RelocatedReturnChart`, `DynamicAstrocartographyMode`, `DynamicAstrocartographyPosition`, `DynamicAstrocartographySnapshotTruth`, `DynamicAstrocartographySnapshot`, `AstrocartographyCurvePointShift`, `DynamicAstrocartographyLineTransition`, `DynamicAstrocartographySeriesTruth`, `DynamicAstrocartographySeries`, `relocated_solar_return`, `relocated_lunar_return`, `relocated_planetary_return`, `transiting_astrocartography`, `FrozenRelocatedAxes`, `RelocatedAngleArrival`, `RelocatedAngleArrivalResult`, `relocated_angle_arrivals` |
+| `moira.aspect_angle_lines` | `AspectAngleLineSet`, `AspectAngleLocus`, `AspectAngleReading`, `AspectAngleBoundary`, `AspectAngleEpoch`, `AspectAnglePoint`, `AspectAngleSamples`, `zodiacal_aspect_to_angle_lines`, `placidian_aspect_to_angle_lines`, `aspect_to_angle_lines_at`, `aspect_angle_point_at`, `sample_aspect_angle_locus` |
+| `moira.geodetic_curves` | `GeodeticLongitudeCell`, `GeodeticBirthTimeLoci`, `GeodeticBirthTimeMembership`, `geodetic_birth_time_loci`, `geodetic_birth_time_membership`, `GeodeticAspectBirthTimeBranch`, `GeodeticAspectBirthTimeLoci`, `GeodeticMidpointAxisCell`, `GeodeticMidpointBirthTimeLoci`, `geodetic_aspect_birth_time_loci`, `geodetic_aspect_birth_time_membership`, `geodetic_midpoint_birth_time_loci`, `geodetic_midpoint_birth_time_membership` |
 
 Track B admits a deliberately smaller root/facade surface. Concrete input,
 search, clock, consideration, and event receipts remain available from their
@@ -378,7 +381,10 @@ strict name/ghati context, optional chart evaluation and reader-bound
 previous-sunrise birth composition through root/facade/`vedic`. See the
 [Sayanadi standard](SAYANADI_ADMISSION_STANDARD.md) for source variants,
 inspectable trace, unavailable clocks and conditional-prose provenance.
-Special Lagnas remain a separate admission. Kalachakra now has a named
+[Special Lagnas and Pushkara](SPECIAL_LAGNAS_PUSHKARA_STANDARD.md) expose direct,
+birth- or chart-composed calculations with named source references. Use
+`special_lagnas`, `special_lagnas_for_datetime` and `pushkara`, or the owning
+`Moira` methods. Kalachakra now has a named
 Santhanam/BPHS profile with exact source years, bounded MD/AD trees and five
 REST operations; see the [Kalachakra API](KALACHAKRA_DASHA_API.md).
 Daily sunrise-owned Panchanga has its separately
@@ -392,7 +398,7 @@ for current integration and enrichment gaps.
 |---|---|
 | Sidereal & Nakshatras | `UserDefinedAyanamsa`, `NakshatraPosition`, `nakshatra_of`, `all_nakshatras_at` |
 | Panchanga | `panchanga_at`, `sankranti_at`, `PanchangaResult`, `TithiPaksha`, `PanchangaPolicy` |
-| Pancha Pakshi | `available_pancha_pakshi_profiles`, `pancha_pakshi_uromarisi_constitution_status`, `pancha_pakshi_profile_info`, `pancha_pakshi_identity_from_initial_vowel`, `pancha_pakshi_schedule`, `pancha_pakshi_first_eat_bird_mapping`, `pancha_pakshi_astronomical_paksha_at`, `pancha_pakshi_nakshatra_bird_mapping`, `pancha_pakshi_natal_moon_identity_at`, `pancha_pakshi_padu_bird_mapping`, `pancha_pakshi_sookshma_temporal_selection`, `pancha_pakshi_schedule_sookshma_temporal_selection`, `pancha_pakshi_civil_time_sookshma_selection_at`, `pancha_pakshi_local_solar_context_at`, `pancha_pakshi_fixed_clock_materialization_at`, `pancha_pakshi_fixed_clock_current_cell_at`, `pancha_pakshi_solar_proportional_materialization_at`, `pancha_pakshi_solar_proportional_current_cell_at`, `pancha_pakshi_directed_relationship` |
+| Pancha Pakshi | `available_pancha_pakshi_profiles`, `pancha_pakshi_uromarisi_constitution_status`, `pancha_pakshi_profile_info`, `pancha_pakshi_identity_from_initial_vowel`, `pancha_pakshi_schedule`, `pancha_pakshi_sarasvati_nominal_schedule`, `pancha_pakshi_sarasvati_schedule_sookshma_selection`, `pancha_pakshi_first_eat_bird_mapping`, `pancha_pakshi_astronomical_paksha_at`, `pancha_pakshi_nakshatra_bird_mapping`, `pancha_pakshi_natal_moon_identity_at`, `pancha_pakshi_padu_bird_mapping`, `pancha_pakshi_adhikara_bird_mapping`, `pancha_pakshi_sookshma_bird_selection`, `pancha_pakshi_sookshma_temporal_selection`, `pancha_pakshi_schedule_sookshma_temporal_selection`, `pancha_pakshi_civil_time_sookshma_selection_at`, `pancha_pakshi_local_solar_context_at`, `pancha_pakshi_fixed_clock_materialization_at`, `pancha_pakshi_fixed_clock_current_cell_at`, `pancha_pakshi_solar_proportional_materialization_at`, `pancha_pakshi_solar_proportional_current_cell_at`, `pancha_pakshi_directed_relationship` |
 | Vedic dignities | `vedic_dignity`, `planetary_relationships`, `VedicDignityResult`, `DignityConditionProfile`, `ChartDignityProfile` |
 | Varga (divisional) | `navamsa`, `saptamsa`, `dashamansa`, `dwadashamsa`, `trimshamsa` + 11 more vargas, `VargaPoint` |
 | Vimshottari Dasha | `vimshottari`, `current_dasha`, `dasha_balance`, `dasha_active_line`, `DashaPeriod`, `VimshottariComputationPolicy` |
@@ -610,7 +616,7 @@ message.
 | Method | Returns | Description |
 |---|---|---|
 | `chart(dt, bodies=None, include_nodes=True, observer_lat=None, observer_lon=None, observer_elev_m=0.0)` | `Chart` | Complete planetary snapshot; supply observer coords for topocentric Moon |
-| `houses(dt, latitude, longitude, system=HouseSystem.PLACIDUS, policy=None)` | `HouseCusps` | House cusps, angles, ARMC under explicit house policy when supplied |
+| `houses(dt, latitude, longitude, system=None, policy=None, include_boundary_geometry=False, *, sun_longitude=None, sun_declination=None, ayanamsa_offset=None)` | `HouseCusps` | Dated cusps, angles, and ARMC. Defaults to Placidus and accepts degree-valued solar anchors and a zodiac offset. |
 | `sky_position(dt, body, latitude, longitude, elevation_m=0.0)` | `SkyPosition` | Apparent topocentric RA/Dec + altitude/azimuth |
 | `sidereal_chart(dt, ayanamsa_system=Ayanamsa.LAHIRI, bodies=None)` | `dict[str, float]` | Body → sidereal longitude |
 | `heliocentric(dt, bodies=None)` | `dict[str, HeliocentricData]` | Heliocentric ecliptic positions |
@@ -849,6 +855,55 @@ motion semantics.
 | `local_space(chart, latitude, longitude, bodies=None)` | `list[LocalSpacePosition]` | Horizon azimuth and altitude for each planet |
 | `gauquelin_sectors(chart, latitude, longitude, bodies=None)` | `list[GauquelinPosition]` | Gauquelin sector placements for chart bodies at a location |
 
+The locational geometry methods below are available on `Moira` with the
+owning engine functions' inputs and results. Dated methods bind the instance's
+reader. Explicit-direction operations and composite mapping can run without
+an ephemeris. [REST contracts](REST_API_REFERENCE.md#astrocartography-routes)
+
+| Geometry | Facade methods |
+|---|---|
+| Birth-moment parans | `fixed_direction_paran_contacts`, `finite_distance_moon_paran_contacts` |
+| Surface points and crossings | `zenith_nadir_points`, `prime_vertical_loci`, `nearest_angular_line_point`, `local_space_destination_alignment`, `local_space_angular_crossings` |
+| Frozen relocated angles | `relocated_angle_arrivals` |
+| Zodiacal and Placidian aspects | `zodiacal_aspect_to_angle_lines`, `placidian_aspect_to_angle_lines`, `aspect_to_angle_lines_at`, `aspect_angle_point_at`, `sample_aspect_angle_locus` |
+| Zodiacal midpoints | `zodiacal_midpoint_to_angle_lines`, `zodiacal_midpoint_to_angle_lines_at`, `midpoint_angle_point_at`, `sample_midpoint_angle_locus` |
+| Fixed-epoch Geodetic loci | `geodetic_snapshot_from_positions`, `geodetic_snapshot_at`, `geodetic_aspect_to_angle_lines`, `geodetic_midpoint_to_angle_lines`, `geodetic_angle_point_at` |
+| Geodetic birth-time bounds | `geodetic_birth_time_loci`, `geodetic_aspect_birth_time_loci`, `geodetic_midpoint_birth_time_loci` and the three corresponding `*_membership` methods |
+| Transits and relationships | `transiting_astrocartography` with optional `natal_jd_ut1`, `synastry_astrocartography`, `davison_astrocartography`, `composite_astrocartography` |
+
+### Relationship astrocartography
+
+The functions in `moira.relationship_astrocartography` return MC, IC, ASC,
+and DSC geometry.
+
+| Engine API | Result |
+|---|---|
+| `synastry_astrocartography(chart_a, chart_b, *, layer_ids=("A", "B"), bodies_a=None, bodies_b=None, lat_step=2.0, refraction=False, reader=None)` | Two independently identified natal layers in input order. Each `ChartContext` supplies its own UT1, TT, and observer site. |
+| `davison_astrocartography(source, *, bodies=None, lat_step=2.0, refraction=False, reader=None)` | One physical layer and the original `DavisonChart`, including its selected method, resolved epoch, and midpoint or reference place. |
+| `composite_astrocartography(source, *, frame, bodies=None, lat_step=2.0, refraction=False)` | Symbolic loci with the original `CompositeChart` and the supplied `CompositeAstrocartographyFrame`. |
+
+The two physical products use `acg_from_chart` and its ephemeris-backed
+lunar horizon model. Supply the reader or an active reader context. The
+Davison adapter resolves the civil epoch in the chart to UT1 and TT using
+the same converters as the Davison chart constructor. The arithmetic method
+uses the Greenwich equivalent of the printed local mean times in the Windsor
+fixture. [Davison’s worked example, chapter 9](https://attachments.are.na/20244190/3e4d605b597bd1b45cfb475ef20a807b.pdf?1675703841=#page=142)
+
+`CompositeAstrocartographyFrame(greenwich_sidereal_deg, obliquity_deg)` fixes
+the right ascension at Greenwich and the tilt of the tropical ecliptic. The
+tilt must lie in `[0°, 90°)`. The frame records the policy
+`explicit_tropical_zero_latitude`. Stored composite longitudes are interpreted
+as zero-ecliptic-latitude rays. The Moon uses the fixed-direction horizon in
+this frame. The composite mean JD remains reference metadata. Increasing the
+Greenwich orientation by `Δ` shifts every east longitude west by `Δ`, modulo
+360°. The engine retains offsets from cardinal degrees through the final
+east-longitude reduction. [ERFA horizontal convention](https://raw.githubusercontent.com/liberfa/erfa/master/src/hd2ae.c)
+
+Each map defaults to the planets in its source chart. A composite can also
+map explicitly selected stored nodes. A selected name shared by a planet and
+a node is ambiguous and raises `ValueError`. Each request admits up to 500,000
+candidate latitude samples summed over the selected bodies and layers.
+
 ### Fixed stars, mansions & parans
 
 | Method | Returns | Description |
@@ -883,6 +938,325 @@ motion semantics.
 | `geodetic_uncertainty(chart, uncertainty, *, policy)` | `GeodeticNonlinearityResult` | Nonlinear input-uncertainty diagnostic with first-order sensitivity; sampled, not an error bound |
 | `synodic_phase(body1, body2, dt)` | `dict[str, float \| str]` | Synodic separation, cycle fraction, and phase label for two bodies |
 | `galactic_houses(dt, latitude, longitude)` | `GalacticHouseCusps` | Galactic Porphyry house cusps for a time and observer location; `cusps_gal` gives native galactic membership, `cusps_ecl` provides ecliptic interoperability |
+
+### Fixed-direction locational geometry
+
+| Engine API | Result |
+|---|---|
+| `moira.astrocartography.zenith_nadir_points(planet_ra_dec, gast_deg)` | Two geodetic surface-normal points per direction. East longitude is in `[-180, 180)`, with `None` at a pole. |
+| `moira.astrocartography.prime_vertical_loci(planet_ra_dec, gast_deg, *, sample_step_deg=2.0)` | Sampled geographic VX/AVX runs with unwrapped east longitudes. A polar vertex has longitude `None`. |
+| `moira.locational_forecasting.relocated_angle_arrivals(body, anchor_jd_ut1, latitude_deg, longitude_deg, start_jd_ut1, end_jd_ut1, *, projection="in_mundo", angles=..., reader=None)` | Timed apparent geocentric contacts with a fixed relocated meridian or horizon. Returns proof brackets, signed forward residuals, coverage gaps and SPK receipts. |
+| `moira.geodetic_curves.geodetic_birth_time_loci(body, start_jd_ut1, end_jd_ut1, *, obliquity, range_margin_deg=0.001, reader=None)` | Closed UT1 cells with source-bounded tropical longitude arcs, attained subsets and explicit gaps. |
+| `moira.geodetic_curves.geodetic_birth_time_membership(loci, latitude_deg, longitude_deg, angle)` | Forward Geodetic angle and `possible`, `outside`, or `indeterminate` membership. |
+
+**Geographic points and prime vertical.** Use apparent RA and declination
+in the true equator and equinox of date with matching GAST. The fixed-ray
+zenith is at geodetic latitude `dec` and east longitude `RA − GAST`.
+The nadir is antipodal. The legacy `subplanetary_points` entry point uses
+the intersections of the Earth-centered ray with the WGS-84 ellipsoid,
+with its existing `Zenith` and `Nadir` labels.
+
+At geodetic latitude `φ` and hour angle `H`, the north component is
+`sin(dec) cos(φ) − cos(dec) cos(H) sin(φ)`. Its zero set is the prime
+vertical. The east component `−cos(dec) sin(H)` gives west VX and east
+AVX along each run's interior. For precisely zero declination, the locus
+includes the equator and both full meridians at `H = ±90°`. At celestial
+declination `±90°`, the two geographic poles have indeterminate branches.
+Other runs also separate at poles, zenith and nadir. Longitude is defined
+only for nonpolar vertices, including those within one representable step
+of a pole. Both entry points use fixed directions across sites. [USNO altitude and azimuth](https://aa.usno.navy.mil/faq/alt_az)
+· [ERFA horizontal transformation](https://github.com/liberfa/erfa/blob/master/src/hd2ae.c)
+· [ERFA ellipsoidal coordinates](https://github.com/liberfa/erfa/blob/master/src/gd2gce.c)
+
+**Frozen relocated angles.** Fix the reference site's east and up axes
+and its equatorial meridian direction at the anchor epoch. Express the
+mover and axes in one frame by undoing the mover's date rotation and
+applying the anchor rotation. For `in_mundo`, use the full apparent
+geocentric direction. For `in_zodiaco`, remove its component normal to
+the anchor's true ecliptic. The MC/IC equation is the zero east component
+with upper/lower selected by the equatorial meridian direction. The
+ASC/DSC equation is zero geometric altitude of the center with east/west
+selected by the east component. A root needs strict endpoint signs, a
+one-sign interval rate, a resolved branch, and a canonical forward
+residual at most `1e-7°`. Tangencies, ambiguous branch or boundary
+ownership, and unavailable enclosures appear as gaps. Search is limited
+to the supported 1900–2100 clock and at most 366 days. Numerical proof
+padding is clipped to this domain. UT1 instants whose converted TT falls
+outside the frame domain are reported as gaps. The result reports both
+requested and searched bounds, including a singleton when the anchor
+equals the requested upper endpoint. [ERFA frame rotation](https://github.com/liberfa/erfa/blob/master/src/pnm06a.c)
+· [USNO geometric horizon](https://aa.usno.navy.mil/faq/RST_defs)
+
+**Geodetic birth window.** Sepharial's longitude convention identifies
+Greenwich with 0° Aries. Timing varies the body's apparent tropical
+longitude of date while the supplied obliquity and the place's Geodetic
+frame stay fixed. MC/IC use the Geodetic meridian and its opposite.
+ASC/DSC use Moira's existing Geodetic horizon and polar policy. The
+interval reducer tightens monotone cells from their endpoints, then
+subdivides cells that can change the range extrema. Independent point
+reductions supply forward witnesses in canonical longitude. The attained
+arc in a smooth cell uses continuity between bounded points. Each cell
+has its own circular lift, and gaps never join adjacent arcs. `outside` requires full outer
+coverage excluding the target. Outer margins without attainable evidence
+can return `indeterminate`, including after a cell reaches the
+one-minute refinement floor. The caller supplies the UT1 endpoints
+after resolving any civil-time transitions. The clock scope is
+1900–2100 and the maximum window is 31 days.
+[Sepharial, *The Theory of Geodetic Equivalents*, pp. 37–38](https://www.scribd.com/doc/261305196/Sepharial-1924-The-Theory-of-Geodetic-Equivalents-32-p)
+
+Both time searches use an explicit reader or the active Moira reader
+context. They use the serving JPL SPK type 2 records for interval bounds
+and enforce bounded work. An exhausted request raises the engine's
+`SearchBudgetError`. The DE441 validation fixtures cover frozen
+lunar contacts on all four branches and a Mercury station whose
+longitude falls outside its birth window's endpoint range.
+[JPL SPK format](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/spk.html)
+· [JPL DE440 and DE441](https://ssd.jpl.nasa.gov/doc/de440_de441.html)
+
+### Nearest angular points and Local Space crossings
+
+`moira.angular_line_queries` takes a `FixedDirectionAngularLine` containing
+a body label, MC/IC/ASC/DSC, and a fixed equatorial RA and declination
+with matching GAST. Inputs are in degrees and sites are `(latitude,
+east_longitude)`. A Moon input uses the same fixed-direction geometry
+as other bodies. The horizon uses the geometric center at zero altitude.
+
+| Function | Result |
+| --- | --- |
+| `nearest_angular_line_point(line, site, *, sphere_radius_km=None)` | Nearest point on the open angular branch, its angular distance, or an explicit boundary or tie result. |
+| `local_space_angular_crossings(line, origin, planetary_azimuth_deg, *, path="both", sphere_radius_km=None, polar_reference_meridian_deg=None)` | Isolated crossings and excluded angular endpoints, with signed plane residuals and distance along the Local Space path. |
+
+```python
+from moira.angular_line_queries import (
+    FixedDirectionAngularLine,
+    local_space_angular_crossings,
+    nearest_angular_line_point,
+)
+
+line = FixedDirectionAngularLine("Sun", "MC", 45.0, 0.0, 0.0)
+nearest = nearest_angular_line_point(line, (30.0, 90.0))
+assert nearest.status == "nearest"
+
+crossings = local_space_angular_crossings(line, (0.0, 0.0), 45.0, path="forward")
+(contact,) = crossings.crossings
+assert contact.point.longitude_deg == 45.0
+```
+
+Each angular branch is an open semicircle on the sphere of geographic
+normals. MC and IC select opposite halves of the meridian plane. ASC and DSC
+select the eastern and western horizon events. Geographic poles and
+zero-rate grazing are excluded endpoints. A celestial-pole direction gives
+`undefined_line`, since it has neither a unique culmination nor a rising or
+setting side. Longitudes are normalized to `[-180°, 180°)` and absent at
+the geographic poles. Optional kilometres use the supplied sphere radius.
+
+The nearest-point query projects the site onto the angular plane and checks
+the branch. `limiting_boundary` reports the infimum and its excluded endpoint
+or endpoints. `all_points_tied` reports an attained 90° distance with every
+point tied. `ill_conditioned` means the closest point or limiting endpoint
+could not be resolved at the available precision.
+
+Local Space uses a clockwise-from-north azimuth and a great circle. `forward`
+and `reverse` are closed semicircles from the origin to its antipode. `both`
+evaluates the full great circle. Each origin or antipode contact is returned
+once. Other isolated contacts carry `forward` or `reverse` and a distance in
+`[0°, 180°]`. A polar origin requires a reference meridian for the compass
+frame. With `coincident`, the planes coincide and `has_overlap` indicates
+whether the selected path contains an open interval of the angular branch.
+`boundary_contacts` contains isolated excluded angular endpoints. A
+cancellation that obscures contact or branch identity gives `ill_conditioned`.
+For nearly coincident planes this includes cases where the estimated
+angular position uncertainty exceeds 10⁻⁸ degrees, even with small forward
+residuals on both planes.
+
+The plane equations follow the geometric horizon from the USNO and the
+east/north/up transform in ERFA. The distance and path solve are spherical.
+[USNO geometric horizon](https://aa.usno.navy.mil/faq/RST_defs) ·
+[ERFA equatorial to horizontal transform](https://raw.githubusercontent.com/liberfa/erfa/master/src/hd2ae.c)
+
+### Aspect-to-angle loci
+
+The engine module `moira.aspect_angle_lines` returns exact celestial
+sextile, square, and trine loci to MC, IC, ASC, and DSC. Signed readings
+measure the angle coordinate minus the body coordinate within the
+selected model.
+
+| Engine API | Result |
+|---|---|
+| `zodiacal_aspect_to_angle_lines(body, ecliptic_longitude_deg, gast_deg, *, obliquity_deg, aspects=..., angles=...)` | Signed ecliptic longitude targets at latitude zero. The fixed target sets the meridian or geometric horizon crossing. |
+| `placidian_aspect_to_angle_lines(body, right_ascension_deg, declination_deg, gast_deg, *, aspects=..., angles=...)` | Signed placements of the fixed body in normalized Placidian quadrants. The longitude of a branch can change with geographic latitude even for an aspect to the MC. |
+| `aspect_to_angle_lines_at(body, jd_ut1, *, geometry, reader=None, aspects=..., angles=...)` | Captures a fixed apparent geocentric direction in the true equator and equinox of date, with matched TT, GAST, and serving DE/LE provenance. Select `"zodiacal"` or `"placidian_mundane"`. |
+| `aspect_angle_point_at(locus, latitude_deg)` | Normalized east longitude and signed forward residual or an explicit undefined status. Returns day and night semi-arcs where evaluated. |
+| `sample_aspect_angle_locus(locus, *, latitude_step_deg=2.0, longitude_step_deg=10.0, max_evaluations=4096)` | Sampled runs in unwrapped east longitude, with a bounded evaluation count and gaps at unreliable vertices. |
+
+Zodiacal loci use the zero-latitude degree at the signed longitude offset.
+Complementary readings share one canonical MC or ASC branch. The opposite
+branch reads the complementary aspect at IC or DSC. The result preserves
+every requested reading, including its sign. The signed target field keeps
+small offsets that round to zero in the unsigned longitude field. The model follows the aspect
+angles in Ptolemy and the modular longitude arithmetic in Lilly.
+[Ptolemy, *Tetrabiblos* I.13 and I.24](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/1b%2A.html)
+· [Lilly, *Christian Astrology* III](https://zodiac.stream/library/lilly/104-the-rectification-of-a-nativity-by-accidents-and-framing-of-an/)
+
+Placidian in mundo divides the fixed body's diurnal and nocturnal semi-arcs
+into 90° quadrants. The increasing mundane phase is measured westward.
+The anchors are MC at 0°, DSC at 90°, IC at 180°, and ASC at −90°. Invert
+the body phase implied by each aspect reading to hour angle, then place it
+at east longitude `RA + hour angle − GAST`. The semi-arcs require distinct
+rising and setting. Celestial poles, circumpolar bodies, grazing, and
+always-below latitudes have explicit coverage diagnostics.
+[Placidus, *Primum Mobile*, Cooper translation, Canons XXVII–XXVIII](https://iapsop.com/ssoc/1814__placidus_de_titus_cooper___primum_mobile.pdf#page=92)
+
+Both engines use a geometric center horizon and one fixed apparent geocentric
+direction, including for the Moon. Zodiacal horizon branches mark locations
+where the local horizon coincides with the ecliptic. Boundary records
+disclose whether their latitude is exactly representable. Some open
+grazing intervals are rounded outward to include every representable
+interior latitude. Each latitude solve counts once toward the sampling
+budget. A missing vertex splits its run and flags incomplete sampling. Forward residuals at published vertices
+are at most `1e-8°` in their own aspect coordinate. Sample segments approximate
+the exact analytic branch between vertices. The engine output uses celestial
+geographic coordinates.
+[ERFA horizontal transform](https://raw.githubusercontent.com/liberfa/erfa/master/src/hd2ae.c)
+· [JPL DE441](https://ssd.jpl.nasa.gov/doc/de440_de441.html)
+
+### Zodiacal midpoint-to-angle loci
+
+The engine module `moira.midpoint_angle_lines` maps the apparent tropical
+midpoint axis of each requested pair to the local MC, IC, ASC and DSC.
+Alfred Witte describes the zodiacal half-sum and its symmetry axis in
+*Planetenbilder und sensitive Punkte*. Moira uses the two zero-ecliptic-latitude
+rays satisfying `2 × midpoint = longitude A + longitude B (mod 360°)`
+and projects them through the same geometric angle solver as zodiacal
+aspect lines. [Witte, March 1924, pp. 171–173, reprint](https://www.astrax.de/pdf/KEN2008_12WittePlanBilderSensPkt.pdf)
+
+| Engine API | Result |
+|---|---|
+| `zodiacal_midpoint_to_angle_lines(ecliptic_longitudes_deg, pairs, gast_deg, *, obliquity_deg, angles=...)` | Explicit pairs from a caller-supplied fixed snapshot. Longitudes, true obliquity and GAST share one frame and epoch. |
+| `zodiacal_midpoint_to_angle_lines_at(pairs, jd_ut1, *, reader=None, angles=...)` | Captures each requested apparent geocentric body once, at matched TT and GAST. Returns DE/LE provenance and any undefined-longitude diagnostics. |
+| `midpoint_angle_point_at(locus, latitude_deg)` | Evaluates a branch with the same geographic longitude, forward residual, and domain statuses as zodiacal aspect points. |
+| `sample_midpoint_angle_locus(locus, *, latitude_step_deg=2.0, longitude_step_deg=10.0, max_evaluations=4096)` | Bounded sampled runs, in unwrapped east longitude, with gaps at unavailable latitudes. |
+
+Inputs are in degrees. Pair identities and result ordering are canonical.
+Specify distinct nonempty body names and distinct unordered pairs. Equal
+longitudes from different bodies are allowed. Each endpoint carries `near`
+or `far` based on the shorter arc. At exact opposition the status is
+`exact_opposition`, both endpoints are `unoriented`, and both still produce
+loci. Supplied longitude pairs are compared exactly before rounding. With
+epoch capture, opposition is determined from the apparent directions
+projected into the ecliptic, using the determinant and dot product of
+the input components and the shared obliquity rotation. The determinant
+also determines which side of opposition a near-opposed pair occupies.
+For example, 350° and 10° give 0°/180°, and 10° and 190° give 100°/280°
+with both ends unoriented. Endpoints carry normalized longitudes and
+`longitude_terms_deg`, a cardinal longitude and its offset.
+`longitude_offset_sign` reports the offset sign before rounding. The
+angle solver carries the separate terms through geographic longitude
+evaluation and reports `indeterminate_geometry` where rounding prevents
+it from resolving a near-solstitial horizon boundary.
+
+Each ray contributes one canonical MC locus and one canonical ASC locus
+when both angle families are requested. The same geography reads the
+opposite ray at IC or DSC. Angle selection filters readings, and each locus
+preserves its pair and endpoint identities. If an epoch input has an
+undefined ecliptic longitude, `unavailable_bodies` records the reason and
+the affected axes carry `unavailable` with empty endpoints and loci.
+
+```python
+from moira.midpoint_angle_lines import (
+    midpoint_angle_point_at,
+    zodiacal_midpoint_to_angle_lines,
+)
+
+lines = zodiacal_midpoint_to_angle_lines(
+    {"Sun": 10.0, "Moon": 190.0}, (("Sun", "Moon"),), 87.0, obliquity_deg=24.0,
+)
+axis, = lines.axes
+assert axis.status == "exact_opposition"
+assert midpoint_angle_point_at(axis.loci[0], 35.0).status == "regular"
+```
+
+### Fixed-epoch Geodetic aspect and midpoint loci
+
+`moira.geodetic_angle_lines` maps fixed zodiacal targets from a
+`GeodeticBodySnapshot` onto Sepharial’s geographic grid. Greenwich
+corresponds to 0° tropical Aries, with east geographic longitude equal
+to the ecliptic MC. The aspect offsets are the signed sextile, square and
+trine. The midpoint targets are the two rays of the zodiacal half-sum axis.
+[Sepharial, *The Theory of Geodetic Equivalents*](https://www.scribd.com/doc/261305196/Sepharial-1924-The-Theory-of-Geodetic-Equivalents-32-p)
+· [Ptolemy, *Tetrabiblos* I.13](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/1b%2A.html)
+· [Witte, *Planetenbilder und sensitive Punkte*](https://www.astrax.de/pdf/KEN2008_12WittePlanBilderSensPkt.pdf)
+
+| Engine API | Result |
+|---|---|
+| `geodetic_aspect_to_angle_lines(snapshot, *, obliquity, aspects=..., angles=...)` | Fixed signed aspect loci for all available snapshot bodies. |
+| `geodetic_midpoint_to_angle_lines(snapshot, pairs, *, obliquity, angles=...)` | Fixed axes for explicit pairs of canonical snapshot identities, with `near` and `far` endpoints or two `unoriented` endpoints at exact opposition. |
+| `geodetic_angle_point_at(locus, latitude_deg)` | Geographic longitude, forward residual and horizon rate where defined, or a domain diagnostic. |
+
+Both constructors retain the input snapshot and use the supplied
+obliquity in the existing 22°–25° Geodetic envelope. The caller may prepare
+a snapshot with `geodetic_snapshot_at` or supply fixed tropical positions.
+Selected-zodiac labels apply the snapshot’s ayanamsa. Geographic geometry
+uses tropical targets. A pair containing a known failed snapshot identity
+has status `unavailable`. Pair identities absent from the snapshot raise
+a selection error.
+
+MC is a fixed geographic meridian. For the horizon, solve the zero-latitude
+ecliptic ray’s rising hour angle and add its right ascension to get ARMC.
+Inverting ARMC to ecliptic MC gives east geographic longitude. Cardinal
+offsets remain separate through the inversion. Each returned horizon point
+passes both the existing Geodetic forward witness and a stable forward
+check at the geographic longitude within `1e-7°`. If rounding displaces a
+candidate at a steep boundary, the point evaluator checks its adjacent
+representable longitudes. A complementary target on IC or DSC shares the geography
+of its opposing MC or ASC reading. Horizon statuses describe the canonical
+rising ray, including polar refusal, coincident planes and unresolved
+grazing at the precision of the derived declination. The latitude intervals
+are closed for meridians and open
+candidate intervals for horizons.
+[ERFA horizontal convention](https://raw.githubusercontent.com/liberfa/erfa/master/src/hd2ae.c)
+
+```python
+from moira.geodetic_angle_lines import geodetic_angle_point_at, geodetic_aspect_to_angle_lines
+from moira.geodetic_inputs import geodetic_snapshot_from_positions
+
+snapshot = geodetic_snapshot_from_positions({"Sun": 359.0}, source_frame="apparent_tropical_ecliptic")
+result = geodetic_aspect_to_angle_lines(snapshot, obliquity=23.44, aspects=(60,), angles=("MC",))
+locus = next(line for line in result.loci if line.readings[0].signed_aspect_deg == 60)
+assert geodetic_angle_point_at(locus, 40.0).longitude_deg == 59.0
+```
+
+### Geodetic aspect and midpoint birth-time bounds
+
+These functions live in `moira.geodetic_curves` and use the same tropical
+Geodetic grid as the fixed-epoch functions above. Supply a resolved closed JD
+UT1 window up to 31 days in 1900–2100, fixed obliquity in 22°–25°, and an
+ephemeris reader or active reader context. The apparent body positions use
+their own true ecliptic of date. Fixed obliquity governs the geographic grid.
+
+| Engine API | Result |
+|---|---|
+| `geodetic_aspect_birth_time_loci(body, start_jd_ut1, end_jd_ut1, *, obliquity, aspects=(60, 90, 120), range_margin_deg=0.001, reader=None)` | Both signed branches for each selected aspect. Each branch shifts the source longitude, and `source` retains the common coverage, gaps and SPK receipt. |
+| `geodetic_aspect_birth_time_membership(loci, latitude_deg, longitude_deg, angle, *, signed_aspect_deg)` | Forward signed tropical angle and membership of one aspect branch over the window. |
+| `geodetic_midpoint_birth_time_loci(pair, start_jd_ut1, end_jd_ut1, *, obliquity, range_margin_deg=0.001, reader=None)` | Joint bounds for two distinct admitted bodies. Each cell carries two antipodal ray bounds and the first ray's whole-cell and timed witness roles. |
+| `geodetic_midpoint_birth_time_membership(loci, latitude_deg, longitude_deg, angle, *, endpoint="axis")` | Forward signed tropical angle and membership of the full axis or one of `near`, `far`, or `unoriented`. |
+
+An outer arc encloses every target value in its cell. An attained arc or
+an exact match to a timed witness can establish `possible`. Derived cell
+witnesses store signed tropical degrees as `Fraction` values. This keeps
+offset and half-turn arithmetic exact when a degree falls between binary64
+values. The displayed membership longitude is rounded for presentation.
+An exclusion requires complete outer coverage. Missing coverage and overlaps with an
+outer bound alone yield `indeterminate`. The refinement margin can be
+exceeded when a cell reaches the one-minute subdivision floor.
+
+For a pair, both source positions share one TT interval and derivative
+variable. Their locally lifted sum is twice the midpoint longitude. Its two
+half-angle rays remain valid across opposition, while a separate bound on the
+relative phase establishes which ray is nearer. Timed witnesses determine
+opposition from the projected ecliptic directions. Exact opposition marks
+both rays `unoriented`. A cell that cannot establish a role can still
+provide full axis coverage. The order of the two rays is local to the cell.
 
 ### Phenomena & occultations
 
@@ -1077,7 +1451,7 @@ from moira.facade import (
 | Function | Returns | Description |
 |---|---|---|
 | `true_node(jd_ut, reader=None)` | `NodeData` | True (osculating) lunar node; speed is the differentiated true-of-date longitude, not the mean-node rate |
-| `mean_node(jd_ut, *, nutation=True)` | `NodeData` | IERS 2003 mean lunar node; true equinox of date by default, raw mean equinox with `nutation=False` |
+| `mean_node(jd_ut, *, nutation=True, jd_tt=None)` | `NodeData` | IERS 2003 mean lunar node. An explicit TT governs the orbital argument and nutation. Use `nutation=False` for the raw mean equinox. |
 | `mean_lilith(jd_ut, *, nutation=True)` | `NodeData` | IERS 2003 mean lunar apogee (F+Ω−l+180°); true equinox of date by default, raw mean equinox with `nutation=False` |
 | `true_lilith(jd_ut, reader=None)` | `NodeData` | True Lilith (osculating lunar apogee); compatibility result only |
 | `true_lilith_with_truth(jd_ut, reader=None)` | `TrueLilithWithTruth` | The same `NodeData` plus UT1/TT/TDB, Delta-T branch, DE/LE identity, lunar tidal basis, gravitational parameter, frame, method, corrections, and finite-difference half-span |
@@ -1222,6 +1596,14 @@ does not have an ordinary rise/set pair at the selected horizon.
 `HORIZON_COINCIDENT`.
 
 ### Coordinate utilities
+
+`moira.coordinates` exposes two additional direction transforms with
+explicit frame and singularity results.
+
+| Function | Signature | Description |
+|---|---|---|
+| `transform_ecliptic_equatorial_with_truth` | `(longitude_deg, latitude_deg, obliquity_deg, *, transform) -> EclipticEquatorialTransformTruth` | Rotates by the supplied obliquity at a common epoch. Select `ecliptic_to_equatorial` or `equatorial_to_ecliptic`. A pole longitude or right ascension is `None`. |
+| `horizontal_to_equatorial_with_truth` | `(azimuth_deg, altitude_deg, lst_deg, lat_deg) -> HorizontalToEquatorialTruth` | Inverts north-clockwise azimuth and geometric altitude. Zenith and nadir have `None` azimuth. A celestial pole has `None` right ascension and hour angle. At geographic poles the caller's LST fixes the azimuth reference meridian. |
 
 ```python
 from moira.facade import (
@@ -1383,7 +1765,7 @@ for name, pos in all_pos.items():
 ```python
 from moira.planetocentric import (
     PlanetocentricData, VALID_OBSERVER_BODIES,
-    planetocentric_at, all_planetocentric_at,
+    planetocentric_at, all_planetocentric_at, all_planetocentric_at_with_truth,
 )
 ```
 
@@ -1396,6 +1778,7 @@ Valid observers: `Body.SUN`, `Body.MOON`, `Body.MERCURY`, `Body.VENUS`, `Body.EA
 | `VALID_OBSERVER_BODIES` | `frozenset[str]` | Bodies that may serve as observer or target |
 | `planetocentric_at(observer, target, jd_ut)` | `PlanetocentricData` | Position of `target` as seen from `observer` |
 | `all_planetocentric_at(observer, jd_ut)` | `dict[str, PlanetocentricData]` | All visible bodies from the observer |
+| `all_planetocentric_at_with_truth(observer, jd_ut, bodies=None, reader=None)` | `dict[str, PlanetocentricWithTruth]` | Same geometric positions with per-target NAIF endpoints, reader-bound clocks, rate sampling, and frame truth. |
 
 #### `PlanetocentricData` fields
 
@@ -2781,6 +3164,7 @@ period now carries the typed Fortune-angularity receipt.
 ```python
 from moira.facade import (
     vimshottari, current_dasha, dasha_balance,
+    vimshottari_by_nakshatra_time, VimshottariNakshatraTimeResult,
     dasha_active_line, dasha_condition_profile, dasha_sequence_profile,
     dasha_lord_pair, validate_vimshottari_output,
     DashaPeriod, DashaActiveLine, DashaConditionProfile,
@@ -2794,6 +3178,8 @@ from moira.facade import (
 | Function | Returns | Description |
 |---|---|---|
 | `vimshottari(moon_tropical_lon, natal_jd, levels=2, ayanamsa_system=None, *, year_basis=None, policy=None)` | `list[DashaPeriod]` | Full Vimshottari sequence |
+| `vimshottari_by_nakshatra_time(natal_jd_ut1, levels=2, ayanamsa_system=None, *, year_basis=None, policy=None, reader=None)` | `VimshottariNakshatraTimeResult` | Elapsed lunar transit birth balance, periods, and UT1 ingress and egress |
+| `Moira.vimshottari_dasha_by_nakshatra_time(natal_dt, levels=2, ayanamsa_system=None, *, year_basis=None)` | `VimshottariNakshatraTimeResult` | Same calculation from an aware datetime using the instance's reader |
 | `current_dasha(moon_tropical_lon, natal_jd, current_jd, ayanamsa_system=None, *, year_basis=None, levels=5, policy=None)` | `list[DashaPeriod]` | One active period per generated level |
 | `dasha_balance(moon_tropical_lon, natal_jd, ayanamsa_system=None, *, year_basis=None, policy=None)` | `tuple[str, float]` | Natal Mahadasha lord and remaining balance in Vimshottari years |
 | `dasha_active_line(active_periods)` | `DashaActiveLine` | Named active chain from the list returned by `current_dasha` |
@@ -2905,8 +3291,8 @@ from moira import (
 | `validate_panchanga_output(result)` | `None` | Validate Panchanga result invariants |
 
 `Moira.lunar_month_at(jd_ut1, *, policy=None)` binds the engine reader.
-`LunarMonthPolicy` selects the month system, ayanamsa and solver tolerance.
-Exceptional Purnimanta mappings remain explicitly unsupported. See the
+`LunarMonthPolicy` selects the month system, ayanamsa, solver tolerance and
+optional named intercalation mapping. See the
 [lunar-month and festival policy surface](LUNAR_MONTH_AND_FESTIVAL_POLICY.md)
 for all eight exports, the REST contract, sources and remaining admission gates.
 
@@ -3064,6 +3450,43 @@ from moira import (
 | `KarakaPlanetType` | enum-like class | `LUMINARY`, `INNER`, `OUTER`, `NODE` |
 | `KARAKA_NAMES_7` | `tuple[str, ...]` | Canonical 7-karaka role sequence |
 | `KARAKA_NAMES_8` | `tuple[str, ...]` | Canonical 8-karaka role sequence |
+
+### Rao's sixty-hour Tājika
+
+`sixty_hour_tajika(birth_jd_ut1, return_year, month, period, latitude, longitude, *, timezone="UTC", ayanamsa_system="Lahiri", house_system=HouseSystem.PLACIDUS, reader=None)`
+is available from `moira`, `moira.vedic`, and `moira.vedic_returns`.
+`Moira.sixty_hour_tajika` uses the engine instance's reader.
+
+Select a Gregorian return year and integer month and period numbers
+from 1 through 12. Period 1 inherits the monthly chart instant. Each
+successive period opens after 2°30′ of sidereal solar motion. The
+`SixtyHourTajikaResult` carries the parent annual and monthly bounds,
+solar target, solved moment, crossing details when available, and chart.
+[Rao's rule and worked example](VEDIC_REMAINING_WORK_REGISTER.md#tājika-below-the-month)
+
+### KP 249 horary cusp
+
+`Moira.kp_profiles()` and `Moira.kuta_profiles()` list the source profiles
+served by the corresponding REST catalogues.
+
+`kp_horary_cusp(number)` is available from `moira`, `moira.vedic`, and
+`moira.kp`. `Moira.kp_horary_cusp` returns the same `KPHoraryCusp` without
+reading an ephemeris. Supply an integer from 1 through 249.
+
+`sidereal_cusp_degrees` is the lower endpoint measured from sidereal
+Aries. `start_ticks` and `end_ticks` give exact bounds in thirds of an
+arcsecond. The result also identifies the sign, its lord, the star lord,
+the sub lord, and the fixed Reader VI source profile.
+[Source collation and worked example](VEDIC_WAVE_4_PRIMARY_SOURCE_CHECKPOINT.md#kp-249-horary-number-to-cusp-lookup)
+
+### Prasna Marga sphutas
+
+`prashna_sphutas` takes the sidereal longitudes of Lagna, Moon, Gulika, Sun,
+and Rahu. `prashna_sphutas_for_datetime` resolves these from the question
+chart and the Māndi clock for Gulika. Both expose `tri`, `chatus`, `pancha`,
+`prana`, `deha`, and `mrityu` under `prasna_marga_raman_1991`. The dated
+operation places them on the available chart's `result`.
+[Raman's rules and worked example](VEDIC_DIVISIONS_PRASHNA_CHOGHADIYA_STANDARD.md#prashna-marga-sphutas)
 
 ### Vedic Dignities
 
@@ -3228,7 +3651,7 @@ from moira import (
     shadbala, hora_lord_at,
     shadbala_condition_profile, shadbala_chart_profile,
     PlanetShadbala, ShadbalaResult, ShadbalaConditionProfile, ShadbalaChartProfile,
-    ShadbalaPolicy, validate_shadbala_output,
+    RamanStrengthInputs, ShadbalaPolicy, validate_shadbala_output,
 )
 ```
 
@@ -3319,11 +3742,29 @@ from moira import (
 
 | Public symbol | Kind | Description |
 |---|---|---|
-| `ShadbalaPolicy` | dataclass | `ayanamsa_system` |
+| `ShadbalaPolicy` | dataclass | Ayanamsa, Saptavargaja scale, Hora mode and timezone, full calculation profile |
+| `RamanStrengthInputs` | dataclass | Ahargaṇa, tropical Sun, and five raw motion rows for the full Raman calculation |
 | `ShadbalaTier` | enum-like class | `SUFFICIENT`, `INSUFFICIENT` |
 | `NAISARGIKA_BALA` | `dict[str, float]` | Natural fixed-strength constants in shashtiamsas |
 | `REQUIRED_RUPAS` | `dict[str, float]` | Required sufficiency thresholds in rupas |
 | `MEAN_DAILY_MOTION` | `dict[str, float]` | Mean daily motion constants used in Chesta Bala |
+
+For a chart with tropical Śrīpati house geometry, select the full Raman
+profile through the chart facade. The reader provides a dated projection
+whose calculation basis is recorded in `result.context.raman_inputs`.
+
+```python
+policy = ShadbalaPolicy("Raman", calculation_profile="raman_graha_bhava_balas_1996")
+result = m.shadbala_for_chart(
+    chart, houses, policy=policy,
+    observer_latitude=latitude, observer_longitude=longitude,
+)
+```
+
+Select `ShadbalaPolicy(hora_mode="sunrise")` for computed Hora in the default
+Shadbala profile. The applicable Hora status is in `result.context.hora_status`.
+Full Raman supplied-input runs use `context.raman_inputs` and
+`declination_frame="raman_kranti"`. [Shadbala standard](SHADBALA_BACKEND_STANDARD.md)
 
 ---
 
@@ -3839,7 +4280,7 @@ ASC/DSC lines are curves: `points` is set, `longitude` is `None`.
 | `fixed_star_equatorial_subject(name, jd_tt, obliquity_deg)` | `FixedStarAstrocartographySubject` | Resolve one canonical fixed-star identity and its true-of-date equatorial geometry |
 | `fixed_star_astrocartography(star_names, jd_ut, jd_tt, *, lat_step=2.0, refraction=False)` | `FixedStarAstrocartographyResult` | Compute MC/IC/ASC/DSC lines and zenith/nadir points for explicit stars |
 | `fixed_star_astrocartography_from_chart(chart, star_names, *, lat_step=2.0, refraction=False)` | `FixedStarAstrocartographyResult` | Use a chart's admitted time truth while preserving the same star receipts |
-| `transiting_astrocartography(epochs_jd_ut, bodies, *, observer_latitude, observer_longitude, observer_elevation_m=0.0, lat_step=2.0, refraction=False, reader=None)` | `DynamicAstrocartographySeries` | Compute one to 128 strictly increasing caller-supplied transit snapshots and exact adjacent line shifts |
+| `transiting_astrocartography(epochs_jd_ut, bodies, *, observer_latitude=None, observer_longitude=None, observer_elevation_m=0.0, natal_jd_ut1=None, lat_step=2.0, refraction=False, reader=None)` | `DynamicAstrocartographySeries` | Compute one to 128 strictly increasing caller-supplied transit snapshots and adjacent line shifts in the event frame or a fixed natal frame |
 
 Fixed-star vessels are `FixedStarAstrocartographySubject`,
 `FixedStarAstrocartographyTruth`, and `FixedStarAstrocartographyResult`.
@@ -3853,6 +4294,27 @@ Dynamic vessels are `DynamicAstrocartographyMode`,
 The facade supplies `Moira.fixed_star_astrocartography(...)` as the same
 kernel-free star/geometry convenience and
 `Moira.transiting_astrocartography(...)` as the reader-bound dynamic call.
+
+By default, the transit map uses each event's orientation and requires an
+observer latitude and longitude. To opt into the fixed natal frame, supply
+`natal_jd_ut1` and omit the observer options. Moira evaluates apparent
+geocentric directions at each event, then applies `B(natal TT) @ B(event TT).T`,
+where `B` maps inertial components into the true equator and equinox of date.
+The resulting RA/Dec are mapped with Greenwich apparent sidereal time at
+the natal UT1 and TT. The series and snapshots record the natal UT1 and TT
+alongside the caller's event epochs. The snapshot's orientation fields refer
+to the natal epoch in this mode. The horizon treats every body, including
+the Moon, as a fixed direction. `refraction=True` sets the horizon altitude
+to −0.5667° in the fixed natal frame. A celestial-pole direction cannot
+define a meridian branch and raises `ValueError` in the natal frame.
+See the ERFA conventions for [the bias, precession, and nutation rotation](https://raw.githubusercontent.com/liberfa/erfa/master/src/pnm06a.c)
+and [Greenwich apparent sidereal time](https://raw.githubusercontent.com/liberfa/erfa/master/src/gst06a.c).
+
+Both transit frames admit at most 500,000 candidate latitude samples summed over
+body and epoch pairs. A larger request raises `ValueError` before ephemeris
+evaluation. Adjacent snapshots report the signed shortest longitude shift.
+An exact half turn is reported as −180°.
+
 Star/place ranking, catalog sweeps, interpolation, progressed or
 directed cyclocartography, destination scores, travel advice, and
 interpretation are excluded.
@@ -3896,6 +4358,54 @@ for line in lines:
         print(f"{line.planet} {line.line_type}: {len(line.points)} points")
 ```
 
+### Birth-moment paran contacts
+
+The birth-moment API in `moira.paran_contacts` returns the geographic
+intersections of angular loci at one UT1 epoch. The birth-day event search and
+its time orb are documented with `moira.parans`. This example supplies
+constructed directions and sidereal angle.
+
+```python
+from moira.paran_contacts import fixed_direction_paran_contacts
+
+result = fixed_direction_paran_contacts(
+    {"A": (90.0, 20.0), "B": (30.0, -5.0)},
+    jd_ut1=2451545.0,
+    gast_deg=280.0,
+    horizon_altitude_deg=0.0,
+)
+```
+
+Inputs are apparent RA and declination in degrees in the true equator and
+equinox of date. The caller supplies the matching Greenwich apparent sidereal
+angle. The horizon threshold is the center's geometric altitude. Use
+`-0.5667` for standard refraction under the ACG convention. A contact carries
+both body/angle identities, latitude, east-positive longitude, and signed
+angular residuals. Coincident loci, poles, and unresolved numerical cases
+are reported in `diagnostics`. A fixed polar contact requires both planes
+to contain the pole. Near-polar intersections that fail this check leave
+coverage incomplete. A grazing horizon and a stationary horizon
+have explicit labels. The fixed-direction result reports the sine of the
+intersection angle to make shallow crossings visible.
+
+`finite_distance_moon_paran_contacts` takes the same arguments plus an optional
+planetary reader. Supply the canonical `Moon` key. As in the ACG map model,
+the supplied directions still govern all meridians and non-lunar horizons.
+The lunar horizon uses the apparent lunar vector, sea-level WGS-84 observer,
+polar motion, and diurnal aberration at each candidate location. Lunar results
+carry a circle-parameter bracket width. `coverage_complete` is false when an
+interval or branch cannot be resolved. This includes grazing contacts and
+lunar brackets near a geographic pole where a local branch cannot be
+distinguished.
+
+The geometry uses the geodetic up-vector convention of
+[ERFA hd2ae](https://github.com/liberfa/erfa/blob/master/src/hd2ae.c).
+The independent forward checks include constructed intersections, the Jim
+Lewis DE441 fixture, and a DE441 Horizons observer-table receipt for a lunar
+contact. The fixed-direction solver also accepts explicitly supplied
+reference-observer directions, as used by the ACG map. Its caller owns that
+direction provenance.
+
 ### Local Space
 
 ```python
@@ -3925,6 +4435,45 @@ for pos in ls:
     print(f"{pos.body:10s}  Az {pos.azimuth:.1f}° {pos.compass_direction():2s}  "
           f"Alt {pos.altitude:+.1f}° {arrow}")
 ```
+
+#### Destination alignment
+
+`local_space_destination_alignment` compares an origin and a destination
+with a defined planetary azimuth. Each point is a pair of geodetic latitude
+and east-positive longitude in degrees. The azimuth is measured clockwise
+from north, as in `local_space_positions`.
+
+```python
+from moira.local_space import local_space_destination_alignment
+
+alignment = local_space_destination_alignment(
+    origin=(40.9312, -73.8988),
+    destination=(34.0522, -118.2437),
+    planetary_azimuth_deg=97.261657155,
+    sphere_radius_km=6371.0,
+)
+```
+
+The result contains the destination bearing, the signed bearing error from
+the forward direction, and the unsigned alignment error to the nearer of
+the forward and reverse directions. `direction` is `toward`, `away`, or
+`tied` at a perpendicular destination. Cross-track angle is signed relative
+to the forward bearing, with positive values to its right. Its magnitude is
+the shortest angular distance to the whole great circle. An explicit
+`sphere_radius_km` also returns signed cross-track kilometres.
+
+A coincident or antipodal destination has no unique initial bearing. The
+distance from the great circle is zero when the planetary bearing defines
+one. At a polar origin, `polar_reference_meridian_deg` defines the compass
+frame by the limit along that meridian towards the pole. Without it the
+polar compass frame and its cross-track measurement are undefined.
+`bearing_projection_norm` is the sine of the origin-to-destination angle.
+Small values identify bearings sensitive to small changes in the inputs.
+
+The geometry uses a sphere of geodetic normals. The direction calculation is
+independent of the supplied radius. The validation fixtures use GeographicLib
+in spherical mode, higher-precision spherical calculations for the closest
+endpoint cases, and a DE441 Local Space bearing checked with ERFA.
 
 ### Parans
 
@@ -4990,7 +5539,7 @@ from moira.facade import (
 | `safe_datetime_from_jd` | `(jd: float) → datetime \| None` | Returns None for out-of-range JDs |
 | `greenwich_mean_sidereal_time` | `(jd_ut: float) → float` | GMST in degrees |
 | `local_sidereal_time` | `(jd_ut, longitude, nutation_longitude=0.0, obliquity=23.4392911) → float` | Compatibility surface; its defaults return local mean sidereal time, while supplied equinox terms produce local apparent sidereal time |
-| `local_sidereal_time_with_truth` | `(jd_ut, longitude, *, mode="apparent", nutation_longitude=None, obliquity=None) → LocalSiderealTimeTruth` | Explicit mean/apparent reduction; apparent mode derives IAU 2000A nutation and IAU 2006 mean obliquity on TT when terms are omitted |
+| `local_sidereal_time_with_truth` | `(jd_ut, longitude, *, mode="apparent", nutation_longitude=None, obliquity=None, jd_tt=None) → LocalSiderealTimeTruth` | Mean or apparent sidereal time in degrees. Uses supplied TT or derives TT from UT1 with the default ΔT policy. Apparent mode derives IAU 2000A nutation and IAU 2006 mean obliquity on TT when the terms are omitted. |
 | `delta_t` | `(year: float) → float` | ΔT in seconds for a decimal year |
 | `delta_t_from_jd_with_truth` | `(jd_ut1: float) → DeltaTTruth` | ΔT plus the selected source product, retarget mode, and source-owned tidal-basis terms |
 | `utc_to_ut1_with_truth` | `(jd_utc: float) → UtcToUt1Truth` | UT1 plus the admitted EOP, historical proxy/handoff, or outer model branch used |
@@ -5398,7 +5947,7 @@ from moira.sky.bodies import (
 | `all_ssb_positions_at(jd_ut, reader=None)` | `dict[str, SSBPosition]` | All `SSB_BODIES` from SSB |
 | `planetocentric_at(observer_body, target_body, jd_ut)` | `PlanetocentricData` | Geometric target position measured from the center of observer body |
 | `all_planetocentric_at(observer_body, jd_ut)` | `dict[str, PlanetocentricData]` | All targets from observer body |
-| `mean_node(jd_ut, *, nutation=True)` | `NodeData` | IERS 2003 mean lunar ascending node; true equinox of date by default |
+| `mean_node(jd_ut, *, nutation=True, jd_tt=None)` | `NodeData` | IERS 2003 mean lunar ascending node in the true equinox of date by default. Optional TT fixes the evaluation epoch. |
 | `true_node(jd_ut, reader=None)` | `NodeData` | True (osculating) ascending node; speed is the differentiated true-of-date longitude, not the mean-node rate |
 | `mean_lilith(jd_ut, *, nutation=True)` | `NodeData` | IERS 2003 mean lunar apogee (F+Ω−l+180°); true equinox of date by default, raw mean equinox with `nutation=False` |
 | `true_lilith(jd_ut)` | `NodeData` | True Lilith (osculating apogee); speed is the differentiated true-of-date longitude, not the mean-apogee rate |
@@ -5969,6 +6518,8 @@ from moira.vedic import (
     pancha_pakshi_identity_from_initial_vowel,
     pancha_pakshi_schedule,
     pancha_pakshi_first_eat_bird_mapping,
+    pancha_pakshi_sarasvati_nominal_schedule,
+    pancha_pakshi_sarasvati_schedule_sookshma_selection,
     pancha_pakshi_astronomical_paksha_at,
     pancha_pakshi_nakshatra_bird_mapping,
     pancha_pakshi_natal_moon_identity_at,
@@ -6028,12 +6579,16 @@ from moira.vedic import (
 | `pancha_pakshi_profile_info(profile_id)` | `PanchaPakshiProfileInfo` | Inspect admission, capabilities, source, locators, conflicts, and omissions |
 | `pancha_pakshi_identity_from_initial_vowel(profile_id, initial_vowel)` | `PanchaPakshiInitialVowelIdentity` | Resolve one explicitly listed aksara/query-or-name initial; not natal Moon identity |
 | `pancha_pakshi_schedule(profile_id, *, paksha, half, weekday)` | `PanchaPakshiSchedule` | Materialize one exact nominal fixed-clock schedule from explicit source labels |
+| `pancha_pakshi_sarasvati_nominal_schedule(profile_id, *, profile_paksha, half, weekday)` | `PanchaPakshiSarasvatiNominalSchedule` | Return the Sarasvati Mahal Adhikāra bird and the five concurrent activities in each nominal samam. Use `samam.activity_for(bird)` to get a bird's main activity. |
+| `pancha_pakshi_sarasvati_schedule_sookshma_selection(schedule_profile_id, selector_profile_id, *, profile_paksha, half, weekday, samam_index, subject_bird, elapsed_nazhigai)` | `PanchaPakshiSarasvatiScheduleSookshmaSelection` | Derive the subject's parent activity from the named samam, then select the subordinate bird and activity at the exact elapsed `Fraction`. Paksha and half determine the timing regime. |
 | `pancha_pakshi_first_eat_bird_mapping(profile_id, *, profile_paksha, half, weekday)` | `PanchaPakshiFirstEatBirdMapping` | Return one named generator's directly attested first-samam EAT seed without materializing its schedule or assigning whole-day/authority semantics |
 | `pancha_pakshi_astronomical_paksha_at(profile_id, jd_ut1, *, reader=None)` | `PanchaPakshiAstronomicalPakshaInference` | Classify apparent geocentric Moon-minus-Sun elongation on one reader-bound TT and map Shukla/waxing to Purva or Krishna/waning to Amara for the named profile; no location or schedule routing |
 | `pancha_pakshi_nakshatra_bird_mapping(profile_id, *, profile_paksha, nakshatra_index)` | `PanchaPakshiNakshatraBirdMapping` | Return one directly attested source-table cell without computing or claiming a natal Moon |
 | `pancha_pakshi_natal_moon_identity_at(profile_id, jd_ut1, *, reader=None)` | `PanchaPakshiNatalMoonIdentity` | Apply the named Bogamuni table through the fixed modern apparent-geocentric, Lahiri-true, equal-27-sector natal-Moon policy while exposing every intermediate and source mapping |
 | `pancha_pakshi_padu_bird_mapping(profile_id, *, profile_paksha, weekday)` | `PanchaPakshiPaduBirdMapping` | Return one directly attested Padu bird from the explicit Paksha-by-weekday table; no day/night, instant, schedule, or activity conversion |
-| `pancha_pakshi_sookshma_temporal_selection(profile_id, *, policy_id, parent_activity, elapsed_nazhigai)` | `PanchaPakshiSookshmaSelection` | Select one exact half-open interval within a six-nazhigai samam under a mandatory weighted or equal-fifths policy; no default, clock, astronomy, schedule, Uromarisi outcome, or prognostic interpretation |
+| `pancha_pakshi_adhikara_bird_mapping(profile_id, *, profile_paksha, half, weekday)` | `PanchaPakshiAdhikaraBirdMapping` | Return the Sarasvati Mahal authority bird by explicit paksha, half and weekday, with the governing table and definition locators |
+| `pancha_pakshi_sookshma_temporal_selection(profile_id, *, policy_id, parent_activity, elapsed_nazhigai)` | `PanchaPakshiSookshmaSelection` | Select one exact half-open interval within a six-nazhigai samam under an explicit Bogamuni policy or Sarasvati Mahal day or night policy |
+| `pancha_pakshi_sookshma_bird_selection(profile_id, *, policy_id, subject_bird, parent_activity, elapsed_nazhigai)` | `PanchaPakshiSookshmaBirdSelection` | Pair the Sarasvati Mahal bird cycle with one nominal samam's timing. The result exposes the selected bird, sequence, exact timing, and source locators. |
 | `pancha_pakshi_schedule_sookshma_temporal_selection(schedule_profile_id, selector_profile_id, *, profile_paksha, half, weekday, samam_index, subject_bird, selector_policy_id, elapsed_nazhigai)` | `PanchaPakshiScheduleSookshmaSelection` | Compose one explicit nominal schedule samam and subject bird with one explicit selector policy and exact elapsed fraction; no clock or outcome binding |
 | `pancha_pakshi_civil_time_sookshma_selection_at(schedule_profile_id, selector_profile_id, jd_ut1, latitude, longitude, *, profile_paksha, subject_bird, timing_policy_id, selector_policy_id, reader=None)` | `PanchaPakshiCivilTimeSookshmaSelection` | Route one instant through an explicit fixed-clock or solar-proportional materialization, derive samam and exact elapsed fraction, and invoke Stage 2N without policy fallback or outcome interpretation |
 | `pancha_pakshi_local_solar_context_at(profile_id, jd_ut1, latitude, longitude, *, paksha, reader=None)` | `PanchaPakshiLocalSolarContext` | Resolve topocentric local-solar half and local-mean-solar weekday from UT1, retain caller-supplied paksha, and select the existing nominal schedule |
@@ -6153,7 +6708,15 @@ They perform no datetime, astronomy, schedule, Uromarisi outcome, condition,
 score, electional, or forecast composition and have no human-review
 dependency.
 
-| Stage 2K vessel | Public contract |
+The Sarasvati Mahal profile
+`sarasvati_mahal_thanjavur_2014_sookshma_temporal_selector` uses
+these same direct selector inputs and results. Choose
+`SARASVATI_WAXING_DAY`, `SARASVATI_WAXING_NIGHT`,
+`SARASVATI_WANING_DAY`, or `SARASVATI_WANING_NIGHT` from
+`PanchaPakshiSookshmaSelectorPolicyId`. Each selects its own sequence
+and duration vector. [Edition rules and worked examples](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-sookshma-timing)
+
+| Direct Sookshma vessel | Public contract |
 |---|---|
 | `PanchaPakshiSookshmaSelectorPolicy` | Mandatory policy ID, exact container and duration doctrine, half-open ownership, explicit no-default/no-Uromarisi-composition statuses, and two source locators |
 | `PanchaPakshiSookshmaInterval` | Ordinal, optional source-attested activity, and exact rational start, end, and duration |
@@ -6320,6 +6883,10 @@ the modern `explicit_schedule_samam_subject_bird_sookshma_v1` policy. It still
 performs no clock, astronomy, Uromarisi outcome, condition, score, or forecast
 operation. The matching strict route is
 `POST /v1/pancha-pakshi/sookshma/schedule-select`.
+The Sarasvati Mahal composition is available through the same Python
+surfaces with `POST /v1/pancha-pakshi/sookshma/sarasvati-schedule-select`.
+Its nested schedule and selector results retain the edition's source
+locators. [Source and worked examples](PANCHA_PAKSHI_RESEARCH_STANDARD.md#ved-020-sarasvati-mahal-schedule-to-sookshma-composition)
 The Stage 2O method additionally requires an aware datetime, location, source
 Paksha, subject bird, explicit timing policy, and explicit selector policy. It
 derives samam and elapsed nazhigai from the selected materialized reader-bound
@@ -6345,7 +6912,7 @@ from moira.vedic import (
 |---|---|---|
 | `panchanga_at(sun_tropical_lon, moon_tropical_lon, jd, ayanamsa_system='Lahiri', policy=None)` | `→ PanchangaResult` | Five Panchanga elements at a given JD |
 | `daily_panchanga(local_date, latitude, longitude, *, timezone, policy=None, reader=None)` | `→ DailyPanchangaResult` | Local sunrise-to-next-sunrise day, exact computed limb endings, selected policy and unavailable states |
-| `lunar_month_at(jd_ut1, *, policy=None, reader=None)` | `→ LunarMonthResult` | Solved surrounding lunations, Amanta/ordinary Purnimanta labels, intercalation evidence and explicit unavailable mappings |
+| `lunar_month_at(jd_ut1, *, policy=None, reader=None)` | `→ LunarMonthResult` | Solved surrounding lunations, Amanta and Purnimanta labels, named intercalation mappings and explicit unavailable outcomes |
 | `sankranti_at(jd_start, jd_end, reader=None)` | `→ SankrantiResult` | Solar ingress into each rashi in a date range |
 | `tithi_condition_profile(result)` | `→ TithiConditionProfile` | Tithi quality assessment |
 | `panchanga_profile(result)` | `→ PanchangaProfile` | Aggregate Panchanga quality profile |
@@ -6406,6 +6973,37 @@ Dignity constants: `EXALTATION_SIGN`, `EXALTATION_DEGREE`, `DEBILITATION_SIGN`, 
 ---
 
 ### Varga — Divisional Charts
+
+`varga_sign` and `classical_shodashavarga` take an already sidereal
+longitude and an explicit sign-placement profile. Their results include
+the applied source references. D30 includes its planetary lord. The
+classical bundle includes D1 and D3 in the chapter 6 order and returns
+an ordered tuple of sign placements. Both functions are also available
+as `Moira` methods.
+
+```python
+from moira.vedic import VargaPlacementProfile, classical_shodashavarga, varga_sign
+
+profile = VargaPlacementProfile.BPHS_SANTHANAM
+point = varga_sign(8.0, 4, profile=profile)
+assert point.sign == "Cancer"
+bundle = classical_shodashavarga(8.0, profile=profile)
+assert [placement.division for placement in bundle.placements][:4] == [1, 2, 3, 4]
+```
+
+[Source rules and worked examples](VARGA_BACKEND_STANDARD.md#14-santhanam-bphs-sign-placement)
+
+`vimshopaka_bala` and `vimshopaka_all`, including the same-named methods on
+`Moira`, accept
+`placement_profile=VargaPlacementProfile.BPHS_SANTHANAM` for all four groups.
+Pass all seven classical sidereal longitudes and omit `d60_method`. The
+result gives the applied profile, the scoring source references, and the
+sign-placement source on each entry. `entry.d1_lord_relationship` gives the
+natural and temporary relation to the divisional lord computed in D1.
+`result.commentary_grade` gives Santhanam's matching raw-score grades and
+the percentage of the 20-point maximum. The classical sign-only D60 method
+is used in Dashavarga and Shodashavarga.
+[Vimshopaka source rules and worked examples](VARGA_BACKEND_STANDARD.md#15-santhanam-bphs-vimshopaka)
 
 ```python
 from moira.vedic import (
